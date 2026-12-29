@@ -23,7 +23,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -35,7 +38,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1794",
@@ -61,7 +66,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -73,7 +81,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1795",
@@ -99,7 +109,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -111,7 +124,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1796",
@@ -137,7 +152,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -149,7 +167,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1797",
@@ -175,7 +195,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -187,7 +210,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1800",
@@ -213,7 +238,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -225,7 +253,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1801",
@@ -251,7 +281,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -263,7 +296,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1802",
@@ -289,7 +324,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -301,7 +339,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1803",
@@ -327,7 +367,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -339,7 +382,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1804",
@@ -365,7 +410,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -377,7 +425,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1805",
@@ -403,7 +453,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -415,7 +468,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1806",
@@ -441,7 +496,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -453,7 +511,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1807",
@@ -479,7 +539,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -491,7 +554,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1808",
@@ -517,7 +582,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -529,7 +597,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1809",
@@ -555,7 +625,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -567,7 +640,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1810",
@@ -593,7 +668,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -605,7 +683,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1811",
@@ -631,7 +711,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -643,7 +726,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1825",
@@ -669,7 +754,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -681,7 +769,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1826",
@@ -707,7 +797,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -719,7 +812,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1828",
@@ -745,7 +840,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -757,7 +855,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1829",
@@ -783,7 +883,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -795,7 +898,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1831",
@@ -821,7 +926,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -833,7 +941,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1832",
@@ -859,7 +969,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -871,7 +984,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1833",
@@ -897,7 +1012,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -909,7 +1027,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1834",
@@ -935,7 +1055,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -947,7 +1070,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1835",
@@ -973,7 +1098,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -985,7 +1113,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1849",
@@ -1011,7 +1141,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1023,7 +1156,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1850",
@@ -1049,7 +1184,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1061,7 +1199,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1851",
@@ -1087,7 +1227,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1099,7 +1242,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1852",
@@ -1125,7 +1270,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1137,7 +1285,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1853",
@@ -1163,7 +1313,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1175,7 +1328,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1854",
@@ -1201,7 +1356,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1213,7 +1371,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1855",
@@ -1239,7 +1399,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1251,7 +1414,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1856",
@@ -1277,7 +1442,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1289,7 +1457,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_half_cent_1857",
@@ -1315,7 +1485,10 @@
     "secondary_keywords": [
       "US HALF CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1327,7 +1500,9 @@
     "diameter_mm": "23.50",
     "thickness_mm": "1.70",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1793",
@@ -1353,7 +1528,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1365,7 +1543,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1794",
@@ -1391,7 +1571,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1403,7 +1586,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1795",
@@ -1429,7 +1614,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1441,7 +1629,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1796",
@@ -1467,7 +1657,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1479,7 +1672,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1797",
@@ -1505,7 +1700,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1517,7 +1715,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1798",
@@ -1543,7 +1743,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1555,7 +1758,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1799",
@@ -1581,7 +1786,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1593,7 +1801,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1800",
@@ -1619,7 +1829,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1631,7 +1844,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1801",
@@ -1657,7 +1872,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1669,7 +1887,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1802",
@@ -1695,7 +1915,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1707,7 +1930,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1803",
@@ -1733,7 +1958,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1745,7 +1973,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1804",
@@ -1771,7 +2001,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1783,7 +2016,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1805",
@@ -1809,7 +2044,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1821,7 +2059,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1806",
@@ -1847,7 +2087,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1859,7 +2102,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1807",
@@ -1885,7 +2130,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1897,7 +2145,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1808",
@@ -1923,7 +2173,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1935,7 +2188,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1809",
@@ -1961,7 +2216,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -1973,7 +2231,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1810",
@@ -1999,7 +2259,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2011,7 +2274,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1811",
@@ -2037,7 +2302,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2049,7 +2317,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1812",
@@ -2075,7 +2345,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2087,7 +2360,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1813",
@@ -2113,7 +2388,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2125,7 +2403,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1814",
@@ -2151,7 +2431,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2163,7 +2446,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1816",
@@ -2189,7 +2474,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2201,7 +2489,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1817",
@@ -2227,7 +2517,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2239,7 +2532,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1818",
@@ -2265,7 +2560,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2277,7 +2575,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1819",
@@ -2303,7 +2603,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2315,7 +2618,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1820",
@@ -2341,7 +2646,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2353,7 +2661,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1821",
@@ -2379,7 +2689,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2391,7 +2704,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1822",
@@ -2417,7 +2732,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2429,7 +2747,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1823",
@@ -2455,7 +2775,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2467,7 +2790,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1824",
@@ -2493,7 +2818,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2505,7 +2833,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1825",
@@ -2531,7 +2861,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2543,7 +2876,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1826",
@@ -2569,7 +2904,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2581,7 +2919,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1827",
@@ -2607,7 +2947,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2619,7 +2962,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1828",
@@ -2645,7 +2990,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2657,7 +3005,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1829",
@@ -2683,7 +3033,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2695,7 +3048,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1830",
@@ -2721,7 +3076,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2733,7 +3091,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1831",
@@ -2759,7 +3119,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2771,7 +3134,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1832",
@@ -2797,7 +3162,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2809,7 +3177,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1833",
@@ -2835,7 +3205,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2847,7 +3220,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1834",
@@ -2873,7 +3248,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2885,7 +3263,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1835",
@@ -2911,7 +3291,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2923,7 +3306,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1836",
@@ -2949,7 +3334,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2961,7 +3349,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1837",
@@ -2987,7 +3377,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -2999,7 +3392,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1838",
@@ -3025,7 +3420,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3037,7 +3435,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1839",
@@ -3063,7 +3463,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3075,7 +3478,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1840",
@@ -3101,7 +3506,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3113,7 +3521,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1841",
@@ -3139,7 +3549,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3151,7 +3564,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1842",
@@ -3177,7 +3592,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3189,7 +3607,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1843",
@@ -3215,7 +3635,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3227,7 +3650,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1844",
@@ -3253,7 +3678,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3265,7 +3693,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1845",
@@ -3291,7 +3721,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3303,7 +3736,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1846",
@@ -3329,7 +3764,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3341,7 +3779,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1847",
@@ -3367,7 +3807,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3379,7 +3822,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1848",
@@ -3405,7 +3850,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3417,7 +3865,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1849",
@@ -3443,7 +3893,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3455,7 +3908,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1850",
@@ -3481,7 +3936,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3493,7 +3951,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1851",
@@ -3519,7 +3979,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3531,7 +3994,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1852",
@@ -3557,7 +4022,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3569,7 +4037,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1853",
@@ -3595,7 +4065,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3607,7 +4080,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1854",
@@ -3633,7 +4108,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3645,7 +4123,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1855",
@@ -3671,7 +4151,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3683,7 +4166,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1856",
@@ -3709,7 +4194,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3721,7 +4209,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_large_cent_1857",
@@ -3747,7 +4237,10 @@
     "secondary_keywords": [
       "US LARGE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -3759,7 +4252,9 @@
     "diameter_mm": "28.00",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "100% Copper"
+    "composition": "100% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_flying_eagle_1856",
@@ -3785,7 +4280,10 @@
     "secondary_keywords": [
       "FLYING EAGLE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3797,7 +4295,9 @@
     "diameter_mm": "19.00",
     "thickness_mm": "1.50",
     "edge_type": "Plain",
-    "composition": "88% Copper, 12% Nickel"
+    "composition": "88% Copper, 12% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_flying_eagle_1857",
@@ -3823,7 +4323,10 @@
     "secondary_keywords": [
       "FLYING EAGLE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3835,7 +4338,9 @@
     "diameter_mm": "19.00",
     "thickness_mm": "1.50",
     "edge_type": "Plain",
-    "composition": "88% Copper, 12% Nickel"
+    "composition": "88% Copper, 12% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_flying_eagle_1858",
@@ -3861,7 +4366,10 @@
     "secondary_keywords": [
       "FLYING EAGLE CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3873,6 +4381,8 @@
     "diameter_mm": "19.00",
     "thickness_mm": "1.50",
     "edge_type": "Plain",
-    "composition": "88% Copper, 12% Nickel"
+    "composition": "88% Copper, 12% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

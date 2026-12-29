@@ -30,10 +30,14 @@
       "district_or_code_rules": "First letter A-L maps to Federal Reserve District 1-12 (A1=Boston through L12=San Francisco)",
       "gold_or_silver_backing": "Fiat (Legal Tender)",
       "fancy_serial_or_rarity_rules": "Check for Star suffix (*), Radar, Repeater, Solid, Binary, Low Serial (<00000100), Ladder",
-      "local_id_guardrails": "Verify first serial letter matches District Seal letter/number (e.g. B = 2 New York)"
+      "local_id_guardrails": "Verify first serial letter matches District Seal letter/number (e.g. B = 2 New York)",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_us_002",
@@ -66,10 +70,14 @@
       "district_or_code_rules": "First letter A-L maps to Federal Reserve District 1-12; bicentennial reverse (Signing of Declaration)",
       "gold_or_silver_backing": "Fiat (Legal Tender)",
       "fancy_serial_or_rarity_rules": "Low print runs in 1976/1995/2003 Star notes carry strong collector premiums",
-      "local_id_guardrails": "Confirm green seal vs 1928-1963 red seal United States Note"
+      "local_id_guardrails": "Confirm green seal vs 1928-1963 red seal United States Note",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_us_003",
@@ -105,10 +113,14 @@
       "district_or_code_rules": "First letter = Series code (A=1996,B=1999,C=2001,D=2003,E=2004,F=2004A,G=2006,I=2009,J=2009A,K=2013,L=2017,M=2017A,P=2021); Second letter A-L = FRB District",
       "gold_or_silver_backing": "Fiat (Legal Tender)",
       "fancy_serial_or_rarity_rules": "Color-shifting ink & 3D security ribbon (2009A $100); check Star suffix (*)",
-      "local_id_guardrails": "Second letter of serial must match Federal Reserve District indicator below left serial"
+      "local_id_guardrails": "Second letter of serial must match Federal Reserve District indicator below left serial",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_us_004",
@@ -142,10 +154,14 @@
       "district_or_code_rules": "Redeemable in silver until 1968; 1935A North Africa emergency issue has Yellow seal; 1935A Hawaii has Brown seal + HAWAII overprint",
       "gold_or_silver_backing": "Historical Silver Backing (Non-convertible fiat collectible)",
       "fancy_serial_or_rarity_rules": "1935A North Africa (Yellow Seal) and Hawaii (Brown Seal) are high-value WWII emergency notes; Star notes have * prefix/suffix",
-      "local_id_guardrails": "Blue seal = standard Silver Certificate; Yellow seal = North Africa; Brown seal = Hawaii"
+      "local_id_guardrails": "Blue seal = standard Silver Certificate; Yellow seal = North Africa; Brown seal = Hawaii",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_us_005",
@@ -179,10 +195,14 @@
       "district_or_code_rules": "Issued directly by US Treasury rather than Federal Reserve; 1928 $1 Red Seal is a key 1-year type",
       "gold_or_silver_backing": "Fiat (Legal Tender)",
       "fancy_serial_or_rarity_rules": "1928 $1 Red Seal and 1966 $100 Red Seal carry significant collector premiums",
-      "local_id_guardrails": "Red Treasury seal and red serial numbers distinguish from FRN and Silver Certificates"
+      "local_id_guardrails": "Red Treasury seal and red serial numbers distinguish from FRN and Silver Certificates",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_us_006",
@@ -215,10 +235,14 @@
       "district_or_code_rules": "Payable in gold coin on demand prior to 1933 gold recall; 1934 series issued only for inter-bank transfer",
       "gold_or_silver_backing": "Historical Gold Backing (Collectible)",
       "fancy_serial_or_rarity_rules": "All small-size Gold Certificates carry substantial collector value even in circulated grades",
-      "local_id_guardrails": "Gold/yellow seal and serial numbers; verify 1928 vs 1934 series"
+      "local_id_guardrails": "Gold/yellow seal and serial numbers; verify 1928 vs 1934 series",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_us_007",
@@ -250,10 +274,14 @@
       "district_or_code_rules": "Issued by individual Federal Reserve Banks during Great Depression; displays bank city name",
       "gold_or_silver_backing": "Fiat (Legal Tender)",
       "fancy_serial_or_rarity_rules": "Brown seal and serials; check issuing FRB city (Dallas,Minneapolis,San Francisco scarce on higher denoms)",
-      "local_id_guardrails": "Brown seal + black bank charter name; distinct from standard FRN"
+      "local_id_guardrails": "Brown seal + black bank charter name; distinct from standard FRN",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_us_008",
@@ -287,10 +315,14 @@
       "district_or_code_rules": "Dimensions ~189mm x 79mm (vs modern 156mm x 66mm); includes Educational Series, Bison, Indian Chief, Battleship, Woodchopper",
       "gold_or_silver_backing": "Varies by type (Silver/Gold/Legal Tender)",
       "fancy_serial_or_rarity_rules": "Major numismatic collectibles; check Friedberg (Fr.) catalog number and signature combo",
-      "local_id_guardrails": "Aspect ratio ~2.39:1 (longer than modern 2.36:1); prompt user for Friedberg attribution"
+      "local_id_guardrails": "Aspect ratio ~2.39:1 (longer than modern 2.36:1); prompt user for Friedberg attribution",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_us_009",
@@ -327,10 +359,14 @@
       "district_or_code_rules": "Portraits: $500 McKinley, $1000 Cleveland, $5000 Madison, $10000 Chase; discontinued 1969",
       "gold_or_silver_backing": "Fiat / Historical Gold",
       "fancy_serial_or_rarity_rules": "High numismatic value ($1,500+ to $100,000+); counterfeit risk on $500/$1000 reproductions",
-      "local_id_guardrails": "Always verify paper fibers, intaglio raised ink, and portrait engraving to rule out novelty replicas"
+      "local_id_guardrails": "Always verify paper fibers, intaglio raised ink, and portrait engraving to rule out novelty replicas",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_us_010",
@@ -367,10 +403,14 @@
       "district_or_code_rules": "Issued in 5 issues during Civil War coin hoarding; miniature paper notes",
       "gold_or_silver_backing": "Fiat (Legal Tender)",
       "fancy_serial_or_rarity_rules": "15c notes and 3c Washington/5c Clark varieties carry strong collector demand",
-      "local_id_guardrails": "Small miniature aspect ratio; check Issue (1st-5th) and watermark/fiber paper"
+      "local_id_guardrails": "Small miniature aspect ratio; check Issue (1st-5th) and watermark/fiber paper",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_gb_001",
@@ -404,10 +444,14 @@
       "district_or_code_rules": "Issued starting 2025 (Florida,Oklahoma,Arizona,etc.); 1/2000 ozt x 0.5",
       "gold_or_silver_backing": "0.0005 ozt (0.01555 g) .9999 Au",
       "fancy_serial_or_rarity_rules": "First-year state releases and low serials (<1000) trade above Goldback exchange rate",
-      "local_id_guardrails": "Value tracks Goldback Official Exchange Rate (~2x melt) rather than raw spot alone"
+      "local_id_guardrails": "Value tracks Goldback Official Exchange Rate (~2x melt) rather than raw spot alone",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "GOLDBACK_PUBLISHED",
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/"
   },
   {
     "ref_key": "corpus_note_note_gb_002",
@@ -448,10 +492,14 @@
       "district_or_code_rules": "States: UT (2019+), NV (2020+), NH (2021+), WY (2022+), SD (2023+), FL (2025+), OK (2025+), AZ (2025+)",
       "gold_or_silver_backing": "0.001 ozt (0.03110 g) .9999 Au",
       "fancy_serial_or_rarity_rules": "2019 Utah first-year notes carry significant numismatic premiums over standard exchange rate",
-      "local_id_guardrails": "1 Goldback = 0.001 ozt fine gold; lock to Goldback benchmark rate"
+      "local_id_guardrails": "1 Goldback = 0.001 ozt fine gold; lock to Goldback benchmark rate",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "GOLDBACK_PUBLISHED",
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/"
   },
   {
     "ref_key": "corpus_note_note_gb_003",
@@ -485,10 +533,14 @@
       "district_or_code_rules": "Introduced with 2025 state series (Florida,Oklahoma,Arizona,etc.)",
       "gold_or_silver_backing": "0.002 ozt (0.06221 g) .9999 Au",
       "fancy_serial_or_rarity_rules": "Check for Alpha first-run designation on 2025 issues",
-      "local_id_guardrails": "2 Goldbacks = 0.002 ozt fine gold"
+      "local_id_guardrails": "2 Goldbacks = 0.002 ozt fine gold",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "GOLDBACK_PUBLISHED",
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/"
   },
   {
     "ref_key": "corpus_note_note_gb_004",
@@ -522,10 +574,14 @@
       "district_or_code_rules": "Available across all issued Goldback states (UT,NV,NH,WY,SD,FL,OK,AZ)",
       "gold_or_silver_backing": "0.005 ozt (0.15552 g) .9999 Au",
       "fancy_serial_or_rarity_rules": "2019 Utah 5 Goldback is a key early collector issue",
-      "local_id_guardrails": "5 Goldbacks = 0.005 ozt fine gold"
+      "local_id_guardrails": "5 Goldbacks = 0.005 ozt fine gold",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "GOLDBACK_PUBLISHED",
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/"
   },
   {
     "ref_key": "corpus_note_note_gb_005",
@@ -559,10 +615,14 @@
       "district_or_code_rules": "Available across all issued Goldback states",
       "gold_or_silver_backing": "0.010 ozt (0.31103 g) .9999 Au",
       "fancy_serial_or_rarity_rules": "2019 Utah and 2020 Nevada early issues carry collector premiums",
-      "local_id_guardrails": "10 Goldbacks = 0.010 ozt fine gold"
+      "local_id_guardrails": "10 Goldbacks = 0.010 ozt fine gold",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "GOLDBACK_PUBLISHED",
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/"
   },
   {
     "ref_key": "corpus_note_note_gb_006",
@@ -596,10 +656,14 @@
       "district_or_code_rules": "Available across all issued Goldback states",
       "gold_or_silver_backing": "0.025 ozt (0.77759 g) .9999 Au",
       "fancy_serial_or_rarity_rules": "Lower mintage than 1/5/10 denominations; 2019 UT scarce",
-      "local_id_guardrails": "25 Goldbacks = 0.025 ozt fine gold"
+      "local_id_guardrails": "25 Goldbacks = 0.025 ozt fine gold",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "GOLDBACK_PUBLISHED",
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/"
   },
   {
     "ref_key": "corpus_note_note_gb_007",
@@ -633,10 +697,14 @@
       "district_or_code_rules": "Available across all issued Goldback states",
       "gold_or_silver_backing": "0.050 ozt (1.55517 g) .9999 Au",
       "fancy_serial_or_rarity_rules": "2019 Utah 50 Goldback is among the lowest-mintage standard issues",
-      "local_id_guardrails": "50 Goldbacks = 0.050 ozt fine gold"
+      "local_id_guardrails": "50 Goldbacks = 0.050 ozt fine gold",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "GOLDBACK_PUBLISHED",
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/"
   },
   {
     "ref_key": "corpus_note_note_gb_008",
@@ -670,10 +738,14 @@
       "district_or_code_rules": "Introduced with 2025 Florida & subsequent state series; 1/10 ozt fine gold",
       "gold_or_silver_backing": "0.100 ozt (3.11035 g) .9999 Au",
       "fancy_serial_or_rarity_rules": "Flagship 1/10 ozt Goldback denomination; check Alpha release status",
-      "local_id_guardrails": "100 Goldbacks = 0.100 ozt fine gold"
+      "local_id_guardrails": "100 Goldbacks = 0.100 ozt fine gold",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "GOLDBACK_PUBLISHED",
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/"
   },
   {
     "ref_key": "corpus_note_note_wld_001",
@@ -709,10 +781,14 @@
       "district_or_code_rules": "1954 Devil's Face hair variety ($1-$1000) is a famous Canadian banknote collectible; modern notes are Guardian polymer",
       "gold_or_silver_backing": "Fiat (Legal Tender)",
       "fancy_serial_or_rarity_rules": "1954 Devil's Face notes, 1935 bilingual/English-French issues, and low/radar serials",
-      "local_id_guardrails": "Check 1954 series portrait hair behind Queen's ear for Devil's Face variety"
+      "local_id_guardrails": "Check 1954 series portrait hair behind Queen's ear for Devil's Face variety",
+      "citation_publisher": "Bank of Canada",
+      "citation_locator": "https://www.bankofcanada.ca/banknotes/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bank of Canada",
+    "citation_locator": "https://www.bankofcanada.ca/banknotes/"
   },
   {
     "ref_key": "corpus_note_note_wld_002",
@@ -744,10 +820,14 @@
       "district_or_code_rules": "Transitioned to polymer 2016-2021; pre-polymer paper notes demonetized in UK (exchangeable at Bank of England)",
       "gold_or_silver_backing": "Fiat (Legal Tender)",
       "fancy_serial_or_rarity_rules": "AA01 first-run prefixes (especially Jane Austen £10 and Winston Churchill £5) and King Charles III first prefixes",
-      "local_id_guardrails": "Check monarch portrait (Elizabeth II vs Charles III) and AA01 prefix"
+      "local_id_guardrails": "Check monarch portrait (Elizabeth II vs Charles III) and AA01 prefix",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_note_note_wld_003",
@@ -780,10 +860,14 @@
       "district_or_code_rules": "First letter identifies printing country/printer (e.g. X/R=Germany,U/E=France,S=Italy,V=Spain,Z=Belgium,N=Austria); €500 discontinued in 2019",
       "gold_or_silver_backing": "Fiat (Legal Tender)",
       "fancy_serial_or_rarity_rules": "€500 notes (especially Duisenberg/Trichet signatures) and Duisenberg 2002 first-series notes carry collector premiums",
-      "local_id_guardrails": "Validate serial checksum mod 9 rule locally for instant OCR error correction"
+      "local_id_guardrails": "Validate serial checksum mod 9 rule locally for instant OCR error correction",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_note_note_wld_004",
@@ -819,10 +903,14 @@
       "district_or_code_rules": "50 Pesos Axolotl (Serie G,2021+) and 100 Pesos Sor Juana (Serie G) are widely collected modern polymer notes",
       "gold_or_silver_backing": "Fiat (Legal Tender)",
       "fancy_serial_or_rarity_rules": "AA prefix first-print Serie G Axolotl 50 Pesos and radar/low serials",
-      "local_id_guardrails": "Check Serie letter (F vs G) and AA prefix"
+      "local_id_guardrails": "Check Serie letter (F vs G) and AA prefix",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_note_note_wld_005",
@@ -855,10 +943,14 @@
       "district_or_code_rules": "2008 Agro-Cheques and 2008-2009 Third Dollar series up to 100 Trillion Dollars; demonetized novelty/collectible notes",
       "gold_or_silver_backing": "Demonetized Collectible",
       "fancy_serial_or_rarity_rules": "100 Trillion Dollar note (AA/AB prefix) is an iconic world currency collectible; watch for replicas",
-      "local_id_guardrails": "Verify security thread, watermark, and serial font on 100 Trillion notes"
+      "local_id_guardrails": "Verify security thread, watermark, and serial font on 100 Trillion notes",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_note_note_sig_001",
@@ -900,10 +992,14 @@
       "district_or_code_rules": "A1=Boston",
       "gold_or_silver_backing": "B2=New York",
       "fancy_serial_or_rarity_rules": "C3=Philadelphia, D4=Cleveland, E5=Richmond, F6=Atlanta, G7=Chicago, H8=St. Louis, I9=Minneapolis, J10=Kansas City, K11=Dallas, L12=San Francisco",
-      "local_id_guardrails": "Deterministic offline rule: Serial District Letter must equal District Seal Number"
+      "local_id_guardrails": "Deterministic offline rule: Serial District Letter must equal District Seal Number",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_note_note_sig_002",
@@ -933,10 +1029,14 @@
       "district_or_code_rules": "Regex checks: Solid (^(\\d)\\1{7}$)",
       "gold_or_silver_backing": "Radar (^(\\d)(\\d)(\\d)(\\d)\\4\\3\\2\\1$)",
       "fancy_serial_or_rarity_rules": "Repeater (^(\\d{4})\\1$), Super Repeater (^(\\d{2})\\1{3}$), Binary (^[01]{8}$), Ladder (12345678|87654321), Low (<00001000), Birthday (MMDDYYYY/YYYYMMDD)",
-      "local_id_guardrails": "Automatically tag fancy serials locally immediately after RapidOCR extracts the 8-digit serial"
+      "local_id_guardrails": "Automatically tag fancy serials locally immediately after RapidOCR extracts the 8-digit serial",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_ext_note_us_note_seal_types",
@@ -963,10 +1063,14 @@
       "US-NOTE-SEAL-TYPES"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Green Seal = Federal Reserve Note (1914-present); Blue Seal = Silver Certificate (1878-1957); Red Seal = United States Note / Legal Tender (1862-1966); Gold/Yellow Seal = Gold Certificate (1865-1934) or WWII North Africa (1934A); Brown Seal = National Bank Note or WWII Hawaii Overprint."
+      "diagnostic_or_rule_text": "Green Seal = Federal Reserve Note (1914-present); Blue Seal = Silver Certificate (1878-1957); Red Seal = United States Note / Legal Tender (1862-1966); Gold/Yellow Seal = Gold Certificate (1865-1934) or WWII North Africa (1934A); Brown Seal = National Bank Note or WWII Hawaii Overprint.",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_ext_note_us_note_size_shift",
@@ -993,10 +1097,14 @@
       "US-NOTE-SIZE-SHIFT"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "All U.S. currency prior to Series 1928 is large-size (~7.375 x 3.125 in); Series 1928 standardized modern small-size dimensions (~6.14 x 2.61 in)."
+      "diagnostic_or_rule_text": "All U.S. currency prior to Series 1928 is large-size (~7.375 x 3.125 in); Series 1928 standardized modern small-size dimensions (~6.14 x 2.61 in).",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "corpus_ext_note_us_fancy_serials",
@@ -1023,10 +1131,14 @@
       "US-FANCY-SERIALS"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Local regex rules: Solid (77777777), Radar (12344321), Repeater (12341234), Binary (only 0s and 1s), True Binary (only 0s and 1s), Ladder (12345678 / 87654321), Low Serial (<00000100), Star Suffix (*)."
+      "diagnostic_or_rule_text": "Local regex rules: Solid (77777777), Radar (12344321), Repeater (12341234), Binary (only 0s and 1s), True Binary (only 0s and 1s), Ladder (12345678 / 87654321), Low Serial (<00000100), Star Suffix (*).",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "bn_cur_frn_dist",
@@ -1045,8 +1157,13 @@
     "extra_specs": {
       "source_id": "CUR-FRN-DIST",
       "security_features": "A1=Boston B2=NY C3=Phila D4=Cleveland E5=Richmond F6=Atlanta G7=Chicago H8=StLouis I9=Minneapolis J10=KC K11=Dallas L12=SF",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_cur_red_seal",
@@ -1065,8 +1182,13 @@
     "extra_specs": {
       "source_id": "CUR-RED-SEAL",
       "security_features": "Red treasury seal and serial numbers; check 1928/1953/1963 $2 and $5 issues",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_cur_silver_cert",
@@ -1085,828 +1207,13 @@
     "extra_specs": {
       "source_id": "CUR-SILVER-CERT",
       "security_features": "Blue treasury seal and serial numbers; 1935A Hawaii (brown seal) and North Africa (yellow seal) are WWII emergency issues",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_au_rba_next_g_10",
-    "record_kind": "BANKNOTE",
-    "title": "RBA Next Generation Polymer",
-    "country": "Australia",
-    "denomination": "$10",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "AUSTRALIA",
-      "RBA NEXT GENERATION POLYMER"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-AU-RBA_NEXT_G-10",
-      "security_features": "Verify issuer Australia, series 2016-present, denomination $10",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_au_rba_next_g_100",
-    "record_kind": "BANKNOTE",
-    "title": "RBA Next Generation Polymer",
-    "country": "Australia",
-    "denomination": "$100",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "AUSTRALIA",
-      "RBA NEXT GENERATION POLYMER"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-AU-RBA_NEXT_G-100",
-      "security_features": "Verify issuer Australia, series 2016-present, denomination $100",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_au_rba_next_g_20",
-    "record_kind": "BANKNOTE",
-    "title": "RBA Next Generation Polymer",
-    "country": "Australia",
-    "denomination": "$20",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "AUSTRALIA",
-      "RBA NEXT GENERATION POLYMER"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-AU-RBA_NEXT_G-20",
-      "security_features": "Verify issuer Australia, series 2016-present, denomination $20",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_au_rba_next_g_5",
-    "record_kind": "BANKNOTE",
-    "title": "RBA Next Generation Polymer",
-    "country": "Australia",
-    "denomination": "$5",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "AUSTRALIA",
-      "RBA NEXT GENERATION POLYMER"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-AU-RBA_NEXT_G-5",
-      "security_features": "Verify issuer Australia, series 2016-present, denomination $5",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_au_rba_next_g_50",
-    "record_kind": "BANKNOTE",
-    "title": "RBA Next Generation Polymer",
-    "country": "Australia",
-    "denomination": "$50",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "AUSTRALIA",
-      "RBA NEXT GENERATION POLYMER"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-AU-RBA_NEXT_G-50",
-      "security_features": "Verify issuer Australia, series 2016-present, denomination $50",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ca_frontier_v_10",
-    "record_kind": "BANKNOTE",
-    "title": "Frontier / Vertical Polymer Series",
-    "country": "Canada",
-    "denomination": "$10",
-    "series": "2011-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CANADA",
-      "FRONTIER / VERTICAL POLYMER SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CA-FRONTIER_V-10",
-      "security_features": "Verify issuer Canada, series 2011-present, denomination $10",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ca_frontier_v_100",
-    "record_kind": "BANKNOTE",
-    "title": "Frontier / Vertical Polymer Series",
-    "country": "Canada",
-    "denomination": "$100",
-    "series": "2011-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CANADA",
-      "FRONTIER / VERTICAL POLYMER SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CA-FRONTIER_V-100",
-      "security_features": "Verify issuer Canada, series 2011-present, denomination $100",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ca_frontier_v_20",
-    "record_kind": "BANKNOTE",
-    "title": "Frontier / Vertical Polymer Series",
-    "country": "Canada",
-    "denomination": "$20",
-    "series": "2011-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CANADA",
-      "FRONTIER / VERTICAL POLYMER SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CA-FRONTIER_V-20",
-      "security_features": "Verify issuer Canada, series 2011-present, denomination $20",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ca_frontier_v_5",
-    "record_kind": "BANKNOTE",
-    "title": "Frontier / Vertical Polymer Series",
-    "country": "Canada",
-    "denomination": "$5",
-    "series": "2011-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CANADA",
-      "FRONTIER / VERTICAL POLYMER SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CA-FRONTIER_V-5",
-      "security_features": "Verify issuer Canada, series 2011-present, denomination $5",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ca_frontier_v_50",
-    "record_kind": "BANKNOTE",
-    "title": "Frontier / Vertical Polymer Series",
-    "country": "Canada",
-    "denomination": "$50",
-    "series": "2011-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CANADA",
-      "FRONTIER / VERTICAL POLYMER SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CA-FRONTIER_V-50",
-      "security_features": "Verify issuer Canada, series 2011-present, denomination $50",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ch_snb_ninth_1000_chf",
-    "record_kind": "BANKNOTE",
-    "title": "SNB Ninth Series",
-    "country": "Switzerland",
-    "denomination": "1000 CHF",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SWITZERLAND",
-      "SNB NINTH SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CH-SNB_NINTH_-1000_CHF",
-      "security_features": "Verify issuer Switzerland, series 2016-present, denomination 1000 CHF",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ch_snb_ninth_100_chf",
-    "record_kind": "BANKNOTE",
-    "title": "SNB Ninth Series",
-    "country": "Switzerland",
-    "denomination": "100 CHF",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SWITZERLAND",
-      "SNB NINTH SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CH-SNB_NINTH_-100_CHF",
-      "security_features": "Verify issuer Switzerland, series 2016-present, denomination 100 CHF",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ch_snb_ninth_10_chf",
-    "record_kind": "BANKNOTE",
-    "title": "SNB Ninth Series",
-    "country": "Switzerland",
-    "denomination": "10 CHF",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SWITZERLAND",
-      "SNB NINTH SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CH-SNB_NINTH_-10_CHF",
-      "security_features": "Verify issuer Switzerland, series 2016-present, denomination 10 CHF",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ch_snb_ninth_200_chf",
-    "record_kind": "BANKNOTE",
-    "title": "SNB Ninth Series",
-    "country": "Switzerland",
-    "denomination": "200 CHF",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SWITZERLAND",
-      "SNB NINTH SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CH-SNB_NINTH_-200_CHF",
-      "security_features": "Verify issuer Switzerland, series 2016-present, denomination 200 CHF",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ch_snb_ninth_20_chf",
-    "record_kind": "BANKNOTE",
-    "title": "SNB Ninth Series",
-    "country": "Switzerland",
-    "denomination": "20 CHF",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SWITZERLAND",
-      "SNB NINTH SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CH-SNB_NINTH_-20_CHF",
-      "security_features": "Verify issuer Switzerland, series 2016-present, denomination 20 CHF",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ch_snb_ninth_50_chf",
-    "record_kind": "BANKNOTE",
-    "title": "SNB Ninth Series",
-    "country": "Switzerland",
-    "denomination": "50 CHF",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SWITZERLAND",
-      "SNB NINTH SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CH-SNB_NINTH_-50_CHF",
-      "security_features": "Verify issuer Switzerland, series 2016-present, denomination 50 CHF",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fifth_seri_100_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fifth Series RMB (1999-2019)",
-    "country": "China",
-    "denomination": "100 Yuan",
-    "series": "1999-2019",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FIFTH SERIES RMB (1999-2019)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FIFTH_SERI-100_YUAN",
-      "security_features": "Verify issuer China, series 1999-2019, denomination 100 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fifth_seri_10_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fifth Series RMB (1999-2019)",
-    "country": "China",
-    "denomination": "10 Yuan",
-    "series": "1999-2019",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FIFTH SERIES RMB (1999-2019)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FIFTH_SERI-10_YUAN",
-      "security_features": "Verify issuer China, series 1999-2019, denomination 10 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fifth_seri_1_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fifth Series RMB (1999-2019)",
-    "country": "China",
-    "denomination": "1 Yuan",
-    "series": "1999-2019",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FIFTH SERIES RMB (1999-2019)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FIFTH_SERI-1_YUAN",
-      "security_features": "Verify issuer China, series 1999-2019, denomination 1 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fifth_seri_20_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fifth Series RMB (1999-2019)",
-    "country": "China",
-    "denomination": "20 Yuan",
-    "series": "1999-2019",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FIFTH SERIES RMB (1999-2019)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FIFTH_SERI-20_YUAN",
-      "security_features": "Verify issuer China, series 1999-2019, denomination 20 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fifth_seri_50_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fifth Series RMB (1999-2019)",
-    "country": "China",
-    "denomination": "50 Yuan",
-    "series": "1999-2019",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FIFTH SERIES RMB (1999-2019)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FIFTH_SERI-50_YUAN",
-      "security_features": "Verify issuer China, series 1999-2019, denomination 50 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fifth_seri_5_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fifth Series RMB (1999-2019)",
-    "country": "China",
-    "denomination": "5 Yuan",
-    "series": "1999-2019",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FIFTH SERIES RMB (1999-2019)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FIFTH_SERI-5_YUAN",
-      "security_features": "Verify issuer China, series 1999-2019, denomination 5 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fourth_ser_100_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fourth Series RMB (1980-1996)",
-    "country": "China",
-    "denomination": "100 Yuan",
-    "series": "1980-1996",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FOURTH SERIES RMB (1980-1996)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FOURTH_SER-100_YUAN",
-      "security_features": "Verify issuer China, series 1980-1996, denomination 100 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fourth_ser_10_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fourth Series RMB (1980-1996)",
-    "country": "China",
-    "denomination": "10 Yuan",
-    "series": "1980-1996",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FOURTH SERIES RMB (1980-1996)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FOURTH_SER-10_YUAN",
-      "security_features": "Verify issuer China, series 1980-1996, denomination 10 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fourth_ser_1_jiao",
-    "record_kind": "BANKNOTE",
-    "title": "Fourth Series RMB (1980-1996)",
-    "country": "China",
-    "denomination": "1 Jiao",
-    "series": "1980-1996",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FOURTH SERIES RMB (1980-1996)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FOURTH_SER-1_JIAO",
-      "security_features": "Verify issuer China, series 1980-1996, denomination 1 Jiao",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fourth_ser_1_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fourth Series RMB (1980-1996)",
-    "country": "China",
-    "denomination": "1 Yuan",
-    "series": "1980-1996",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FOURTH SERIES RMB (1980-1996)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FOURTH_SER-1_YUAN",
-      "security_features": "Verify issuer China, series 1980-1996, denomination 1 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fourth_ser_2_jiao",
-    "record_kind": "BANKNOTE",
-    "title": "Fourth Series RMB (1980-1996)",
-    "country": "China",
-    "denomination": "2 Jiao",
-    "series": "1980-1996",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FOURTH SERIES RMB (1980-1996)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FOURTH_SER-2_JIAO",
-      "security_features": "Verify issuer China, series 1980-1996, denomination 2 Jiao",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fourth_ser_2_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fourth Series RMB (1980-1996)",
-    "country": "China",
-    "denomination": "2 Yuan",
-    "series": "1980-1996",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FOURTH SERIES RMB (1980-1996)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FOURTH_SER-2_YUAN",
-      "security_features": "Verify issuer China, series 1980-1996, denomination 2 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fourth_ser_50_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fourth Series RMB (1980-1996)",
-    "country": "China",
-    "denomination": "50 Yuan",
-    "series": "1980-1996",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FOURTH SERIES RMB (1980-1996)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FOURTH_SER-50_YUAN",
-      "security_features": "Verify issuer China, series 1980-1996, denomination 50 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fourth_ser_5_jiao",
-    "record_kind": "BANKNOTE",
-    "title": "Fourth Series RMB (1980-1996)",
-    "country": "China",
-    "denomination": "5 Jiao",
-    "series": "1980-1996",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FOURTH SERIES RMB (1980-1996)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FOURTH_SER-5_JIAO",
-      "security_features": "Verify issuer China, series 1980-1996, denomination 5 Jiao",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_cn_fourth_ser_5_yuan",
-    "record_kind": "BANKNOTE",
-    "title": "Fourth Series RMB (1980-1996)",
-    "country": "China",
-    "denomination": "5 Yuan",
-    "series": "1980-1996",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "FOURTH SERIES RMB (1980-1996)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-CN-FOURTH_SER-5_YUAN",
-      "security_features": "Verify issuer China, series 1980-1996, denomination 5 Yuan",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_de_weimar_thi_100000_mar",
-    "record_kind": "BANKNOTE",
-    "title": "Weimar / Third Reich Notgeld & Marks",
-    "country": "Germany",
-    "denomination": "100000 Mark",
-    "series": "1922-1924",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "GERMANY",
-      "WEIMAR / THIRD REICH NOTGELD & MARKS"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-DE-WEIMAR_THI-100000_MAR",
-      "security_features": "Verify issuer Germany, series 1922-1924, denomination 100000 Mark",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_de_weimar_thi_1000_mark",
-    "record_kind": "BANKNOTE",
-    "title": "Weimar / Third Reich Notgeld & Marks",
-    "country": "Germany",
-    "denomination": "1000 Mark",
-    "series": "1922-1924",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "GERMANY",
-      "WEIMAR / THIRD REICH NOTGELD & MARKS"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-DE-WEIMAR_THI-1000_MARK",
-      "security_features": "Verify issuer Germany, series 1922-1924, denomination 1000 Mark",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_de_weimar_thi_100_billio",
-    "record_kind": "BANKNOTE",
-    "title": "Weimar / Third Reich Notgeld & Marks",
-    "country": "Germany",
-    "denomination": "100 Billion Mark",
-    "series": "1922-1924",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "GERMANY",
-      "WEIMAR / THIRD REICH NOTGELD & MARKS"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-DE-WEIMAR_THI-100_BILLIO",
-      "security_features": "Verify issuer Germany, series 1922-1924, denomination 100 Billion Mark",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_de_weimar_thi_1_million",
-    "record_kind": "BANKNOTE",
-    "title": "Weimar / Third Reich Notgeld & Marks",
-    "country": "Germany",
-    "denomination": "1 Million Mark",
-    "series": "1922-1924",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "GERMANY",
-      "WEIMAR / THIRD REICH NOTGELD & MARKS"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-DE-WEIMAR_THI-1_MILLION_",
-      "security_features": "Verify issuer Germany, series 1922-1924, denomination 1 Million Mark",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_eu_euro_serie_10",
-    "record_kind": "BANKNOTE",
-    "title": "Euro Series 2 (Europa)",
-    "country": "Eurozone",
-    "denomination": "€10",
-    "series": "2013-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "EUROZONE",
-      "EURO SERIES 2 (EUROPA)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-EU-EURO_SERIE-10",
-      "security_features": "Verify issuer Eurozone, series 2013-present, denomination €10",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_eu_euro_serie_100",
-    "record_kind": "BANKNOTE",
-    "title": "Euro Series 2 (Europa)",
-    "country": "Eurozone",
-    "denomination": "€100",
-    "series": "2013-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "EUROZONE",
-      "EURO SERIES 2 (EUROPA)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-EU-EURO_SERIE-100",
-      "security_features": "Verify issuer Eurozone, series 2013-present, denomination €100",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_eu_euro_serie_20",
-    "record_kind": "BANKNOTE",
-    "title": "Euro Series 2 (Europa)",
-    "country": "Eurozone",
-    "denomination": "€20",
-    "series": "2013-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "EUROZONE",
-      "EURO SERIES 2 (EUROPA)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-EU-EURO_SERIE-20",
-      "security_features": "Verify issuer Eurozone, series 2013-present, denomination €20",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_eu_euro_serie_200",
-    "record_kind": "BANKNOTE",
-    "title": "Euro Series 2 (Europa)",
-    "country": "Eurozone",
-    "denomination": "€200",
-    "series": "2013-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "EUROZONE",
-      "EURO SERIES 2 (EUROPA)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-EU-EURO_SERIE-200",
-      "security_features": "Verify issuer Eurozone, series 2013-present, denomination €200",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_eu_euro_serie_5",
-    "record_kind": "BANKNOTE",
-    "title": "Euro Series 2 (Europa)",
-    "country": "Eurozone",
-    "denomination": "€5",
-    "series": "2013-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "EUROZONE",
-      "EURO SERIES 2 (EUROPA)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-EU-EURO_SERIE-5",
-      "security_features": "Verify issuer Eurozone, series 2013-present, denomination €5",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_eu_euro_serie_50",
-    "record_kind": "BANKNOTE",
-    "title": "Euro Series 2 (Europa)",
-    "country": "Eurozone",
-    "denomination": "€50",
-    "series": "2013-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "EUROZONE",
-      "EURO SERIES 2 (EUROPA)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-EU-EURO_SERIE-50",
-      "security_features": "Verify issuer Eurozone, series 2013-present, denomination €50",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_gb_001",
@@ -1925,8 +1232,13 @@
     "extra_specs": {
       "source_id": "NOTE-GB-001",
       "security_features": "Value tracks Goldback Official Exchange Rate (~2x melt) rather than raw spot alone",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
+    },
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/",
+    "source_name": "GOLDBACK_PUBLISHED"
   },
   {
     "ref_key": "bn_note_gb_002",
@@ -1945,8 +1257,13 @@
     "extra_specs": {
       "source_id": "NOTE-GB-002",
       "security_features": "1 Goldback = 0.001 ozt fine gold; lock to Goldback benchmark rate",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
+    },
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/",
+    "source_name": "GOLDBACK_PUBLISHED"
   },
   {
     "ref_key": "bn_note_gb_003",
@@ -1965,8 +1282,13 @@
     "extra_specs": {
       "source_id": "NOTE-GB-003",
       "security_features": "2 Goldbacks = 0.002 ozt fine gold",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
+    },
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/",
+    "source_name": "GOLDBACK_PUBLISHED"
   },
   {
     "ref_key": "bn_note_gb_004",
@@ -1985,8 +1307,13 @@
     "extra_specs": {
       "source_id": "NOTE-GB-004",
       "security_features": "5 Goldbacks = 0.005 ozt fine gold",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
+    },
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/",
+    "source_name": "GOLDBACK_PUBLISHED"
   },
   {
     "ref_key": "bn_note_gb_005",
@@ -2005,8 +1332,13 @@
     "extra_specs": {
       "source_id": "NOTE-GB-005",
       "security_features": "10 Goldbacks = 0.010 ozt fine gold",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
+    },
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/",
+    "source_name": "GOLDBACK_PUBLISHED"
   },
   {
     "ref_key": "bn_note_gb_006",
@@ -2025,8 +1357,13 @@
     "extra_specs": {
       "source_id": "NOTE-GB-006",
       "security_features": "25 Goldbacks = 0.025 ozt fine gold",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
+    },
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/",
+    "source_name": "GOLDBACK_PUBLISHED"
   },
   {
     "ref_key": "bn_note_gb_007",
@@ -2045,8 +1382,13 @@
     "extra_specs": {
       "source_id": "NOTE-GB-007",
       "security_features": "50 Goldbacks = 0.050 ozt fine gold",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
+    },
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/",
+    "source_name": "GOLDBACK_PUBLISHED"
   },
   {
     "ref_key": "bn_note_gb_008",
@@ -2065,268 +1407,13 @@
     "extra_specs": {
       "source_id": "NOTE-GB-008",
       "security_features": "100 Goldbacks = 0.100 ozt fine gold",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_gb_bank_of_en_10",
-    "record_kind": "BANKNOTE",
-    "title": "Bank of England Polymer Notes",
-    "country": "United Kingdom",
-    "denomination": "£10",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UNITED KINGDOM",
-      "BANK OF ENGLAND POLYMER NOTES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-GB-BANK_OF_EN-10",
-      "security_features": "Verify issuer United Kingdom, series 2016-present, denomination £10",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_gb_bank_of_en_20",
-    "record_kind": "BANKNOTE",
-    "title": "Bank of England Polymer Notes",
-    "country": "United Kingdom",
-    "denomination": "£20",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UNITED KINGDOM",
-      "BANK OF ENGLAND POLYMER NOTES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-GB-BANK_OF_EN-20",
-      "security_features": "Verify issuer United Kingdom, series 2016-present, denomination £20",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_gb_bank_of_en_5",
-    "record_kind": "BANKNOTE",
-    "title": "Bank of England Polymer Notes",
-    "country": "United Kingdom",
-    "denomination": "£5",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UNITED KINGDOM",
-      "BANK OF ENGLAND POLYMER NOTES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-GB-BANK_OF_EN-5",
-      "security_features": "Verify issuer United Kingdom, series 2016-present, denomination £5",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_gb_bank_of_en_50",
-    "record_kind": "BANKNOTE",
-    "title": "Bank of England Polymer Notes",
-    "country": "United Kingdom",
-    "denomination": "£50",
-    "series": "2016-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UNITED KINGDOM",
-      "BANK OF ENGLAND POLYMER NOTES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-GB-BANK_OF_EN-50",
-      "security_features": "Verify issuer United Kingdom, series 2016-present, denomination £50",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_jp_bank_of_ja_1000",
-    "record_kind": "BANKNOTE",
-    "title": "Bank of Japan Notes (2004/2024)",
-    "country": "Japan",
-    "denomination": "¥1000",
-    "series": "2004-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "JAPAN",
-      "BANK OF JAPAN NOTES (2004/2024)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-JP-BANK_OF_JA-1000",
-      "security_features": "Verify issuer Japan, series 2004-present, denomination ¥1000",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_jp_bank_of_ja_10000",
-    "record_kind": "BANKNOTE",
-    "title": "Bank of Japan Notes (2004/2024)",
-    "country": "Japan",
-    "denomination": "¥10000",
-    "series": "2004-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "JAPAN",
-      "BANK OF JAPAN NOTES (2004/2024)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-JP-BANK_OF_JA-10000",
-      "security_features": "Verify issuer Japan, series 2004-present, denomination ¥10000",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_jp_bank_of_ja_5000",
-    "record_kind": "BANKNOTE",
-    "title": "Bank of Japan Notes (2004/2024)",
-    "country": "Japan",
-    "denomination": "¥5000",
-    "series": "2004-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "JAPAN",
-      "BANK OF JAPAN NOTES (2004/2024)"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-JP-BANK_OF_JA-5000",
-      "security_features": "Verify issuer Japan, series 2004-present, denomination ¥5000",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_mx_banco_de_m_1000_pesos",
-    "record_kind": "BANKNOTE",
-    "title": "Banco de México Polymer/Cotton",
-    "country": "Mexico",
-    "denomination": "1000 Pesos",
-    "series": "2018-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MEXICO",
-      "BANCO DE MÉXICO POLYMER/COTTON"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-MX-BANCO_DE_M-1000_PESOS",
-      "security_features": "Verify issuer Mexico, series 2018-present, denomination 1000 Pesos",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_mx_banco_de_m_100_pesos",
-    "record_kind": "BANKNOTE",
-    "title": "Banco de México Polymer/Cotton",
-    "country": "Mexico",
-    "denomination": "100 Pesos",
-    "series": "2018-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MEXICO",
-      "BANCO DE MÉXICO POLYMER/COTTON"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-MX-BANCO_DE_M-100_PESOS",
-      "security_features": "Verify issuer Mexico, series 2018-present, denomination 100 Pesos",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_mx_banco_de_m_200_pesos",
-    "record_kind": "BANKNOTE",
-    "title": "Banco de México Polymer/Cotton",
-    "country": "Mexico",
-    "denomination": "200 Pesos",
-    "series": "2018-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MEXICO",
-      "BANCO DE MÉXICO POLYMER/COTTON"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-MX-BANCO_DE_M-200_PESOS",
-      "security_features": "Verify issuer Mexico, series 2018-present, denomination 200 Pesos",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_mx_banco_de_m_20_pesos",
-    "record_kind": "BANKNOTE",
-    "title": "Banco de México Polymer/Cotton",
-    "country": "Mexico",
-    "denomination": "20 Pesos",
-    "series": "2018-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MEXICO",
-      "BANCO DE MÉXICO POLYMER/COTTON"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-MX-BANCO_DE_M-20_PESOS",
-      "security_features": "Verify issuer Mexico, series 2018-present, denomination 20 Pesos",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_mx_banco_de_m_500_pesos",
-    "record_kind": "BANKNOTE",
-    "title": "Banco de México Polymer/Cotton",
-    "country": "Mexico",
-    "denomination": "500 Pesos",
-    "series": "2018-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MEXICO",
-      "BANCO DE MÉXICO POLYMER/COTTON"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-MX-BANCO_DE_M-500_PESOS",
-      "security_features": "Verify issuer Mexico, series 2018-present, denomination 500 Pesos",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_mx_banco_de_m_50_pesos",
-    "record_kind": "BANKNOTE",
-    "title": "Banco de México Polymer/Cotton",
-    "country": "Mexico",
-    "denomination": "50 Pesos",
-    "series": "2018-present",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MEXICO",
-      "BANCO DE MÉXICO POLYMER/COTTON"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-MX-BANCO_DE_M-50_PESOS",
-      "security_features": "Verify issuer Mexico, series 2018-present, denomination 50 Pesos",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Goldback Inc.",
+      "citation_locator": "https://www.goldback.com/"
+    },
+    "citation_publisher": "Goldback Inc.",
+    "citation_locator": "https://www.goldback.com/",
+    "source_name": "GOLDBACK_PUBLISHED"
   },
   {
     "ref_key": "bn_note_sig_001",
@@ -2345,8 +1432,13 @@
     "extra_specs": {
       "source_id": "NOTE-SIG-001",
       "security_features": "Deterministic offline rule: Serial District Letter must equal District Seal Number",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_sig_002",
@@ -2365,8 +1457,13 @@
     "extra_specs": {
       "source_id": "NOTE-SIG-002",
       "security_features": "Automatically tag fancy serials locally immediately after RapidOCR extracts the 8-digit serial",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_001",
@@ -2385,8 +1482,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-001",
       "security_features": "Verify first serial letter matches District Seal letter/number (e.g. B = 2 New York)",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_002",
@@ -2405,8 +1507,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-002",
       "security_features": "Confirm green seal vs 1928-1963 red seal United States Note",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_003",
@@ -2425,8 +1532,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-003",
       "security_features": "Second letter of serial must match Federal Reserve District indicator below left serial",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/serial-numbers/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/serial-numbers/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_004",
@@ -2445,8 +1557,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-004",
       "security_features": "Blue seal = standard Silver Certificate; Yellow seal = North Africa; Brown seal = Hawaii",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_005",
@@ -2465,8 +1582,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-005",
       "security_features": "Red Treasury seal and red serial numbers distinguish from FRN and Silver Certificates",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_006",
@@ -2485,8 +1607,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-006",
       "security_features": "Gold/yellow seal and serial numbers; verify 1928 vs 1934 series",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_007",
@@ -2505,8 +1632,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-007",
       "security_features": "Brown seal + black bank charter name; distinct from standard FRN",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_008",
@@ -2525,8 +1657,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-008",
       "security_features": "Aspect ratio ~2.39:1 (longer than modern 2.36:1); prompt user for Friedberg attribution",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_009",
@@ -2545,8 +1682,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-009",
       "security_features": "Always verify paper fibers, intaglio raised ink, and portrait engraving to rule out novelty replicas",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_010",
@@ -2565,8 +1707,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-010",
       "security_features": "Small miniature aspect ratio; check Issue (1st-5th) and watermark/fiber paper",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_frac_01",
@@ -2585,8 +1732,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-FRAC-01",
       "security_features": "Verify issuer United States, series 1862-1876, denomination 3c-50c",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_gc_01",
@@ -2605,8 +1757,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-GC-01",
       "security_features": "Verify issuer United States, series 1928, denomination $10 / $20 / $50 / $100",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_sc_1935",
@@ -2625,8 +1782,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-SC-1935",
       "security_features": "Verify issuer United States, series 1935-1935H, denomination $1",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_sc_1957",
@@ -2645,8 +1807,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-SC-1957",
       "security_features": "Verify issuer United States, series 1957-1957B, denomination $1",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_us_usn_01",
@@ -2665,48 +1832,13 @@
     "extra_specs": {
       "source_id": "NOTE-US-USN-01",
       "security_features": "Verify issuer United States, series 1928-1966, denomination $2 / $5",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ve_bol_var_so_100000_bs",
-    "record_kind": "BANKNOTE",
-    "title": "Bolívar Soberano / Digital",
-    "country": "Venezuela",
-    "denomination": "100000 Bs",
-    "series": "2018-2023",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "VENEZUELA",
-      "BOLÍVAR SOBERANO / DIGITAL"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-VE-BOL_VAR_SO-100000_BS",
-      "security_features": "Verify issuer Venezuela, series 2018-2023, denomination 100000 Bs",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_ve_bol_var_so_1_million",
-    "record_kind": "BANKNOTE",
-    "title": "Bolívar Soberano / Digital",
-    "country": "Venezuela",
-    "denomination": "1 Million Bs",
-    "series": "2018-2023",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "VENEZUELA",
-      "BOLÍVAR SOBERANO / DIGITAL"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-VE-BOL_VAR_SO-1_MILLION_",
-      "security_features": "Verify issuer Venezuela, series 2018-2023, denomination 1 Million Bs",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
+    },
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/",
+    "source_name": "BEP_PD"
   },
   {
     "ref_key": "bn_note_wld_001",
@@ -2725,8 +1857,13 @@
     "extra_specs": {
       "source_id": "NOTE-WLD-001",
       "security_features": "Check 1954 series portrait hair behind Queen's ear for Devil's Face variety",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bank of Canada",
+      "citation_locator": "https://www.bankofcanada.ca/banknotes/"
+    },
+    "citation_publisher": "Bank of Canada",
+    "citation_locator": "https://www.bankofcanada.ca/banknotes/",
+    "source_name": "BANK_OF_CANADA"
   },
   {
     "ref_key": "bn_note_wld_002",
@@ -2745,8 +1882,13 @@
     "extra_specs": {
       "source_id": "NOTE-WLD-002",
       "security_features": "Check monarch portrait (Elizabeth II vs Charles III) and AA01 prefix",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Bank of England",
+      "citation_locator": "https://www.bankofengland.co.uk/banknotes"
+    },
+    "citation_publisher": "Bank of England",
+    "citation_locator": "https://www.bankofengland.co.uk/banknotes",
+    "source_name": "BANK_OF_ENGLAND"
   },
   {
     "ref_key": "bn_note_wld_003",
@@ -2765,8 +1907,13 @@
     "extra_specs": {
       "source_id": "NOTE-WLD-003",
       "security_features": "Validate serial checksum mod 9 rule locally for instant OCR error correction",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "European Central Bank",
+      "citation_locator": "https://www.ecb.europa.eu/euro/banknotes/html/index.en.html"
+    },
+    "citation_publisher": "European Central Bank",
+    "citation_locator": "https://www.ecb.europa.eu/euro/banknotes/html/index.en.html",
+    "source_name": "ECB_EUROSYSTEM"
   },
   {
     "ref_key": "bn_note_wld_004",
@@ -2785,8 +1932,13 @@
     "extra_specs": {
       "source_id": "NOTE-WLD-004",
       "security_features": "Check Serie letter (F vs G) and AA prefix",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Banco de México",
+      "citation_locator": "https://www.banxico.org.mx/banknotes-and-coins/"
+    },
+    "citation_publisher": "Banco de México",
+    "citation_locator": "https://www.banxico.org.mx/banknotes-and-coins/",
+    "source_name": "BANXICO"
   },
   {
     "ref_key": "bn_note_wld_005",
@@ -2805,2827 +1957,12 @@
     "extra_specs": {
       "source_id": "NOTE-WLD-005",
       "security_features": "Verify security thread, watermark, and serial font on 100 Trillion notes",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ae_current",
-    "record_kind": "BANKNOTE",
-    "title": "United Arab Emirates (AED 5-1000) — Current Security Issue",
-    "country": "United Arab Emirates",
-    "denomination": "AED 5-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UNITED ARAB EMIRATES",
-      "UNITED ARAB EMIRATES (AED 5-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-AE-CURRENT",
-      "security_features": "Security: 2021-2024 polymer issues, multi-color foil. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ae_historical",
-    "record_kind": "BANKNOTE",
-    "title": "United Arab Emirates (AED 5-1000) — Historical / Transitional Series",
-    "country": "United Arab Emirates",
-    "denomination": "AED 5-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UNITED ARAB EMIRATES",
-      "UNITED ARAB EMIRATES (AED 5-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-AE-HISTORICAL",
-      "security_features": "Security: 2021-2024 polymer issues, multi-color foil. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_am_current",
-    "record_kind": "BANKNOTE",
-    "title": "Armenia (AMD 1000-100000) — Current Security Issue",
-    "country": "Armenia",
-    "denomination": "AMD 1000-100000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ARMENIA",
-      "ARMENIA (AMD 1000-100000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-AM-CURRENT",
-      "security_features": "Security: Hybrid composite substrate, 3D windowed thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_am_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Armenia (AMD 1000-100000) — Historical / Transitional Series",
-    "country": "Armenia",
-    "denomination": "AMD 1000-100000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ARMENIA",
-      "ARMENIA (AMD 1000-100000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-AM-HISTORICAL",
-      "security_features": "Security: Hybrid composite substrate, 3D windowed thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ar_current",
-    "record_kind": "BANKNOTE",
-    "title": "Argentina (ARS 100-20000) — Current Security Issue",
-    "country": "Argentina",
-    "denomination": "ARS 100-20000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ARGENTINA",
-      "ARGENTINA (ARS 100-20000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-AR-CURRENT",
-      "security_features": "Security: SPARK Live color shift, watermark, security thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ar_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Argentina (ARS 100-20000) — Historical / Transitional Series",
-    "country": "Argentina",
-    "denomination": "ARS 100-20000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ARGENTINA",
-      "ARGENTINA (ARS 100-20000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-AR-HISTORICAL",
-      "security_features": "Security: SPARK Live color shift, watermark, security thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_au_current",
-    "record_kind": "BANKNOTE",
-    "title": "Australia (AUD $5-$100) — Current Security Issue",
-    "country": "Australia",
-    "denomination": "AUD $5-$100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "AUSTRALIA",
-      "AUSTRALIA (AUD $5-$100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-AU-CURRENT",
-      "security_features": "Security: Next Gen top-to-bottom clear window, rolling color. Status: Active polymer",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_au_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Australia (AUD $5-$100) — Historical / Transitional Series",
-    "country": "Australia",
-    "denomination": "AUD $5-$100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "AUSTRALIA",
-      "AUSTRALIA (AUD $5-$100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-AU-HISTORICAL",
-      "security_features": "Security: Next Gen top-to-bottom clear window, rolling color. Status: Active polymer",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bb_current",
-    "record_kind": "BANKNOTE",
-    "title": "Barbados (BBD 2-100) — Current Security Issue",
-    "country": "Barbados",
-    "denomination": "BBD 2-100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BARBADOS",
-      "BARBADOS (BBD 2-100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BB-CURRENT",
-      "security_features": "Security: 2022 Polymer vertical orientation, trident window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bb_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Barbados (BBD 2-100) — Historical / Transitional Series",
-    "country": "Barbados",
-    "denomination": "BBD 2-100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BARBADOS",
-      "BARBADOS (BBD 2-100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BB-HISTORICAL",
-      "security_features": "Security: 2022 Polymer vertical orientation, trident window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bd_current",
-    "record_kind": "BANKNOTE",
-    "title": "Bangladesh (BDT 2-1000) — Current Security Issue",
-    "country": "Bangladesh",
-    "denomination": "BDT 2-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BANGLADESH",
-      "BANGLADESH (BDT 2-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BD-CURRENT",
-      "security_features": "Security: Color-shift OVI, holographic thread, tactile dots. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bd_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Bangladesh (BDT 2-1000) — Historical / Transitional Series",
-    "country": "Bangladesh",
-    "denomination": "BDT 2-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BANGLADESH",
-      "BANGLADESH (BDT 2-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BD-HISTORICAL",
-      "security_features": "Security: Color-shift OVI, holographic thread, tactile dots. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bg_current",
-    "record_kind": "BANKNOTE",
-    "title": "Bulgaria (BGN 5-100) — Current Security Issue",
-    "country": "Bulgaria",
-    "denomination": "BGN 5-100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BULGARIA",
-      "BULGARIA (BGN 5-100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BG-CURRENT",
-      "security_features": "Security: Upgraded hologram stripe, emerald number. Status: Euro transition planned",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bg_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Bulgaria (BGN 5-100) — Historical / Transitional Series",
-    "country": "Bulgaria",
-    "denomination": "BGN 5-100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BULGARIA",
-      "BULGARIA (BGN 5-100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BG-HISTORICAL",
-      "security_features": "Security: Upgraded hologram stripe, emerald number. Status: Euro transition planned",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bh_current",
-    "record_kind": "BANKNOTE",
-    "title": "Bahrain (BHD 0.5-20) — Current Security Issue",
-    "country": "Bahrain",
-    "denomination": "BHD 0.5-20",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BAHRAIN",
-      "BAHRAIN (BHD 0.5-20) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BH-CURRENT",
-      "security_features": "Security: Upgraded holographic stripe, tactile dots. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bh_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Bahrain (BHD 0.5-20) — Historical / Transitional Series",
-    "country": "Bahrain",
-    "denomination": "BHD 0.5-20",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BAHRAIN",
-      "BAHRAIN (BHD 0.5-20) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BH-HISTORICAL",
-      "security_features": "Security: Upgraded holographic stripe, tactile dots. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bm_current",
-    "record_kind": "BANKNOTE",
-    "title": "Bermuda (BMD 2-100) — Current Security Issue",
-    "country": "Bermuda",
-    "denomination": "BMD 2-100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BERMUDA",
-      "BERMUDA (BMD 2-100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BM-CURRENT",
-      "security_features": "Security: Vertical polymer series, clear hibiscus window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bm_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Bermuda (BMD 2-100) — Historical / Transitional Series",
-    "country": "Bermuda",
-    "denomination": "BMD 2-100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BERMUDA",
-      "BERMUDA (BMD 2-100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BM-HISTORICAL",
-      "security_features": "Security: Vertical polymer series, clear hibiscus window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_br_current",
-    "record_kind": "BANKNOTE",
-    "title": "Brazil (BRL R$2-R$200) — Current Security Issue",
-    "country": "Brazil",
-    "denomination": "BRL R$2-R$200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BRAZIL",
-      "BRAZIL (BRL R$2-R$200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BR-CURRENT",
-      "security_features": "Security: 2nd Family watermark, puzzle number, holographic stripe. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_br_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Brazil (BRL R$2-R$200) — Historical / Transitional Series",
-    "country": "Brazil",
-    "denomination": "BRL R$2-R$200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BRAZIL",
-      "BRAZIL (BRL R$2-R$200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BR-HISTORICAL",
-      "security_features": "Security: 2nd Family watermark, puzzle number, holographic stripe. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bs_current",
-    "record_kind": "BANKNOTE",
-    "title": "Bahamas (BSD 0.5-100) — Current Security Issue",
-    "country": "Bahamas",
-    "denomination": "BSD 0.5-100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BAHAMAS",
-      "BAHAMAS (BSD 0.5-100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BS-CURRENT",
-      "security_features": "Security: CRISP Evolution rolling bar thread, raised print. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_bs_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Bahamas (BSD 0.5-100) — Historical / Transitional Series",
-    "country": "Bahamas",
-    "denomination": "BSD 0.5-100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "BAHAMAS",
-      "BAHAMAS (BSD 0.5-100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-BS-HISTORICAL",
-      "security_features": "Security: CRISP Evolution rolling bar thread, raised print. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ca_current",
-    "record_kind": "BANKNOTE",
-    "title": "Canada (CAD $5-$100) — Current Security Issue",
-    "country": "Canada",
-    "denomination": "CAD $5-$100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CANADA",
-      "CANADA (CAD $5-$100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CA-CURRENT",
-      "security_features": "Security: Frontier Polymer transparent window, metallic portrait. Status: Old paper notes losing legal tender status",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ca_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Canada (CAD $5-$100) — Historical / Transitional Series",
-    "country": "Canada",
-    "denomination": "CAD $5-$100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CANADA",
-      "CANADA (CAD $5-$100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CA-HISTORICAL",
-      "security_features": "Security: Frontier Polymer transparent window, metallic portrait. Status: Old paper notes losing legal tender status",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ch_current",
-    "record_kind": "BANKNOTE",
-    "title": "Switzerland (CHF 10-1000) — Current Security Issue",
-    "country": "Switzerland",
-    "denomination": "CHF 10-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SWITZERLAND",
-      "SWITZERLAND (CHF 10-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CH-CURRENT",
-      "security_features": "Security: 9th Series hybrid Durasafe, globe color shift. Status: 8th Series recalled 2021",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ch_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Switzerland (CHF 10-1000) — Historical / Transitional Series",
-    "country": "Switzerland",
-    "denomination": "CHF 10-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SWITZERLAND",
-      "SWITZERLAND (CHF 10-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CH-HISTORICAL",
-      "security_features": "Security: 9th Series hybrid Durasafe, globe color shift. Status: 8th Series recalled 2021",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_cl_current",
-    "record_kind": "BANKNOTE",
-    "title": "Chile (CLP 1000-20000) — Current Security Issue",
-    "country": "Chile",
-    "denomination": "CLP 1000-20000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHILE",
-      "CHILE (CLP 1000-20000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CL-CURRENT",
-      "security_features": "Security: Polymer 1000/2000/5000, cotton 10000/20000, Antu sun. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_cl_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Chile (CLP 1000-20000) — Historical / Transitional Series",
-    "country": "Chile",
-    "denomination": "CLP 1000-20000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHILE",
-      "CHILE (CLP 1000-20000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CL-HISTORICAL",
-      "security_features": "Security: Polymer 1000/2000/5000, cotton 10000/20000, Antu sun. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_cn_current",
-    "record_kind": "BANKNOTE",
-    "title": "China (CNY ¥1-¥100) — Current Security Issue",
-    "country": "China",
-    "denomination": "CNY ¥1-¥100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "CHINA (CNY ¥1-¥100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CN-CURRENT",
-      "security_features": "Security: 2019/2020 Series 5th ed., color-shifting numerals, security thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_cn_historical",
-    "record_kind": "BANKNOTE",
-    "title": "China (CNY ¥1-¥100) — Historical / Transitional Series",
-    "country": "China",
-    "denomination": "CNY ¥1-¥100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CHINA",
-      "CHINA (CNY ¥1-¥100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CN-HISTORICAL",
-      "security_features": "Security: 2019/2020 Series 5th ed., color-shifting numerals, security thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_co_current",
-    "record_kind": "BANKNOTE",
-    "title": "Colombia (COP 2000-100000) — Current Security Issue",
-    "country": "Colombia",
-    "denomination": "COP 2000-100000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "COLOMBIA",
-      "COLOMBIA (COP 2000-100000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CO-CURRENT",
-      "security_features": "Security: Color-shifting hummingbird, latent image, watermark. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_co_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Colombia (COP 2000-100000) — Historical / Transitional Series",
-    "country": "Colombia",
-    "denomination": "COP 2000-100000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "COLOMBIA",
-      "COLOMBIA (COP 2000-100000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CO-HISTORICAL",
-      "security_features": "Security: Color-shifting hummingbird, latent image, watermark. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_cr_current",
-    "record_kind": "BANKNOTE",
-    "title": "Costa Rica (CRC 1000-20000) — Current Security Issue",
-    "country": "Costa Rica",
-    "denomination": "CRC 1000-20000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "COSTA RICA",
-      "COSTA RICA (CRC 1000-20000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CR-CURRENT",
-      "security_features": "Security: 2020-2021 Polymer family, transparent window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_cr_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Costa Rica (CRC 1000-20000) — Historical / Transitional Series",
-    "country": "Costa Rica",
-    "denomination": "CRC 1000-20000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "COSTA RICA",
-      "COSTA RICA (CRC 1000-20000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CR-HISTORICAL",
-      "security_features": "Security: 2020-2021 Polymer family, transparent window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_cz_current",
-    "record_kind": "BANKNOTE",
-    "title": "Czechia (CZK 100-5000) — Current Security Issue",
-    "country": "Czechia",
-    "denomination": "CZK 100-5000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CZECHIA",
-      "CZECHIA (CZK 100-5000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CZ-CURRENT",
-      "security_features": "Security: Upgraded windowed thread, microtext, UV fibers. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_cz_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Czechia (CZK 100-5000) — Historical / Transitional Series",
-    "country": "Czechia",
-    "denomination": "CZK 100-5000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "CZECHIA",
-      "CZECHIA (CZK 100-5000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-CZ-HISTORICAL",
-      "security_features": "Security: Upgraded windowed thread, microtext, UV fibers. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_dk_current",
-    "record_kind": "BANKNOTE",
-    "title": "Denmark (DKK 50-500) — Current Security Issue",
-    "country": "Denmark",
-    "denomination": "DKK 50-500",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "DENMARK",
-      "DENMARK (DKK 50-500) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-DK-CURRENT",
-      "security_features": "Security: 2009 Bridges Series MOTION thread, hologram. Status: 1000 DKK retiring 2025",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_dk_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Denmark (DKK 50-500) — Historical / Transitional Series",
-    "country": "Denmark",
-    "denomination": "DKK 50-500",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "DENMARK",
-      "DENMARK (DKK 50-500) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-DK-HISTORICAL",
-      "security_features": "Security: 2009 Bridges Series MOTION thread, hologram. Status: 1000 DKK retiring 2025",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_do_current",
-    "record_kind": "BANKNOTE",
-    "title": "Dominican Republic (DOP 50-2000) — Current Security Issue",
-    "country": "Dominican Republic",
-    "denomination": "DOP 50-2000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "DOMINICAN REPUBLIC",
-      "DOMINICAN REPUBLIC (DOP 50-2000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-DO-CURRENT",
-      "security_features": "Security: Color-shift ink, watermark, holographic thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_do_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Dominican Republic (DOP 50-2000) — Historical / Transitional Series",
-    "country": "Dominican Republic",
-    "denomination": "DOP 50-2000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "DOMINICAN REPUBLIC",
-      "DOMINICAN REPUBLIC (DOP 50-2000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-DO-HISTORICAL",
-      "security_features": "Security: Color-shift ink, watermark, holographic thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_eg_current",
-    "record_kind": "BANKNOTE",
-    "title": "Egypt (EGP 10-200) — Current Security Issue",
-    "country": "Egypt",
-    "denomination": "EGP 10-200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "EGYPT",
-      "EGYPT (EGP 10-200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-EG-CURRENT",
-      "security_features": "Security: 2022 polymer 10/20 EGP, pyramid window, microtext. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_eg_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Egypt (EGP 10-200) — Historical / Transitional Series",
-    "country": "Egypt",
-    "denomination": "EGP 10-200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "EGYPT",
-      "EGYPT (EGP 10-200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-EG-HISTORICAL",
-      "security_features": "Security: 2022 polymer 10/20 EGP, pyramid window, microtext. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_et_current",
-    "record_kind": "BANKNOTE",
-    "title": "Ethiopia (ETB 10-200) — Current Security Issue",
-    "country": "Ethiopia",
-    "denomination": "ETB 10-200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ETHIOPIA",
-      "ETHIOPIA (ETB 10-200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-ET-CURRENT",
-      "security_features": "Security: 2020 Series redesigned, color-shift thread. Status: Older notes demonetized",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_et_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Ethiopia (ETB 10-200) — Historical / Transitional Series",
-    "country": "Ethiopia",
-    "denomination": "ETB 10-200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ETHIOPIA",
-      "ETHIOPIA (ETB 10-200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-ET-HISTORICAL",
-      "security_features": "Security: 2020 Series redesigned, color-shift thread. Status: Older notes demonetized",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_eu_current",
-    "record_kind": "BANKNOTE",
-    "title": "Eurozone (EUR €5-€200) — Current Security Issue",
-    "country": "Eurozone",
-    "denomination": "EUR €5-€200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "EUROZONE",
-      "EUROZONE (EUR €5-€200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-EU-CURRENT",
-      "security_features": "Security: Europa portrait window, emerald number, raised edges. Status: €500 ceased issuance 2019",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_eu_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Eurozone (EUR €5-€200) — Historical / Transitional Series",
-    "country": "Eurozone",
-    "denomination": "EUR €5-€200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "EUROZONE",
-      "EUROZONE (EUR €5-€200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-EU-HISTORICAL",
-      "security_features": "Security: Europa portrait window, emerald number, raised edges. Status: €500 ceased issuance 2019",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_gb_current",
-    "record_kind": "BANKNOTE",
-    "title": "United Kingdom (GBP £5-£50) — Current Security Issue",
-    "country": "United Kingdom",
-    "denomination": "GBP £5-£50",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UNITED KINGDOM",
-      "UNITED KINGDOM (GBP £5-£50) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-GB-CURRENT",
-      "security_features": "Security: Polymer window, foil hologram, microtext. Status: Paper £5/£10/£20/£50 demonetized",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_gb_historical",
-    "record_kind": "BANKNOTE",
-    "title": "United Kingdom (GBP £5-£50) — Historical / Transitional Series",
-    "country": "United Kingdom",
-    "denomination": "GBP £5-£50",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UNITED KINGDOM",
-      "UNITED KINGDOM (GBP £5-£50) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-GB-HISTORICAL",
-      "security_features": "Security: Polymer window, foil hologram, microtext. Status: Paper £5/£10/£20/£50 demonetized",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ge_current",
-    "record_kind": "BANKNOTE",
-    "title": "Georgia (GEL 5-100) — Current Security Issue",
-    "country": "Georgia",
-    "denomination": "GEL 5-100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "GEORGIA",
-      "GEORGIA (GEL 5-100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-GE-CURRENT",
-      "security_features": "Security: Upgraded series holographic stripe, tactile lines. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ge_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Georgia (GEL 5-100) — Historical / Transitional Series",
-    "country": "Georgia",
-    "denomination": "GEL 5-100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "GEORGIA",
-      "GEORGIA (GEL 5-100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-GE-HISTORICAL",
-      "security_features": "Security: Upgraded series holographic stripe, tactile lines. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_gh_current",
-    "record_kind": "BANKNOTE",
-    "title": "Ghana (GHS 1-200) — Current Security Issue",
-    "country": "Ghana",
-    "denomination": "GHS 1-200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "GHANA",
-      "GHANA (GHS 1-200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-GH-CURRENT",
-      "security_features": "Security: Gold-bar watermark, SPARK Live security ink. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_gh_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Ghana (GHS 1-200) — Historical / Transitional Series",
-    "country": "Ghana",
-    "denomination": "GHS 1-200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "GHANA",
-      "GHANA (GHS 1-200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-GH-HISTORICAL",
-      "security_features": "Security: Gold-bar watermark, SPARK Live security ink. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_gt_current",
-    "record_kind": "BANKNOTE",
-    "title": "Guatemala (GTQ 1-200) — Current Security Issue",
-    "country": "Guatemala",
-    "denomination": "GTQ 1-200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "GUATEMALA",
-      "GUATEMALA (GTQ 1-200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-GT-CURRENT",
-      "security_features": "Security: Polymer 1/5/20 GTQ, clear quetzal window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_gt_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Guatemala (GTQ 1-200) — Historical / Transitional Series",
-    "country": "Guatemala",
-    "denomination": "GTQ 1-200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "GUATEMALA",
-      "GUATEMALA (GTQ 1-200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-GT-HISTORICAL",
-      "security_features": "Security: Polymer 1/5/20 GTQ, clear quetzal window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_hk_current",
-    "record_kind": "BANKNOTE",
-    "title": "Hong Kong (HKD $20-$1000) — Current Security Issue",
-    "country": "Hong Kong",
-    "denomination": "HKD $20-$1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "HONG KONG",
-      "HONG KONG (HKD $20-$1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-HK-CURRENT",
-      "security_features": "Security: 2018 Series dynamic rolling wave, windowed thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_hk_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Hong Kong (HKD $20-$1000) — Historical / Transitional Series",
-    "country": "Hong Kong",
-    "denomination": "HKD $20-$1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "HONG KONG",
-      "HONG KONG (HKD $20-$1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-HK-HISTORICAL",
-      "security_features": "Security: 2018 Series dynamic rolling wave, windowed thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_hu_current",
-    "record_kind": "BANKNOTE",
-    "title": "Hungary (HUF 500-20000) — Current Security Issue",
-    "country": "Hungary",
-    "denomination": "HUF 500-20000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "HUNGARY",
-      "HUNGARY (HUF 500-20000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-HU-CURRENT",
-      "security_features": "Security: Upgraded 2014-2019 Series, holographic stripe, UV. Status: Older editions withdrawn",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_hu_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Hungary (HUF 500-20000) — Historical / Transitional Series",
-    "country": "Hungary",
-    "denomination": "HUF 500-20000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "HUNGARY",
-      "HUNGARY (HUF 500-20000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-HU-HISTORICAL",
-      "security_features": "Security: Upgraded 2014-2019 Series, holographic stripe, UV. Status: Older editions withdrawn",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_id_current",
-    "record_kind": "BANKNOTE",
-    "title": "Indonesia (IDR 1000-100000) — Current Security Issue",
-    "country": "Indonesia",
-    "denomination": "IDR 1000-100000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "INDONESIA",
-      "INDONESIA (IDR 1000-100000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-ID-CURRENT",
-      "security_features": "Security: 2022 Emission UV rainbow, magnetic shield thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_id_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Indonesia (IDR 1000-100000) — Historical / Transitional Series",
-    "country": "Indonesia",
-    "denomination": "IDR 1000-100000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "INDONESIA",
-      "INDONESIA (IDR 1000-100000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-ID-HISTORICAL",
-      "security_features": "Security: 2022 Emission UV rainbow, magnetic shield thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_il_current",
-    "record_kind": "BANKNOTE",
-    "title": "Israel (ILS 20-200) — Current Security Issue",
-    "country": "Israel",
-    "denomination": "ILS 20-200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ISRAEL",
-      "ISRAEL (ILS 20-200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-IL-CURRENT",
-      "security_features": "Security: Series C Kinegram stripe, transparent features, braille. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_il_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Israel (ILS 20-200) — Historical / Transitional Series",
-    "country": "Israel",
-    "denomination": "ILS 20-200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ISRAEL",
-      "ISRAEL (ILS 20-200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-IL-HISTORICAL",
-      "security_features": "Security: Series C Kinegram stripe, transparent features, braille. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_in_current",
-    "record_kind": "BANKNOTE",
-    "title": "India (INR ₹10-₹500) — Current Security Issue",
-    "country": "India",
-    "denomination": "INR ₹10-₹500",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "INDIA",
-      "INDIA (INR ₹10-₹500) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-IN-CURRENT",
-      "security_features": "Security: Mahatma Gandhi New Series, windowed thread, latent value. Status: ₹2000 withdrawn 2023; old ₹500/₹1000 demonetized",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_in_historical",
-    "record_kind": "BANKNOTE",
-    "title": "India (INR ₹10-₹500) — Historical / Transitional Series",
-    "country": "India",
-    "denomination": "INR ₹10-₹500",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "INDIA",
-      "INDIA (INR ₹10-₹500) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-IN-HISTORICAL",
-      "security_features": "Security: Mahatma Gandhi New Series, windowed thread, latent value. Status: ₹2000 withdrawn 2023; old ₹500/₹1000 demonetized",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_is_current",
-    "record_kind": "BANKNOTE",
-    "title": "Iceland (ISK 500-10000) — Current Security Issue",
-    "country": "Iceland",
-    "denomination": "ISK 500-10000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ICELAND",
-      "ICELAND (ISK 500-10000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-IS-CURRENT",
-      "security_features": "Security: Color-shift ribbon, watermark, microtext. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_is_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Iceland (ISK 500-10000) — Historical / Transitional Series",
-    "country": "Iceland",
-    "denomination": "ISK 500-10000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ICELAND",
-      "ICELAND (ISK 500-10000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-IS-HISTORICAL",
-      "security_features": "Security: Color-shift ribbon, watermark, microtext. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_jm_current",
-    "record_kind": "BANKNOTE",
-    "title": "Jamaica (JMD 50-5000) — Current Security Issue",
-    "country": "Jamaica",
-    "denomination": "JMD 50-5000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "JAMAICA",
-      "JAMAICA (JMD 50-5000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-JM-CURRENT",
-      "security_features": "Security: 2023 Polymer series, portrait clear windows. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_jm_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Jamaica (JMD 50-5000) — Historical / Transitional Series",
-    "country": "Jamaica",
-    "denomination": "JMD 50-5000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "JAMAICA",
-      "JAMAICA (JMD 50-5000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-JM-HISTORICAL",
-      "security_features": "Security: 2023 Polymer series, portrait clear windows. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_jo_current",
-    "record_kind": "BANKNOTE",
-    "title": "Jordan (JOD 1-50) — Current Security Issue",
-    "country": "Jordan",
-    "denomination": "JOD 1-50",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "JORDAN",
-      "JORDAN (JOD 1-50) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-JO-CURRENT",
-      "security_features": "Security: 5th Issue 2022-2023 3D thread, raised print. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_jo_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Jordan (JOD 1-50) — Historical / Transitional Series",
-    "country": "Jordan",
-    "denomination": "JOD 1-50",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "JORDAN",
-      "JORDAN (JOD 1-50) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-JO-HISTORICAL",
-      "security_features": "Security: 5th Issue 2022-2023 3D thread, raised print. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_jp_current",
-    "record_kind": "BANKNOTE",
-    "title": "Japan (JPY ¥1000-¥10000) — Current Security Issue",
-    "country": "Japan",
-    "denomination": "JPY ¥1000-¥10000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "JAPAN",
-      "JAPAN (JPY ¥1000-¥10000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-JP-CURRENT",
-      "security_features": "Security: 3D hologram, intaglio watermark, pearl ink. Status: 2024 Series F issued alongside E",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_jp_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Japan (JPY ¥1000-¥10000) — Historical / Transitional Series",
-    "country": "Japan",
-    "denomination": "JPY ¥1000-¥10000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "JAPAN",
-      "JAPAN (JPY ¥1000-¥10000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-JP-HISTORICAL",
-      "security_features": "Security: 3D hologram, intaglio watermark, pearl ink. Status: 2024 Series F issued alongside E",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ke_current",
-    "record_kind": "BANKNOTE",
-    "title": "Kenya (KES 50-1000) — Current Security Issue",
-    "country": "Kenya",
-    "denomination": "KES 50-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "KENYA",
-      "KENYA (KES 50-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-KE-CURRENT",
-      "security_features": "Security: 2019 Series golden lion watermark, color-shift thread. Status: Old 1000 demonetized 2019",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ke_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Kenya (KES 50-1000) — Historical / Transitional Series",
-    "country": "Kenya",
-    "denomination": "KES 50-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "KENYA",
-      "KENYA (KES 50-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-KE-HISTORICAL",
-      "security_features": "Security: 2019 Series golden lion watermark, color-shift thread. Status: Old 1000 demonetized 2019",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_kr_current",
-    "record_kind": "BANKNOTE",
-    "title": "South Korea (KRW 1000-50000) — Current Security Issue",
-    "country": "South Korea",
-    "denomination": "KRW 1000-50000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SOUTH KOREA",
-      "SOUTH KOREA (KRW 1000-50000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-KR-CURRENT",
-      "security_features": "Security: Holographic stripe, color-shifting ink, latent image. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_kr_historical",
-    "record_kind": "BANKNOTE",
-    "title": "South Korea (KRW 1000-50000) — Historical / Transitional Series",
-    "country": "South Korea",
-    "denomination": "KRW 1000-50000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SOUTH KOREA",
-      "SOUTH KOREA (KRW 1000-50000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-KR-HISTORICAL",
-      "security_features": "Security: Holographic stripe, color-shifting ink, latent image. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_kw_current",
-    "record_kind": "BANKNOTE",
-    "title": "Kuwait (KWD 0.25-20) — Current Security Issue",
-    "country": "Kuwait",
-    "denomination": "KWD 0.25-20",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "KUWAIT",
-      "KUWAIT (KWD 0.25-20) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-KW-CURRENT",
-      "security_features": "Security: 6th Issue raised print, color-shift crescent. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_kw_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Kuwait (KWD 0.25-20) — Historical / Transitional Series",
-    "country": "Kuwait",
-    "denomination": "KWD 0.25-20",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "KUWAIT",
-      "KUWAIT (KWD 0.25-20) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-KW-HISTORICAL",
-      "security_features": "Security: 6th Issue raised print, color-shift crescent. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_kz_current",
-    "record_kind": "BANKNOTE",
-    "title": "Kazakhstan (KZT 200-20000) — Current Security Issue",
-    "country": "Kazakhstan",
-    "denomination": "KZT 200-20000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "KAZAKHSTAN",
-      "KAZAKHSTAN (KZT 200-20000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-KZ-CURRENT",
-      "security_features": "Security: 2023-2025 Saka Style SPARK Live, microtext. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_kz_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Kazakhstan (KZT 200-20000) — Historical / Transitional Series",
-    "country": "Kazakhstan",
-    "denomination": "KZT 200-20000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "KAZAKHSTAN",
-      "KAZAKHSTAN (KZT 200-20000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-KZ-HISTORICAL",
-      "security_features": "Security: 2023-2025 Saka Style SPARK Live, microtext. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_lk_current",
-    "record_kind": "BANKNOTE",
-    "title": "Sri Lanka (LKR 20-5000) — Current Security Issue",
-    "country": "Sri Lanka",
-    "denomination": "LKR 20-5000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SRI LANKA",
-      "SRI LANKA (LKR 20-5000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-LK-CURRENT",
-      "security_features": "Security: 11th Series polymer features, bird watermark. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_lk_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Sri Lanka (LKR 20-5000) — Historical / Transitional Series",
-    "country": "Sri Lanka",
-    "denomination": "LKR 20-5000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SRI LANKA",
-      "SRI LANKA (LKR 20-5000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-LK-HISTORICAL",
-      "security_features": "Security: 11th Series polymer features, bird watermark. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ma_current",
-    "record_kind": "BANKNOTE",
-    "title": "Morocco (MAD 20-200) — Current Security Issue",
-    "country": "Morocco",
-    "denomination": "MAD 20-200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MOROCCO",
-      "MOROCCO (MAD 20-200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-MA-CURRENT",
-      "security_features": "Security: 2023 Series windowed thread, relief printing. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ma_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Morocco (MAD 20-200) — Historical / Transitional Series",
-    "country": "Morocco",
-    "denomination": "MAD 20-200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MOROCCO",
-      "MOROCCO (MAD 20-200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-MA-HISTORICAL",
-      "security_features": "Security: 2023 Series windowed thread, relief printing. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_mx_current",
-    "record_kind": "BANKNOTE",
-    "title": "Mexico (MXN 20-1000) — Current Security Issue",
-    "country": "Mexico",
-    "denomination": "MXN 20-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MEXICO",
-      "MEXICO (MXN 20-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-MX-CURRENT",
-      "security_features": "Security: Series G polymer/cotton, multicolor window, OVI. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_mx_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Mexico (MXN 20-1000) — Historical / Transitional Series",
-    "country": "Mexico",
-    "denomination": "MXN 20-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MEXICO",
-      "MEXICO (MXN 20-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-MX-HISTORICAL",
-      "security_features": "Security: Series G polymer/cotton, multicolor window, OVI. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_my_current",
-    "record_kind": "BANKNOTE",
-    "title": "Malaysia (MYR 1-100) — Current Security Issue",
-    "country": "Malaysia",
-    "denomination": "MYR 1-100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MALAYSIA",
-      "MALAYSIA (MYR 1-100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-MY-CURRENT",
-      "security_features": "Security: 4th Series polymer 1/5, songket weave watermark. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_my_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Malaysia (MYR 1-100) — Historical / Transitional Series",
-    "country": "Malaysia",
-    "denomination": "MYR 1-100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "MALAYSIA",
-      "MALAYSIA (MYR 1-100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-MY-HISTORICAL",
-      "security_features": "Security: 4th Series polymer 1/5, songket weave watermark. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ng_current",
-    "record_kind": "BANKNOTE",
-    "title": "Nigeria (NGN 5-1000) — Current Security Issue",
-    "country": "Nigeria",
-    "denomination": "NGN 5-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "NIGERIA",
-      "NIGERIA (NGN 5-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-NG-CURRENT",
-      "security_features": "Security: Redesigned Naira 2022, intaglio ink, security thread. Status: Old 200/500/1000 co-circulating transition",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ng_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Nigeria (NGN 5-1000) — Historical / Transitional Series",
-    "country": "Nigeria",
-    "denomination": "NGN 5-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "NIGERIA",
-      "NIGERIA (NGN 5-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-NG-HISTORICAL",
-      "security_features": "Security: Redesigned Naira 2022, intaglio ink, security thread. Status: Old 200/500/1000 co-circulating transition",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_no_current",
-    "record_kind": "BANKNOTE",
-    "title": "Norway (NOK 50-1000) — Current Security Issue",
-    "country": "Norway",
-    "denomination": "NOK 50-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "NORWAY",
-      "NORWAY (NOK 50-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-NO-CURRENT",
-      "security_features": "Security: 8th Series pixelated design, anchor chain motion. Status: Old series demonetized",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_no_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Norway (NOK 50-1000) — Historical / Transitional Series",
-    "country": "Norway",
-    "denomination": "NOK 50-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "NORWAY",
-      "NORWAY (NOK 50-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-NO-HISTORICAL",
-      "security_features": "Security: 8th Series pixelated design, anchor chain motion. Status: Old series demonetized",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_nz_current",
-    "record_kind": "BANKNOTE",
-    "title": "New Zealand (NZD $5-$100) — Current Security Issue",
-    "country": "New Zealand",
-    "denomination": "NZD $5-$100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "NEW ZEALAND",
-      "NEW ZEALAND (NZD $5-$100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-NZ-CURRENT",
-      "security_features": "Security: Series 7 polymer, metallic fern, UV fluorescence. Status: Active polymer",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_nz_historical",
-    "record_kind": "BANKNOTE",
-    "title": "New Zealand (NZD $5-$100) — Historical / Transitional Series",
-    "country": "New Zealand",
-    "denomination": "NZD $5-$100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "NEW ZEALAND",
-      "NEW ZEALAND (NZD $5-$100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-NZ-HISTORICAL",
-      "security_features": "Security: Series 7 polymer, metallic fern, UV fluorescence. Status: Active polymer",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_om_current",
-    "record_kind": "BANKNOTE",
-    "title": "Oman (OMR 0.1-50) — Current Security Issue",
-    "country": "Oman",
-    "denomination": "OMR 0.1-50",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "OMAN",
-      "OMAN (OMR 0.1-50) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-OM-CURRENT",
-      "security_features": "Security: 6th Issue windowed thread, OVI denomination. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_om_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Oman (OMR 0.1-50) — Historical / Transitional Series",
-    "country": "Oman",
-    "denomination": "OMR 0.1-50",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "OMAN",
-      "OMAN (OMR 0.1-50) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-OM-HISTORICAL",
-      "security_features": "Security: 6th Issue windowed thread, OVI denomination. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_pe_current",
-    "record_kind": "BANKNOTE",
-    "title": "Peru (PEN S/10-S/200) — Current Security Issue",
-    "country": "Peru",
-    "denomination": "PEN S/10-S/200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "PERU",
-      "PERU (PEN S/10-S/200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-PE-CURRENT",
-      "security_features": "Security: 2021 Bicentennial Series, color-shift ink, rolling thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_pe_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Peru (PEN S/10-S/200) — Historical / Transitional Series",
-    "country": "Peru",
-    "denomination": "PEN S/10-S/200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "PERU",
-      "PERU (PEN S/10-S/200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-PE-HISTORICAL",
-      "security_features": "Security: 2021 Bicentennial Series, color-shift ink, rolling thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ph_current",
-    "record_kind": "BANKNOTE",
-    "title": "Philippines (PHP 20-1000) — Current Security Issue",
-    "country": "Philippines",
-    "denomination": "PHP 20-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "PHILIPPINES",
-      "PHILIPPINES (PHP 20-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-PH-CURRENT",
-      "security_features": "Security: 2022 Polymer 1000 PHP, eagle transparent window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ph_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Philippines (PHP 20-1000) — Historical / Transitional Series",
-    "country": "Philippines",
-    "denomination": "PHP 20-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "PHILIPPINES",
-      "PHILIPPINES (PHP 20-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-PH-HISTORICAL",
-      "security_features": "Security: 2022 Polymer 1000 PHP, eagle transparent window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_pk_current",
-    "record_kind": "BANKNOTE",
-    "title": "Pakistan (PKR 10-5000) — Current Security Issue",
-    "country": "Pakistan",
-    "denomination": "PKR 10-5000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "PAKISTAN",
-      "PAKISTAN (PKR 10-5000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-PK-CURRENT",
-      "security_features": "Security: Flag/crescent watermark, windowed security thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_pk_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Pakistan (PKR 10-5000) — Historical / Transitional Series",
-    "country": "Pakistan",
-    "denomination": "PKR 10-5000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "PAKISTAN",
-      "PAKISTAN (PKR 10-5000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-PK-HISTORICAL",
-      "security_features": "Security: Flag/crescent watermark, windowed security thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_pl_current",
-    "record_kind": "BANKNOTE",
-    "title": "Poland (PLN 10-500) — Current Security Issue",
-    "country": "Poland",
-    "denomination": "PLN 10-500",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "POLAND",
-      "POLAND (PLN 10-500) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-PL-CURRENT",
-      "security_features": "Security: Modernized Polish Rulers, iridescent stripe, crown. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_pl_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Poland (PLN 10-500) — Historical / Transitional Series",
-    "country": "Poland",
-    "denomination": "PLN 10-500",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "POLAND",
-      "POLAND (PLN 10-500) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-PL-HISTORICAL",
-      "security_features": "Security: Modernized Polish Rulers, iridescent stripe, crown. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_qa_current",
-    "record_kind": "BANKNOTE",
-    "title": "Qatar (QAR 1-500) — Current Security Issue",
-    "country": "Qatar",
-    "denomination": "QAR 1-500",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "QATAR",
-      "QATAR (QAR 1-500) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-QA-CURRENT",
-      "security_features": "Security: 5th Series DREAM windowed thread, OVI. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_qa_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Qatar (QAR 1-500) — Historical / Transitional Series",
-    "country": "Qatar",
-    "denomination": "QAR 1-500",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "QATAR",
-      "QATAR (QAR 1-500) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-QA-HISTORICAL",
-      "security_features": "Security: 5th Series DREAM windowed thread, OVI. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ro_current",
-    "record_kind": "BANKNOTE",
-    "title": "Romania (RON 1-500) — Current Security Issue",
-    "country": "Romania",
-    "denomination": "RON 1-500",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ROMANIA",
-      "ROMANIA (RON 1-500) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-RO-CURRENT",
-      "security_features": "Security: Polymer throughout, shadow image, clear window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ro_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Romania (RON 1-500) — Historical / Transitional Series",
-    "country": "Romania",
-    "denomination": "RON 1-500",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ROMANIA",
-      "ROMANIA (RON 1-500) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-RO-HISTORICAL",
-      "security_features": "Security: Polymer throughout, shadow image, clear window. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_rs_current",
-    "record_kind": "BANKNOTE",
-    "title": "Serbia (RSD 10-5000) — Current Security Issue",
-    "country": "Serbia",
-    "denomination": "RSD 10-5000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SERBIA",
-      "SERBIA (RSD 10-5000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-RS-CURRENT",
-      "security_features": "Security: Windowed holographic thread, microtext, UV. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_rs_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Serbia (RSD 10-5000) — Historical / Transitional Series",
-    "country": "Serbia",
-    "denomination": "RSD 10-5000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SERBIA",
-      "SERBIA (RSD 10-5000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-RS-HISTORICAL",
-      "security_features": "Security: Windowed holographic thread, microtext, UV. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ru_current",
-    "record_kind": "BANKNOTE",
-    "title": "Russia (RUB 10-5000) — Current Security Issue",
-    "country": "Russia",
-    "denomination": "RUB 10-5000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "RUSSIA",
-      "RUSSIA (RUB 10-5000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-RU-CURRENT",
-      "security_features": "Security: 2022/2023 modernized series, QR code, microtext. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ru_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Russia (RUB 10-5000) — Historical / Transitional Series",
-    "country": "Russia",
-    "denomination": "RUB 10-5000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "RUSSIA",
-      "RUSSIA (RUB 10-5000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-RU-HISTORICAL",
-      "security_features": "Security: 2022/2023 modernized series, QR code, microtext. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_sa_current",
-    "record_kind": "BANKNOTE",
-    "title": "Saudi Arabia (SAR 5-500) — Current Security Issue",
-    "country": "Saudi Arabia",
-    "denomination": "SAR 5-500",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SAUDI ARABIA",
-      "SAUDI ARABIA (SAR 5-500) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-SA-CURRENT",
-      "security_features": "Security: 6th Issue polymer 5 SAR, 3D windowed thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_sa_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Saudi Arabia (SAR 5-500) — Historical / Transitional Series",
-    "country": "Saudi Arabia",
-    "denomination": "SAR 5-500",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SAUDI ARABIA",
-      "SAUDI ARABIA (SAR 5-500) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-SA-HISTORICAL",
-      "security_features": "Security: 6th Issue polymer 5 SAR, 3D windowed thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_se_current",
-    "record_kind": "BANKNOTE",
-    "title": "Sweden (SEK 20-1000) — Current Security Issue",
-    "country": "Sweden",
-    "denomination": "SEK 20-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SWEDEN",
-      "SWEDEN (SEK 20-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-SE-CURRENT",
-      "security_features": "Security: 2015-2017 Series color-shift butterfly, rolling band. Status: Older series invalid",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_se_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Sweden (SEK 20-1000) — Historical / Transitional Series",
-    "country": "Sweden",
-    "denomination": "SEK 20-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SWEDEN",
-      "SWEDEN (SEK 20-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-SE-HISTORICAL",
-      "security_features": "Security: 2015-2017 Series color-shift butterfly, rolling band. Status: Older series invalid",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_sg_current",
-    "record_kind": "BANKNOTE",
-    "title": "Singapore (SGD $2-$1000) — Current Security Issue",
-    "country": "Singapore",
-    "denomination": "SGD $2-$1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SINGAPORE",
-      "SINGAPORE (SGD $2-$1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-SG-CURRENT",
-      "security_features": "Security: Portrait Series polymer/paper, kinegram. Status: $1000 ceased issuance 2021",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_sg_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Singapore (SGD $2-$1000) — Historical / Transitional Series",
-    "country": "Singapore",
-    "denomination": "SGD $2-$1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SINGAPORE",
-      "SINGAPORE (SGD $2-$1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-SG-HISTORICAL",
-      "security_features": "Security: Portrait Series polymer/paper, kinegram. Status: $1000 ceased issuance 2021",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_th_current",
-    "record_kind": "BANKNOTE",
-    "title": "Thailand (THB 20-1000) — Current Security Issue",
-    "country": "Thailand",
-    "denomination": "THB 20-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "THAILAND",
-      "THAILAND (THB 20-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-TH-CURRENT",
-      "security_features": "Security: Series 17 polymer 20 THB, SPARK Live, watermark. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_th_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Thailand (THB 20-1000) — Historical / Transitional Series",
-    "country": "Thailand",
-    "denomination": "THB 20-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "THAILAND",
-      "THAILAND (THB 20-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-TH-HISTORICAL",
-      "security_features": "Security: Series 17 polymer 20 THB, SPARK Live, watermark. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_tr_current",
-    "record_kind": "BANKNOTE",
-    "title": "Turkey (TRY 5-200) — Current Security Issue",
-    "country": "Turkey",
-    "denomination": "TRY 5-200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "TURKEY",
-      "TURKEY (TRY 5-200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-TR-CURRENT",
-      "security_features": "Security: E9 Emission holographic foil stripe, latent image. Status: Old TRL demonetized 2005",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_tr_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Turkey (TRY 5-200) — Historical / Transitional Series",
-    "country": "Turkey",
-    "denomination": "TRY 5-200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "TURKEY",
-      "TURKEY (TRY 5-200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-TR-HISTORICAL",
-      "security_features": "Security: E9 Emission holographic foil stripe, latent image. Status: Old TRL demonetized 2005",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_tt_current",
-    "record_kind": "BANKNOTE",
-    "title": "Trinidad & Tobago (TTD 1-100) — Current Security Issue",
-    "country": "Trinidad & Tobago",
-    "denomination": "TTD 1-100",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "TRINIDAD & TOBAGO",
-      "TRINIDAD & TOBAGO (TTD 1-100) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-TT-CURRENT",
-      "security_features": "Security: Full polymer family, shimmering foil patch. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_tt_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Trinidad & Tobago (TTD 1-100) — Historical / Transitional Series",
-    "country": "Trinidad & Tobago",
-    "denomination": "TTD 1-100",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "TRINIDAD & TOBAGO",
-      "TRINIDAD & TOBAGO (TTD 1-100) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-TT-HISTORICAL",
-      "security_features": "Security: Full polymer family, shimmering foil patch. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_tw_current",
-    "record_kind": "BANKNOTE",
-    "title": "Taiwan (TWD 100-2000) — Current Security Issue",
-    "country": "Taiwan",
-    "denomination": "TWD 100-2000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "TAIWAN",
-      "TAIWAN (TWD 100-2000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-TW-CURRENT",
-      "security_features": "Security: Holographic foil patch, color-shifting numerals. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_tw_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Taiwan (TWD 100-2000) — Historical / Transitional Series",
-    "country": "Taiwan",
-    "denomination": "TWD 100-2000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "TAIWAN",
-      "TAIWAN (TWD 100-2000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-TW-HISTORICAL",
-      "security_features": "Security: Holographic foil patch, color-shifting numerals. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_tz_current",
-    "record_kind": "BANKNOTE",
-    "title": "Tanzania (TZS 500-10000) — Current Security Issue",
-    "country": "Tanzania",
-    "denomination": "TZS 500-10000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "TANZANIA",
-      "TANZANIA (TZS 500-10000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-TZ-CURRENT",
-      "security_features": "Security: Giraffe watermark, windowed security thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_tz_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Tanzania (TZS 500-10000) — Historical / Transitional Series",
-    "country": "Tanzania",
-    "denomination": "TZS 500-10000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "TANZANIA",
-      "TANZANIA (TZS 500-10000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-TZ-HISTORICAL",
-      "security_features": "Security: Giraffe watermark, windowed security thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ua_current",
-    "record_kind": "BANKNOTE",
-    "title": "Ukraine (UAH 20-1000) — Current Security Issue",
-    "country": "Ukraine",
-    "denomination": "UAH 20-1000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UKRAINE",
-      "UKRAINE (UAH 20-1000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-UA-CURRENT",
-      "security_features": "Security: 4th Generation SPARK optical ink, windowed thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ua_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Ukraine (UAH 20-1000) — Historical / Transitional Series",
-    "country": "Ukraine",
-    "denomination": "UAH 20-1000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UKRAINE",
-      "UKRAINE (UAH 20-1000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-UA-HISTORICAL",
-      "security_features": "Security: 4th Generation SPARK optical ink, windowed thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ug_current",
-    "record_kind": "BANKNOTE",
-    "title": "Uganda (UGX 1000-50000) — Current Security Issue",
-    "country": "Uganda",
-    "denomination": "UGX 1000-50000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UGANDA",
-      "UGANDA (UGX 1000-50000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-UG-CURRENT",
-      "security_features": "Security: SPARK optical element, rolling bar thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_ug_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Uganda (UGX 1000-50000) — Historical / Transitional Series",
-    "country": "Uganda",
-    "denomination": "UGX 1000-50000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UGANDA",
-      "UGANDA (UGX 1000-50000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-UG-HISTORICAL",
-      "security_features": "Security: SPARK optical element, rolling bar thread. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_uz_current",
-    "record_kind": "BANKNOTE",
-    "title": "Uzbekistan (UZS 2000-200000) — Current Security Issue",
-    "country": "Uzbekistan",
-    "denomination": "UZS 2000-200000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UZBEKISTAN",
-      "UZBEKISTAN (UZS 2000-200000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-UZ-CURRENT",
-      "security_features": "Security: 2021-2022 Silk Road Series, SPARK Live. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_uz_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Uzbekistan (UZS 2000-200000) — Historical / Transitional Series",
-    "country": "Uzbekistan",
-    "denomination": "UZS 2000-200000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "UZBEKISTAN",
-      "UZBEKISTAN (UZS 2000-200000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-UZ-HISTORICAL",
-      "security_features": "Security: 2021-2022 Silk Road Series, SPARK Live. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_vn_current",
-    "record_kind": "BANKNOTE",
-    "title": "Vietnam (VND 10000-500000) — Current Security Issue",
-    "country": "Vietnam",
-    "denomination": "VND 10000-500000",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "VIETNAM",
-      "VIETNAM (VND 10000-500000) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-VN-CURRENT",
-      "security_features": "Security: Polymer clear window, latent image, iridescent ink. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_vn_historical",
-    "record_kind": "BANKNOTE",
-    "title": "Vietnam (VND 10000-500000) — Historical / Transitional Series",
-    "country": "Vietnam",
-    "denomination": "VND 10000-500000",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "VIETNAM",
-      "VIETNAM (VND 10000-500000) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-VN-HISTORICAL",
-      "security_features": "Security: Polymer clear window, latent image, iridescent ink. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_za_current",
-    "record_kind": "BANKNOTE",
-    "title": "South Africa (ZAR R10-R200) — Current Security Issue",
-    "country": "South Africa",
-    "denomination": "ZAR R10-R200",
-    "series": "Modern-Present",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SOUTH AFRICA",
-      "SOUTH AFRICA (ZAR R10-R200) — CURRENT SECURITY ISSUE"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-ZA-CURRENT",
-      "security_features": "Security: 2023 Big 5 upgraded, SPARK Live, raised tactile marks. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_wld_za_historical",
-    "record_kind": "BANKNOTE",
-    "title": "South Africa (ZAR R10-R200) — Historical / Transitional Series",
-    "country": "South Africa",
-    "denomination": "ZAR R10-R200",
-    "series": "Pre-2000/Legacy",
-    "seal_color": "N/A",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "SOUTH AFRICA",
-      "SOUTH AFRICA (ZAR R10-R200) — HISTORICAL / TRANSITIONAL SERIES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-WLD-ZA-HISTORICAL",
-      "security_features": "Security: 2023 Big 5 upgraded, SPARK Live, raised tactile marks. Status: Active",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_zw_reserve_ba_100_billio",
-    "record_kind": "BANKNOTE",
-    "title": "Reserve Bank Hyperinflation Notes",
-    "country": "Zimbabwe",
-    "denomination": "100 Billion",
-    "series": "2008-2009",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ZIMBABWE",
-      "RESERVE BANK HYPERINFLATION NOTES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-ZW-RESERVE_BA-100_BILLIO",
-      "security_features": "Verify issuer Zimbabwe, series 2008-2009, denomination 100 Billion",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_zw_reserve_ba_100_trilli",
-    "record_kind": "BANKNOTE",
-    "title": "Reserve Bank Hyperinflation Notes",
-    "country": "Zimbabwe",
-    "denomination": "100 Trillion",
-    "series": "2008-2009",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ZIMBABWE",
-      "RESERVE BANK HYPERINFLATION NOTES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-ZW-RESERVE_BA-100_TRILLI",
-      "security_features": "Verify issuer Zimbabwe, series 2008-2009, denomination 100 Trillion",
-      "demonetized": ""
-    }
-  },
-  {
-    "ref_key": "bn_note_zw_reserve_ba_1_trillion",
-    "record_kind": "BANKNOTE",
-    "title": "Reserve Bank Hyperinflation Notes",
-    "country": "Zimbabwe",
-    "denomination": "1 Trillion",
-    "series": "2008-2009",
-    "seal_color": "Standard",
-    "pick_number": "",
-    "friedberg_number": "",
-    "keywords": [
-      "ZIMBABWE",
-      "RESERVE BANK HYPERINFLATION NOTES"
-    ],
-    "extra_specs": {
-      "source_id": "NOTE-ZW-RESERVE_BA-1_TRILLION",
-      "security_features": "Verify issuer Zimbabwe, series 2008-2009, denomination 1 Trillion",
-      "demonetized": ""
-    }
+      "demonetized": "",
+      "citation_publisher": "Wikipedia",
+      "citation_locator": "https://en.wikipedia.org/wiki/Zimbabwean_one_hundred_trillion_dollar_note"
+    },
+    "citation_publisher": "Wikipedia",
+    "citation_locator": "https://en.wikipedia.org/wiki/Zimbabwean_one_hundred_trillion_dollar_note",
+    "source_name": "WIKIPEDIA_NUMISMATICS"
   }
 ]

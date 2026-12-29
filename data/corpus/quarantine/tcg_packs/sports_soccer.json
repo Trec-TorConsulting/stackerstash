@@ -1,0 +1,45 @@
+{
+  "franchise": "sports_soccer",
+  "name": "Soccer / Football Cards Index",
+  "source": "Topps / Panini public checklist facts (no artwork/prices)",
+  "license": "Clean-Room-Facts",
+  "tuples": [
+    [
+      "PRIZM-WC-2014",
+      "12",
+      "Lionel Messi",
+      "Base"
+    ],
+    [
+      "PRIZM-WC-2014",
+      "105",
+      "Cristiano Ronaldo",
+      "Base"
+    ],
+    [
+      "PRIZM-WC-2018",
+      "80",
+      "Kylian Mbappe",
+      "Rookie"
+    ],
+    [
+      "CHROME-UCL-2020",
+      "1",
+      "Erling Haaland",
+      "Rookie"
+    ],
+    [
+      "CHROME-UCL-2024",
+      "101",
+      "Lamine Yamal",
+      "Rookie"
+    ],
+    [
+      "MEGA-CRACKS-2004",
+      "71",
+      "Lionel Messi",
+      "Rookie"
+    ]
+  ],
+  "quarantine_reason": "Unreviewed sports card checklist; awaiting licensed/verified source review"
+}

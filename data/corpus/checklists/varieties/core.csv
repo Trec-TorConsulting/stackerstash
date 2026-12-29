@@ -1,0 +1,10 @@
+# tier: required
+# domain: varieties
+# source: varieties_and_errors
+# description: Core reviewed spotter and audited variety records
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+spot_1969_s_ddo,"{""variety_id"":""us_spot_lincoln_1969_s_ddo""}","{""error_classification"":""doubled_die_obverse""}",NGC VarietyPlus,https://www.ngccoin.com/variety-plus/united-states/cents/
+spot_1982_d_sd_cu,"{""variety_id"":""us_spot_lincoln_1982_d_small_date_copper""}","{""error_classification"":""wrong_planchet""}",NGC VarietyPlus,https://www.ngccoin.com/variety-plus/united-states/cents/
+spot_2004_d_wi_high,"{""variety_id"":""us_spot_sq_2004_d_wi_extra_leaf_high""}","{""error_classification"":""die_gouge""}",NGC VarietyPlus,https://www.ngccoin.com/variety-plus/united-states/quarters/
+morgan_1887_donkey_tail,"{""variety_id"":""var_vam_1a_1887_p""}","{""catalog_code"":""VAM-25A""}",NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/morgan-dollars-1878-1921/77561/
+buffalo_1916_ddo,"{""variety_id"":""var_fs_401_1916_p""}","{""catalog_code"":""FS-101""}",Variety Vista,http://varietyvista.com/03%20Buffalo%20Nickels/DDO%201916.htm

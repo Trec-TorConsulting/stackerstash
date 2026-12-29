@@ -30,6 +30,7 @@ def canonical_cache_key(item: CollectionItem, valuation_mode: str = VALUATION_MO
     from types import SimpleNamespace
 
     from apps.catalog.canonical_identity import canonicalize_identity_candidate
+    from apps.catalog.corpus_views import get_current_corpus_bundle_version
     from apps.catalog.models import compute_fine_troy_oz
     from apps.catalog.reference_data.value_drivers import classify_grading_tier, detect_value_drivers
     from apps.catalog.weight_and_metal import normalize_item_physical_specs
@@ -118,6 +119,7 @@ def canonical_cache_key(item: CollectionItem, valuation_mode: str = VALUATION_MO
     # coins differing only by cert number or COIN/FLIPPER holder share cache entries.
     parts = [
         f"v{APPRAISAL_CACHE_VERSION}",
+        f"corpus:{get_current_corpus_bundle_version()}",
         str(item.workspace_id),
         valuation_mode,
         pricing_keys["primary_key"],

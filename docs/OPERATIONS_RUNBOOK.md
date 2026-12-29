@@ -96,3 +96,29 @@ kubectl rollout restart deployment/stackerstash-backend deployment/stackerstash-
 ```
 
 To roll back instantly, remove/blank `PLATFORM_OLLAMA_URL` and/or `VISUAL_EMBEDDING_MODEL_PATH` and restart deployments.
+
+## 9. Corpus Retraction Sync, Cache Flush & Item Repair
+
+After deploying a corpus retraction release (new `bundle_version` in `data/corpus/manifest.yaml`):
+
+1. **Dry-run static reference seed:**
+   ```bash
+   python manage.py seed_static_reference --tier=seed --dry-run
+   ```
+2. **Apply static reference seed (prunes retracted corpus-owned rows, recomputes pack mintage/survival, refreshes collection packs, bumps match cache version):**
+   ```bash
+   python manage.py seed_static_reference --tier=seed
+   ```
+   Match, identification, and appraisal caches include the corpus `bundle_version` in their keys, so deploying the new bundle version invalidates stale cached entries automatically.
+3. **Dry-run item repair (reports affected unlocked items and unprovenanced matches without writing):**
+   ```bash
+   python manage.py repair_retracted_corpus_fields --dry-run
+   ```
+4. **Apply item repair (records `run_id` and prior field values for rollback):**
+   ```bash
+   python manage.py repair_retracted_corpus_fields
+   ```
+5. **Rollback a repair run (restores fields still holding the repaired value):**
+   ```bash
+   python manage.py repair_retracted_corpus_fields --rollback <run_id>
+   ```

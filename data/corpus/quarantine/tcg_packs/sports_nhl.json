@@ -1,0 +1,45 @@
+{
+  "franchise": "sports_nhl",
+  "name": "NHL Hockey Cards Index",
+  "source": "Upper Deck / O-Pee-Chee public checklist facts (no artwork/prices)",
+  "license": "Clean-Room-Facts",
+  "tuples": [
+    [
+      "UD-2015",
+      "201",
+      "Connor McDavid",
+      "Young Guns"
+    ],
+    [
+      "UD-2023",
+      "451",
+      "Connor Bedard",
+      "Young Guns"
+    ],
+    [
+      "UD-2024",
+      "201",
+      "Macklin Celebrini",
+      "Young Guns"
+    ],
+    [
+      "OPC-1979",
+      "18",
+      "Wayne Gretzky",
+      "Rookie"
+    ],
+    [
+      "UD-2005",
+      "201",
+      "Sidney Crosby",
+      "Young Guns"
+    ],
+    [
+      "UD-2005",
+      "443",
+      "Alex Ovechkin",
+      "Young Guns"
+    ]
+  ],
+  "quarantine_reason": "Unreviewed sports card checklist; awaiting licensed/verified source review"
+}

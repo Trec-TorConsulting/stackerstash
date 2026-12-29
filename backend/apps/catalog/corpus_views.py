@@ -24,6 +24,15 @@ def _load_base_manifest() -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def get_current_corpus_bundle_version() -> str:
+    """Return the active compiled corpus bundle version, or '0' if unavailable."""
+    try:
+        raw = json.loads((_COMPILED_DIR / "manifest.json").read_text(encoding="utf-8"))
+        return str(raw.get("version") or raw.get("bundle_version") or "0")
+    except Exception:
+        return "0"
+
+
 def _resolve_sqlite_path() -> Path | None:
     for base in (_COMPILED_DIR, _REPO_BUILD_DIR):
         candidate = base / "stackerstash_corpus.sqlite.gz"

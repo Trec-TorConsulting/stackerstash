@@ -87,12 +87,12 @@ SIGMA_CONDUCTIVITY_TABLE: dict[str, dict[str, Any]] = {
         "description": "Pure 24K Gold (.9999 / .999)",
     },
     "GOLD_22K_EAGLE": {
-        "iacs_min_pct": Decimal("42.0"),
-        "iacs_max_pct": Decimal("46.0"),
-        "ms_per_m_min": Decimal("24.4"),
-        "ms_per_m_max": Decimal("26.7"),
+        "iacs_min_pct": Decimal("18.5"),
+        "iacs_max_pct": Decimal("20.0"),
+        "ms_per_m_min": Decimal("10.7"),
+        "ms_per_m_max": Decimal("11.6"),
         "magnetic_behavior": "DIAMAGNETIC",
-        "description": "US Gold Eagle 22K (91.67% Au, 3% Ag, 5.33% Cu)",
+        "description": "US Gold Eagle 22K (91.67% Au, 3% Ag, 5.33% Cu; ~11.1 MS/m)",
     },
     "GOLD_22K_KRUGERRAND": {
         "iacs_min_pct": Decimal("16.0"),
@@ -360,12 +360,20 @@ def detect_transition_year_metal(
     if "canada" in c_norm and any(
         d in d_norm for d in ("10c", "10 cent", "dime", "25c", "25 cent", "quarter", "50c", "50 cent", "half", "dollar", "$1")
     ):
+        if yr <= 1919:
+            return {
+                "metal_type": "SILVER",
+                "purity": Decimal("0.925000"),
+                "composition": "92.5% Sterling Silver, 7.5% Copper",
+                "transition_note": "Pre-1920 Canadian Sterling Silver",
+                "is_precious_metal": True,
+            }
         if yr <= 1966:
             return {
                 "metal_type": "SILVER",
                 "purity": Decimal("0.800000"),
                 "composition": "80% Silver, 20% Copper",
-                "transition_note": "Pre-1967 Canadian 80% Silver",
+                "transition_note": "1920–1966 Canadian 80% Silver",
                 "is_precious_metal": True,
             }
         if yr == 1967:
@@ -377,6 +385,14 @@ def detect_transition_year_metal(
                 "is_precious_metal": True,
             }
         if yr == 1968:
+            if any(d in d_norm for d in ("dollar", "$1")):
+                return {
+                    "metal_type": "NONE",
+                    "purity": Decimal("0.000000"),
+                    "composition": "100% Pure Nickel (1968 Voyageur Dollar)",
+                    "transition_note": "1968 Canadian circulation dollar was struck in pure nickel (not silver)",
+                    "is_precious_metal": False,
+                }
             return {
                 "metal_type": "SILVER",
                 "purity": Decimal("0.500000"),

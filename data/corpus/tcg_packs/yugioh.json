@@ -1,0 +1,341 @@
+{
+  "franchise": "yugioh",
+  "name": "Yu-Gi-Oh! TCG Index",
+  "source": "YGOPRODECK_PUBLIC (facts-only)",
+  "license": "Open factual catalog identifiers (no artwork/prices)",
+  "cards": [
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-001",
+      "card_name": "Blue-Eyes White Dragon",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "89631139",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=89631139"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-005",
+      "card_name": "Dark Magician",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "46986414",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=46986414"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-070",
+      "card_name": "Red-Eyes Black Dragon",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "74677422",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=74677422"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-124",
+      "card_name": "Exodia the Forbidden One",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "33396948",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=33396948"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-120",
+      "card_name": "Right Leg of the Forbidden One",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "8124921",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=8124921"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-121",
+      "card_name": "Left Leg of the Forbidden One",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "44519536",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=44519536"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-122",
+      "card_name": "Right Arm of the Forbidden One",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "70903634",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=70903634"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-123",
+      "card_name": "Left Arm of the Forbidden One",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "7902349",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=7902349"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-053",
+      "card_name": "Raigeki",
+      "rarity": "Super Rare",
+      "ygoprodeck_id": "12580477",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=12580477"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-118",
+      "card_name": "Monster Reborn",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "83764719",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=83764719"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-119",
+      "card_name": "Pot of Greed",
+      "rarity": "Rare",
+      "ygoprodeck_id": "55144522",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=55144522"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-125",
+      "card_name": "Gaia the Dragon Champion",
+      "rarity": "Secret Rare",
+      "ygoprodeck_id": "66889139",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=66889139"
+    },
+    {
+      "set_code": "LOB",
+      "card_number": "LOB-000",
+      "card_name": "Tri-Horned Dragon",
+      "rarity": "Secret Rare",
+      "ygoprodeck_id": "39111158",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=39111158"
+    },
+    {
+      "set_code": "MRD",
+      "card_number": "MRD-003",
+      "card_name": "Summoned Skull",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "70781052",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=70781052"
+    },
+    {
+      "set_code": "MRD",
+      "card_number": "MRD-060",
+      "card_name": "Change of Heart",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "4031928",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=4031928"
+    },
+    {
+      "set_code": "MRD",
+      "card_number": "MRD-138",
+      "card_name": "Mirror Force",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "44095762",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=44095762"
+    },
+    {
+      "set_code": "MRD",
+      "card_number": "MRD-127",
+      "card_name": "Solemn Judgment",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "41420027",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=41420027"
+    },
+    {
+      "set_code": "MRD",
+      "card_number": "MRD-128",
+      "card_name": "Magic Jammer",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "77414722",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=77414722"
+    },
+    {
+      "set_code": "MRD",
+      "card_number": "MRD-130",
+      "card_name": "Horn of Heaven",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "98069388",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=98069388"
+    },
+    {
+      "set_code": "MRD",
+      "card_number": "MRD-143",
+      "card_name": "Thousand Dragon",
+      "rarity": "Secret Rare",
+      "ygoprodeck_id": "41462083",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=41462083"
+    },
+    {
+      "set_code": "MRL",
+      "card_number": "MRL-000",
+      "card_name": "Blue-Eyes Toon Dragon",
+      "rarity": "Secret Rare",
+      "ygoprodeck_id": "53183600",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=53183600"
+    },
+    {
+      "set_code": "MRL",
+      "card_number": "MRL-029",
+      "card_name": "Relinquished",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "64631466",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=64631466"
+    },
+    {
+      "set_code": "MRL",
+      "card_number": "MRL-047",
+      "card_name": "Mystical Space Typhoon",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "5318639",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=5318639"
+    },
+    {
+      "set_code": "PSV",
+      "card_number": "PSV-000",
+      "card_name": "Jinzo",
+      "rarity": "Secret Rare",
+      "ygoprodeck_id": "77585513",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=77585513"
+    },
+    {
+      "set_code": "PSV",
+      "card_number": "PSV-104",
+      "card_name": "Imperial Order",
+      "rarity": "Secret Rare",
+      "ygoprodeck_id": "61740673",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=61740673"
+    },
+    {
+      "set_code": "PSV",
+      "card_number": "PSV-037",
+      "card_name": "Premature Burial",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "70828912",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=70828912"
+    },
+    {
+      "set_code": "PSV",
+      "card_number": "PSV-012",
+      "card_name": "Call of the Haunted",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "97077563",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=97077563"
+    },
+    {
+      "set_code": "MFC",
+      "card_number": "MFC-000",
+      "card_name": "Dark Magician Girl",
+      "rarity": "Secret Rare",
+      "ygoprodeck_id": "38033121",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=38033121"
+    },
+    {
+      "set_code": "MFC",
+      "card_number": "MFC-071",
+      "card_name": "Breaker the Magical Warrior",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "71413901",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=71413901"
+    },
+    {
+      "set_code": "IOC",
+      "card_number": "IOC-025",
+      "card_name": "Black Luster Soldier - Envoy of the Beginning",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "72989439",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=72989439"
+    },
+    {
+      "set_code": "IOC",
+      "card_number": "IOC-000",
+      "card_name": "Chaos Emperor Dragon - Envoy of the End",
+      "rarity": "Secret Rare",
+      "ygoprodeck_id": "82301904",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=82301904"
+    },
+    {
+      "set_code": "SDY",
+      "card_number": "SDY-006",
+      "card_name": "Dark Magician",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "46986414",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=46986414"
+    },
+    {
+      "set_code": "SDK",
+      "card_number": "SDK-001",
+      "card_name": "Blue-Eyes White Dragon",
+      "rarity": "Ultra Rare",
+      "ygoprodeck_id": "89631139",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=89631139"
+    },
+    {
+      "set_code": "DDS",
+      "card_number": "DDS-001",
+      "card_name": "Blue-Eyes White Dragon",
+      "rarity": "Prismatic Secret Rare",
+      "ygoprodeck_id": "89631139",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=89631139"
+    },
+    {
+      "set_code": "DDS",
+      "card_number": "DDS-002",
+      "card_name": "Dark Magician",
+      "rarity": "Prismatic Secret Rare",
+      "ygoprodeck_id": "46986414",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=46986414"
+    },
+    {
+      "set_code": "MACR",
+      "card_number": "MACR-EN036",
+      "card_name": "Ash Blossom & Joyous Spring",
+      "rarity": "Secret Rare",
+      "ygoprodeck_id": "14558127",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=14558127"
+    },
+    {
+      "set_code": "BLAR",
+      "card_number": "BLAR-EN10K",
+      "card_name": "Ten Thousand Dragon",
+      "rarity": "10000 Secret Rare",
+      "ygoprodeck_id": "10000",
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=10000"
+    }
+  ]
+}

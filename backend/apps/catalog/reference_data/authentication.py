@@ -79,8 +79,8 @@ def get_physical_profile_for_item(
 # ---------------------------------------------------------------------------
 MINT_SECURITY_FEATURES: dict[str, list[dict[str, str]]] = {
     "ROYAL_CANADIAN_MINT": [
-        {"feature": "Bullion DNA Micro-Maple", "introduced_year": "2014", "desc": "Laser-micro-engraved maple leaf with two-digit year viewable under magnification."},
-        {"feature": "Radial Lines", "introduced_year": "2014", "desc": "Sub-millimeter radial lines diffracted light pattern machined into master die."},
+        {"feature": "Bullion DNA Micro-Maple", "introduced_year": "2013", "desc": "Laser-micro-engraved maple leaf with two-digit year viewable under magnification."},
+        {"feature": "Radial Lines", "introduced_year": "2015", "desc": "Sub-millimeter radial lines diffracted light pattern machined into master die (gold introduced 2015; silver 2014)."},
     ],
     "ROYAL_MINT_UK": [
         {"feature": "Surface Animation / Latent Image", "introduced_year": "2021", "desc": "Trident morphs into padlock as viewing angle changes."},
@@ -88,7 +88,7 @@ MINT_SECURITY_FEATURES: dict[str, list[dict[str, str]]] = {
     ],
     "US_MINT": [
         {"feature": "Type 2 Missing-Reed Security Notch", "introduced_year": "2021", "desc": "Interrupted reed notch at a specific position along the coin perimeter edge."},
-        {"feature": "AW / AW Monogram", "introduced_year": "2021", "desc": "Adolph A. Weinman designer monogram on reverse of Type 2 Silver Eagle."},
+        {"feature": "AW / AW Monogram", "introduced_year": "2021", "desc": "Adolph A. Weinman designer monogram on obverse of Type 2 Silver Eagle."},
     ],
     "GEIGER_EDELMETALLE": [
         {"feature": "UV Light Blue Schloss Guldengossa", "introduced_year": "2017", "desc": "Fluorescent blue LEV emblem visible strictly under 365nm UV blacklight."},
@@ -223,7 +223,7 @@ HIGH_RISK_COUNTERFEITS: list[tuple[re.Pattern[str], dict[str, Any]]] = [
             "risk_level": "CRITICAL",
             "common_fakes": ["Cast counterfeits", "Spark-erosion dies", "Common 1955 poor-man's die deterioration sold as DDO"],
             "diagnostics": [
-                "Genuine FS-101 shows dramatic clockwise doubling on LIBERTY, IN GOD WE TRUST, and 1955.",
+                "Genuine FS-101 shows dramatic counterclockwise doubling on LIBERTY, IN GOD WE TRUST, and 1955.",
                 "Check die polish lines on reverse T of CENT and E of ONE.",
             ],
         },

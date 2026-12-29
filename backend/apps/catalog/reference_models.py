@@ -257,3 +257,56 @@ class ReferenceSyncLog(models.Model):
 
     def __str__(self) -> str:
         return f"Sync [{self.sync_tier}] {self.source_name}: {self.status} (+{self.records_upserted})"
+
+
+class CorpusRepairRun(models.Model):
+    """Audit record for a retracted-corpus item repair run (supports rollback)."""
+
+    class Status(models.TextChoices):
+        APPLIED = "APPLIED", "Applied"
+        ROLLED_BACK = "ROLLED_BACK", "Rolled Back"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    dry_run = models.BooleanField(default=False)
+    bundle_version = models.CharField(max_length=64, blank=True, default="")
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.APPLIED)
+    summary_json = models.JSONField(default=dict, blank=True)
+    started_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    rolled_back_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-started_at"]
+
+    def __str__(self) -> str:
+        return f"CorpusRepairRun {self.id} ({self.status})"
+
+
+class CorpusRepairEntry(models.Model):
+    """Per-field prior and repaired value recorded during a CorpusRepairRun."""
+
+    class Action(models.TextChoices):
+        CLEARED = "CLEARED", "Cleared"
+        REPLACED = "REPLACED", "Replaced"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    run = models.ForeignKey(CorpusRepairRun, on_delete=models.CASCADE, related_name="entries")
+    workspace = models.ForeignKey(
+        "accounts.Workspace", on_delete=models.CASCADE, related_name="corpus_repair_entries"
+    )
+    item = models.ForeignKey(
+        "catalog.CollectionItem", on_delete=models.CASCADE, related_name="corpus_repair_entries"
+    )
+    field_name = models.CharField(max_length=64)
+    old_value_json = models.JSONField(null=True, blank=True)
+    old_provenance = models.CharField(max_length=32, blank=True, default="")
+    new_value_json = models.JSONField(null=True, blank=True)
+    new_provenance = models.CharField(max_length=32, blank=True, default="")
+    action = models.CharField(max_length=16, choices=Action.choices)
+    rolled_back = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["run", "field_name"]
+
+    def __str__(self) -> str:
+        return f"{self.item_id}.{self.field_name} ({self.action})"

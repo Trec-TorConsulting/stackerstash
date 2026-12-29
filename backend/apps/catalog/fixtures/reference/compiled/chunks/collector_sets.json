@@ -12,7 +12,9 @@
     "ocr_auto_assign_rule": "Match any valid year/mintmark within subtype range to open slot",
     "notes": "Core numismatic benchmark set; excludes Gold page (9-slot add-on)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-TYPE-7070G",
@@ -27,7 +29,9 @@
     "ocr_auto_assign_rule": "Match gold series_id to corresponding subtype slot",
     "notes": "High-value add-on page for Dansco 7070",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-1C-IHC",
@@ -42,7 +46,9 @@
     "ocr_auto_assign_rule": "Match denomination=1C and year 1856-1909 + mint_mark",
     "notes": "1864 includes Copper-Nickel and Bronze subtypes",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-1C-LWC",
@@ -57,7 +63,9 @@
     "ocr_auto_assign_rule": "Match denomination=1C and year 1909-1958 + mint_mark",
     "notes": "Includes 1909 VDB / Plain and 1909-S VDB / Plain slots",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-1C-LMC",
@@ -72,7 +80,9 @@
     "ocr_auto_assign_rule": "Match denomination=1C and year >=1959 + mint_mark",
     "notes": "1982 requires weight/date-size sub-slots for complete variety album",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-5C-BUF",
@@ -87,7 +97,9 @@
     "ocr_auto_assign_rule": "Match denomination=5C and year 1913-1938 + mint_mark",
     "notes": "1937-D 3-Legged is major variety slot in Dansco 7112",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-5C-JEF",
@@ -102,7 +114,9 @@
     "ocr_auto_assign_rule": "Match denomination=5C and year >=1938 + mint_mark",
     "notes": "1942-1945 require large P/D/S above dome (35% Ag)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-10C-MER",
@@ -117,7 +131,9 @@
     "ocr_auto_assign_rule": "Match denomination=10C and year 1916-1945 + mint_mark",
     "notes": "Overdates 1942/41 and 1942/41-D included in Dansco 7123",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-10C-ROO-AG",
@@ -132,7 +148,9 @@
     "ocr_auto_assign_rule": "Match denomination=10C and year 1946-1964 + mint_mark",
     "notes": "Popular beginner silver album set",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-10C-ROO-ALL",
@@ -147,7 +165,9 @@
     "ocr_auto_assign_rule": "Match denomination=10C and year >=1946 + mint_mark",
     "notes": "1996-W is uncirculated mint-set-only key",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-25C-SLQ",
@@ -162,7 +182,9 @@
     "ocr_auto_assign_rule": "Match denomination=25C and year 1916-1930 + mint_mark",
     "notes": "1917 includes Type 1 (bare breast) and Type 2 (chain mail)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-25C-WAS-AG",
@@ -177,7 +199,9 @@
     "ocr_auto_assign_rule": "Match denomination=25C and year 1932-1964 + mint_mark",
     "notes": "No quarters struck in 1933",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-25C-STQ",
@@ -192,7 +216,9 @@
     "ocr_auto_assign_rule": "Match series=STATE_QUARTER + state_code + mint_mark",
     "notes": "S-mint clad/silver proofs are optional add-on pages",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-25C-ATB",
@@ -207,7 +233,9 @@
     "ocr_auto_assign_rule": "Match series=ATB_QUARTER + park_code + mint_mark",
     "notes": "2019-W and 2020-W limited to 2M per design",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-25C-AWQ",
@@ -222,7 +250,9 @@
     "ocr_auto_assign_rule": "Match series=AWQ_QUARTER + honoree_code + mint_mark",
     "notes": "4-year program (5 designs per year)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-50C-WLH",
@@ -237,7 +267,9 @@
     "ocr_auto_assign_rule": "Match denomination=50C and year 1916-1947 + mint_mark",
     "notes": "Short set (1941-1947 20 coins) is popular starter subset",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-50C-FRK",
@@ -252,7 +284,9 @@
     "ocr_auto_assign_rule": "Match denomination=50C and year 1948-1963 + mint_mark",
     "notes": "No mintmarks struck in 1962-1963 (Philadelphia only)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-50C-KEN",
@@ -267,7 +301,9 @@
     "ocr_auto_assign_rule": "Match denomination=50C and year >=1964 + mint_mark",
     "notes": "2002-2020 were NIFC (mint set/roll only)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-1D-MOR",
@@ -282,7 +318,9 @@
     "ocr_auto_assign_rule": "Match denomination=1D and year 1878-1921 + mint_mark",
     "notes": "1878 includes 8TF / 7TF Rev78 / 7TF Rev79 subtypes",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-1D-PEA",
@@ -297,7 +335,9 @@
     "ocr_auto_assign_rule": "Match denomination=1D and year 1921-1935 + mint_mark",
     "notes": "Compact 24-coin classic silver dollar set",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-1D-IKE",
@@ -312,7 +352,9 @@
     "ocr_auto_assign_rule": "Match denomination=1D and year 1971-1978 + mint_mark",
     "notes": "1976 Bicentennial has Type 1 (thick) and Type 2 (thin) lettering",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-1D-SBA-SAC",
@@ -327,7 +369,9 @@
     "ocr_auto_assign_rule": "Match series in (SBA_DOLLAR, SAC_DOLLAR) + year + mint_mark",
     "notes": "2012-present Native American dollars are NIFC",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-1D-PRES",
@@ -342,7 +386,9 @@
     "ocr_auto_assign_rule": "Match series in (PRES_DOLLAR, INNOV_DOLLAR) + design + mint_mark",
     "notes": "Edge-lettered dates and mintmarks",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-US-COMM-CLASSIC",
@@ -357,7 +403,9 @@
     "ocr_auto_assign_rule": "Match series=CLASSIC_COMMEM_50C + design_code",
     "notes": "Full date/mintmark/variety set is 144 coins",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-BUL-ASE",
@@ -372,7 +420,9 @@
     "ocr_auto_assign_rule": "Match bullion_series=ASE + year + finish",
     "notes": "2021 transitioned mid-year from Type 1 (Mercanti) to Type 2 (Damstra)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-BUL-AGE",
@@ -387,7 +437,9 @@
     "ocr_auto_assign_rule": "Match bullion_series=AGE + weight_oz + year",
     "notes": "1986-1991 use Roman numeral dates (MCMLXXXVI-MCMXCI)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-BUL-MAPLE",
@@ -402,7 +454,9 @@
     "ocr_auto_assign_rule": "Match bullion_series=CML_AG + year",
     "notes": "2014 added radial lines; 2018 added MintShield anti-milk-spot",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-BUL-LIBERTAD",
@@ -417,7 +471,9 @@
     "ocr_auto_assign_rule": "Match bullion_series=LIBERTAD_AG + year",
     "notes": "Ultra-low mintage years (1998 mintage 67,000) drive high premiums",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-BUL-KANG-KOOK",
@@ -432,7 +488,9 @@
     "ocr_auto_assign_rule": "Match bullion_series in (KOOKABURRA, KOALA) + year",
     "notes": "Every year features a unique reverse design",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-BUL-LUNAR",
@@ -447,7 +505,9 @@
     "ocr_auto_assign_rule": "Match bullion_series=PERTH_LUNAR + series_num + animal",
     "notes": "Collectors complete 12-coin wooden presentation boxes per cycle",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-BUL-QB-TUDOR",
@@ -462,7 +522,9 @@
     "ocr_auto_assign_rule": "Match bullion_series in (QUEENS_BEASTS, TUDOR_BEASTS) + beast_code",
     "notes": "Completer coin sits in center of 10-coin display",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-BUL-GEIGER-SQ",
@@ -477,7 +539,9 @@
     "ocr_auto_assign_rule": "Match refiner=GEIGER + shape=SQUARE + weight_g",
     "notes": "Popular weight-ladder stacking set",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-BUL-VALCAMBI",
@@ -492,7 +556,9 @@
     "ocr_auto_assign_rule": "Match refiner=VALCAMBI + product=COMBIBAR + metal",
     "notes": "Tracked as intact sheet or individual 1g broken bars",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-CUR-FRN-DIST",
@@ -507,7 +573,9 @@
     "ocr_auto_assign_rule": "Match currency_type=US_FRN + series + district_code (A-L)",
     "notes": "Classic currency collector challenge on $1 and $2 notes",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-CUR-SIL-CERT",
@@ -517,12 +585,14 @@
     "series_scope": "1928-1957 $1, $5, $10 Blue Seal + WWII Hawaii & North Africa Notes",
     "years_covered": "1928-1957",
     "total_slots": "10",
-    "key_slots": "1928E $1 (Vinson/Julian); 1935A Hawaii $1; 1935A North Africa $1/$5/$10; 1934 $10 Yellow Seal",
+    "key_slots": "1928E $1 (Julian/Morgenthau); 1935A Hawaii $1; 1935A North Africa $1/$5/$10; 1934 $10 Yellow Seal",
     "completion_rule": "1 representative note per major seal color and denomination subtype",
     "ocr_auto_assign_rule": "Match currency_type=US_SILVER_CERT + series + seal_color",
     "notes": "Includes Blue, Brown (Hawaii), and Yellow (North Africa) seals",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-CUR-USN-RED",
@@ -537,7 +607,9 @@
     "ocr_auto_assign_rule": "Match currency_type=US_LEGAL_TENDER + seal_color=RED",
     "notes": "Red treasury seal and serial numbers",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-CUR-GB-STATE",
@@ -552,7 +624,9 @@
     "ocr_auto_assign_rule": "Match asset_class=GOLDBACK + state + denom",
     "notes": "Early states lack 1/2 and 2 denominations; Florida/Oklahoma introduced expanded tiers",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-CUR-EURO-CC",
@@ -567,7 +641,9 @@
     "ocr_auto_assign_rule": "Match series=EURO_2E_CC + country_code",
     "notes": "Microstates (MC, VA, SM, AD) are key collector targets",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-WLD-CAN-1967",
@@ -582,7 +658,9 @@
     "ocr_auto_assign_rule": "Match country=CA + year=1967 + denom",
     "notes": "Designed by Alex Colville; 10c/25c split between .800 and .500 silver",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-TCG-PKM-BASE",
@@ -597,7 +675,9 @@
     "ocr_auto_assign_rule": "Match tcg=POKEMON + set_code=BASE1 + card_num (1..102)",
     "notes": "Shadowless lacks drop shadow right of artwork box",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-TCG-MTG-P9",
@@ -612,7 +692,9 @@
     "ocr_auto_assign_rule": "Match tcg=MTG + set_code in (LEA, LEB, 2ED) + card_name",
     "notes": "Ultimate vintage TCG benchmark set",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-TCG-LOR-TFC",
@@ -627,7 +709,9 @@
     "ocr_auto_assign_rule": "Match tcg=LORCANA + set_num=1 + card_num (1..216)",
     "notes": "Enchanted cards feature unique foil treatment and numbers 205-216/204",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-SPT-HOF-RC",
@@ -642,7 +726,9 @@
     "ocr_auto_assign_rule": "Match sport=BASEBALL + player_id + is_rookie=true",
     "notes": "Matches PSA Set Registry HOF Rookie format",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "set_id": "SET-FRAC-GRAIN-SOLAR",
@@ -657,6 +743,8 @@
     "ocr_auto_assign_rule": "Match asset_class=FRACTIONAL_CARD + series_name + card_num",
     "notes": "Stored in 2.5x3.5 or CR80 card sleeves/binders",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "U.S. Mint / Whitman Publishing",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

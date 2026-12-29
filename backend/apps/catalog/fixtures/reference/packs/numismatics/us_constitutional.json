@@ -27,7 +27,9 @@
     "extra_specs": {
       "constitutional": true,
       "factor_code": "US_90_CIRC",
-      "fine_oz_per_dollar_fv": "0.715"
+      "fine_oz_per_dollar_fv": "0.715",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -40,7 +42,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_const_90_unc",
@@ -70,7 +74,9 @@
     "extra_specs": {
       "constitutional": true,
       "factor_code": "US_90_UNC",
-      "fine_oz_per_dollar_fv": "0.7234"
+      "fine_oz_per_dollar_fv": "0.7234",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -83,7 +89,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_const_40_kennedy",
@@ -113,20 +121,24 @@
     "extra_specs": {
       "constitutional": true,
       "factor_code": "US_40_KENNEDY",
-      "fine_oz_per_dollar_fv": "0.295"
+      "fine_oz_per_dollar_fv": "0.295",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
-    "purity": "0.900000",
+    "purity": "0.400000",
     "weight_value": "0.295",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.295",
-    "gross_weight_grams": "2.5000",
-    "diameter_mm": "17.90",
-    "thickness_mm": "1.30",
+    "gross_weight_grams": "11.5000",
+    "diameter_mm": "30.61",
+    "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "40% Silver clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_const_35_war",
@@ -156,20 +168,24 @@
     "extra_specs": {
       "constitutional": true,
       "factor_code": "US_35_WAR_NICKEL",
-      "fine_oz_per_dollar_fv": "0.05626"
+      "fine_oz_per_dollar_fv": "0.05626",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
-    "purity": "0.900000",
+    "purity": "0.350000",
     "weight_value": "0.05626",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.05626",
-    "gross_weight_grams": "2.5000",
-    "diameter_mm": "17.90",
-    "thickness_mm": "1.30",
-    "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "56% Copper, 35% Silver, 9% Manganese",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "ca_const_80",
@@ -197,19 +213,23 @@
     "extra_specs": {
       "constitutional": true,
       "factor_code": "CA_80_SILVER",
-      "fine_oz_per_dollar_fv": "0.60"
+      "fine_oz_per_dollar_fv": "0.60",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
-    "purity": "0.900000",
+    "purity": "0.800000",
     "weight_value": "0.60",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.60",
-    "gross_weight_grams": "2.5000",
-    "diameter_mm": "17.90",
-    "thickness_mm": "1.30",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   }
 ]

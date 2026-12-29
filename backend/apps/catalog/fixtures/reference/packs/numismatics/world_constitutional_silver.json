@@ -23,7 +23,10 @@
     "secondary_keywords": [
       "SWISS SILVER FRANCS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -35,7 +38,9 @@
     "diameter_mm": "31.45",
     "thickness_mm": "2.35",
     "edge_type": "Lettered",
-    "composition": "83.5% Silver, 16.5% Copper"
+    "composition": "83.5% Silver, 16.5% Copper",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "de_silver_5_mark_1951_1974",
@@ -64,7 +69,10 @@
     "secondary_keywords": [
       "GERMAN SILVER 5 DM"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -76,7 +84,9 @@
     "diameter_mm": "29.00",
     "thickness_mm": "2.07",
     "edge_type": "Lettered",
-    "composition": "62.5% Silver, 37.5% Copper"
+    "composition": "62.5% Silver, 37.5% Copper",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "au_silver_florin_pre1946",
@@ -102,7 +112,10 @@
     "secondary_keywords": [
       "AUSTRALIAN SILVER FLORIN"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -114,7 +127,9 @@
     "diameter_mm": "28.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "92.5% Sterling Silver"
+    "composition": "92.5% Sterling Silver",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "mx_silver_un_peso_720",
@@ -140,7 +155,10 @@
     "secondary_keywords": [
       "MEXICAN UN PESO 0.720"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -152,6 +170,8 @@
     "diameter_mm": "34.00",
     "thickness_mm": "2.20",
     "edge_type": "Lettered",
-    "composition": "72% Silver, 28% Copper"
+    "composition": "72% Silver, 28% Copper",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   }
 ]

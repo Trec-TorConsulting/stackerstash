@@ -37,7 +37,9 @@
       "error_type": "doubled_die_obverse",
       "mintage_is_estimate": true,
       "mintage_note": "About 20,000 to 24,000 pieces are the usual estimate. They are included in the 1955 Philadelphia business-strike total.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -50,7 +52,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_lincoln_1972_ddo",
@@ -88,7 +92,9 @@
       ],
       "error_type": "doubled_die_obverse",
       "mintage_is_estimate": true,
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -101,7 +107,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_lincoln_1960_small_date",
@@ -138,7 +146,9 @@
       ],
       "error_type": "date_size",
       "mintage_note": "No official mintage. The small date is the scarcer 1960 Philadelphia variety.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -151,7 +161,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_lincoln_1960_d_small_date",
@@ -190,7 +202,9 @@
         "More available than the 1960 Philadelphia small date."
       ],
       "error_type": "date_size",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -203,7 +217,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_lincoln_1970_s_small_date",
@@ -244,7 +260,9 @@
       ],
       "error_type": "date_size",
       "mintage_note": "The Mint did not publish a small-date split of the 1970-S cent.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -257,7 +275,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_buffalo_1937_d_three_leg",
@@ -299,7 +319,9 @@
       "error_type": "die_abrasion",
       "mintage_is_estimate": true,
       "mintage_note": "No official split. Often estimated around 20,000. Included in the 17,826,000 1937-D total.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -312,7 +334,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_morgan_1878_8tf",
@@ -331,7 +355,7 @@
     "is_key_date": true,
     "is_high_counterfeit_risk": false,
     "catalog_numbers": {
-      "VAM": "8TF",
+      "VAM": "VAM-14.11",
       "PCGS": "7072"
     },
     "keywords": [
@@ -352,7 +376,9 @@
       "vam": "8TF family (VAM-9, VAM-14, and others)",
       "mintage_is_estimate": true,
       "mintage_note": "Traditional catalog split of about 750,000. The parent row holds the combined 10,508,800 Philadelphia total.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -365,7 +391,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_lincoln_1922_plain",
@@ -405,7 +433,9 @@
       ],
       "error_type": "missing_mintmark",
       "mintage_note": "No separate Mint figure. The host 1922-D mintage is 7,160,000.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -418,7 +448,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_lincoln_1943_copper",
@@ -456,7 +488,9 @@
       "error_type": "off_metal",
       "mintage_meaning": "approximate known genuine population, not a Mint production figure",
       "mintage_is_estimate": true,
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -469,7 +503,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_lincoln_1943_d_copper",
@@ -510,7 +546,9 @@
       "error_type": "off_metal",
       "mintage_meaning": "approximate known genuine population",
       "mintage_is_estimate": true,
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -523,7 +561,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_lincoln_1943_s_copper",
@@ -564,7 +604,9 @@
       "error_type": "off_metal",
       "mintage_meaning": "approximate known genuine population",
       "mintage_is_estimate": true,
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -577,7 +619,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_mercury_1942_1",
@@ -615,7 +659,9 @@
       ],
       "error_type": "overdate",
       "fs_note": "Cataloged as the 1942/1 overdate.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -628,7 +674,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_mercury_1942_1_d",
@@ -667,7 +715,9 @@
         "Check that the D is genuine and that the 1 is under the 2, not damage."
       ],
       "error_type": "overdate",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -680,7 +730,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_buffalo_1938_d_over_s",
@@ -719,7 +771,9 @@
         "1938 Buffalo nickels were struck only at Denver, so a plain S Buffalo nickel is not a normal issue."
       ],
       "error_type": "overmintmark",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -732,7 +786,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_buffalo_1918_7_d",
@@ -771,7 +827,9 @@
         "The overdate is included in the 8,362,000 1918-D mintage."
       ],
       "error_type": "overdate",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -784,7 +842,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   },
   {
     "ref_key": "us_variety_slq_1918_7_s",
@@ -823,7 +883,9 @@
         "Included in the 11,072,000 1918-S mintage. Full Head examples are a strike designation on top of the overdate."
       ],
       "error_type": "overdate",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "NGC VarietyPlus",
+      "citation_locator": "https://www.ngccoin.com/variety-plus/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -836,6 +898,8 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "NGC VarietyPlus",
+    "citation_locator": "https://www.ngccoin.com/variety-plus/"
   }
 ]

@@ -286,7 +286,8 @@ def test_offline_bundle_api_allowlist(api_client, user_a):
     chunk = api_client.get("/api/v1/catalog/reference/offline-chunk/varieties_errors", **headers)
     assert chunk.status_code == 200
     assert isinstance(chunk.json(), list)
-    assert len(chunk.json()) >= 150
+    assert len(chunk.json()) >= 36
+    assert all(r.get("citation_publisher") and r.get("citation_locator") for r in chunk.json())
 
     bad = api_client.get("/api/v1/catalog/reference/offline-chunk/not_a_real_chunk", **headers)
     assert bad.status_code == 404

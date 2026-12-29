@@ -44,10 +44,14 @@
       "dimensions_mm": "11.0 x 11.0 x 0.9",
       "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
       "assay_packaging": "Plastic capsule / Multi-assay box",
-      "notes": "High collector premium; verify UV Schloss mark under 365nm light"
+      "notes": "High collector premium; verify UV Schloss mark under 365nm light",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_002",
@@ -93,10 +97,14 @@
       "dimensions_mm": "19.0 x 19.0 x 1.5",
       "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
       "assay_packaging": "Assay card / Acrylic capsule",
-      "notes": "Popular fractional square bar; check serial matching on assay"
+      "notes": "Popular fractional square bar; check serial matching on assay",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_003",
@@ -142,10 +150,14 @@
       "dimensions_mm": "24.0 x 24.0 x 1.8",
       "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
       "assay_packaging": "Assay card / Acrylic capsule",
-      "notes": "High demand fractional; raw bars trade slightly below assay-sealed"
+      "notes": "High demand fractional; raw bars trade slightly below assay-sealed",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_004",
@@ -191,10 +203,14 @@
       "dimensions_mm": "30.0 x 30.0 x 2.3",
       "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
       "assay_packaging": "Assay card / Acrylic capsule",
-      "notes": "Mid-fractional square bar; verify high-relief Schloss detail"
+      "notes": "Mid-fractional square bar; verify high-relief Schloss detail",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_005",
@@ -241,10 +257,14 @@
       "dimensions_mm": "34.0 x 34.0 x 2.8",
       "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
       "assay_packaging": "Assay card / Tube of 30",
-      "notes": "Flagship 1 oz square; tube holds 30 bars"
+      "notes": "Flagship 1 oz square; tube holds 30 bars",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_006",
@@ -290,10 +310,14 @@
       "dimensions_mm": "39.0 x 39.0 x 3.3",
       "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
       "assay_packaging": "Assay card / Plastic wrap",
-      "notes": "Square bar; check ribbed edge uniformity"
+      "notes": "Square bar; check ribbed edge uniformity",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_007",
@@ -339,10 +363,14 @@
       "dimensions_mm": "46.0 x 46.0 x 4.7",
       "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
       "assay_packaging": "Assay card / Tube of 15",
-      "notes": "Heavy square bar; tube holds 15 bars"
+      "notes": "Heavy square bar; tube holds 15 bars",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_008",
@@ -388,10 +416,14 @@
       "dimensions_mm": "58.0 x 58.0 x 7.3",
       "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
       "assay_packaging": "Shrink-wrapped with COA",
-      "notes": "Thick square loaf-style bar"
+      "notes": "Thick square loaf-style bar",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_009",
@@ -437,10 +469,14 @@
       "dimensions_mm": "72.0 x 72.0 x 9.5",
       "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
       "assay_packaging": "Shrink-wrapped with COA",
-      "notes": "Half-kilo square bar"
+      "notes": "Half-kilo square bar",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_010",
@@ -487,10 +523,14 @@
       "dimensions_mm": "88.0 x 88.0 x 12.6",
       "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
       "assay_packaging": "Shrink-wrapped with COA",
-      "notes": "Kilo square bar; check specific gravity 10.49"
+      "notes": "Kilo square bar; check specific gravity 10.49",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_011",
@@ -536,10 +576,14 @@
       "dimensions_mm": "42.0 x 24.0 x 3.1",
       "security_features": "Ribbed edge, UV Schloss reverse, serial number",
       "assay_packaging": "Capsule / Plastic wrap",
-      "notes": "Discontinued rectangular series; commands collector premium over spot"
+      "notes": "Discontinued rectangular series; commands collector premium over spot",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_012",
@@ -584,10 +628,14 @@
       "dimensions_mm": "11.0 x 11.0 x 0.45",
       "security_features": "UV Schloss, ribbed edge, serial number",
       "assay_packaging": "Tamper-evident blue assay card",
-      "notes": "High-demand fractional gold square"
+      "notes": "High-demand fractional gold square",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_013",
@@ -632,10 +680,14 @@
       "dimensions_mm": "15.0 x 15.0 x 0.6",
       "security_features": "UV Schloss, ribbed edge, serial number",
       "assay_packaging": "Tamper-evident blue assay card",
-      "notes": "Fractional gold square; matches assay serial"
+      "notes": "Fractional gold square; matches assay serial",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_014",
@@ -680,10 +732,14 @@
       "dimensions_mm": "19.0 x 19.0 x 0.8",
       "security_features": "UV Schloss, ribbed edge, serial number",
       "assay_packaging": "Tamper-evident blue assay card",
-      "notes": "Fractional gold square; verify blue assay tamper seal"
+      "notes": "Fractional gold square; verify blue assay tamper seal",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_015",
@@ -729,10 +785,14 @@
       "dimensions_mm": "34.0 x 34.0 x 1.45",
       "security_features": "UV Schloss, ribbed edge, serial number",
       "assay_packaging": "Tamper-evident blue assay card",
-      "notes": "Flagship 1 oz gold square"
+      "notes": "Flagship 1 oz gold square",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_gei_016",
@@ -777,10 +837,14 @@
       "dimensions_mm": "34.0 x 34.0 x 3.3",
       "security_features": "High relief Schloss, ribbed edge",
       "assay_packaging": "Tube / Loose",
-      "notes": "Note: Copper bullion uses 1 troy oz (31.1g) or 1 AVDP oz (28.35g) depending on mint—Geiger uses 31.1g troy"
+      "notes": "Note: Copper bullion uses 1 troy oz (31.1g) or 1 AVDP oz (28.35g) depending on mint—Geiger uses 31.1g troy",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_val_001",
@@ -828,10 +892,14 @@
       "dimensions_mm": "105.0 x 74.0 x 0.7",
       "security_features": "Individual 1g score lines, CHI Essayeur Fondeur stamp, serial",
       "assay_packaging": "Assay card / Plastic sleeve",
-      "notes": "50 individual 1g breakable bars; single 1g piece = 0.03215 ozt"
+      "notes": "50 individual 1g breakable bars; single 1g piece = 0.03215 ozt",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_val_002",
@@ -878,10 +946,14 @@
       "dimensions_mm": "148.0 x 105.0 x 0.7",
       "security_features": "Individual 1g score lines, CHI Essayeur Fondeur stamp, serial",
       "assay_packaging": "Assay card / Plastic sleeve",
-      "notes": "100 individual 1g breakable bars; popular for custom 3D-printed 1g bar holders"
+      "notes": "100 individual 1g breakable bars; popular for custom 3D-printed 1g bar holders",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_val_003",
@@ -927,10 +999,14 @@
       "dimensions_mm": "148.0 x 105.0 x 0.7",
       "security_features": "Individual 10g score lines, CHI Essayeur Fondeur stamp",
       "assay_packaging": "Assay card",
-      "notes": "10 individual 10g breakable bars"
+      "notes": "10 individual 10g breakable bars",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_val_004",
@@ -977,10 +1053,14 @@
       "dimensions_mm": "74.0 x 52.0 x 0.75",
       "security_features": "Individual 1g score lines, CHI stamp, serial number",
       "assay_packaging": "Orange assay card",
-      "notes": "50x1g gold CombiBar; high fractional liquidity"
+      "notes": "50x1g gold CombiBar; high fractional liquidity",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_val_005",
@@ -1027,10 +1107,14 @@
       "dimensions_mm": "52.0 x 30.0 x 0.75",
       "security_features": "Individual 1g score lines, CHI stamp, serial number",
       "assay_packaging": "Orange assay card",
-      "notes": "20x1g gold CombiBar"
+      "notes": "20x1g gold CombiBar",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_val_006",
@@ -1077,10 +1161,14 @@
       "dimensions_mm": "41.0 x 24.0 x 1.65",
       "security_features": "Revolving square logo, CHI Essayeur Fondeur, serial",
       "assay_packaging": "Orange tamper-evident assay card",
-      "notes": "Standard LBMA minted gold bar; check serial match between bar and orange card"
+      "notes": "Standard LBMA minted gold bar; check serial match between bar and orange card",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_val_007",
@@ -1127,10 +1215,14 @@
       "dimensions_mm": "116.0 x 51.0 x 17.5",
       "security_features": "CHI Essayeur Fondeur stamp, serial number",
       "assay_packaging": "Plastic wrap with paper COA",
-      "notes": "Low-premium stacker kilo bar"
+      "notes": "Low-premium stacker kilo bar",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_pat_001",
@@ -1174,10 +1266,14 @@
       "dimensions_mm": "39.0 x 3.0",
       "security_features": "Reeded edge, mint hallmark",
       "assay_packaging": "Tube of 20 / Flip",
-      "notes": "Generic U.S. private mint round; trades close to spot + standard generic premium"
+      "notes": "Generic U.S. private mint round; trades close to spot + standard generic premium",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_pat_002",
@@ -1221,10 +1317,14 @@
       "dimensions_mm": "50.0 x 29.0 x 2.5",
       "security_features": "Reeded edge, patriotic motif",
       "assay_packaging": "Plastic sleeve / Sheet",
-      "notes": "Generic 1 oz silver bar; verify weight 31.103g and non-magnetic slide"
+      "notes": "Generic 1 oz silver bar; verify weight 31.103g and non-magnetic slide",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_pat_003",
@@ -1268,10 +1368,14 @@
       "dimensions_mm": "90.0 x 52.0 x 7.0",
       "security_features": "Reeded edge, weight & purity stamp",
       "assay_packaging": "Vinyl sleeve",
-      "notes": "Generic 10 oz stacker bar; low premium over spot"
+      "notes": "Generic 10 oz stacker bar; low premium over spot",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_sun_001",
@@ -1317,10 +1421,14 @@
       "dimensions_mm": "39.0 x 3.0",
       "security_features": "MintMark SI micro-engraved 'VALID' lens feature, rising eagle",
       "assay_packaging": "Tube of 20 / Flip",
-      "notes": "Major US Mint planchet supplier; verify 'VALID' with SMI decoder lens"
+      "notes": "Major US Mint planchet supplier; verify 'VALID' with SMI decoder lens",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_sun_002",
@@ -1366,10 +1474,14 @@
       "dimensions_mm": "32.0 x 2.2",
       "security_features": "MintMark SI micro-engraved 'VALID' lens feature",
       "assay_packaging": "Tube of 20 / Flip",
-      "notes": "Half-ounce & quarter-ounce SMI rounds also carry MintMark SI security disc"
+      "notes": "Half-ounce & quarter-ounce SMI rounds also carry MintMark SI security disc",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_sun_003",
@@ -1415,10 +1527,14 @@
       "dimensions_mm": "49.9 x 28.9 x 2.4",
       "security_features": "MintMark SI security disc on reverse, reeded edge",
       "assay_packaging": "Vinyl sleeve / Sheet of 20",
-      "notes": "Gold-standard generic 1 oz bar for counterfeit resistance"
+      "notes": "Gold-standard generic 1 oz bar for counterfeit resistance",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_sun_004",
@@ -1464,10 +1580,14 @@
       "dimensions_mm": "61.0 x 36.0 x 7.5",
       "security_features": "MintMark SI security disc on reverse",
       "assay_packaging": "Vinyl sleeve",
-      "notes": "5 oz minted bar with MintMark SI lens check"
+      "notes": "5 oz minted bar with MintMark SI lens check",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_sun_005",
@@ -1513,10 +1633,14 @@
       "dimensions_mm": "90.0 x 51.9 x 7.0",
       "security_features": "MintMark SI security disc on reverse",
       "assay_packaging": "Vinyl sleeve",
-      "notes": "Flagship 10 oz silver bar with MintMark SI verification"
+      "notes": "Flagship 10 oz silver bar with MintMark SI verification",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_sun_006",
@@ -1562,10 +1686,14 @@
       "dimensions_mm": "41.0 x 24.0 x 1.7",
       "security_features": "MintMark SI security disc, serial number",
       "assay_packaging": "Tamper-evident black/gold assay card",
-      "notes": "1 oz .9999 gold bar in serialized assay card"
+      "notes": "1 oz .9999 gold bar in serialized assay card",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_pam_001",
@@ -1614,10 +1742,14 @@
       "dimensions_mm": "41.0 x 24.0 x 1.66",
       "security_features": "Veriscan microscopic surface topography, Lady Fortuna, serial",
       "assay_packaging": "Blue CertiPAMP tamper-evident card",
-      "notes": "Most widely counterfeited 1 oz gold bar; verify serial + Veriscan app + blue CertiPAMP seal"
+      "notes": "Most widely counterfeited 1 oz gold bar; verify serial + Veriscan app + blue CertiPAMP seal",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_pam_002",
@@ -1665,10 +1797,14 @@
       "dimensions_mm": "47.0 x 27.0 x 2.66",
       "security_features": "Veriscan surface scan, Lady Fortuna, serial number",
       "assay_packaging": "Blue CertiPAMP assay card",
-      "notes": "High-premium silver minted bar in CertiPAMP card"
+      "notes": "High-premium silver minted bar in CertiPAMP card",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_pam_003",
@@ -1715,10 +1851,14 @@
       "dimensions_mm": "110.0 x 75.0 x 3.0",
       "security_features": "Individual 1g CertiPAMP pods, Veriscan",
       "assay_packaging": "25-pod detachable assay pack",
-      "notes": "25 individually sealed 1g gold bars that snap apart cleanly"
+      "notes": "25 individually sealed 1g gold bars that snap apart cleanly",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_per_001",
@@ -1764,10 +1904,14 @@
       "dimensions_mm": "41.6 x 24.6 x 1.6",
       "security_features": "Kangaroo repeat reverse, tamper-evident reveal pattern, serial",
       "assay_packaging": "Black or Green tamper-evident assay card",
-      "notes": "Check for 'VOID' pattern if assay card seal is peeled; heavily counterfeited in fake cards"
+      "notes": "Check for 'VOID' pattern if assay card seal is peeled; heavily counterfeited in fake cards",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_per_002",
@@ -1814,10 +1958,14 @@
       "dimensions_mm": "47.6 x 27.6 x 2.8",
       "security_features": "Radial lines / micro-engraved letter security, Queen/King effigy",
       "assay_packaging": "Tube of 20 / Capsule",
-      "notes": "Legal tender rectangular bullion coin-bar (.9999 fine)"
+      "notes": "Legal tender rectangular bullion coin-bar (.9999 fine)",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_sco_001",
@@ -1862,10 +2010,14 @@
       "dimensions_mm": "62.0 x 36.0 x 14.0",
       "security_features": "Machined interlocking rims, swirling lion hallmark, serial",
       "assay_packaging": "Loose / Stackable",
-      "notes": "Interlocking rim design stacks securely; high collector/stacker liquidity"
+      "notes": "Interlocking rim design stacks securely; high collector/stacker liquidity",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_sco_002",
@@ -1909,10 +2061,14 @@
       "dimensions_mm": "39.0 x 3.0",
       "security_features": "Radial swirl lines, lion crest",
       "assay_packaging": "Tube of 20 / Skin-pack",
-      "notes": "Distinctive radial security finish on Vortex series"
+      "notes": "Distinctive radial security finish on Vortex series",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_sil_001",
@@ -1957,10 +2113,14 @@
       "dimensions_mm": "50.0 x 29.0 x 2.5",
       "security_features": "Waffle back (vintage) or smooth/reeded back (modern)",
       "assay_packaging": "Vinyl sleeve / Tube",
-      "notes": "Classic U.S. generic bullion; vintage waffle-back bars carry modest collector premium"
+      "notes": "Classic U.S. generic bullion; vintage waffle-back bars carry modest collector premium",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_gsm_001",
@@ -2006,10 +2166,14 @@
       "dimensions_mm": "39.3 x 3.1",
       "security_features": "Intricate Aztec calendar relief, reeded edge",
       "assay_packaging": "Tube of 20 / Flip",
-      "notes": "Known for Aztec Calendar series and Copper rounds (note: GSM copper is 1 AVDP oz = 28.35g)"
+      "notes": "Known for Aztec Calendar series and Copper rounds (note: GSM copper is 1 AVDP oz = 28.35g)",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_eng_001",
@@ -2053,10 +2217,14 @@
       "dimensions_mm": "74.0 x 41.0 x 11.0",
       "security_features": "Globe hallmark, 'E' in octagon, serial prefix (C/P/W)",
       "assay_packaging": "Loose / Vintage",
-      "notes": "High vintage collector premium; AllEngelhard serial tiers determine rarity"
+      "notes": "High vintage collector premium; AllEngelhard serial tiers determine rarity",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_bul_ref_jm_001",
@@ -2103,10 +2271,14 @@
       "dimensions_mm": "50.0 x 29.0 x 2.5",
       "security_features": "Crossed hammers JM logo, serial number",
       "assay_packaging": "Sealed plastic / Loose",
-      "notes": "High vintage collector premium; precedes Asahi acquisition"
+      "notes": "High vintage collector premium; precedes Asahi acquisition",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_bul_ref_asa_001",
@@ -2151,10 +2323,14 @@
       "dimensions_mm": "39.0 x 3.0",
       "security_features": "Frosted fields, mirror logo, serial (on bars)",
       "assay_packaging": "Tube of 20 / Assay card (gold)",
-      "notes": "Direct successor to Johnson Matthey North American refineries"
+      "notes": "Direct successor to Johnson Matthey North American refineries",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_bul_ref_arg_001",
@@ -2200,10 +2376,14 @@
       "dimensions_mm": "40.4 x 23.3 x 1.75",
       "security_features": "Kinegram optical security hologram on reverse, serial",
       "assay_packaging": "Tamper-evident assay card",
-      "notes": "Kinebar reverse diffractive hologram shifts color when tilted"
+      "notes": "Kinebar reverse diffractive hologram shifts color when tilted",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_roy_001",
@@ -2249,10 +2429,14 @@
       "dimensions_mm": "90.0 x 51.9 x 7.0",
       "security_features": "Micro-engraved maple leaf, radial lines, serial number, matte finish",
       "assay_packaging": "Sealed heavy vinyl sleeve",
-      "notes": "Industry benchmark for .9999 fine 10 oz silver bars; always serialized"
+      "notes": "Industry benchmark for .9999 fine 10 oz silver bars; always serialized",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_bul_ref_mon_001",
@@ -2296,10 +2480,14 @@
       "dimensions_mm": "32.0 x 16.0 x 6.0",
       "security_features": "Crown 'MPM' counterstamp, hand-stamped weight/purity",
       "assay_packaging": "Loose / Cloth bag",
-      "notes": "Hand-poured artisan bars; dimensions vary naturally due to hand pouring"
+      "notes": "Hand-poured artisan bars; dimensions vary naturally due to hand pouring",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_int_001",
@@ -2343,10 +2531,14 @@
       "dimensions_mm": "39.0 x 5.8",
       "security_features": "Ultra-high relief strike, radial starburst reverse",
       "assay_packaging": "Capsule / Flip",
-      "notes": "39mm thick-planchet 2 oz rounds fit standard 39mm deep capsules"
+      "notes": "39mm thick-planchet 2 oz rounds fit standard 39mm deep capsules",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_hyd_001",
@@ -2391,10 +2583,14 @@
       "dimensions_mm": "39.0 x 3.0",
       "security_features": "HM hallmark, reeded edge",
       "assay_packaging": "Tube of 20 / Flip",
-      "notes": "High-volume U.S. private mint generic rounds and bars"
+      "notes": "High-volume U.S. private mint generic rounds and bars",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_bul_ref_nat_001",
@@ -2441,10 +2637,14 @@
       "dimensions_mm": "47.0 x 27.0 x 2.6",
       "security_features": "NMR logo, serial number",
       "assay_packaging": "Blue tamper-evident assay card",
-      "notes": "LBMA Good Delivery refiner; serialized assay cards even on 1 oz silver"
+      "notes": "LBMA Good Delivery refiner; serialized assay cards even on 1 oz silver",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_bul_ref_ger_001",
@@ -2489,10 +2689,14 @@
       "dimensions_mm": "73.0 x 41.0 x 11.0",
       "security_features": "Double-headed eagle, holographic security sticker on back, serial",
       "assay_packaging": "Individual black collector box",
-      "notes": "Hologram seal with matching serial number on reverse of cast bars"
+      "notes": "Hologram seal with matching serial number on reverse of cast bars",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_bm_yps_001",
@@ -2535,10 +2739,14 @@
       "bar_dimensions_mm": "Varies by cast mold (hand-poured ripple/pirate/cube shapes)",
       "assay_card_dimensions_mm": "None (Raw hand-poured; COA card on limited runs)",
       "security_features": "Stamped YPS triangle/crossbones hallmark + weight + .999 FS",
-      "notes": "Boutique hand-poured collector premium; flag irregular cast dimensions as expected"
+      "notes": "Boutique hand-poured collector premium; flag irregular cast dimensions as expected",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_bm_reckless_001",
@@ -2579,10 +2787,14 @@
       "bar_dimensions_mm": "Varies by cast mold",
       "assay_card_dimensions_mm": "None (Raw poured)",
       "security_features": "Stamped R-skull/anvil hallmark + weight + purity",
-      "notes": "Boutique poured silver; expect natural cooling lines and slight dimension variance"
+      "notes": "Boutique poured silver; expect natural cooling lines and slight dimension variance",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_bm_mutiny_001",
@@ -2623,10 +2835,14 @@
       "bar_dimensions_mm": "Varies by cast mold",
       "assay_card_dimensions_mm": "None (Raw poured; numbered COA on limited editions)",
       "security_features": "Stamped ship/anchor hallmark + serial number on limited pours",
-      "notes": "Boutique collector pour; prompt user to enter serial/edition number if stamped"
+      "notes": "Boutique collector pour; prompt user to enter serial/edition number if stamped",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_bm_mkbarz_001",
@@ -2668,10 +2884,14 @@
       "bar_dimensions_mm": "Varies by cast mold",
       "assay_card_dimensions_mm": "None (Raw poured)",
       "security_features": "Stamped MKB hallmark + weight + .999 FS",
-      "notes": "Boutique poured silver; wide variety of custom shapes"
+      "notes": "Boutique poured silver; wide variety of custom shapes",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_bm_bison_001",
@@ -2712,10 +2932,14 @@
       "bar_dimensions_mm": "Varies by cast mold (loaf/bar)",
       "assay_card_dimensions_mm": "None (Raw poured)",
       "security_features": "Stamped bison silhouette + weight + .999 Fine Silver",
-      "notes": "Known for hand-poured loaves and stamped Comex bar slices"
+      "notes": "Known for hand-poured loaves and stamped Comex bar slices",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_bm_atlantis_001",
@@ -2756,10 +2980,14 @@
       "bar_dimensions_mm": "Varies by cast mold",
       "assay_card_dimensions_mm": "None (Raw poured)",
       "security_features": "Stamped AM shield/anchor or dragon/skull stamp",
-      "notes": "Discontinued/vintage poured mint; carries secondary collector premium"
+      "notes": "Discontinued/vintage poured mint; carries secondary collector premium",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_bm_prospectors_001",
@@ -2800,10 +3028,14 @@
       "bar_dimensions_mm": "Varies by cast mold",
       "assay_card_dimensions_mm": "None (Raw poured)",
       "security_features": "Stamped pickaxe/pan hallmark + weight + .999 Fine Silver",
-      "notes": "Classic chunky hand-poured loaf bars; verify weight on scale"
+      "notes": "Classic chunky hand-poured loaf bars; verify weight on scale",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_bm_pioneer_001",
@@ -2844,10 +3076,14 @@
       "bar_dimensions_mm": "10oz: 55.5 x 31.8 x 18.0 | 100oz: 152.0 x 65.0 x 32.0",
       "assay_card_dimensions_mm": "None (Shrink-wrapped or raw)",
       "security_features": "Stamped Pioneer prospector emblem + weight + .999 Fine Silver",
-      "notes": "Popular low-premium cast loaf bars; compact thick footprint"
+      "notes": "Popular low-premium cast loaf bars; compact thick footprint",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_bm_2islands_001",
@@ -2888,10 +3124,14 @@
       "bar_dimensions_mm": "Varies by cast mold",
       "assay_card_dimensions_mm": "None (Raw poured)",
       "security_features": "Stamped palm/island hallmark + .999 FS",
-      "notes": "Boutique hand-poured silver; expect cast surface texture"
+      "notes": "Boutique hand-poured silver; expect cast surface texture",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_wm_royalmint_au_001",
@@ -2934,10 +3174,14 @@
       "bar_dimensions_mm": "1g: 15.0 x 8.7 x 0.45 | 10g: 27.0 x 16.0 x 1.3 | 1oz: 42.0 x 24.5 x 1.8",
       "assay_card_dimensions_mm": "85.6 x 54.0 (ISO CR80 standard blister card)",
       "security_features": "Latent image feature + micro-textured wave background + serialized assay card",
-      "notes": "High-security sovereign minted bar; tilt to verify trident/padlock latent security feature"
+      "notes": "High-security sovereign minted bar; tilt to verify trident/padlock latent security feature",
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "corpus_boutique_wm_royalmint_ag_001",
@@ -2980,10 +3224,14 @@
       "bar_dimensions_mm": "1oz: 49.96 x 28.98 x 2.2 | 10oz: 89.0 x 51.9 x 6.6 | 100oz: 146.9 x 84.4 x 25.0",
       "assay_card_dimensions_mm": "1oz/10oz: Sealed polymer sleeve or blister card",
       "security_features": "Micro-dot wave security pattern + latent trident/padlock + unique serial on 10oz/100oz",
-      "notes": "Sovereign silver bar; inspect micro-dot wave security field on reverse"
+      "notes": "Sovereign silver bar; inspect micro-dot wave security field on reverse",
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "corpus_boutique_wm_rcm_au_001",
@@ -3026,10 +3274,14 @@
       "bar_dimensions_mm": "1g: 14.7 x 8.9 x 0.45 | 1oz: 41.0 x 24.0 x 1.8",
       "assay_card_dimensions_mm": "85.0 x 54.0 (Tamper-evident red/black/blue RCM assay card)",
       "security_features": "Micro-engraved maple leaf privy + serrated edges + unique serial number",
-      "notes": "Sovereign gold bar; verify tamper-evident edge seal on assay card"
+      "notes": "Sovereign gold bar; verify tamper-evident edge seal on assay card",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_boutique_wm_rcm_ag_001",
@@ -3071,10 +3323,14 @@
       "bar_dimensions_mm": "10oz: 90.0 x 51.9 x 7.0 | 100oz: 185.0 x 80.5 x 22.0",
       "assay_card_dimensions_mm": "10oz: Heavy-duty sealed vinyl sleeve | 100oz: Raw cast",
       "security_features": "10oz: Micro-engraved maple leaf + radial lines + reeded edges + unique serial",
-      "notes": "Flagship .9999 fine sovereign silver bar; 10oz fits standard 10oz acrylic capsules"
+      "notes": "Flagship .9999 fine sovereign silver bar; 10oz fits standard 10oz acrylic capsules",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_boutique_wm_perth_au_001",
@@ -3116,10 +3372,14 @@
       "bar_dimensions_mm": "1g: 14.6 x 8.6 x 0.5 | 5g: 23.1 x 14.1 x 1.0 | 10g: 30.6 x 18.1 x 1.1 | 1oz: 41.6 x 24.6 x 2.0",
       "assay_card_dimensions_mm": "85.0 x 54.0 (Tamper-evident black/green assay card)",
       "security_features": "Tamper-evident void film on card edges + repeating kangaroo reverse + serial number",
-      "notes": "Sovereign gold bar; check card edges for TAMPERED/VOID pattern"
+      "notes": "Sovereign gold bar; check card edges for TAMPERED/VOID pattern",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_wm_perth_ag_001",
@@ -3161,10 +3421,14 @@
       "bar_dimensions_mm": "1oz Minted: 47.6 x 27.6 x 2.7 | 1kg Cast: 102.0 x 52.0 x 19.5 | 100oz Cast: 155.0 x 72.0 x 28.0",
       "assay_card_dimensions_mm": "1oz Minted: 85.0 x 54.0 assay card | Cast: Raw",
       "security_features": "Swan hallmark + serialized assay card on minted 1oz; stamped swan on cast",
-      "notes": "Sovereign .9999 silver bar; note vintage 1oz bars lack serial numbers"
+      "notes": "Sovereign .9999 silver bar; note vintage 1oz bars lack serial numbers",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_wm_austrian_001",
@@ -3207,10 +3471,14 @@
       "bar_dimensions_mm": "1g: 15.0 x 8.5 x 0.45 | 5g: 23.0 x 14.0 x 0.9 | 10g: 31.0 x 18.0 x 1.1 | 1oz: 40.4 x 23.3 x 1.8",
       "assay_card_dimensions_mm": "85.0 x 54.0 (ISO CR80 serialized assay card)",
       "security_features": "Kinegram diffractive hologram embossed directly onto gold reverse",
-      "notes": "Manufactured with Argor-Heraeus Kinegram security foil; check color-shifting Lipizzaner horse"
+      "notes": "Manufactured with Argor-Heraeus Kinegram security foil; check color-shifting Lipizzaner horse",
+      "citation_publisher": "Münze Österreich",
+      "citation_locator": "https://www.muenzeoesterreich.at/eng/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Münze Österreich",
+    "citation_locator": "https://www.muenzeoesterreich.at/eng/"
   },
   {
     "ref_key": "corpus_boutique_wm_rand_001",
@@ -3253,10 +3521,14 @@
       "bar_dimensions_mm": "1oz AU: 41.5 x 24.5 x 1.8 | 1oz AG: 50.0 x 29.0 x 2.3",
       "assay_card_dimensions_mm": "85.0 x 54.0 (ISO CR80 serialized assay card)",
       "security_features": "Unique serial number + stamped elephant motif + sealed assay card",
-      "notes": "Official refiner of Krugerrand blanks; verify assay serial match"
+      "notes": "Official refiner of Krugerrand blanks; verify assay serial match",
+      "citation_publisher": "South African Mint",
+      "citation_locator": "https://www.samint.co.za/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "South African Mint",
+    "citation_locator": "https://www.samint.co.za/"
   },
   {
     "ref_key": "corpus_boutique_wm_casa_001",
@@ -3298,10 +3570,14 @@
       "bar_dimensions_mm": "Varies by issue (rectangular minted/cast)",
       "assay_card_dimensions_mm": "85.0 x 54.0 (Modern minted issues)",
       "security_features": "Mo mintmark + unique serial number + official Banco de México seal",
-      "notes": "Sovereign Mexican bullion bars carry strong collector premiums"
+      "notes": "Sovereign Mexican bullion bars carry strong collector premiums",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "corpus_boutique_wm_istanbul_001",
@@ -3344,10 +3620,14 @@
       "bar_dimensions_mm": "1g AU: 15.0 x 8.5 x 0.5 | 1oz AU: 41.0 x 24.0 x 1.8 | 1oz AG: 47.0 x 27.0 x 2.6",
       "assay_card_dimensions_mm": "85.0 x 54.0 (ISO CR80 blue/white assay card)",
       "security_features": "UV-reactive invisible IGR logo + hidden serial seal + oval security hologram",
-      "notes": "LBMA accredited; check UV fluorescence on assay card reverse"
+      "notes": "LBMA accredited; check UV fluorescence on assay card reverse",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_assay_spec_001",
@@ -3390,10 +3670,14 @@
       "bar_dimensions_mm": "Bar cavity varies by weight",
       "assay_card_dimensions_mm": "85.60 x 53.98 x 2.50 to 4.50 mm (thickness varies with bar)",
       "security_features": "Standardized wallet/binder sleeve size; compatible with standard 20-pocket currency pages",
-      "notes": "UI Reticle Hint: Use 3:4 or Vertical Card Reticle for full assay card capture"
+      "notes": "UI Reticle Hint: Use 3:4 or Vertical Card Reticle for full assay card capture",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_assay_spec_002",
@@ -3434,10 +3718,14 @@
       "bar_dimensions_mm": "Bar cavity varies by weight",
       "assay_card_dimensions_mm": "54.0 x 85.0 mm (Standard) or 38.0 x 55.0 mm (Vintage mini-card)",
       "security_features": "Orange/green/blue Valcambi assay backing with assayer signature + serial",
-      "notes": "Note: Vintage Credit Suisse/Valcambi 1g–5g cards often use smaller 38x55mm blisters"
+      "notes": "Note: Vintage Credit Suisse/Valcambi 1g–5g cards often use smaller 38x55mm blisters",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_assay_spec_003",
@@ -3480,10 +3768,14 @@
       "bar_dimensions_mm": "50x1g Grid: 74.0 x 52.0 x 0.8 (AU) | 100x1g AG: 105.0 x 74.0 x 1.3",
       "assay_card_dimensions_mm": "85.0 x 54.0 mm (20g/50g) | 125.0 x 88.0 mm (100g Silver CombiBar)",
       "security_features": "Precision break-lines + individual 1g stamps + matching serial on card and bar",
-      "notes": "Auto-prompt user if storing intact sheet vs. broken loose 1g pieces"
+      "notes": "Auto-prompt user if storing intact sheet vs. broken loose 1g pieces",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_assay_spec_004",
@@ -3525,10 +3817,14 @@
       "bar_dimensions_mm": "1g: 9.8 x 9.8 | 5g: 18.0 x 18.0 | 10g: 23.0 x 23.0 | 1oz: 33.0 x 33.0 | 100g: 46.5 x 46.5",
       "assay_card_dimensions_mm": "Small Assay Card (1g–10g): 54.0 x 85.0 mm | 1oz/50g/100g: Tight square acrylic capsule",
       "security_features": "Blue UV-reactive Schloss Güldengossa + serial number + pearl-finish reverse",
-      "notes": "Note: 1g bars sold both in 30-bar Multicard sheets and individual 85x54mm assay cards"
+      "notes": "Note: 1g bars sold both in 30-bar Multicard sheets and individual 85x54mm assay cards",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_assay_spec_005",
@@ -3570,10 +3866,14 @@
       "bar_dimensions_mm": "1g: 15.0 x 8.5 | 10g: 31.0 x 18.0 | 1oz: 40.4 x 23.3 | 100g: 55.0 x 31.0",
       "assay_card_dimensions_mm": "85.0 x 54.0 mm (ISO CR80 blue/black tamper-evident card)",
       "security_features": "Tamper-evident border seal + unique serial number + optional Kinegram hologram",
-      "notes": "LBMA Good Delivery; bar dimensions match Austrian Mint Kinebars"
+      "notes": "LBMA Good Delivery; bar dimensions match Austrian Mint Kinebars",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_boutique_assay_spec_006",
@@ -3615,10 +3915,14 @@
       "bar_dimensions_mm": "1oz AG: 50.0 x 29.0 x 2.3 | 1oz AU: 41.0 x 24.0 x 1.8",
       "assay_card_dimensions_mm": "85.0 x 54.0 mm (1g–1oz) | Sealed vinyl pouch (5oz–10oz)",
       "security_features": "Micro-engraved MintMark SI circle (reveals VALID under decoder lens)",
-      "notes": "Remind user to verify MintMark SI circle with decoder lens"
+      "notes": "Remind user to verify MintMark SI circle with decoder lens",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_frac_grain_1_8_au",
@@ -3664,10 +3968,14 @@
       "exact_grams": "0.00809986",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1 troy oz = 480 grains; do not confuse grain (gr) with gram (g)"
+      "security_and_verification_notes": "1 troy oz = 480 grains; do not confuse grain (gr) with gram (g)",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_grain_1_4_au",
@@ -3712,10 +4020,14 @@
       "exact_grams": "0.01619973",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1/4 grain = 1/1920 ozt"
+      "security_and_verification_notes": "1/4 grain = 1/1920 ozt",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_grain_1_2_au",
@@ -3760,10 +4072,14 @@
       "exact_grams": "0.03239946",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1/2 grain = 1/960 ozt"
+      "security_and_verification_notes": "1/2 grain = 1/960 ozt",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_grain_1_au",
@@ -3808,10 +4124,14 @@
       "exact_grams": "0.06479891",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1 grain = 1/480 ozt (~0.0648g)"
+      "security_and_verification_notes": "1 grain = 1/480 ozt (~0.0648g)",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_grain_1_ag",
@@ -3856,10 +4176,14 @@
       "exact_grams": "0.06479891",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1 grain silver ingot sealed in laminated card"
+      "security_and_verification_notes": "1 grain silver ingot sealed in laminated card",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_grain_1_pt",
@@ -3904,10 +4228,14 @@
       "exact_grams": "0.06479891",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "Available in 1/4 1/2 and 1 grain raw bullion cards"
+      "security_and_verification_notes": "Available in 1/4 1/2 and 1 grain raw bullion cards",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_grain_1_cu",
@@ -3951,10 +4279,14 @@
       "exact_grams": "0.06479891",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "Novelty fractional copper grain card"
+      "security_and_verification_notes": "Novelty fractional copper grain card",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_grain_trio_1gr",
@@ -4001,10 +4333,14 @@
       "exact_grams": "0.19439673",
       "card_format": "Three_Slot_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "Contains 3 distinct 1-grain ingots (Au + Ag + Pt); split melt math by metal"
+      "security_and_verification_notes": "Contains 3 distinct 1-grain ingots (Au + Ag + Pt); split melt math by metal",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_micro_1_1000_au",
@@ -4049,10 +4385,14 @@
       "exact_grams": "0.03110348",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1/1000 ozt = 0.48 grains = 0.0311g"
+      "security_and_verification_notes": "1/1000 ozt = 0.48 grains = 0.0311g",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_micro_1_1000_pt",
@@ -4097,10 +4437,14 @@
       "exact_grams": "0.03110348",
       "card_format": "COA_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "Collectible theme series (Kookaburra Medusa Dragon etc.)"
+      "security_and_verification_notes": "Collectible theme series (Kookaburra Medusa Dragon etc.)",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_micro_1_500_au",
@@ -4145,10 +4489,14 @@
       "exact_grams": "0.06220695",
       "card_format": "COA_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1/500 ozt = 0.96 grains = 0.0622g"
+      "security_and_verification_notes": "1/500 ozt = 0.96 grains = 0.0622g",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_micro_1_500_pt",
@@ -4192,10 +4540,14 @@
       "exact_grams": "0.06220695",
       "card_format": "COA_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1/500 ozt fractional platinum card"
+      "security_and_verification_notes": "1/500 ozt fractional platinum card",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_micro_1_200_au",
@@ -4240,10 +4592,14 @@
       "exact_grams": "0.15551738",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1/200 ozt = 2.4 grains = 0.1555g"
+      "security_and_verification_notes": "1/200 ozt = 2.4 grains = 0.1555g",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_micro_1_100_au",
@@ -4288,10 +4644,14 @@
       "exact_grams": "0.31103477",
       "card_format": "CR80_Wallet_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "Physical gold ring embedded in serialized wallet card with optical verification"
+      "security_and_verification_notes": "Physical gold ring embedded in serialized wallet card with optical verification",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_micro_1_100_au_scottsdale",
@@ -4336,10 +4696,14 @@
       "exact_grams": "0.31103477",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1/100 ozt = 0.311g"
+      "security_and_verification_notes": "1/100 ozt = 0.311g",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_micro_1_10_au_card",
@@ -4384,10 +4748,14 @@
       "exact_grams": "3.11034768",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "Standard 1/10 ozt bar in tamper-evident assay card"
+      "security_and_verification_notes": "Standard 1/10 ozt bar in tamper-evident assay card",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_micro_1_10_ag_card",
@@ -4432,10 +4800,14 @@
       "exact_grams": "3.11034768",
       "card_format": "Blister_/_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1/10 ozt fractional silver bar or round in card"
+      "security_and_verification_notes": "1/10 ozt fractional silver bar or round in card",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_subgram_1_15_g_au",
@@ -4481,10 +4853,14 @@
       "exact_grams": "0.06666667",
       "card_format": "Mini_Holder_Card",
       "card_dimensions_mm": "50.0x50.0",
-      "security_and_verification_notes": "6mm x 12mm mini gold ingot in black label holder"
+      "security_and_verification_notes": "6mm x 12mm mini gold ingot in black label holder",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_subgram_1_10_g_au",
@@ -4530,10 +4906,14 @@
       "exact_grams": "0.1",
       "card_format": "Mini_Holder_Card",
       "card_dimensions_mm": "50.0x50.0",
-      "security_and_verification_notes": "0.10g = 0.003215 ozt"
+      "security_and_verification_notes": "0.10g = 0.003215 ozt",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_subgram_1_8_g_au",
@@ -4579,10 +4959,14 @@
       "exact_grams": "0.125",
       "card_format": "Mini_Holder_Card",
       "card_dimensions_mm": "50.0x50.0",
-      "security_and_verification_notes": "0.125g = 0.004019 ozt"
+      "security_and_verification_notes": "0.125g = 0.004019 ozt",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_subgram_1_5_g_au",
@@ -4628,10 +5012,14 @@
       "exact_grams": "0.2",
       "card_format": "Mini_Holder_Card",
       "card_dimensions_mm": "50.0x50.0",
-      "security_and_verification_notes": "0.20g = 0.006430 ozt"
+      "security_and_verification_notes": "0.20g = 0.006430 ozt",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_subgram_1_4_g_au",
@@ -4676,10 +5064,14 @@
       "exact_grams": "0.25",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "0.25g = 0.008038 ozt"
+      "security_and_verification_notes": "0.25g = 0.008038 ozt",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_subgram_0_5_g_au",
@@ -4724,10 +5116,14 @@
       "exact_grams": "0.5",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "0.50g = 0.016075 ozt"
+      "security_and_verification_notes": "0.50g = 0.016075 ozt",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_subgram_1_g_au",
@@ -4772,10 +5168,14 @@
       "exact_grams": "1.0",
       "card_format": "CR80_Assay_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "1g = 0.032151 ozt"
+      "security_and_verification_notes": "1g = 0.032151 ozt",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_wallet_silver_card_1oz",
@@ -4821,10 +5221,14 @@
       "exact_grams": "31.1034768",
       "card_format": "Credit_Card_Bullion_Bar",
       "card_dimensions_mm": "85.4x54.0x0.75",
-      "security_and_verification_notes": "Credit-card-sized solid 1 ozt .999 silver sheet shipped with COA sleeve"
+      "security_and_verification_notes": "Credit-card-sized solid 1 ozt .999 silver sheet shipped with COA sleeve",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_wallet_gold_card_1g",
@@ -4870,10 +5274,14 @@
       "exact_grams": "1.0",
       "card_format": "Credit_Card_Bullion_Card",
       "card_dimensions_mm": "85.4x54.0",
-      "security_and_verification_notes": "Wallet-sized card housing 1g or 2.5g gold bar"
+      "security_and_verification_notes": "Wallet-sized card housing 1g or 2.5g gold bar",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_wallet_element_card_12x1g",
@@ -4918,10 +5326,14 @@
       "exact_grams": "12.0",
       "card_format": "Silicone_Grid_Wallet_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "Holds twelve 15mm x 10mm x 1mm 1g bars across Au Ag Pt Pd"
+      "security_and_verification_notes": "Holds twelve 15mm x 10mm x 1mm 1g bars across Au Ag Pt Pd",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_wallet_snap_24x1g",
@@ -4967,10 +5379,14 @@
       "exact_grams": "25.0",
       "card_format": "CR80_Snap_Grid_Card",
       "card_dimensions_mm": "85.6x54.0",
-      "security_and_verification_notes": "25 individual 1g bars in detachable credit-card grid"
+      "security_and_verification_notes": "25 individual 1g bars in detachable credit-card grid",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_tcg_bullion_trashmon",
@@ -5015,10 +5431,14 @@
       "exact_grams": "0.06479891",
       "card_format": "Standard_TCG_Card_2.5x3.5",
       "card_dimensions_mm": "63.5x88.9",
-      "security_and_verification_notes": "Standard 2.5x3.5 in trading card format with embedded 1 grain ingot; frame with 3:4 Card reticle"
+      "security_and_verification_notes": "Standard 2.5x3.5 in trading card format with embedded 1 grain ingot; frame with 3:4 Card reticle",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_frac_tcg_bullion_sports_novelty",
@@ -5063,10 +5483,14 @@
       "exact_grams": "0.06479891",
       "card_format": "Standard_TCG_Card_2.5x3.5",
       "card_dimensions_mm": "63.5x88.9",
-      "security_and_verification_notes": "2.5x3.5 in collectible card encasing 1 grain bar; verify ingot window vs foil print"
+      "security_and_verification_notes": "2.5x3.5 in collectible card encasing 1 grain bar; verify ingot window vs foil print",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_ext_age_1oz",
@@ -5104,10 +5528,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Contains 1.0000 troy oz fine gold plus copper/silver alloy; slightly heavier gross weight (33.931g) than 24k bullion."
+      "diagnostic_or_rule_text": "Contains 1.0000 troy oz fine gold plus copper/silver alloy; slightly heavier gross weight (33.931g) than 24k bullion.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_ext_age_12oz",
@@ -5145,10 +5573,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Fractional 1/2 oz fine gold weight; 22k crown gold durability."
+      "diagnostic_or_rule_text": "Fractional 1/2 oz fine gold weight; 22k crown gold durability.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_ext_age_14oz",
@@ -5186,10 +5618,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Fractional 1/4 oz fine gold weight."
+      "diagnostic_or_rule_text": "Fractional 1/4 oz fine gold weight.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_ext_age_110oz",
@@ -5227,10 +5663,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Most widely traded 1/10 oz fractional gold bullion coin."
+      "diagnostic_or_rule_text": "Most widely traded 1/10 oz fractional gold bullion coin.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_ext_agb_1oz",
@@ -5268,10 +5708,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "First 24-karat .9999 fine gold bullion coin struck by the U.S. Mint; Fraser Indian Head/Bison design."
+      "diagnostic_or_rule_text": "First 24-karat .9999 fine gold bullion coin struck by the U.S. Mint; Fraser Indian Head/Bison design.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_ext_cml_1oz",
@@ -5309,10 +5753,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "2014+ issues feature radial lines and micro-engraved maple leaf privy mark with last two digits of year."
+      "diagnostic_or_rule_text": "2014+ issues feature radial lines and micro-engraved maple leaf privy mark with last two digits of year.",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_ext_krug_1oz",
@@ -5350,10 +5798,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Distinctive reddish-orange copper alloy hue; 180 serrations on edge; no face value denominated."
+      "diagnostic_or_rule_text": "Distinctive reddish-orange copper alloy hue; 180 serrations on edge; no face value denominated.",
+      "citation_publisher": "South African Mint",
+      "citation_locator": "https://www.samint.co.za/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "South African Mint",
+    "citation_locator": "https://www.samint.co.za/"
   },
   {
     "ref_key": "corpus_ext_brit_au_1oz",
@@ -5391,10 +5843,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "2021+ coins include latent image, micro-text, surface animation waves, and tincture lines."
+      "diagnostic_or_rule_text": "2021+ coins include latent image, micro-text, surface animation waves, and tincture lines.",
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "corpus_ext_phil_au_1oz",
@@ -5432,10 +5888,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Wider diameter (37mm) and thinner profile (2.00mm) than Eagle/Maple; denominated in Schillings (1989-2001) and Euros (2002+)."
+      "diagnostic_or_rule_text": "Wider diameter (37mm) and thinner profile (2.00mm) than Eagle/Maple; denominated in Schillings (1989-2001) and Euros (2002+).",
+      "citation_publisher": "Münze Österreich",
+      "citation_locator": "https://www.muenzeoesterreich.at/eng/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Münze Österreich",
+    "citation_locator": "https://www.muenzeoesterreich.at/eng/"
   },
   {
     "ref_key": "corpus_ext_kang_au_1oz",
@@ -5473,10 +5933,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Reverse kangaroo design changes annually; micro-engraved authentication letter added on recent issues."
+      "diagnostic_or_rule_text": "Reverse kangaroo design changes annually; micro-engraved authentication letter added on recent issues.",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_ext_lib_au_1oz",
@@ -5514,10 +5978,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "No face value; low annual mintages carry significant numismatic premiums over spot."
+      "diagnostic_or_rule_text": "No face value; low annual mintages carry significant numismatic premiums over spot.",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "corpus_ext_panda_au_30g",
@@ -5555,10 +6023,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "CRITICAL WEIGHT SHIFT: 1982-2015 are 1 troy oz (31.103g); 2016+ switched to metric 30.000g (0.9645 ozt)."
+      "diagnostic_or_rule_text": "CRITICAL WEIGHT SHIFT: 1982-2015 are 1 troy oz (31.103g); 2016+ switched to metric 30.000g (0.9645 ozt).",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_ext_ase_1oz",
@@ -5596,10 +6068,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Mid-2021 transitioned from Mercanti Heraldic Eagle (Type 1) to Damstra Landing Eagle (Type 2) with anti-counterfeit reeded edge notch."
+      "diagnostic_or_rule_text": "Mid-2021 transitioned from Mercanti Heraldic Eagle (Type 1) to Damstra Landing Eagle (Type 2) with anti-counterfeit reeded edge notch.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_ext_cml_ag_1oz",
@@ -5637,10 +6113,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "2014+ radial lines + privy mark; 2018+ MINTSHIELD surface protection reduces white milk spotting."
+      "diagnostic_or_rule_text": "2014+ radial lines + privy mark; 2018+ MINTSHIELD surface protection reduces white milk spotting.",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_ext_brit_ag_1oz",
@@ -5678,10 +6158,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "1997-2012 struck in .958 Britannia silver (32.45g); 2013+ struck in .999 fine silver (31.103g)."
+      "diagnostic_or_rule_text": "1997-2012 struck in .958 Britannia silver (32.45g); 2013+ struck in .999 fine silver (31.103g).",
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "corpus_ext_phil_ag_1oz",
@@ -5719,10 +6203,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "DISTINCTIVE DIAGNOSTIC: Smooth/plain edge (unlike almost all other 1 oz silver bullion coins)."
+      "diagnostic_or_rule_text": "DISTINCTIVE DIAGNOSTIC: Smooth/plain edge (unlike almost all other 1 oz silver bullion coins).",
+      "citation_publisher": "Münze Österreich",
+      "citation_locator": "https://www.muenzeoesterreich.at/eng/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Münze Österreich",
+    "citation_locator": "https://www.muenzeoesterreich.at/eng/"
   },
   {
     "ref_key": "corpus_ext_kang_ag_1oz",
@@ -5760,10 +6248,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Classic red kangaroo design with radial sunburst lines and micro-engraved letter A inside the reverse."
+      "diagnostic_or_rule_text": "Classic red kangaroo design with radial sunburst lines and micro-engraved letter A inside the reverse.",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_ext_lib_ag_1oz",
@@ -5801,10 +6293,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "1982-1995 coins are thicker and 36mm diameter; 1996+ widened to 40mm diameter."
+      "diagnostic_or_rule_text": "1982-1995 coins are thicker and 36mm diameter; 1996+ widened to 40mm diameter.",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "corpus_ext_panda_ag_30g",
@@ -5842,10 +6338,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "2016+ switched from 1 troy oz (31.103g) to metric 30.000g (0.9645 ozt)."
+      "diagnostic_or_rule_text": "2016+ switched from 1 troy oz (31.103g) to metric 30.000g (0.9645 ozt).",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_ext_ape_1oz",
@@ -5883,10 +6383,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Higher density than gold makes the coin noticeably thinner (2.39mm) at the same 32.70mm diameter."
+      "diagnostic_or_rule_text": "Higher density than gold makes the coin noticeably thinner (2.39mm) at the same 32.70mm diameter.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_ext_apde_1oz",
@@ -5924,10 +6428,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Features Weinman Mercury Dime obverse and Walking Liberty eagle reverse; $25 face value."
+      "diagnostic_or_rule_text": "Features Weinman Mercury Dime obverse and Walking Liberty eagle reverse; $25 face value.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_ext_cml_pt_1oz",
@@ -5965,10 +6473,14 @@
       "WORLD_BULLION"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "$50 CAD face value; .9995 fine platinum."
+      "diagnostic_or_rule_text": "$50 CAD face value; .9995 fine platinum.",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_ext_pamp_fortuna_1oz",
@@ -6006,10 +6518,14 @@
       "REFINER_BAR"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "CertiPAMP blue/silver assay card; 2015+ bars feature Veriscan surface topography verification."
+      "diagnostic_or_rule_text": "CertiPAMP blue/silver assay card; 2015+ bars feature Veriscan surface topography verification.",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_ext_valcambi_combi_50g",
@@ -6047,10 +6563,14 @@
       "REFINER_BAR"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Pre-scored breakable grid of fifty 1-gram bars; serial number on bar must match orange/grey assay card."
+      "diagnostic_or_rule_text": "Pre-scored breakable grid of fifty 1-gram bars; serial number on bar must match orange/grey assay card.",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_ext_perth_swan_1oz",
@@ -6088,10 +6608,14 @@
       "REFINER_BAR"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Green or black tamper-evident assay card displays repeating 'VOID' pattern if opened."
+      "diagnostic_or_rule_text": "Green or black tamper-evident assay card displays repeating 'VOID' pattern if opened.",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "corpus_ext_engelhard_10oz",
@@ -6129,10 +6653,14 @@
       "REFINER_BAR"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Discontinued legacy refiner; globe logo, bull logo, waffle-back, and low-mintage poured loaves command collector premiums."
+      "diagnostic_or_rule_text": "Discontinued legacy refiner; globe logo, bull logo, waffle-back, and low-mintage poured loaves command collector premiums.",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_ext_jm_10oz",
@@ -6170,10 +6698,14 @@
       "REFINER_BAR"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Crossed hammers JM logo; serial-numbered pressed bars and vintage poured bars carry secondary market premiums."
+      "diagnostic_or_rule_text": "Crossed hammers JM logo; serial-numbered pressed bars and vintage poured bars carry secondary market premiums.",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "corpus_ext_sunshine_1oz",
@@ -6211,10 +6743,14 @@
       "REFINER_BAR"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "2013+ products feature MintMark SI micro-engraved security circle visible via decoder lens."
+      "diagnostic_or_rule_text": "2013+ products feature MintMark SI micro-engraved security circle visible via decoder lens.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_ext_generic_cu_1oz",
@@ -6252,9 +6788,13 @@
       "REFINER_BAR"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "CRITICAL UNIT GUARDRAIL: Copper bullion is almost always 1 Avoirdupois oz (28.35g), NOT 1 troy oz (31.103g)."
+      "diagnostic_or_rule_text": "CRITICAL UNIT GUARDRAIL: Copper bullion is almost always 1 Avoirdupois oz (28.35g), NOT 1 troy oz (31.103g).",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

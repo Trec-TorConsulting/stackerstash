@@ -25,7 +25,9 @@
     ],
     "extra_specs": {
       "state": "Delaware",
-      "state_code": "DE"
+      "state_code": "DE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -38,7 +40,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_de_1999_d",
@@ -66,7 +70,9 @@
     ],
     "extra_specs": {
       "state": "Delaware",
-      "state_code": "DE"
+      "state_code": "DE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -79,7 +85,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_de_1999_s",
@@ -107,7 +115,9 @@
     ],
     "extra_specs": {
       "state": "Delaware",
-      "state_code": "DE"
+      "state_code": "DE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -120,7 +130,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_pa_1999_p",
@@ -148,7 +160,9 @@
     ],
     "extra_specs": {
       "state": "Pennsylvania",
-      "state_code": "PA"
+      "state_code": "PA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -161,7 +175,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_pa_1999_d",
@@ -189,7 +205,9 @@
     ],
     "extra_specs": {
       "state": "Pennsylvania",
-      "state_code": "PA"
+      "state_code": "PA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -202,7 +220,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_pa_1999_s",
@@ -230,7 +250,9 @@
     ],
     "extra_specs": {
       "state": "Pennsylvania",
-      "state_code": "PA"
+      "state_code": "PA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -243,7 +265,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nj_1999_p",
@@ -271,7 +295,9 @@
     ],
     "extra_specs": {
       "state": "New Jersey",
-      "state_code": "NJ"
+      "state_code": "NJ",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -284,7 +310,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nj_1999_d",
@@ -312,7 +340,9 @@
     ],
     "extra_specs": {
       "state": "New Jersey",
-      "state_code": "NJ"
+      "state_code": "NJ",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -325,7 +355,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nj_1999_s",
@@ -353,7 +385,9 @@
     ],
     "extra_specs": {
       "state": "New Jersey",
-      "state_code": "NJ"
+      "state_code": "NJ",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -366,7 +400,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ga_1999_p",
@@ -394,7 +430,9 @@
     ],
     "extra_specs": {
       "state": "Georgia",
-      "state_code": "GA"
+      "state_code": "GA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -407,7 +445,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ga_1999_d",
@@ -435,7 +475,9 @@
     ],
     "extra_specs": {
       "state": "Georgia",
-      "state_code": "GA"
+      "state_code": "GA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -448,7 +490,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ga_1999_s",
@@ -476,7 +520,9 @@
     ],
     "extra_specs": {
       "state": "Georgia",
-      "state_code": "GA"
+      "state_code": "GA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -489,7 +535,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ct_1999_p",
@@ -517,7 +565,9 @@
     ],
     "extra_specs": {
       "state": "Connecticut",
-      "state_code": "CT"
+      "state_code": "CT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -530,7 +580,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ct_1999_d",
@@ -558,7 +610,9 @@
     ],
     "extra_specs": {
       "state": "Connecticut",
-      "state_code": "CT"
+      "state_code": "CT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -571,7 +625,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ct_1999_s",
@@ -599,7 +655,9 @@
     ],
     "extra_specs": {
       "state": "Connecticut",
-      "state_code": "CT"
+      "state_code": "CT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -612,7 +670,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ma_2000_p",
@@ -640,7 +700,9 @@
     ],
     "extra_specs": {
       "state": "Massachusetts",
-      "state_code": "MA"
+      "state_code": "MA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -653,7 +715,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ma_2000_d",
@@ -681,7 +745,9 @@
     ],
     "extra_specs": {
       "state": "Massachusetts",
-      "state_code": "MA"
+      "state_code": "MA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -694,7 +760,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ma_2000_s",
@@ -722,7 +790,9 @@
     ],
     "extra_specs": {
       "state": "Massachusetts",
-      "state_code": "MA"
+      "state_code": "MA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -735,7 +805,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_md_2000_p",
@@ -763,7 +835,9 @@
     ],
     "extra_specs": {
       "state": "Maryland",
-      "state_code": "MD"
+      "state_code": "MD",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -776,7 +850,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_md_2000_d",
@@ -804,7 +880,9 @@
     ],
     "extra_specs": {
       "state": "Maryland",
-      "state_code": "MD"
+      "state_code": "MD",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -817,7 +895,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_md_2000_s",
@@ -845,7 +925,9 @@
     ],
     "extra_specs": {
       "state": "Maryland",
-      "state_code": "MD"
+      "state_code": "MD",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -858,7 +940,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_sc_2000_p",
@@ -886,7 +970,9 @@
     ],
     "extra_specs": {
       "state": "South Carolina",
-      "state_code": "SC"
+      "state_code": "SC",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -899,7 +985,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_sc_2000_d",
@@ -927,7 +1015,9 @@
     ],
     "extra_specs": {
       "state": "South Carolina",
-      "state_code": "SC"
+      "state_code": "SC",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -940,7 +1030,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_sc_2000_s",
@@ -968,7 +1060,9 @@
     ],
     "extra_specs": {
       "state": "South Carolina",
-      "state_code": "SC"
+      "state_code": "SC",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -981,7 +1075,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nh_2000_p",
@@ -1009,7 +1105,9 @@
     ],
     "extra_specs": {
       "state": "New Hampshire",
-      "state_code": "NH"
+      "state_code": "NH",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1022,7 +1120,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nh_2000_d",
@@ -1050,7 +1150,9 @@
     ],
     "extra_specs": {
       "state": "New Hampshire",
-      "state_code": "NH"
+      "state_code": "NH",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1063,7 +1165,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nh_2000_s",
@@ -1091,7 +1195,9 @@
     ],
     "extra_specs": {
       "state": "New Hampshire",
-      "state_code": "NH"
+      "state_code": "NH",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1104,7 +1210,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_va_2000_p",
@@ -1132,7 +1240,9 @@
     ],
     "extra_specs": {
       "state": "Virginia",
-      "state_code": "VA"
+      "state_code": "VA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1145,7 +1255,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_va_2000_d",
@@ -1173,7 +1285,9 @@
     ],
     "extra_specs": {
       "state": "Virginia",
-      "state_code": "VA"
+      "state_code": "VA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1186,7 +1300,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_va_2000_s",
@@ -1214,7 +1330,9 @@
     ],
     "extra_specs": {
       "state": "Virginia",
-      "state_code": "VA"
+      "state_code": "VA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1227,7 +1345,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ny_2001_p",
@@ -1255,7 +1375,9 @@
     ],
     "extra_specs": {
       "state": "New York",
-      "state_code": "NY"
+      "state_code": "NY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1268,7 +1390,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ny_2001_d",
@@ -1296,7 +1420,9 @@
     ],
     "extra_specs": {
       "state": "New York",
-      "state_code": "NY"
+      "state_code": "NY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1309,7 +1435,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ny_2001_s",
@@ -1337,7 +1465,9 @@
     ],
     "extra_specs": {
       "state": "New York",
-      "state_code": "NY"
+      "state_code": "NY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1350,7 +1480,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nc_2001_p",
@@ -1378,7 +1510,9 @@
     ],
     "extra_specs": {
       "state": "North Carolina",
-      "state_code": "NC"
+      "state_code": "NC",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1391,7 +1525,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nc_2001_d",
@@ -1419,7 +1555,9 @@
     ],
     "extra_specs": {
       "state": "North Carolina",
-      "state_code": "NC"
+      "state_code": "NC",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1432,7 +1570,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nc_2001_s",
@@ -1460,7 +1600,9 @@
     ],
     "extra_specs": {
       "state": "North Carolina",
-      "state_code": "NC"
+      "state_code": "NC",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1473,7 +1615,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ri_2001_p",
@@ -1501,7 +1645,9 @@
     ],
     "extra_specs": {
       "state": "Rhode Island",
-      "state_code": "RI"
+      "state_code": "RI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1514,7 +1660,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ri_2001_d",
@@ -1542,7 +1690,9 @@
     ],
     "extra_specs": {
       "state": "Rhode Island",
-      "state_code": "RI"
+      "state_code": "RI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1555,7 +1705,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ri_2001_s",
@@ -1583,7 +1735,9 @@
     ],
     "extra_specs": {
       "state": "Rhode Island",
-      "state_code": "RI"
+      "state_code": "RI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1596,7 +1750,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_vt_2001_p",
@@ -1624,7 +1780,9 @@
     ],
     "extra_specs": {
       "state": "Vermont",
-      "state_code": "VT"
+      "state_code": "VT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1637,7 +1795,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_vt_2001_d",
@@ -1665,7 +1825,9 @@
     ],
     "extra_specs": {
       "state": "Vermont",
-      "state_code": "VT"
+      "state_code": "VT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1678,7 +1840,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_vt_2001_s",
@@ -1706,7 +1870,9 @@
     ],
     "extra_specs": {
       "state": "Vermont",
-      "state_code": "VT"
+      "state_code": "VT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1719,7 +1885,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ky_2001_p",
@@ -1747,7 +1915,9 @@
     ],
     "extra_specs": {
       "state": "Kentucky",
-      "state_code": "KY"
+      "state_code": "KY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1760,7 +1930,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ky_2001_d",
@@ -1788,7 +1960,9 @@
     ],
     "extra_specs": {
       "state": "Kentucky",
-      "state_code": "KY"
+      "state_code": "KY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1801,7 +1975,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ky_2001_s",
@@ -1829,7 +2005,9 @@
     ],
     "extra_specs": {
       "state": "Kentucky",
-      "state_code": "KY"
+      "state_code": "KY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1842,7 +2020,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_tn_2002_p",
@@ -1870,7 +2050,9 @@
     ],
     "extra_specs": {
       "state": "Tennessee",
-      "state_code": "TN"
+      "state_code": "TN",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1883,7 +2065,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_tn_2002_d",
@@ -1911,7 +2095,9 @@
     ],
     "extra_specs": {
       "state": "Tennessee",
-      "state_code": "TN"
+      "state_code": "TN",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1924,7 +2110,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_tn_2002_s",
@@ -1952,7 +2140,9 @@
     ],
     "extra_specs": {
       "state": "Tennessee",
-      "state_code": "TN"
+      "state_code": "TN",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1965,7 +2155,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_oh_2002_p",
@@ -1993,7 +2185,9 @@
     ],
     "extra_specs": {
       "state": "Ohio",
-      "state_code": "OH"
+      "state_code": "OH",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2006,7 +2200,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_oh_2002_d",
@@ -2034,7 +2230,9 @@
     ],
     "extra_specs": {
       "state": "Ohio",
-      "state_code": "OH"
+      "state_code": "OH",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2047,7 +2245,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_oh_2002_s",
@@ -2075,7 +2275,9 @@
     ],
     "extra_specs": {
       "state": "Ohio",
-      "state_code": "OH"
+      "state_code": "OH",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2088,7 +2290,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_la_2002_p",
@@ -2116,7 +2320,9 @@
     ],
     "extra_specs": {
       "state": "Louisiana",
-      "state_code": "LA"
+      "state_code": "LA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2129,7 +2335,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_la_2002_d",
@@ -2157,7 +2365,9 @@
     ],
     "extra_specs": {
       "state": "Louisiana",
-      "state_code": "LA"
+      "state_code": "LA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2170,7 +2380,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_la_2002_s",
@@ -2198,7 +2410,9 @@
     ],
     "extra_specs": {
       "state": "Louisiana",
-      "state_code": "LA"
+      "state_code": "LA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2211,7 +2425,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_in_2002_p",
@@ -2239,7 +2455,9 @@
     ],
     "extra_specs": {
       "state": "Indiana",
-      "state_code": "IN"
+      "state_code": "IN",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2252,7 +2470,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_in_2002_d",
@@ -2280,7 +2500,9 @@
     ],
     "extra_specs": {
       "state": "Indiana",
-      "state_code": "IN"
+      "state_code": "IN",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2293,7 +2515,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_in_2002_s",
@@ -2321,7 +2545,9 @@
     ],
     "extra_specs": {
       "state": "Indiana",
-      "state_code": "IN"
+      "state_code": "IN",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2334,7 +2560,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ms_2002_p",
@@ -2362,7 +2590,9 @@
     ],
     "extra_specs": {
       "state": "Mississippi",
-      "state_code": "MS"
+      "state_code": "MS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2375,7 +2605,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ms_2002_d",
@@ -2403,7 +2635,9 @@
     ],
     "extra_specs": {
       "state": "Mississippi",
-      "state_code": "MS"
+      "state_code": "MS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2416,7 +2650,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ms_2002_s",
@@ -2444,7 +2680,9 @@
     ],
     "extra_specs": {
       "state": "Mississippi",
-      "state_code": "MS"
+      "state_code": "MS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2457,7 +2695,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_il_2003_p",
@@ -2485,7 +2725,9 @@
     ],
     "extra_specs": {
       "state": "Illinois",
-      "state_code": "IL"
+      "state_code": "IL",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2498,7 +2740,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_il_2003_d",
@@ -2526,7 +2770,9 @@
     ],
     "extra_specs": {
       "state": "Illinois",
-      "state_code": "IL"
+      "state_code": "IL",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2539,7 +2785,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_il_2003_s",
@@ -2567,7 +2815,9 @@
     ],
     "extra_specs": {
       "state": "Illinois",
-      "state_code": "IL"
+      "state_code": "IL",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2580,7 +2830,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_al_2003_p",
@@ -2608,7 +2860,9 @@
     ],
     "extra_specs": {
       "state": "Alabama",
-      "state_code": "AL"
+      "state_code": "AL",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2621,7 +2875,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_al_2003_d",
@@ -2649,7 +2905,9 @@
     ],
     "extra_specs": {
       "state": "Alabama",
-      "state_code": "AL"
+      "state_code": "AL",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2662,7 +2920,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_al_2003_s",
@@ -2690,7 +2950,9 @@
     ],
     "extra_specs": {
       "state": "Alabama",
-      "state_code": "AL"
+      "state_code": "AL",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2703,7 +2965,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_me_2003_p",
@@ -2731,7 +2995,9 @@
     ],
     "extra_specs": {
       "state": "Maine",
-      "state_code": "ME"
+      "state_code": "ME",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2744,7 +3010,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_me_2003_d",
@@ -2772,7 +3040,9 @@
     ],
     "extra_specs": {
       "state": "Maine",
-      "state_code": "ME"
+      "state_code": "ME",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2785,7 +3055,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_me_2003_s",
@@ -2813,7 +3085,9 @@
     ],
     "extra_specs": {
       "state": "Maine",
-      "state_code": "ME"
+      "state_code": "ME",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2826,7 +3100,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mo_2003_p",
@@ -2854,7 +3130,9 @@
     ],
     "extra_specs": {
       "state": "Missouri",
-      "state_code": "MO"
+      "state_code": "MO",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2867,7 +3145,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mo_2003_d",
@@ -2895,7 +3175,9 @@
     ],
     "extra_specs": {
       "state": "Missouri",
-      "state_code": "MO"
+      "state_code": "MO",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2908,7 +3190,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mo_2003_s",
@@ -2936,7 +3220,9 @@
     ],
     "extra_specs": {
       "state": "Missouri",
-      "state_code": "MO"
+      "state_code": "MO",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2949,7 +3235,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ar_2003_p",
@@ -2977,7 +3265,9 @@
     ],
     "extra_specs": {
       "state": "Arkansas",
-      "state_code": "AR"
+      "state_code": "AR",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2990,7 +3280,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ar_2003_d",
@@ -3018,7 +3310,9 @@
     ],
     "extra_specs": {
       "state": "Arkansas",
-      "state_code": "AR"
+      "state_code": "AR",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3031,7 +3325,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ar_2003_s",
@@ -3059,7 +3355,9 @@
     ],
     "extra_specs": {
       "state": "Arkansas",
-      "state_code": "AR"
+      "state_code": "AR",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3072,7 +3370,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mi_2004_p",
@@ -3100,7 +3400,9 @@
     ],
     "extra_specs": {
       "state": "Michigan",
-      "state_code": "MI"
+      "state_code": "MI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3113,7 +3415,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mi_2004_d",
@@ -3141,7 +3445,9 @@
     ],
     "extra_specs": {
       "state": "Michigan",
-      "state_code": "MI"
+      "state_code": "MI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3154,7 +3460,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mi_2004_s",
@@ -3182,7 +3490,9 @@
     ],
     "extra_specs": {
       "state": "Michigan",
-      "state_code": "MI"
+      "state_code": "MI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3195,7 +3505,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_fl_2004_p",
@@ -3223,7 +3535,9 @@
     ],
     "extra_specs": {
       "state": "Florida",
-      "state_code": "FL"
+      "state_code": "FL",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3236,7 +3550,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_fl_2004_d",
@@ -3264,7 +3580,9 @@
     ],
     "extra_specs": {
       "state": "Florida",
-      "state_code": "FL"
+      "state_code": "FL",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3277,7 +3595,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_fl_2004_s",
@@ -3305,7 +3625,9 @@
     ],
     "extra_specs": {
       "state": "Florida",
-      "state_code": "FL"
+      "state_code": "FL",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3318,7 +3640,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_tx_2004_p",
@@ -3346,7 +3670,9 @@
     ],
     "extra_specs": {
       "state": "Texas",
-      "state_code": "TX"
+      "state_code": "TX",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3359,7 +3685,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_tx_2004_d",
@@ -3387,7 +3715,9 @@
     ],
     "extra_specs": {
       "state": "Texas",
-      "state_code": "TX"
+      "state_code": "TX",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3400,7 +3730,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_tx_2004_s",
@@ -3428,7 +3760,9 @@
     ],
     "extra_specs": {
       "state": "Texas",
-      "state_code": "TX"
+      "state_code": "TX",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3441,7 +3775,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ia_2004_p",
@@ -3469,7 +3805,9 @@
     ],
     "extra_specs": {
       "state": "Iowa",
-      "state_code": "IA"
+      "state_code": "IA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3482,7 +3820,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ia_2004_d",
@@ -3510,7 +3850,9 @@
     ],
     "extra_specs": {
       "state": "Iowa",
-      "state_code": "IA"
+      "state_code": "IA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3523,7 +3865,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ia_2004_s",
@@ -3551,7 +3895,9 @@
     ],
     "extra_specs": {
       "state": "Iowa",
-      "state_code": "IA"
+      "state_code": "IA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3564,7 +3910,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wi_2004_p",
@@ -3592,7 +3940,9 @@
     ],
     "extra_specs": {
       "state": "Wisconsin",
-      "state_code": "WI"
+      "state_code": "WI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3605,7 +3955,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wi_2004_d",
@@ -3633,7 +3985,9 @@
     ],
     "extra_specs": {
       "state": "Wisconsin",
-      "state_code": "WI"
+      "state_code": "WI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3646,7 +4000,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wi_2004_s",
@@ -3674,7 +4030,9 @@
     ],
     "extra_specs": {
       "state": "Wisconsin",
-      "state_code": "WI"
+      "state_code": "WI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3687,7 +4045,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ca_2005_p",
@@ -3715,7 +4075,9 @@
     ],
     "extra_specs": {
       "state": "California",
-      "state_code": "CA"
+      "state_code": "CA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3728,7 +4090,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ca_2005_d",
@@ -3756,7 +4120,9 @@
     ],
     "extra_specs": {
       "state": "California",
-      "state_code": "CA"
+      "state_code": "CA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3769,7 +4135,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ca_2005_s",
@@ -3797,7 +4165,9 @@
     ],
     "extra_specs": {
       "state": "California",
-      "state_code": "CA"
+      "state_code": "CA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3810,7 +4180,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mn_2005_p",
@@ -3838,7 +4210,9 @@
     ],
     "extra_specs": {
       "state": "Minnesota",
-      "state_code": "MN"
+      "state_code": "MN",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3851,7 +4225,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mn_2005_d",
@@ -3879,7 +4255,9 @@
     ],
     "extra_specs": {
       "state": "Minnesota",
-      "state_code": "MN"
+      "state_code": "MN",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3892,7 +4270,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mn_2005_s",
@@ -3920,7 +4300,9 @@
     ],
     "extra_specs": {
       "state": "Minnesota",
-      "state_code": "MN"
+      "state_code": "MN",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3933,7 +4315,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_or_2005_p",
@@ -3961,7 +4345,9 @@
     ],
     "extra_specs": {
       "state": "Oregon",
-      "state_code": "OR"
+      "state_code": "OR",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3974,7 +4360,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_or_2005_d",
@@ -4002,7 +4390,9 @@
     ],
     "extra_specs": {
       "state": "Oregon",
-      "state_code": "OR"
+      "state_code": "OR",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4015,7 +4405,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_or_2005_s",
@@ -4043,7 +4435,9 @@
     ],
     "extra_specs": {
       "state": "Oregon",
-      "state_code": "OR"
+      "state_code": "OR",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4056,7 +4450,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ks_2005_p",
@@ -4084,7 +4480,9 @@
     ],
     "extra_specs": {
       "state": "Kansas",
-      "state_code": "KS"
+      "state_code": "KS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4097,7 +4495,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ks_2005_d",
@@ -4125,7 +4525,9 @@
     ],
     "extra_specs": {
       "state": "Kansas",
-      "state_code": "KS"
+      "state_code": "KS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4138,7 +4540,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ks_2005_s",
@@ -4166,7 +4570,9 @@
     ],
     "extra_specs": {
       "state": "Kansas",
-      "state_code": "KS"
+      "state_code": "KS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4179,7 +4585,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wv_2005_p",
@@ -4207,7 +4615,9 @@
     ],
     "extra_specs": {
       "state": "West Virginia",
-      "state_code": "WV"
+      "state_code": "WV",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4220,7 +4630,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wv_2005_d",
@@ -4248,7 +4660,9 @@
     ],
     "extra_specs": {
       "state": "West Virginia",
-      "state_code": "WV"
+      "state_code": "WV",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4261,7 +4675,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wv_2005_s",
@@ -4289,7 +4705,9 @@
     ],
     "extra_specs": {
       "state": "West Virginia",
-      "state_code": "WV"
+      "state_code": "WV",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4302,7 +4720,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nv_2006_p",
@@ -4330,7 +4750,9 @@
     ],
     "extra_specs": {
       "state": "Nevada",
-      "state_code": "NV"
+      "state_code": "NV",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4343,7 +4765,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nv_2006_d",
@@ -4371,7 +4795,9 @@
     ],
     "extra_specs": {
       "state": "Nevada",
-      "state_code": "NV"
+      "state_code": "NV",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4384,7 +4810,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nv_2006_s",
@@ -4412,7 +4840,9 @@
     ],
     "extra_specs": {
       "state": "Nevada",
-      "state_code": "NV"
+      "state_code": "NV",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4425,7 +4855,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ne_2006_p",
@@ -4453,7 +4885,9 @@
     ],
     "extra_specs": {
       "state": "Nebraska",
-      "state_code": "NE"
+      "state_code": "NE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4466,7 +4900,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ne_2006_d",
@@ -4494,7 +4930,9 @@
     ],
     "extra_specs": {
       "state": "Nebraska",
-      "state_code": "NE"
+      "state_code": "NE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4507,7 +4945,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ne_2006_s",
@@ -4535,7 +4975,9 @@
     ],
     "extra_specs": {
       "state": "Nebraska",
-      "state_code": "NE"
+      "state_code": "NE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4548,7 +4990,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_co_2006_p",
@@ -4576,7 +5020,9 @@
     ],
     "extra_specs": {
       "state": "Colorado",
-      "state_code": "CO"
+      "state_code": "CO",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4589,7 +5035,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_co_2006_d",
@@ -4617,7 +5065,9 @@
     ],
     "extra_specs": {
       "state": "Colorado",
-      "state_code": "CO"
+      "state_code": "CO",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4630,7 +5080,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_co_2006_s",
@@ -4658,7 +5110,9 @@
     ],
     "extra_specs": {
       "state": "Colorado",
-      "state_code": "CO"
+      "state_code": "CO",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4671,7 +5125,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nd_2006_p",
@@ -4699,7 +5155,9 @@
     ],
     "extra_specs": {
       "state": "North Dakota",
-      "state_code": "ND"
+      "state_code": "ND",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4712,7 +5170,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nd_2006_d",
@@ -4740,7 +5200,9 @@
     ],
     "extra_specs": {
       "state": "North Dakota",
-      "state_code": "ND"
+      "state_code": "ND",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4753,7 +5215,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nd_2006_s",
@@ -4781,7 +5245,9 @@
     ],
     "extra_specs": {
       "state": "North Dakota",
-      "state_code": "ND"
+      "state_code": "ND",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4794,7 +5260,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_sd_2006_p",
@@ -4822,7 +5290,9 @@
     ],
     "extra_specs": {
       "state": "South Dakota",
-      "state_code": "SD"
+      "state_code": "SD",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4835,7 +5305,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_sd_2006_d",
@@ -4863,7 +5335,9 @@
     ],
     "extra_specs": {
       "state": "South Dakota",
-      "state_code": "SD"
+      "state_code": "SD",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4876,7 +5350,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_sd_2006_s",
@@ -4904,7 +5380,9 @@
     ],
     "extra_specs": {
       "state": "South Dakota",
-      "state_code": "SD"
+      "state_code": "SD",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4917,7 +5395,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mt_2007_p",
@@ -4945,7 +5425,9 @@
     ],
     "extra_specs": {
       "state": "Montana",
-      "state_code": "MT"
+      "state_code": "MT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4958,7 +5440,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mt_2007_d",
@@ -4986,7 +5470,9 @@
     ],
     "extra_specs": {
       "state": "Montana",
-      "state_code": "MT"
+      "state_code": "MT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4999,7 +5485,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_mt_2007_s",
@@ -5027,7 +5515,9 @@
     ],
     "extra_specs": {
       "state": "Montana",
-      "state_code": "MT"
+      "state_code": "MT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5040,7 +5530,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wa_2007_p",
@@ -5068,7 +5560,9 @@
     ],
     "extra_specs": {
       "state": "Washington",
-      "state_code": "WA"
+      "state_code": "WA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5081,7 +5575,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wa_2007_d",
@@ -5109,7 +5605,9 @@
     ],
     "extra_specs": {
       "state": "Washington",
-      "state_code": "WA"
+      "state_code": "WA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5122,7 +5620,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wa_2007_s",
@@ -5150,7 +5650,9 @@
     ],
     "extra_specs": {
       "state": "Washington",
-      "state_code": "WA"
+      "state_code": "WA",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5163,7 +5665,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_id_2007_p",
@@ -5191,7 +5695,9 @@
     ],
     "extra_specs": {
       "state": "Idaho",
-      "state_code": "ID"
+      "state_code": "ID",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5204,7 +5710,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_id_2007_d",
@@ -5232,7 +5740,9 @@
     ],
     "extra_specs": {
       "state": "Idaho",
-      "state_code": "ID"
+      "state_code": "ID",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5245,7 +5755,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_id_2007_s",
@@ -5273,7 +5785,9 @@
     ],
     "extra_specs": {
       "state": "Idaho",
-      "state_code": "ID"
+      "state_code": "ID",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5286,7 +5800,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wy_2007_p",
@@ -5314,7 +5830,9 @@
     ],
     "extra_specs": {
       "state": "Wyoming",
-      "state_code": "WY"
+      "state_code": "WY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5327,7 +5845,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wy_2007_d",
@@ -5355,7 +5875,9 @@
     ],
     "extra_specs": {
       "state": "Wyoming",
-      "state_code": "WY"
+      "state_code": "WY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5368,7 +5890,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_wy_2007_s",
@@ -5396,7 +5920,9 @@
     ],
     "extra_specs": {
       "state": "Wyoming",
-      "state_code": "WY"
+      "state_code": "WY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5409,7 +5935,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ut_2007_p",
@@ -5437,7 +5965,9 @@
     ],
     "extra_specs": {
       "state": "Utah",
-      "state_code": "UT"
+      "state_code": "UT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5450,7 +5980,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ut_2007_d",
@@ -5478,7 +6010,9 @@
     ],
     "extra_specs": {
       "state": "Utah",
-      "state_code": "UT"
+      "state_code": "UT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5491,7 +6025,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ut_2007_s",
@@ -5519,7 +6055,9 @@
     ],
     "extra_specs": {
       "state": "Utah",
-      "state_code": "UT"
+      "state_code": "UT",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5532,7 +6070,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ok_2008_p",
@@ -5560,7 +6100,9 @@
     ],
     "extra_specs": {
       "state": "Oklahoma",
-      "state_code": "OK"
+      "state_code": "OK",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5573,7 +6115,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ok_2008_d",
@@ -5601,7 +6145,9 @@
     ],
     "extra_specs": {
       "state": "Oklahoma",
-      "state_code": "OK"
+      "state_code": "OK",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5614,7 +6160,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ok_2008_s",
@@ -5642,7 +6190,9 @@
     ],
     "extra_specs": {
       "state": "Oklahoma",
-      "state_code": "OK"
+      "state_code": "OK",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5655,7 +6205,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nm_2008_p",
@@ -5683,7 +6235,9 @@
     ],
     "extra_specs": {
       "state": "New Mexico",
-      "state_code": "NM"
+      "state_code": "NM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5696,7 +6250,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nm_2008_d",
@@ -5724,7 +6280,9 @@
     ],
     "extra_specs": {
       "state": "New Mexico",
-      "state_code": "NM"
+      "state_code": "NM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5737,7 +6295,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_nm_2008_s",
@@ -5765,7 +6325,9 @@
     ],
     "extra_specs": {
       "state": "New Mexico",
-      "state_code": "NM"
+      "state_code": "NM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5778,7 +6340,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_az_2008_p",
@@ -5806,7 +6370,9 @@
     ],
     "extra_specs": {
       "state": "Arizona",
-      "state_code": "AZ"
+      "state_code": "AZ",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5819,7 +6385,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_az_2008_d",
@@ -5847,7 +6415,9 @@
     ],
     "extra_specs": {
       "state": "Arizona",
-      "state_code": "AZ"
+      "state_code": "AZ",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5860,7 +6430,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_az_2008_s",
@@ -5888,7 +6460,9 @@
     ],
     "extra_specs": {
       "state": "Arizona",
-      "state_code": "AZ"
+      "state_code": "AZ",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5901,7 +6475,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ak_2008_p",
@@ -5929,7 +6505,9 @@
     ],
     "extra_specs": {
       "state": "Alaska",
-      "state_code": "AK"
+      "state_code": "AK",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5942,7 +6520,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ak_2008_d",
@@ -5970,7 +6550,9 @@
     ],
     "extra_specs": {
       "state": "Alaska",
-      "state_code": "AK"
+      "state_code": "AK",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5983,7 +6565,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_ak_2008_s",
@@ -6011,7 +6595,9 @@
     ],
     "extra_specs": {
       "state": "Alaska",
-      "state_code": "AK"
+      "state_code": "AK",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6024,7 +6610,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_hi_2008_p",
@@ -6052,7 +6640,9 @@
     ],
     "extra_specs": {
       "state": "Hawaii",
-      "state_code": "HI"
+      "state_code": "HI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6065,7 +6655,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_hi_2008_d",
@@ -6093,7 +6685,9 @@
     ],
     "extra_specs": {
       "state": "Hawaii",
-      "state_code": "HI"
+      "state_code": "HI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6106,7 +6700,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_state_q_hi_2008_s",
@@ -6134,7 +6730,9 @@
     ],
     "extra_specs": {
       "state": "Hawaii",
-      "state_code": "HI"
+      "state_code": "HI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6147,7 +6745,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_dc_2009_p",
@@ -6175,7 +6775,9 @@
     ],
     "extra_specs": {
       "territory": "District of Columbia",
-      "code": "DC"
+      "code": "DC",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6188,7 +6790,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_dc_2009_d",
@@ -6216,7 +6820,9 @@
     ],
     "extra_specs": {
       "territory": "District of Columbia",
-      "code": "DC"
+      "code": "DC",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6229,7 +6835,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_dc_2009_s",
@@ -6257,7 +6865,9 @@
     ],
     "extra_specs": {
       "territory": "District of Columbia",
-      "code": "DC"
+      "code": "DC",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6270,7 +6880,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_pr_2009_p",
@@ -6298,7 +6910,9 @@
     ],
     "extra_specs": {
       "territory": "Puerto Rico",
-      "code": "PR"
+      "code": "PR",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6311,7 +6925,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_pr_2009_d",
@@ -6339,7 +6955,9 @@
     ],
     "extra_specs": {
       "territory": "Puerto Rico",
-      "code": "PR"
+      "code": "PR",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6352,7 +6970,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_pr_2009_s",
@@ -6380,7 +7000,9 @@
     ],
     "extra_specs": {
       "territory": "Puerto Rico",
-      "code": "PR"
+      "code": "PR",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6393,7 +7015,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_gu_2009_p",
@@ -6421,7 +7045,9 @@
     ],
     "extra_specs": {
       "territory": "Guam",
-      "code": "GU"
+      "code": "GU",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6434,7 +7060,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_gu_2009_d",
@@ -6462,7 +7090,9 @@
     ],
     "extra_specs": {
       "territory": "Guam",
-      "code": "GU"
+      "code": "GU",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6475,7 +7105,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_gu_2009_s",
@@ -6503,7 +7135,9 @@
     ],
     "extra_specs": {
       "territory": "Guam",
-      "code": "GU"
+      "code": "GU",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6516,7 +7150,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_as_2009_p",
@@ -6544,7 +7180,9 @@
     ],
     "extra_specs": {
       "territory": "American Samoa",
-      "code": "AS"
+      "code": "AS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6557,7 +7195,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_as_2009_d",
@@ -6585,7 +7225,9 @@
     ],
     "extra_specs": {
       "territory": "American Samoa",
-      "code": "AS"
+      "code": "AS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6598,7 +7240,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_as_2009_s",
@@ -6626,7 +7270,9 @@
     ],
     "extra_specs": {
       "territory": "American Samoa",
-      "code": "AS"
+      "code": "AS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6639,7 +7285,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_vi_2009_p",
@@ -6667,7 +7315,9 @@
     ],
     "extra_specs": {
       "territory": "U.S. Virgin Islands",
-      "code": "VI"
+      "code": "VI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6680,7 +7330,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_vi_2009_d",
@@ -6708,7 +7360,9 @@
     ],
     "extra_specs": {
       "territory": "U.S. Virgin Islands",
-      "code": "VI"
+      "code": "VI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6721,7 +7375,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_vi_2009_s",
@@ -6749,7 +7405,9 @@
     ],
     "extra_specs": {
       "territory": "U.S. Virgin Islands",
-      "code": "VI"
+      "code": "VI",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6762,7 +7420,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_mp_2009_p",
@@ -6790,7 +7450,9 @@
     ],
     "extra_specs": {
       "territory": "Northern Mariana Islands",
-      "code": "MP"
+      "code": "MP",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6803,7 +7465,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_mp_2009_d",
@@ -6831,7 +7495,9 @@
     ],
     "extra_specs": {
       "territory": "Northern Mariana Islands",
-      "code": "MP"
+      "code": "MP",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6844,7 +7510,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_terr_q_mp_2009_s",
@@ -6872,7 +7540,9 @@
     ],
     "extra_specs": {
       "territory": "Northern Mariana Islands",
-      "code": "MP"
+      "code": "MP",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6885,7 +7555,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2010_p",
@@ -6914,7 +7586,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6927,7 +7601,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2010_d",
@@ -6956,7 +7632,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6969,7 +7647,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2010_s",
@@ -6998,7 +7678,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7011,7 +7693,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2011_p",
@@ -7040,7 +7724,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7053,7 +7739,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2011_d",
@@ -7082,7 +7770,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7095,7 +7785,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2011_s",
@@ -7124,7 +7816,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7137,7 +7831,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2012_p",
@@ -7166,7 +7862,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7179,7 +7877,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2012_d",
@@ -7208,7 +7908,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7221,7 +7923,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2012_s",
@@ -7250,7 +7954,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7263,7 +7969,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2013_p",
@@ -7292,7 +8000,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7305,7 +8015,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2013_d",
@@ -7334,7 +8046,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7347,7 +8061,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2013_s",
@@ -7376,7 +8092,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7389,7 +8107,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2014_p",
@@ -7418,7 +8138,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7431,7 +8153,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2014_d",
@@ -7460,7 +8184,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7473,7 +8199,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2014_s",
@@ -7502,7 +8230,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7515,7 +8245,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2015_p",
@@ -7544,7 +8276,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7557,7 +8291,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2015_d",
@@ -7586,7 +8322,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7599,7 +8337,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2015_s",
@@ -7628,7 +8368,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7641,7 +8383,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2016_p",
@@ -7670,7 +8414,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7683,7 +8429,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2016_d",
@@ -7712,7 +8460,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7725,7 +8475,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2016_s",
@@ -7754,7 +8506,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7767,7 +8521,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2017_p",
@@ -7796,7 +8552,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7809,7 +8567,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2017_d",
@@ -7838,7 +8598,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7851,7 +8613,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2017_s",
@@ -7880,7 +8644,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7893,7 +8659,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2018_p",
@@ -7922,7 +8690,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7935,7 +8705,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2018_d",
@@ -7964,7 +8736,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7977,7 +8751,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2018_s",
@@ -8006,7 +8782,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8019,7 +8797,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2019_p",
@@ -8048,7 +8828,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8061,7 +8843,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2019_d",
@@ -8090,7 +8874,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8103,7 +8889,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2019_s",
@@ -8132,7 +8920,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8145,7 +8935,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2020_p",
@@ -8174,7 +8966,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8187,7 +8981,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2020_d",
@@ -8216,7 +9012,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8229,7 +9027,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2020_s",
@@ -8258,7 +9058,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 5,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8271,7 +9073,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2021_p",
@@ -8300,7 +9104,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 1,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8313,7 +9119,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2021_d",
@@ -8342,7 +9150,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 1,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8355,7 +9165,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2021_s",
@@ -8384,7 +9196,9 @@
     ],
     "extra_specs": {
       "program": "ATB",
-      "designs_per_year": 5
+      "designs_per_year": 1,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8397,6 +9211,8 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

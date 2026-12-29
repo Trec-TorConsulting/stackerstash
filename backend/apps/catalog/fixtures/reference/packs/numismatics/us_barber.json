@@ -22,7 +22,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -34,7 +37,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1892_o",
@@ -60,7 +65,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -72,7 +80,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1892_s",
@@ -98,7 +108,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -110,7 +123,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1893",
@@ -135,7 +150,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -147,7 +165,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1893_o",
@@ -173,7 +193,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -185,7 +208,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1893_s",
@@ -211,7 +236,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -223,7 +251,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1894",
@@ -248,7 +278,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -260,7 +293,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1894_o",
@@ -286,7 +321,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -298,7 +336,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1895",
@@ -323,7 +363,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -335,7 +378,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1895_o",
@@ -361,7 +406,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -373,7 +421,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1895_s",
@@ -399,7 +449,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -411,7 +464,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1896",
@@ -436,7 +491,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -448,7 +506,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1896_o",
@@ -474,7 +534,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -486,7 +549,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1896_s",
@@ -512,7 +577,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -524,7 +592,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1897",
@@ -549,7 +619,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -561,7 +634,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1897_o",
@@ -587,7 +662,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -599,7 +677,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1897_s",
@@ -625,7 +705,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -637,7 +720,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1898",
@@ -662,7 +747,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -674,7 +762,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1898_o",
@@ -700,7 +790,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -712,7 +805,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1898_s",
@@ -738,7 +833,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -750,7 +848,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1899",
@@ -775,7 +875,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -787,7 +890,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1899_o",
@@ -813,7 +918,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -825,7 +933,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1899_s",
@@ -851,7 +961,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -863,7 +976,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1900",
@@ -888,7 +1003,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -900,7 +1018,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1900_o",
@@ -926,7 +1046,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -938,7 +1061,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1900_s",
@@ -964,7 +1089,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -976,7 +1104,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1901",
@@ -1001,7 +1131,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1013,7 +1146,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1901_o",
@@ -1039,7 +1174,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1051,7 +1189,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1901_s",
@@ -1077,7 +1217,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1089,7 +1232,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1902",
@@ -1114,7 +1259,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1126,7 +1274,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1902_o",
@@ -1152,7 +1302,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1164,7 +1317,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1902_s",
@@ -1190,7 +1345,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1202,7 +1360,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1903",
@@ -1227,7 +1387,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1239,7 +1402,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1903_o",
@@ -1265,7 +1430,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1277,7 +1445,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1903_s",
@@ -1303,7 +1473,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1315,7 +1488,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1904",
@@ -1340,7 +1515,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1352,7 +1530,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1904_o",
@@ -1378,7 +1558,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1390,7 +1573,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1904_s",
@@ -1416,7 +1601,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1428,7 +1616,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1905",
@@ -1453,7 +1643,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1465,7 +1658,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1905_o",
@@ -1491,7 +1686,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1503,7 +1701,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1905_s",
@@ -1529,7 +1729,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1541,7 +1744,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1906",
@@ -1566,7 +1771,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1578,7 +1786,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1906_o",
@@ -1604,7 +1814,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1616,7 +1829,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1906_s",
@@ -1642,7 +1857,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1654,7 +1872,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1906_d",
@@ -1680,7 +1900,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1692,7 +1915,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1907",
@@ -1717,7 +1942,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1729,7 +1957,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1907_o",
@@ -1755,7 +1985,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1767,7 +2000,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1907_s",
@@ -1793,7 +2028,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1805,7 +2043,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1907_d",
@@ -1831,7 +2071,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1843,7 +2086,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1908",
@@ -1868,7 +2113,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1880,7 +2128,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1908_o",
@@ -1906,7 +2156,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1918,7 +2171,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1908_s",
@@ -1944,7 +2199,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1956,7 +2214,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1908_d",
@@ -1982,7 +2242,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1994,7 +2257,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1909",
@@ -2019,7 +2284,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2031,7 +2299,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1909_o",
@@ -2057,7 +2327,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2069,7 +2342,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1909_s",
@@ -2095,7 +2370,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2107,7 +2385,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1909_d",
@@ -2133,7 +2413,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2145,7 +2428,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1910",
@@ -2170,7 +2455,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2182,7 +2470,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1910_o",
@@ -2208,7 +2498,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2220,7 +2513,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1910_s",
@@ -2246,7 +2541,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2258,7 +2556,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1910_d",
@@ -2284,7 +2584,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2296,7 +2599,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1911",
@@ -2321,7 +2626,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2333,7 +2641,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1911_o",
@@ -2359,7 +2669,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2371,7 +2684,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1911_s",
@@ -2397,7 +2712,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2409,7 +2727,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1911_d",
@@ -2435,7 +2755,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2447,7 +2770,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1912",
@@ -2472,7 +2797,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2484,7 +2812,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1912_o",
@@ -2510,7 +2840,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2522,7 +2855,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1912_s",
@@ -2548,7 +2883,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2560,7 +2898,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1912_d",
@@ -2586,7 +2926,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2598,7 +2941,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1913",
@@ -2623,7 +2968,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2635,7 +2983,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1913_o",
@@ -2661,7 +3011,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2673,7 +3026,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1913_s",
@@ -2699,7 +3054,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2711,7 +3069,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1913_d",
@@ -2737,7 +3097,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2749,7 +3112,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1914",
@@ -2774,7 +3139,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2786,7 +3154,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1914_o",
@@ -2812,7 +3182,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2824,7 +3197,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1914_s",
@@ -2850,7 +3225,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2862,7 +3240,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1914_d",
@@ -2888,7 +3268,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2900,7 +3283,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1915",
@@ -2925,7 +3310,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2937,7 +3325,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1915_o",
@@ -2963,7 +3353,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -2975,7 +3368,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1915_s",
@@ -3001,7 +3396,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3013,7 +3411,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1915_d",
@@ -3039,7 +3439,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3051,7 +3454,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1916",
@@ -3076,7 +3481,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3088,7 +3496,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1916_o",
@@ -3114,7 +3524,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3126,7 +3539,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1916_s",
@@ -3152,7 +3567,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3164,7 +3582,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1916_d",
@@ -3190,7 +3610,10 @@
     "secondary_keywords": [
       "BARBER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3202,7 +3625,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1892",
@@ -3227,7 +3652,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3239,7 +3667,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1892_o",
@@ -3265,7 +3695,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3277,7 +3710,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1892_s",
@@ -3303,7 +3738,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3315,7 +3753,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1893",
@@ -3340,7 +3780,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3352,7 +3795,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1893_o",
@@ -3378,7 +3823,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3390,7 +3838,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1893_s",
@@ -3416,7 +3866,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3428,7 +3881,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1894",
@@ -3453,7 +3908,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3465,7 +3923,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1894_o",
@@ -3491,7 +3951,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3503,7 +3966,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1894_s",
@@ -3529,7 +3994,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3541,7 +4009,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1895",
@@ -3566,7 +4036,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3578,7 +4051,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1895_o",
@@ -3604,7 +4079,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3616,7 +4094,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1895_s",
@@ -3642,7 +4122,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3654,7 +4137,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1896",
@@ -3679,7 +4164,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3691,7 +4179,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1896_o",
@@ -3717,7 +4207,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3729,7 +4222,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1896_s",
@@ -3755,7 +4250,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -3767,7 +4265,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1897",
@@ -3792,7 +4292,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3804,7 +4307,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1897_o",
@@ -3830,7 +4335,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3842,7 +4350,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1897_s",
@@ -3868,7 +4378,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3880,7 +4393,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1898",
@@ -3905,7 +4420,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3917,7 +4435,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1898_o",
@@ -3943,7 +4463,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3955,7 +4478,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1898_s",
@@ -3981,7 +4506,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -3993,7 +4521,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1899",
@@ -4018,7 +4548,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4030,7 +4563,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1899_o",
@@ -4056,7 +4591,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4068,7 +4606,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1899_s",
@@ -4094,7 +4634,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4106,7 +4649,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1900",
@@ -4131,7 +4676,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4143,7 +4691,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1900_o",
@@ -4169,7 +4719,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4181,7 +4734,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1900_s",
@@ -4207,7 +4762,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4219,7 +4777,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1901",
@@ -4244,7 +4804,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4256,7 +4819,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1901_o",
@@ -4282,7 +4847,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4294,7 +4862,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1901_s",
@@ -4320,7 +4890,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -4332,7 +4905,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1902",
@@ -4357,7 +4932,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4369,7 +4947,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1902_o",
@@ -4395,7 +4975,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4407,7 +4990,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1902_s",
@@ -4433,7 +5018,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4445,7 +5033,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1903",
@@ -4470,7 +5060,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4482,7 +5075,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1903_o",
@@ -4508,7 +5103,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4520,7 +5118,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1903_s",
@@ -4546,7 +5146,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4558,7 +5161,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1904",
@@ -4583,7 +5188,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4595,7 +5203,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1904_o",
@@ -4621,7 +5231,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4633,7 +5246,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1904_s",
@@ -4659,7 +5274,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4671,7 +5289,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1905",
@@ -4696,7 +5316,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4708,7 +5331,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1905_o",
@@ -4734,7 +5359,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4746,7 +5374,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1905_s",
@@ -4772,7 +5402,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4784,7 +5417,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1906",
@@ -4809,7 +5444,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4821,7 +5459,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1906_o",
@@ -4847,7 +5487,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4859,7 +5502,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1906_s",
@@ -4885,7 +5530,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4897,7 +5545,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1906_d",
@@ -4923,7 +5573,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4935,7 +5588,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1907",
@@ -4960,7 +5615,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -4972,7 +5630,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1907_o",
@@ -4998,7 +5658,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5010,7 +5673,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1907_s",
@@ -5036,7 +5701,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5048,7 +5716,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1907_d",
@@ -5074,7 +5744,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5086,7 +5759,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1908",
@@ -5111,7 +5786,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5123,7 +5801,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1908_o",
@@ -5149,7 +5829,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5161,7 +5844,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1908_s",
@@ -5187,7 +5872,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5199,7 +5887,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1908_d",
@@ -5225,7 +5915,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5237,7 +5930,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1909",
@@ -5262,7 +5957,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5274,7 +5972,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1909_o",
@@ -5300,7 +6000,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5312,7 +6015,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1909_s",
@@ -5338,7 +6043,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5350,7 +6058,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1909_d",
@@ -5376,7 +6086,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5388,7 +6101,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1910",
@@ -5413,7 +6128,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5425,7 +6143,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1910_o",
@@ -5451,7 +6171,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5463,7 +6186,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1910_s",
@@ -5489,7 +6214,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5501,7 +6229,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1910_d",
@@ -5527,7 +6257,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5539,7 +6272,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1911",
@@ -5564,7 +6299,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5576,7 +6314,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1911_o",
@@ -5602,7 +6342,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5614,7 +6357,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1911_s",
@@ -5640,7 +6385,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5652,7 +6400,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1911_d",
@@ -5678,7 +6428,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5690,7 +6443,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1912",
@@ -5715,7 +6470,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5727,7 +6485,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1912_o",
@@ -5753,7 +6513,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5765,7 +6528,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1912_s",
@@ -5791,7 +6556,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5803,7 +6571,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1912_d",
@@ -5829,7 +6599,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5841,7 +6614,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1913",
@@ -5866,7 +6641,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5878,7 +6656,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1913_o",
@@ -5904,7 +6684,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5916,7 +6699,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1913_s",
@@ -5942,7 +6727,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -5954,7 +6742,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1913_d",
@@ -5980,7 +6770,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -5992,7 +6785,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1914",
@@ -6017,7 +6812,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6029,7 +6827,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1914_o",
@@ -6055,7 +6855,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6067,7 +6870,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1914_s",
@@ -6093,7 +6898,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6105,7 +6913,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1914_d",
@@ -6131,7 +6941,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6143,7 +6956,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1915",
@@ -6168,7 +6983,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6180,7 +6998,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1915_o",
@@ -6206,7 +7026,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6218,7 +7041,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1915_s",
@@ -6244,7 +7069,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6256,7 +7084,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1915_d",
@@ -6282,7 +7112,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6294,7 +7127,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1916",
@@ -6319,7 +7154,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6331,7 +7169,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1916_o",
@@ -6357,7 +7197,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6369,7 +7212,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1916_s",
@@ -6395,7 +7240,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6407,7 +7255,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_quarter_1916_d",
@@ -6433,7 +7283,10 @@
     "secondary_keywords": [
       "BARBER QUARTER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6445,7 +7298,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1892",
@@ -6470,7 +7325,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6482,7 +7340,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1892_o",
@@ -6508,7 +7368,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -6520,7 +7383,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1892_s",
@@ -6546,7 +7411,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -6558,7 +7426,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1893",
@@ -6583,7 +7453,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6595,7 +7468,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1893_o",
@@ -6621,7 +7496,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6633,7 +7511,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1893_s",
@@ -6659,7 +7539,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6671,7 +7554,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1894",
@@ -6696,7 +7581,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6708,7 +7596,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1894_o",
@@ -6734,7 +7624,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6746,7 +7639,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1894_s",
@@ -6772,7 +7667,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6784,7 +7682,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1895",
@@ -6809,7 +7709,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6821,7 +7724,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1895_o",
@@ -6847,7 +7752,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6859,7 +7767,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1895_s",
@@ -6885,7 +7795,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6897,7 +7810,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1896",
@@ -6922,7 +7837,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6934,7 +7852,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1896_o",
@@ -6960,7 +7880,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -6972,7 +7895,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1896_s",
@@ -6998,7 +7923,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7010,7 +7938,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1897",
@@ -7035,7 +7965,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7047,7 +7980,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1897_o",
@@ -7073,7 +8008,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7085,7 +8023,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1897_s",
@@ -7111,7 +8051,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -7123,7 +8066,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1898",
@@ -7148,7 +8093,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7160,7 +8108,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1898_o",
@@ -7186,7 +8136,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7198,7 +8151,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1898_s",
@@ -7224,7 +8179,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7236,7 +8194,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1899",
@@ -7261,7 +8221,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7273,7 +8236,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1899_o",
@@ -7299,7 +8264,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7311,7 +8279,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1899_s",
@@ -7337,7 +8307,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7349,7 +8322,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1900",
@@ -7374,7 +8349,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7386,7 +8364,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1900_o",
@@ -7412,7 +8392,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7424,7 +8407,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1900_s",
@@ -7450,7 +8435,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7462,7 +8450,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1901",
@@ -7487,7 +8477,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7499,7 +8492,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1901_o",
@@ -7525,7 +8520,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7537,7 +8535,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1901_s",
@@ -7563,7 +8563,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7575,7 +8578,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1902",
@@ -7600,7 +8605,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7612,7 +8620,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1902_o",
@@ -7638,7 +8648,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7650,7 +8663,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1902_s",
@@ -7676,7 +8691,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7688,7 +8706,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1903",
@@ -7713,7 +8733,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7725,7 +8748,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1903_o",
@@ -7751,7 +8776,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7763,7 +8791,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1903_s",
@@ -7789,7 +8819,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7801,7 +8834,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1904",
@@ -7826,7 +8861,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7838,7 +8876,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1904_o",
@@ -7864,7 +8904,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7876,7 +8919,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1904_s",
@@ -7902,7 +8947,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7914,7 +8962,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1905",
@@ -7939,7 +8989,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7951,7 +9004,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1905_o",
@@ -7977,7 +9032,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -7989,7 +9047,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1905_s",
@@ -8015,7 +9075,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8027,7 +9090,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1906",
@@ -8052,7 +9117,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8064,7 +9132,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1906_o",
@@ -8090,7 +9160,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8102,7 +9175,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1906_s",
@@ -8128,7 +9203,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8140,7 +9218,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1906_d",
@@ -8166,7 +9246,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8178,7 +9261,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1907",
@@ -8203,7 +9288,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8215,7 +9303,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1907_o",
@@ -8241,7 +9331,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8253,7 +9346,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1907_s",
@@ -8279,7 +9374,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8291,7 +9389,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1907_d",
@@ -8317,7 +9417,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8329,7 +9432,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1908",
@@ -8354,7 +9459,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8366,7 +9474,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1908_o",
@@ -8392,7 +9502,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8404,7 +9517,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1908_s",
@@ -8430,7 +9545,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8442,7 +9560,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1908_d",
@@ -8468,7 +9588,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8480,7 +9603,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1909",
@@ -8505,7 +9630,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8517,7 +9645,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1909_o",
@@ -8543,7 +9673,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8555,7 +9688,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1909_s",
@@ -8581,7 +9716,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8593,7 +9731,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1909_d",
@@ -8619,7 +9759,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8631,7 +9774,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1910",
@@ -8656,7 +9801,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8668,7 +9816,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1910_o",
@@ -8694,7 +9844,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8706,7 +9859,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1910_s",
@@ -8732,7 +9887,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8744,7 +9902,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1910_d",
@@ -8770,7 +9930,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8782,7 +9945,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1911",
@@ -8807,7 +9972,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8819,7 +9987,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1911_o",
@@ -8845,7 +10015,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8857,7 +10030,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1911_s",
@@ -8883,7 +10058,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8895,7 +10073,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1911_d",
@@ -8921,7 +10101,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8933,7 +10116,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1912",
@@ -8958,7 +10143,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -8970,7 +10158,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1912_o",
@@ -8996,7 +10186,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9008,7 +10201,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1912_s",
@@ -9034,7 +10229,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9046,7 +10244,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1912_d",
@@ -9072,7 +10272,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9084,7 +10287,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1913",
@@ -9109,7 +10314,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9121,7 +10329,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1913_o",
@@ -9147,7 +10357,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9159,7 +10372,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1913_s",
@@ -9185,7 +10400,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9197,7 +10415,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1913_d",
@@ -9223,7 +10443,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9235,7 +10458,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1914",
@@ -9260,7 +10485,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9272,7 +10500,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1914_o",
@@ -9298,7 +10528,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9310,7 +10543,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1914_s",
@@ -9336,7 +10571,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9348,7 +10586,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1914_d",
@@ -9374,7 +10614,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9386,7 +10629,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1915",
@@ -9411,7 +10656,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9423,7 +10671,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1915_o",
@@ -9449,7 +10699,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9461,7 +10714,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1915_s",
@@ -9487,7 +10742,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9499,7 +10757,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_half_1915_d",
@@ -9525,7 +10785,10 @@
     "secondary_keywords": [
       "BARBER HALF DOLLAR"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -9537,7 +10800,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_barber_dime_1894_s",
@@ -9565,7 +10830,9 @@
     ],
     "extra_specs": {
       "key_tier": "KEY_DATE",
-      "legendary": true
+      "legendary": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -9578,6 +10845,8 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

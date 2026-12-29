@@ -289,6 +289,222 @@ def presets() -> dict[str, dict]:
             edge_type="Reeded",
             composition="Sterling silver (92.5% Ag)",
         ),
+        "ca_dime_80": dict(
+            metal_type="SILVER",
+            purity="0.800000",
+            weight_value="0.060000",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.060000",
+            gross_weight_grams="2.3300",
+            diameter_mm="18.03",
+            thickness_mm="1.22",
+            edge_type="Reeded",
+            composition="80% Silver, 20% Copper",
+        ),
+        "ca_quarter_80": dict(
+            metal_type="SILVER",
+            purity="0.800000",
+            weight_value="0.150000",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.150000",
+            gross_weight_grams="5.8300",
+            diameter_mm="23.88",
+            thickness_mm="1.58",
+            edge_type="Reeded",
+            composition="80% Silver, 20% Copper",
+        ),
+        "ca_half_80": dict(
+            metal_type="SILVER",
+            purity="0.800000",
+            weight_value="0.300000",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.300000",
+            gross_weight_grams="11.6600",
+            diameter_mm="29.72",
+            thickness_mm="2.15",
+            edge_type="Reeded",
+            composition="80% Silver, 20% Copper",
+        ),
+        "uk_shilling_925": dict(
+            metal_type="SILVER",
+            purity="0.925000",
+            weight_value="0.168200",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.168200",
+            gross_weight_grams="5.6600",
+            diameter_mm="23.60",
+            thickness_mm="1.73",
+            edge_type="Reeded",
+            composition="Sterling silver (92.5% Ag) pre-1920; .500 Ag 1920-1946",
+        ),
+        "uk_florin_925": dict(
+            metal_type="SILVER",
+            purity="0.925000",
+            weight_value="0.336400",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.336400",
+            gross_weight_grams="11.3100",
+            diameter_mm="28.50",
+            thickness_mm="2.03",
+            edge_type="Reeded",
+            composition="Sterling silver (92.5% Ag) pre-1920; .500 Ag 1920-1946",
+        ),
+        "uk_halfcrown_925": dict(
+            metal_type="SILVER",
+            purity="0.925000",
+            weight_value="0.420500",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.420500",
+            gross_weight_grams="14.1400",
+            diameter_mm="32.30",
+            thickness_mm="2.20",
+            edge_type="Reeded",
+            composition="Sterling silver (92.5% Ag) pre-1920; .500 Ag 1920-1946",
+        ),
+        "uk_2pound_bi": dict(
+            metal_type="CLAD",
+            purity="0.000000",
+            weight_value="0.000000",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.000000",
+            gross_weight_grams="12.0000",
+            diameter_mm="28.40",
+            thickness_mm="2.50",
+            edge_type="Milled with incuse lettering",
+            composition="Bimetallic: Cu-Ni center, Nickel-brass ring",
+        ),
+        "seated_half_dime": dict(
+            metal_type="SILVER",
+            purity="0.900000",
+            weight_value="0.036170",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.036170",
+            gross_weight_grams="1.2400",
+            diameter_mm="15.50",
+            thickness_mm="0.90",
+            edge_type="Reeded",
+            composition="90% Silver, 10% Copper",
+        ),
+        "indian_cuni": dict(
+            metal_type="COPPER",
+            purity="0.880000",
+            weight_value="0.150140",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.000000",
+            gross_weight_grams="4.6700",
+            diameter_mm="19.05",
+            thickness_mm="1.80",
+            edge_type="Plain",
+            composition="88% Copper, 12% Nickel",
+        ),
+        "dollar_manganese": dict(
+            metal_type="CLAD",
+            purity="0.000000",
+            weight_value="0.000000",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.000000",
+            gross_weight_grams="8.1000",
+            diameter_mm="26.49",
+            thickness_mm="2.00",
+            edge_type="Plain / Lettered",
+            composition="Manganese-brass clad over pure copper core",
+        ),
+        "ag_1oz999_phil": dict(
+            metal_type="SILVER",
+            purity="0.999000",
+            weight_value="1.000000",
+            weight_unit="OZ_T",
+            fine_troy_oz="1.000000",
+            gross_weight_grams="31.1030",
+            diameter_mm="37.00",
+            thickness_mm="3.20",
+            edge_type="Smooth",
+            composition="99.9% Silver",
+        ),
+        "au_1oz9999_phil": dict(
+            metal_type="GOLD",
+            purity="0.999900",
+            weight_value="1.000000",
+            weight_unit="OZ_T",
+            fine_troy_oz="1.000000",
+            gross_weight_grams="31.1030",
+            diameter_mm="37.00",
+            thickness_mm="2.00",
+            edge_type="Reeded",
+            composition="99.99% Gold",
+        ),
+        "ag_1oz958_brit": dict(
+            metal_type="SILVER",
+            purity="0.958000",
+            weight_value="1.000000",
+            weight_unit="OZ_T",
+            fine_troy_oz="1.000000",
+            gross_weight_grams="32.4500",
+            diameter_mm="40.00",
+            thickness_mm="3.10",
+            edge_type="Reeded",
+            composition="95.8% Britannia Silver",
+        ),
+        "ag_1oz999_brit": dict(
+            metal_type="SILVER",
+            purity="0.999000",
+            weight_value="1.000000",
+            weight_unit="OZ_T",
+            fine_troy_oz="1.000000",
+            gross_weight_grams="31.2100",
+            diameter_mm="38.61",
+            thickness_mm="3.00",
+            edge_type="Reeded",
+            composition="99.9% Silver",
+        ),
+        "au_1oz9167_brit": dict(
+            metal_type="GOLD",
+            purity="0.916700",
+            weight_value="1.000000",
+            weight_unit="OZ_T",
+            fine_troy_oz="1.000000",
+            gross_weight_grams="34.0500",
+            diameter_mm="32.69",
+            thickness_mm="2.79",
+            edge_type="Reeded",
+            composition="22K Gold (91.67% Au)",
+        ),
+        "au_1oz9999_brit": dict(
+            metal_type="GOLD",
+            purity="0.999900",
+            weight_value="1.000000",
+            weight_unit="OZ_T",
+            fine_troy_oz="1.000000",
+            gross_weight_grams="31.1030",
+            diameter_mm="32.69",
+            thickness_mm="2.79",
+            edge_type="Reeded",
+            composition="99.99% Gold",
+        ),
+        "ag_1oz999_mx_old": dict(
+            metal_type="SILVER",
+            purity="0.999000",
+            weight_value="1.000000",
+            weight_unit="OZ_T",
+            fine_troy_oz="1.000000",
+            gross_weight_grams="31.1030",
+            diameter_mm="36.00",
+            thickness_mm="4.00",
+            edge_type="Lettered",
+            composition="99.9% Silver",
+        ),
+        "half40": dict(
+            metal_type="SILVER",
+            purity="0.400000",
+            weight_value="0.147900",
+            weight_unit="OZ_T",
+            fine_troy_oz="0.147900",
+            gross_weight_grams="11.5000",
+            diameter_mm="30.61",
+            thickness_mm="2.15",
+            edge_type="Reeded",
+            composition="40% Silver clad",
+        ),
     }
 
 
@@ -472,14 +688,14 @@ def us_lincoln_memorial_shield() -> list[dict]:
         preset_for_year=preset_for,
         extra_fn=extra,
         key_dates={
-            (1970, "S"): 350280000,
-            (1995, ""): 641421000,
+            (1970, "S"): 690560004,
+            (1995, ""): 6411440000,
         },
         source=SOURCE,
     )
     # mark a few keys
     for r in memorial:
-        if r["ref_key"] in {"us_lincoln_mem_1970_s", "us_lincoln_mem_1995"}:
+        if r["ref_key"] == "us_lincoln_mem_1970_s":
             r["is_key_date"] = True
             r["extra_specs"]["key_tier"] = "SEMI_KEY"
         if r["year_start"] == 1982:
@@ -514,7 +730,7 @@ def us_lincoln_memorial_shield() -> list[dict]:
                     country="United States",
                     series="Lincoln Bicentennial Cent",
                     denomination="1 Cent",
-                    preset="cent_zn",
+                    preset="cent_cu" if m == "S" else "cent_zn",
                     year=2009,
                     mint=m,
                     source=SOURCE,
@@ -530,10 +746,7 @@ def us_lincoln_memorial_shield() -> list[dict]:
 
 def us_jefferson_nickels() -> list[dict]:
     def preset_for(y, m):
-        if y in {1942, 1943, 1944, 1945} and (m in {"P", "D", "S"} or (y == 1942 and m == "P")):
-            # war nickels 1942-P mid-year through 1945
-            if y == 1942 and m == "":
-                return "nickel"
+        if y in {1942, 1943, 1944, 1945} and (m in {"P", "S"} or (y > 1942 and m == "D")):
             return "war_nickel"
         return "nickel"
 
@@ -560,15 +773,15 @@ def us_jefferson_nickels() -> list[dict]:
         mints=["", "D", "S", "P"],
         skip={(y, "P") for y in range(1938, 1980)}
         | {(y, "S") for y in range(1955, 1968)}  # San Fran circulating sparse
-        | {(1942, "P")},  # handled as war with P
+        | {(1942, "P"), (1950, "S")},  # 1942-P war handled below; no 1950-S nickel exists
         preset_for_year=preset_for,
         extra_fn=extra,
         key_dates={
-            (1939, "D"): 3515000,
-            (1939, "S"): 6527000,
-            (1950, "D"): 2630000,
-            (1938, "D"): 5340000,
-            (1938, "S"): 4115000,
+            (1939, "D"): 3514000,
+            (1939, "S"): 6630000,
+            (1950, "D"): 2630030,
+            (1938, "D"): 5376000,
+            (1938, "S"): 4105000,
         },
         source=SOURCE,
     )
@@ -581,11 +794,10 @@ def us_jefferson_nickels() -> list[dict]:
             if any(r["ref_key"] == f"us_jefferson_{y}_{m.lower()}" for r in rows):
                 # upgrade existing
                 for r in rows:
-                    if r["ref_key"] == f"us_jefferson_{y}_{m.lower()}" and y >= 1942:
-                        if y > 1942 or m != "":
-                            r.update(PRESETS["war_nickel"])
-                            r["extra_specs"]["war_nickel"] = True
-                            r["composition"] = PRESETS["war_nickel"]["composition"]
+                    if r["ref_key"] == f"us_jefferson_{y}_{m.lower()}" and preset_for(y, m) == "war_nickel":
+                        r.update(PRESETS["war_nickel"])
+                        r["extra_specs"]["war_nickel"] = True
+                        r["composition"] = PRESETS["war_nickel"]["composition"]
             else:
                 rows.append(
                     row(
@@ -617,6 +829,7 @@ def us_indian_head_cents() -> list[dict]:
         series="Indian Head Cent",
         denomination="1 Cent",
         preset="cent_cu",
+        preset_for_year=lambda y, m: "indian_cuni" if 1859 <= y <= 1863 else "cent_cu",
         years=range(1859, 1910),
         mints=["", "S"],
         skip={(y, "S") for y in range(1859, 1908)},
@@ -676,7 +889,7 @@ def us_seated_majors() -> list[dict]:
     """Representative Seated Liberty type + key date rows (not every date)."""
     rows = []
     types = [
-        ("us_seated_half_dime_type", "Seated Liberty Half Dime", "5 Cents", "dime90", 1837, 1873),
+        ("us_seated_half_dime_type", "Seated Liberty Half Dime", "5 Cents", "seated_half_dime", 1837, 1873),
         ("us_seated_dime_type", "Seated Liberty Dime", "10 Cents", "dime90", 1837, 1891),
         ("us_seated_quarter_type", "Seated Liberty Quarter", "25 Cents", "quarter90", 1838, 1891),
         ("us_seated_half_type", "Seated Liberty Half Dollar", "50 Cents", "half90", 1839, 1891),
@@ -783,10 +996,10 @@ def us_modern_dollars() -> list[dict]:
             series="Eisenhower Dollar",
             denomination="$1",
             preset="ike_cu_ni",
-            years=range(1971, 1979),
+            years=[1971, 1972, 1973, 1974, 1976, 1977, 1978],
             mints=["", "D", "S"],
-            preset_for_year=lambda y, m: "ike_40" if m == "S" else "ike_cu_ni",
-            extra_fn=lambda y, m: {"silver_clad_collector": m == "S"},
+            preset_for_year=lambda y, m: "ike_40" if (m == "S" and y in {1971, 1972, 1973, 1974, 1976}) else "ike_cu_ni",
+            extra_fn=lambda y, m: {"silver_clad_collector": (m == "S" and y in {1971, 1972, 1973, 1974, 1976})},
             source=SOURCE,
         )
     )
@@ -809,7 +1022,7 @@ def us_modern_dollars() -> list[dict]:
             prefix="us_sac",
             series="Sacagawea Dollar",
             denomination="$1",
-            preset="dollar_clad",
+            preset="dollar_manganese",
             years=range(2000, 2027),
             mints=["P", "D", "S"],
             extra_fn=lambda y, m: {"native_american_reverse": y >= 2009},
@@ -822,7 +1035,7 @@ def us_modern_dollars() -> list[dict]:
         "Harrison", "Tyler", "Polk", "Taylor", "Fillmore", "Pierce", "Buchanan", "Lincoln",
         "AJohnson", "Grant", "Hayes", "Garfield", "Arthur", "Cleveland1", "HarrisonB", "Cleveland2",
         "McKinley", "TRoosevelt", "Taft", "Wilson", "Harding", "Coolidge", "Hoover", "FDR",
-        "Truman", "Eisenhower", "Kennedy", "LJohnson", "Nixon", "Ford", "Carter", "Reagan",
+        "Truman", "Eisenhower", "Kennedy", "LJohnson", "Nixon", "Ford", "Reagan",
     ]
     year = 2007
     idx = 0
@@ -845,7 +1058,7 @@ def us_modern_dollars() -> list[dict]:
                         country="United States",
                         series="Presidential Dollar",
                         denomination="$1",
-                        preset="dollar_clad",
+                        preset="dollar_manganese",
                         year=year,
                         mint=m,
                         source=SOURCE,
@@ -940,7 +1153,7 @@ def us_state_atb_quarters() -> list[dict]:
                     year=year,
                     mint=m,
                     source=SOURCE,
-                    extra={"program": "ATB", "designs_per_year": 5},
+                    extra={"program": "ATB", "designs_per_year": 1 if year == 2021 else 5},
                     keywords=[
                         f"{year}-{m} AMERICA THE BEAUTIFUL QUARTER",
                         f"{year} AMERICA THE BEAUTIFUL QUARTER",
@@ -982,14 +1195,14 @@ def us_age_years() -> list[dict]:
 def us_constitutional() -> list[dict]:
     """Face-value multiplier reference rows (not coins)."""
     factors = [
-        ("us_const_90_circ", "US 90% Circulated", "0.715", "US_90_CIRC"),
-        ("us_const_90_unc", "US 90% Uncirculated", "0.7234", "US_90_UNC"),
-        ("us_const_40_kennedy", "US 40% Kennedy", "0.295", "US_40_KENNEDY"),
-        ("us_const_35_war", "US 35% War Nickel", "0.05626", "US_35_WAR_NICKEL"),
-        ("ca_const_80", "Canadian 80% Silver", "0.60", "CA_80_SILVER"),
+        ("us_const_90_circ", "US 90% Circulated", "0.715", "US_90_CIRC", "dime90"),
+        ("us_const_90_unc", "US 90% Uncirculated", "0.7234", "US_90_UNC", "dime90"),
+        ("us_const_40_kennedy", "US 40% Kennedy", "0.295", "US_40_KENNEDY", "half40"),
+        ("us_const_35_war", "US 35% War Nickel", "0.05626", "US_35_WAR_NICKEL", "war_nickel"),
+        ("ca_const_80", "Canadian 80% Silver", "0.60", "CA_80_SILVER", "ca_dollar_80"),
     ]
     rows = []
-    for ref, title, factor, code in factors:
+    for ref, title, factor, code, pr in factors:
         rows.append(
             row(
                 ref_key=ref,
@@ -997,7 +1210,7 @@ def us_constitutional() -> list[dict]:
                 country="United States" if code.startswith("US") else "Canada",
                 series="Constitutional Silver",
                 denomination="$1 FV",
-                preset="dime90",
+                preset=pr,
                 item_kind="COIN",
                 source=CURATED,
                 extra={
@@ -1067,7 +1280,7 @@ def world_bullion_years() -> list[dict]:
                 country="Mexico",
                 series="Mexican Libertad",
                 denomination="1 Onza",
-                preset="ag_1oz999_mx",
+                preset="ag_1oz999_mx_old" if year <= 1995 else "ag_1oz999_mx",
                 year=year,
                 item_kind="BULLION",
                 source="BANXICO",
@@ -1105,7 +1318,7 @@ def world_bullion_years() -> list[dict]:
                 country="United Kingdom",
                 series="Britannia Silver",
                 denomination="£2",
-                preset="ag_1oz999",
+                preset="ag_1oz958_brit" if year <= 2012 else "ag_1oz999_brit",
                 year=year,
                 item_kind="BULLION",
                 source="ROYAL_MINT_UK",
@@ -1115,24 +1328,25 @@ def world_bullion_years() -> list[dict]:
             )
         )
     for year in range(1987, 2027):
-        rows.append(
-            row(
-                ref_key=f"uk_britannia_au_{year}",
-                title=f"{year} Britannia 1 oz Gold",
-                country="United Kingdom",
-                series="Britannia Gold",
-                denomination="£100",
-                preset="au_1oz9999",
-                year=year,
-                item_kind="BULLION",
-                source="ROYAL_MINT_UK",
-                mint_name="The Royal Mint",
-                extra={"bullion": True},
-                keywords=[f"{year} GOLD BRITANNIA", f"{year} BRITANNIA GOLD"],
-            )
+        brit_au = row(
+            ref_key=f"uk_britannia_au_{year}",
+            title=f"{year} Britannia 1 oz Gold",
+            country="United Kingdom",
+            series="Britannia Gold",
+            denomination="£100",
+            preset="au_1oz9167_brit" if year <= 2012 else "au_1oz9999_brit",
+            year=year,
+            item_kind="BULLION",
+            source="ROYAL_MINT_UK",
+            mint_name="The Royal Mint",
+            extra={"bullion": True},
+            keywords=[f"{year} GOLD BRITANNIA", f"{year} BRITANNIA GOLD"],
         )
-    # Vienna Philharmonic
-    for year in range(1989, 2027):
+        if year == 2013:
+            brit_au["diameter_mm"] = "38.61"
+        rows.append(brit_au)
+    # Vienna Philharmonic (silver launched 2008, 37mm smooth edge; gold launched 1989, 37mm)
+    for year in range(2008, 2027):
         rows.append(
             row(
                 ref_key=f"at_philharmonic_ag_{year}",
@@ -1140,7 +1354,7 @@ def world_bullion_years() -> list[dict]:
                 country="Austria",
                 series="Vienna Philharmonic Silver",
                 denomination="1.50 Euro",
-                preset="ag_1oz999",
+                preset="ag_1oz999_phil",
                 year=year,
                 item_kind="BULLION",
                 source=CURATED,
@@ -1157,7 +1371,7 @@ def world_bullion_years() -> list[dict]:
                 country="Austria",
                 series="Vienna Philharmonic Gold",
                 denomination="100 Euro",
-                preset="au_1oz9999",
+                preset="au_1oz9999_phil",
                 year=year,
                 item_kind="BULLION",
                 source=CURATED,
@@ -1190,11 +1404,11 @@ def world_circulating_majors() -> list[dict]:
                 keywords=[f"{year} CANADIAN SILVER DOLLAR", f"{year} CANADA SILVER DOLLAR"],
             )
         )
-    # Canadian 10c / 25c 80% type rows
-    for series, denom, y0, y1, slug in [
-        ("Canadian 80% Dime", "10 Cents", 1920, 1967, "ca_dime80"),
-        ("Canadian 80% Quarter", "25 Cents", 1920, 1967, "ca_quarter80"),
-        ("Canadian 80% Half", "50 Cents", 1920, 1967, "ca_half80"),
+    # Canadian 10c / 25c / 50c 80% type rows (distinct physical specs per denomination)
+    for series, denom, y0, y1, slug, pr in [
+        ("Canadian 80% Dime", "10 Cents", 1920, 1967, "ca_dime80", "ca_dime_80"),
+        ("Canadian 80% Quarter", "25 Cents", 1920, 1967, "ca_quarter80", "ca_quarter_80"),
+        ("Canadian 80% Half", "50 Cents", 1920, 1967, "ca_half80", "ca_half_80"),
     ]:
         rows.append(
             row(
@@ -1203,7 +1417,7 @@ def world_circulating_majors() -> list[dict]:
                 country="Canada",
                 series=series,
                 denomination=denom,
-                preset="ca_dollar_80",
+                preset=pr,
                 year=y0,
                 year_end=y1,
                 source="ROYAL_CANADIAN_MINT",
@@ -1211,12 +1425,12 @@ def world_circulating_majors() -> list[dict]:
                 keywords=[series.upper(), f"CANADA 80% {series.upper()}"],
             )
         )
-    # UK predecimal silver type norms
-    for ref, title, series, denom, y0, y1 in [
-        ("uk_shilling_925_type", "UK Shilling sterling type", "UK Shilling", "1 Shilling", 1816, 1946),
-        ("uk_florin_925_type", "UK Florin sterling type", "UK Florin", "2 Shillings", 1849, 1946),
-        ("uk_halfcrown_925_type", "UK Halfcrown sterling type", "UK Halfcrown", "2s 6d", 1816, 1946),
-        ("uk_crown_925_type", "UK Crown sterling type", "UK Crown", "5 Shillings", 1818, 1902),
+    # UK predecimal silver type norms (distinct physical specs per denomination)
+    for ref, title, series, denom, y0, y1, pr in [
+        ("uk_shilling_925_type", "UK Shilling sterling type", "UK Shilling", "1 Shilling", 1816, 1946, "uk_shilling_925"),
+        ("uk_florin_925_type", "UK Florin sterling type", "UK Florin", "2 Shillings", 1849, 1946, "uk_florin_925"),
+        ("uk_halfcrown_925_type", "UK Halfcrown sterling type", "UK Halfcrown", "2s 6d", 1816, 1946, "uk_halfcrown_925"),
+        ("uk_crown_925_type", "UK Crown sterling type", "UK Crown", "5 Shillings", 1818, 1902, "uk_crown_925"),
     ]:
         rows.append(
             row(
@@ -1225,7 +1439,7 @@ def world_circulating_majors() -> list[dict]:
                 country="United Kingdom",
                 series=series,
                 denomination=denom,
-                preset="uk_crown_925",
+                preset=pr,
                 year=y0,
                 year_end=y1,
                 source="ROYAL_MINT_UK",
@@ -1272,7 +1486,7 @@ def world_circulating_majors() -> list[dict]:
                 country="United Kingdom",
                 series="UK Two Pound",
                 denomination="£2",
-                preset="dollar_clad",
+                preset="uk_2pound_bi",
                 year=year,
                 source="ROYAL_MINT_UK",
                 extra={"bimetallic": True},

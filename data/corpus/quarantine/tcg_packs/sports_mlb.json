@@ -1,0 +1,129 @@
+{
+  "franchise": "sports_mlb",
+  "name": "MLB Baseball Cards Index",
+  "source": "Topps / Bowman / Panini public checklist facts (no artwork/prices)",
+  "license": "Clean-Room-Facts",
+  "tuples": [
+    [
+      "PRIZM-2019",
+      "153",
+      "Shohei Ohtani",
+      "Base"
+    ],
+    [
+      "TOPPS-2018",
+      "700",
+      "Shohei Ohtani",
+      "Rookie"
+    ],
+    [
+      "TOPPS-2018",
+      "US1",
+      "Shohei Ohtani",
+      "Rookie Update"
+    ],
+    [
+      "CHROME-2018",
+      "150",
+      "Shohei Ohtani",
+      "Rookie"
+    ],
+    [
+      "BOWMAN-2018",
+      "49",
+      "Shohei Ohtani",
+      "Rookie"
+    ],
+    [
+      "TOPPS-2011",
+      "US175",
+      "Mike Trout",
+      "Rookie Update"
+    ],
+    [
+      "TOPPS-2018",
+      "US250",
+      "Ronald Acuna Jr.",
+      "Rookie"
+    ],
+    [
+      "TOPPS-2018",
+      "US300",
+      "Juan Soto",
+      "Rookie"
+    ],
+    [
+      "TOPPS-2017",
+      "287",
+      "Aaron Judge",
+      "Rookie"
+    ],
+    [
+      "TOPPS-2022",
+      "S1-1",
+      "Shohei Ohtani",
+      "Base"
+    ],
+    [
+      "TOPPS-2024",
+      "1",
+      "Ronald Acuna Jr.",
+      "Base"
+    ],
+    [
+      "TOPPS-2024",
+      "500",
+      "Shohei Ohtani",
+      "Base"
+    ],
+    [
+      "TOPPS-2024",
+      "190",
+      "Elly De La Cruz",
+      "Rookie"
+    ],
+    [
+      "TOPPS-2024",
+      "650",
+      "Paul Skenes",
+      "Rookie"
+    ],
+    [
+      "TOPPS-1952",
+      "311",
+      "Mickey Mantle",
+      "Iconic"
+    ],
+    [
+      "TOPPS-1989",
+      "1T",
+      "Ken Griffey Jr.",
+      "Rookie"
+    ],
+    [
+      "UD-1989",
+      "1",
+      "Ken Griffey Jr.",
+      "Rookie"
+    ],
+    [
+      "TOPPS-1993",
+      "98",
+      "Derek Jeter",
+      "Rookie"
+    ],
+    [
+      "TOPPS-1982",
+      "21T",
+      "Cal Ripken Jr.",
+      "Rookie"
+    ],
+    [
+      "TOPPS-1968",
+      "177",
+      "Nolan Ryan",
+      "Rookie"
+    ]
+  ],
+  "quarantine_reason": "Unreviewed sports card checklist; awaiting licensed/verified source review"
+}

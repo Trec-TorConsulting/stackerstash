@@ -148,3 +148,5 @@ def test_reference_coverage_api(api_client, user_a):
     body = res.json()
     assert "domains" in body
     assert body["domains"]["us_coins"]["complete"] is True
+    assert "min_rows" not in body["domains"]["us_coins"]
+    assert body["domains"]["us_coins"]["checklists"]

@@ -45,10 +45,14 @@
         16400
       ],
       "tube_capacity": 20,
-      "capsule_code": "H40.6"
+      "capsule_code": "H40.6",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "ca_silver_maple_1oz",
@@ -94,10 +98,14 @@
         17800
       ],
       "tube_capacity": 25,
-      "capsule_code": "H38"
+      "capsule_code": "H38",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "vintage_engelhard_10oz_p_series",
@@ -133,10 +141,14 @@
     "extra_specs": {
       "refiner": "Engelhard",
       "vintage_premium_tier": "HIGH",
-      "estimated_mintage": 25000
+      "estimated_mintage": 25000,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_ase_type2_1oz",
@@ -170,7 +182,9 @@
       "design_type": "Type 2",
       "reverse_designer": "Emily Damstra",
       "security_note": "Type 2 is the 2021 reverse change. Later years add further anti-counterfeit devices; confirm the dated coin.",
-      "parent_type_ref_key": "us_ase_1oz"
+      "parent_type_ref_key": "us_ase_1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -183,7 +197,9 @@
     "diameter_mm": "40.60",
     "thickness_mm": "2.98",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1oz",
@@ -214,7 +230,9 @@
     ],
     "extra_specs": {
       "family": "Saint-Gaudens obverse, family of eagles reverse",
-      "fine_troy_oz_stated": "1.000000"
+      "fine_troy_oz_stated": "1.000000",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -227,7 +245,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "91.67% Gold, 3% Silver, 5.33% Copper"
+    "composition": "91.67% Gold, 3% Silver, 5.33% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1_2oz",
@@ -258,7 +278,9 @@
     ],
     "extra_specs": {
       "family": "Saint-Gaudens obverse, family of eagles reverse",
-      "fine_troy_oz_stated": "0.500000"
+      "fine_troy_oz_stated": "0.500000",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -271,7 +293,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "91.67% Gold, 3% Silver, 5.33% Copper"
+    "composition": "91.67% Gold, 3% Silver, 5.33% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1_4oz",
@@ -302,7 +326,9 @@
     ],
     "extra_specs": {
       "family": "Saint-Gaudens obverse, family of eagles reverse",
-      "fine_troy_oz_stated": "0.250000"
+      "fine_troy_oz_stated": "0.250000",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -315,7 +341,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "91.67% Gold, 3% Silver, 5.33% Copper"
+    "composition": "91.67% Gold, 3% Silver, 5.33% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1_10oz",
@@ -346,7 +374,9 @@
     ],
     "extra_specs": {
       "family": "Saint-Gaudens obverse, family of eagles reverse",
-      "fine_troy_oz_stated": "0.100000"
+      "fine_troy_oz_stated": "0.100000",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -359,7 +389,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "91.67% Gold, 3% Silver, 5.33% Copper"
+    "composition": "91.67% Gold, 3% Silver, 5.33% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_gold_buffalo_1oz",
@@ -389,7 +421,9 @@
       "1 OZ 9999 GOLD"
     ],
     "extra_specs": {
-      "design": "James Earle Fraser buffalo nickel devices, 24 karat"
+      "design": "James Earle Fraser buffalo nickel devices, 24 karat",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -402,7 +436,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.95",
     "edge_type": "Reeded",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "ca_gold_maple_1oz",
@@ -436,7 +472,9 @@
         "micro-engraved maple leaf on later issues",
         "Bullion DNA on recent coins"
       ],
-      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec."
+      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec.",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -449,7 +487,9 @@
     "diameter_mm": "30.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_gold_maple_1_2oz",
@@ -458,7 +498,7 @@
     "country": "Canada",
     "series": "Gold Maple Leaf",
     "denomination": "20 Dollars",
-    "year_start": 1979,
+    "year_start": 1986,
     "year_end": 2030,
     "mint_or_refiner": "Royal Canadian Mint",
     "valid_mint_marks": [
@@ -483,7 +523,9 @@
         "micro-engraved maple leaf on later issues",
         "Bullion DNA on recent coins"
       ],
-      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec."
+      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec.",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -496,7 +538,9 @@
     "diameter_mm": "25.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_gold_maple_1_4oz",
@@ -505,7 +549,7 @@
     "country": "Canada",
     "series": "Gold Maple Leaf",
     "denomination": "10 Dollars",
-    "year_start": 1979,
+    "year_start": 1982,
     "year_end": 2030,
     "mint_or_refiner": "Royal Canadian Mint",
     "valid_mint_marks": [
@@ -530,7 +574,9 @@
         "micro-engraved maple leaf on later issues",
         "Bullion DNA on recent coins"
       ],
-      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec."
+      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec.",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -543,7 +589,9 @@
     "diameter_mm": "20.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_gold_maple_1_10oz",
@@ -552,7 +600,7 @@
     "country": "Canada",
     "series": "Gold Maple Leaf",
     "denomination": "5 Dollars",
-    "year_start": 1979,
+    "year_start": 1982,
     "year_end": 2030,
     "mint_or_refiner": "Royal Canadian Mint",
     "valid_mint_marks": [
@@ -577,7 +625,9 @@
         "micro-engraved maple leaf on later issues",
         "Bullion DNA on recent coins"
       ],
-      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec."
+      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec.",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -590,7 +640,9 @@
     "diameter_mm": "16.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_gold_maple_1_20oz",
@@ -599,7 +651,7 @@
     "country": "Canada",
     "series": "Gold Maple Leaf",
     "denomination": "1 Dollar",
-    "year_start": 1979,
+    "year_start": 1993,
     "year_end": 2030,
     "mint_or_refiner": "Royal Canadian Mint",
     "valid_mint_marks": [
@@ -624,7 +676,9 @@
         "micro-engraved maple leaf on later issues",
         "Bullion DNA on recent coins"
       ],
-      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec."
+      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec.",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -637,7 +691,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "gb_silver_britannia_1oz",
@@ -671,7 +727,9 @@
         "microtext",
         "surface animation on recent issues"
       ],
-      "fineness_note": "Early silver Britannias are .958 or .999. Recent 1 oz coins are .999 or .9999. Confirm the dated inscription."
+      "fineness_note": "Early silver Britannias are .958 or .999. Recent 1 oz coins are .999 or .9999. Confirm the dated inscription.",
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -684,7 +742,9 @@
     "diameter_mm": "38.61",
     "thickness_mm": "3.00",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver (later issues 99.99%)"
+    "composition": "99.9% Silver (later issues 99.99%)",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "gb_gold_britannia_1oz",
@@ -718,7 +778,9 @@
         "latent image",
         "microtext",
         "surface animation on recent issues"
-      ]
+      ],
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -731,7 +793,9 @@
     "diameter_mm": "32.69",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "gb_gold_britannia_1_2oz",
@@ -766,7 +830,9 @@
         "latent image",
         "microtext",
         "surface animation on recent issues"
-      ]
+      ],
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -779,7 +845,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "gb_gold_britannia_1_4oz",
@@ -814,7 +882,9 @@
         "latent image",
         "microtext",
         "surface animation on recent issues"
-      ]
+      ],
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -827,7 +897,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "gb_gold_britannia_1_10oz",
@@ -862,7 +934,9 @@
         "latent image",
         "microtext",
         "surface animation on recent issues"
-      ]
+      ],
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -875,7 +949,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "za_krugerrand_1oz",
@@ -906,7 +982,9 @@
     "extra_specs": {
       "obverse": "Paul Kruger",
       "reverse": "Springbok",
-      "face_value": "None on the classic issues"
+      "face_value": "None on the classic issues",
+      "citation_publisher": "South African Mint",
+      "citation_locator": "https://www.samint.co.za/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -919,7 +997,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "91.67% Gold, 8.33% Copper"
+    "composition": "91.67% Gold, 8.33% Copper",
+    "citation_publisher": "South African Mint",
+    "citation_locator": "https://www.samint.co.za/"
   },
   {
     "ref_key": "za_krugerrand_1_2oz",
@@ -950,7 +1030,9 @@
     "extra_specs": {
       "obverse": "Paul Kruger",
       "reverse": "Springbok",
-      "face_value": "None on the classic issues"
+      "face_value": "None on the classic issues",
+      "citation_publisher": "South African Mint",
+      "citation_locator": "https://www.samint.co.za/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -963,7 +1045,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "91.67% Gold, 8.33% Copper"
+    "composition": "91.67% Gold, 8.33% Copper",
+    "citation_publisher": "South African Mint",
+    "citation_locator": "https://www.samint.co.za/"
   },
   {
     "ref_key": "za_krugerrand_1_4oz",
@@ -994,7 +1078,9 @@
     "extra_specs": {
       "obverse": "Paul Kruger",
       "reverse": "Springbok",
-      "face_value": "None on the classic issues"
+      "face_value": "None on the classic issues",
+      "citation_publisher": "South African Mint",
+      "citation_locator": "https://www.samint.co.za/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1007,7 +1093,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "91.67% Gold, 8.33% Copper"
+    "composition": "91.67% Gold, 8.33% Copper",
+    "citation_publisher": "South African Mint",
+    "citation_locator": "https://www.samint.co.za/"
   },
   {
     "ref_key": "za_krugerrand_1_10oz",
@@ -1038,7 +1126,9 @@
     "extra_specs": {
       "obverse": "Paul Kruger",
       "reverse": "Springbok",
-      "face_value": "None on the classic issues"
+      "face_value": "None on the classic issues",
+      "citation_publisher": "South African Mint",
+      "citation_locator": "https://www.samint.co.za/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1051,7 +1141,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "91.67% Gold, 8.33% Copper"
+    "composition": "91.67% Gold, 8.33% Copper",
+    "citation_publisher": "South African Mint",
+    "citation_locator": "https://www.samint.co.za/"
   },
   {
     "ref_key": "mx_libertad_silver_1oz",
@@ -1083,7 +1175,9 @@
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
-      "mint_mark": "Mo on many issues"
+      "mint_mark": "Mo on many issues",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1096,7 +1190,9 @@
     "diameter_mm": "40.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "mx_libertad_silver_1_2oz",
@@ -1128,7 +1224,9 @@
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
-      "mint_mark": "Mo on many issues"
+      "mint_mark": "Mo on many issues",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1141,7 +1239,9 @@
     "diameter_mm": "33.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "mx_libertad_silver_1_4oz",
@@ -1173,7 +1273,9 @@
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
-      "mint_mark": "Mo on many issues"
+      "mint_mark": "Mo on many issues",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1186,7 +1288,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "mx_libertad_silver_1_10oz",
@@ -1218,7 +1322,9 @@
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
-      "mint_mark": "Mo on many issues"
+      "mint_mark": "Mo on many issues",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1231,7 +1337,9 @@
     "diameter_mm": "20.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "mx_libertad_silver_1_20oz",
@@ -1263,7 +1371,9 @@
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
-      "mint_mark": "Mo on many issues"
+      "mint_mark": "Mo on many issues",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1276,7 +1386,9 @@
     "diameter_mm": "16.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "mx_libertad_gold_1oz",
@@ -1308,7 +1420,9 @@
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
-      "mint_mark": "Mo on many issues"
+      "mint_mark": "Mo on many issues",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1321,7 +1435,9 @@
     "diameter_mm": "34.50",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.9% Gold"
+    "composition": "99.9% Gold",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "mx_libertad_gold_1_2oz",
@@ -1353,7 +1469,9 @@
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
-      "mint_mark": "Mo on many issues"
+      "mint_mark": "Mo on many issues",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1366,7 +1484,9 @@
     "diameter_mm": "29.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.9% Gold"
+    "composition": "99.9% Gold",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "mx_libertad_gold_1_4oz",
@@ -1398,7 +1518,9 @@
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
-      "mint_mark": "Mo on many issues"
+      "mint_mark": "Mo on many issues",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1411,7 +1533,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.9% Gold"
+    "composition": "99.9% Gold",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "mx_libertad_gold_1_10oz",
@@ -1443,7 +1567,9 @@
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
-      "mint_mark": "Mo on many issues"
+      "mint_mark": "Mo on many issues",
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1456,7 +1582,9 @@
     "diameter_mm": "16.00",
     "thickness_mm": null,
     "edge_type": "Reeded",
-    "composition": "99.9% Gold"
+    "composition": "99.9% Gold",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "vintage_engelhard_1oz_p_series",
@@ -1502,7 +1630,9 @@
         "Raised refiner name and purity stamp",
         "Weight and serial number",
         "Prefix P is the early poured loaf; prefix C is the later poured serial series"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1515,7 +1645,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "vintage_engelhard_5oz_p_series",
@@ -1561,7 +1693,9 @@
         "Raised refiner name and purity stamp",
         "Weight and serial number",
         "Prefix P is the early poured loaf; prefix C is the later poured serial series"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1574,7 +1708,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "vintage_engelhard_100oz_p_series",
@@ -1620,7 +1756,9 @@
         "Raised refiner name and purity stamp",
         "Weight and serial number",
         "Prefix P is the early poured loaf; prefix C is the later poured serial series"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1633,7 +1771,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "vintage_engelhard_10oz_c_series",
@@ -1678,7 +1818,9 @@
         "Raised refiner name and purity stamp",
         "Weight and serial number",
         "Prefix P is the early poured loaf; prefix C is the later poured serial series"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1691,7 +1833,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "vintage_engelhard_10oz_extruded",
@@ -1735,7 +1879,9 @@
         "Raised refiner name and purity stamp",
         "Weight and serial number",
         "Prefix P is the early poured loaf; prefix C is the later poured serial series"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1748,7 +1894,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "vintage_jm_1oz_bar",
@@ -1792,7 +1940,9 @@
         "Raised refiner name and purity stamp",
         "Weight and serial number",
         "Prefix P is the early poured loaf; prefix C is the later poured serial series"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1805,7 +1955,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "vintage_jm_5oz_bar",
@@ -1849,7 +2001,9 @@
         "Raised refiner name and purity stamp",
         "Weight and serial number",
         "Prefix P is the early poured loaf; prefix C is the later poured serial series"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1862,7 +2016,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "vintage_jm_10oz_bar",
@@ -1906,7 +2062,9 @@
         "Raised refiner name and purity stamp",
         "Weight and serial number",
         "Prefix P is the early poured loaf; prefix C is the later poured serial series"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1919,7 +2077,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "vintage_jm_100oz_bar",
@@ -1963,7 +2123,9 @@
         "Raised refiner name and purity stamp",
         "Weight and serial number",
         "Prefix P is the early poured loaf; prefix C is the later poured serial series"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1976,7 +2138,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "vintage_jm_prospector_1oz",
@@ -2020,7 +2184,9 @@
         "Raised refiner name and purity stamp",
         "Weight and serial number",
         "Prefix P is the early poured loaf; prefix C is the later poured serial series"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2033,7 +2199,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "cn_gold_panda_30g",
@@ -2069,10 +2237,14 @@
       "AU .999"
     ],
     "extra_specs": {
-      "era": "2016+ Metric Gram Standard"
+      "era": "2016+ Metric Gram Standard",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "cn_gold_panda_15g",
@@ -2106,7 +2278,13 @@
       "15G"
     ],
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/",
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    }
   },
   {
     "ref_key": "cn_gold_panda_8g",
@@ -2140,7 +2318,13 @@
       "8G"
     ],
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/",
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    }
   },
   {
     "ref_key": "cn_gold_panda_3g",
@@ -2174,7 +2358,13 @@
       "3G"
     ],
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/",
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    }
   },
   {
     "ref_key": "cn_gold_panda_1g",
@@ -2208,7 +2398,13 @@
       "1G"
     ],
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/",
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    }
   },
   {
     "ref_key": "cn_silver_panda_30g",
@@ -2242,7 +2438,13 @@
       "30G AG"
     ],
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/",
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    }
   },
   {
     "ref_key": "au_gold_kangaroo_1_10oz",
@@ -2275,7 +2477,13 @@
       "AUSTRALIA 9999"
     ],
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/",
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    }
   },
   {
     "ref_key": "au_silver_kookaburra_10oz",
@@ -2309,7 +2517,13 @@
       "10 DOLLARS"
     ],
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/",
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    }
   },
   {
     "ref_key": "at_gold_philharmonic_1_25oz",
@@ -2342,7 +2556,13 @@
       "REPUBLIK OSTERREICH"
     ],
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Münze Österreich",
+    "citation_locator": "https://www.muenzeoesterreich.at/eng/",
+    "extra_specs": {
+      "citation_publisher": "Münze Österreich",
+      "citation_locator": "https://www.muenzeoesterreich.at/eng/"
+    }
   },
   {
     "ref_key": "at_gold_philharmonic_1_10oz",
@@ -2375,7 +2595,13 @@
       "REPUBLIK OSTERREICH"
     ],
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "Münze Österreich",
+    "citation_locator": "https://www.muenzeoesterreich.at/eng/",
+    "extra_specs": {
+      "citation_publisher": "Münze Österreich",
+      "citation_locator": "https://www.muenzeoesterreich.at/eng/"
+    }
   },
   {
     "ref_key": "us_gold_buffalo_1_10oz_2008",
@@ -2409,7 +2635,13 @@
       "$5"
     ],
     "sync_tier": "STATIC",
-    "source_name": "US_MINT_PUBLISHED"
+    "source_name": "US_MINT_PUBLISHED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics",
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    }
   },
   {
     "ref_key": "us_gold_buffalo_1_4oz_2008",
@@ -2443,7 +2675,13 @@
       "$10"
     ],
     "sync_tier": "STATIC",
-    "source_name": "US_MINT_PUBLISHED"
+    "source_name": "US_MINT_PUBLISHED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics",
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    }
   },
   {
     "ref_key": "us_gold_buffalo_1_2oz_2008",
@@ -2477,6 +2715,12 @@
       "$25"
     ],
     "sync_tier": "STATIC",
-    "source_name": "US_MINT_PUBLISHED"
+    "source_name": "US_MINT_PUBLISHED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics",
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    }
   }
 ]

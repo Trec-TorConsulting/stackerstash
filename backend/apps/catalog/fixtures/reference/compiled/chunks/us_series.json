@@ -18,7 +18,9 @@
     "ocr_keywords": "HALF CENT;LIBERTY;1793-1797",
     "local_id_rules": "1793 left-facing bust; 1794-1797 right-facing bust",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -39,7 +41,9 @@
     "ocr_keywords": "HALF CENT;LIBERTY;1800-1808",
     "local_id_rules": "1802/0 overdate key; check stemless wreath varieties",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -60,7 +64,9 @@
     "ocr_keywords": "HALF CENT;LIBERTY;1809-1836",
     "local_id_rules": "None struck 1812-1824 and 1830; 1831 proofs only",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -81,7 +87,9 @@
     "ocr_keywords": "HALF CENT;LIBERTY;1840-1857",
     "local_id_rules": "1840-1849 original/restrike proofs only; 1849-1857 business strikes",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -102,7 +110,9 @@
     "ocr_keywords": "ONE CENT;LIBERTY;1793",
     "local_id_rules": "Chain reverse then Wreath reverse; Sheldon S-1 to S-16",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -123,7 +133,9 @@
     "ocr_keywords": "ONE CENT;LIBERTY;1793-1796",
     "local_id_rules": "Weight reduced from 13.48g to 10.89g in late 1795",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -144,7 +156,9 @@
     "ocr_keywords": "ONE CENT;LIBERTY;1796-1807",
     "local_id_rules": "1799 and 1804 major key dates; check 1807/6 overdate",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -165,7 +179,9 @@
     "ocr_keywords": "ONE CENT;LIBERTY;1808-1814",
     "local_id_rules": "No cents struck in 1815; check 1809 and 1811 key dates",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -186,7 +202,9 @@
     "ocr_keywords": "ONE CENT;LIBERTY;1816-1839",
     "local_id_rules": "Booby Head and Silly Head sub-types in 1839",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -207,7 +225,9 @@
     "ocr_keywords": "ONE CENT;LIBERTY;1839-1857",
     "local_id_rules": "1857 Large Date and Small Date final year of large cents",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -228,7 +248,9 @@
     "ocr_keywords": "ONE CENT;UNITED STATES OF AMERICA;1856-1858",
     "local_id_rules": "1856 pattern/early issue; 1858 Large vs Small Letters",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -249,7 +271,9 @@
     "ocr_keywords": "ONE CENT;LIBERTY;1859-1864",
     "local_id_rules": "1859 laurel wreath; 1860-1864 oak wreath with shield",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -270,7 +294,9 @@
     "ocr_keywords": "ONE CENT;LIBERTY;1864-1909",
     "local_id_rules": "1864 L on ribbon key; 1877 and 1909-S major keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -291,7 +317,9 @@
     "ocr_keywords": "ONE CENT;E PLURIBUS UNUM;LIBERTY;1909-1958",
     "local_id_rules": "Excludes 1943 zinc-coated steel; 1944-1946 shell-case brass",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -312,7 +340,9 @@
     "ocr_keywords": "ONE CENT;1943",
     "local_id_rules": "Magnetic; non-magnetic 1943 bronze is major off-metal rarity",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -333,7 +363,9 @@
     "ocr_keywords": "ONE CENT;UNITED STATES OF AMERICA;1959-1982",
     "local_id_rules": "1982 transition year: weigh coin (3.11g bronze vs 2.50g zinc)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -354,7 +386,9 @@
     "ocr_keywords": "ONE CENT;1982-2008",
     "local_id_rules": "Check 1992 Close AM and 1998-2000 Wide AM varieties",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -375,7 +409,9 @@
     "ocr_keywords": "ONE CENT;2009",
     "local_id_rules": "Satin finish mint set coins struck in 95% copper (3.11g)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -396,7 +432,9 @@
     "ocr_keywords": "ONE CENT;2010-2026",
     "local_id_rules": "2017-P first Lincoln cent with P mintmark",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -417,7 +455,9 @@
     "ocr_keywords": "2 CENTS;IN GOD WE TRUST;1864-1873",
     "local_id_rules": "First US coin with IN GOD WE TRUST; 1864 Small Motto & 1872 keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -438,7 +478,9 @@
     "ocr_keywords": "III;1851-1873",
     "local_id_rules": "1851-O only branch mint issue; Type 1/2/3 star border changes",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -459,7 +501,9 @@
     "ocr_keywords": "III;LIBERTY;1865-1889",
     "local_id_rules": "1877 and 1878 proof-only key dates",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -480,7 +524,9 @@
     "ocr_keywords": "HALF DISME;LIBERTY;1794-1795",
     "local_id_rules": "Early US silver fineness; 1794 key date",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -501,7 +547,9 @@
     "ocr_keywords": "LIBERTY;1796-1805",
     "local_id_rules": "Small Eagle (1796-97) and Heraldic Eagle (1800-05); 1802 rarity",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -522,7 +570,9 @@
     "ocr_keywords": "5 C.;LIBERTY;1829-1837",
     "local_id_rules": "5 C. denomination added on reverse",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -543,7 +593,9 @@
     "ocr_keywords": "HALF DIME;1837-1873",
     "local_id_rules": "Weight reduced from 1.34g to 1.24g in 1853 (arrows at date)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -564,7 +616,9 @@
     "ocr_keywords": "5;CENTS;IN GOD WE TRUST;1866-1883",
     "local_id_rules": "1866-1867 With Rays; 1867-1883 Without Rays; 1880 key",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -585,7 +639,9 @@
     "ocr_keywords": "V;CENTS;1883-1913",
     "local_id_rules": "1883 No CENTS vs With CENTS; 1885, 1886.0, 1912-S keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -606,7 +662,9 @@
     "ocr_keywords": "FIVE CENTS;LIBERTY;1913-1938",
     "local_id_rules": "1913 Type 1 (Raised Ground) vs Type 2 (Recessed Ground)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -627,7 +685,9 @@
     "ocr_keywords": "FIVE CENTS;MONTICELLO;1938-2026",
     "local_id_rules": "Excludes 1942-1945 silver war nickels; 2004-2005 Westward Journey reverses",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -648,7 +708,9 @@
     "ocr_keywords": "FIVE CENTS;MONTICELLO;1942-1945",
     "local_id_rules": "Large P, D, or S mintmark directly above Monticello dome",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -669,7 +731,9 @@
     "ocr_keywords": "LIBERTY;1796-1807",
     "local_id_rules": "Small Eagle (1796-97) and Heraldic Eagle (1798-1807)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -690,7 +754,9 @@
     "ocr_keywords": "10 C.;LIBERTY;1809-1837",
     "local_id_rules": "Large size (1809-28) and Small size (1828-37)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -711,7 +777,9 @@
     "ocr_keywords": "ONE DIME;1837-1891",
     "local_id_rules": "Weight reduced from 2.67g to 2.49g in 1853; 1871-74 CC keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -732,7 +800,9 @@
     "ocr_keywords": "ONE DIME;1892-1916",
     "local_id_rules": "1895-O key date; 1894-S legendary rarity",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -753,7 +823,9 @@
     "ocr_keywords": "ONE DIME;LIBERTY;1916-1945",
     "local_id_rules": "Mintmark on reverse to left of fasces; check Full Bands (FB)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -774,7 +846,9 @@
     "ocr_keywords": "ONE DIME;1946-1964",
     "local_id_rules": "Mintmark on reverse left of torch base (1946-1964)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -795,7 +869,9 @@
     "ocr_keywords": "ONE DIME;1965-2026",
     "local_id_rules": "Mintmark moved to obverse above date in 1968; 1996-W key",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -816,7 +892,9 @@
     "ocr_keywords": "TWENTY CENTS;1875-1878",
     "local_id_rules": "Plain edge distinguishes it from Seated Quarter; 1876-CC rarity",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -837,7 +915,9 @@
     "ocr_keywords": "25 C.;LIBERTY;1796-1807",
     "local_id_rules": "1796 Small Eagle one-year type; 1804-07 Heraldic Eagle",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -858,7 +938,9 @@
     "ocr_keywords": "25 C.;LIBERTY;1815-1838",
     "local_id_rules": "Large size (1815-28) and Small size without motto (1831-38)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -879,7 +961,9 @@
     "ocr_keywords": "QUAR. DOL.;1838-1891",
     "local_id_rules": "Weight reduced from 6.68g to 6.22g in 1853; 1870-73 CC keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -900,7 +984,9 @@
     "ocr_keywords": "QUARTER DOLLAR;1892-1916",
     "local_id_rules": "Big three keys: 1896-S, 1901-S, 1913-S",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -921,7 +1007,9 @@
     "ocr_keywords": "QUARTER DOLLAR;1916-1930",
     "local_id_rules": "1916-1917 Type 1 (no stars under eagle); 1925-1930 recessed date",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -942,7 +1030,9 @@
     "ocr_keywords": "QUARTER DOLLAR;1932-1964",
     "local_id_rules": "Mintmark on reverse below wreath; 1932-D and 1932-S keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -963,7 +1053,9 @@
     "ocr_keywords": "QUARTER DOLLAR;1965-2026",
     "local_id_rules": "Includes Bicentennial, Statehood, ATB, American Women, and Semiquincentennial",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -984,7 +1076,9 @@
     "ocr_keywords": "HALF DOLLAR;LIBERTY;1794-1795",
     "local_id_rules": "FIFTY CENTS OR HALF A DOLLAR on edge",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1005,7 +1099,9 @@
     "ocr_keywords": "LIBERTY;1796-1807",
     "local_id_rules": "1796-1797 Small Eagle extreme rarities; 1801-1807 Heraldic Eagle",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1026,7 +1122,9 @@
     "ocr_keywords": "50 C.;HALF DOL.;1807-1839",
     "local_id_rules": "Lettered edge 1807-1836 (Overton varieties); Reeded edge 1836-1839",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1047,7 +1145,9 @@
     "ocr_keywords": "HALF DOL.;1839-1891",
     "local_id_rules": "Weight reduced from 13.36g to 12.44g in 1853; 1878-S key",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1068,7 +1168,9 @@
     "ocr_keywords": "HALF DOLLAR;1892-1915",
     "local_id_rules": "1892-O, 1892-S, 1893-S, 1897-O, 1897-S, 1913.0, 1914.0, 1915 keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1089,7 +1191,9 @@
     "ocr_keywords": "HALF DOLLAR;WALKING LIBERTY;1916-1947",
     "local_id_rules": "Mintmark on obverse 1916-1917; moved to lower left reverse mid-1917",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1110,7 +1214,9 @@
     "ocr_keywords": "HALF DOLLAR;LIBERTY BELL;1948-1963",
     "local_id_rules": "Mintmark above Liberty Bell yoke; check Full Bell Lines (FBL)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1131,7 +1237,9 @@
     "ocr_keywords": "HALF DOLLAR;1964",
     "local_id_rules": "One-year 90% silver business strike; check Accented Hair proof",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1152,7 +1260,9 @@
     "ocr_keywords": "HALF DOLLAR;1965-1970",
     "local_id_rules": "1970-D mint-set only key date",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1173,7 +1283,9 @@
     "ocr_keywords": "HALF DOLLAR;1971-2026",
     "local_id_rules": "1987-P and 1987-D mint-set only; 2002-2020 NIFC collector issues",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1194,7 +1306,9 @@
     "ocr_keywords": "ONE DOLLAR;LIBERTY;1794-1795",
     "local_id_rules": "HUNDRED CENTS ONE DOLLAR OR UNIT on edge; 1794 major rarity",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1215,7 +1329,9 @@
     "ocr_keywords": "ONE DOLLAR;LIBERTY;1795-1804",
     "local_id_rules": "Small Eagle (1795-98) and Heraldic Eagle (1798-1804); 1804 Class I/II/III",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1236,7 +1352,9 @@
     "ocr_keywords": "ONE DOLLAR;1836-1839",
     "local_id_rules": "Flying eagle reverse; name on base vs in field",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1257,7 +1375,9 @@
     "ocr_keywords": "ONE DOL.;1840-1873",
     "local_id_rules": "No Motto (1840-65) and With Motto (1866-73); 1870-S & 1873-CC keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1278,7 +1398,9 @@
     "ocr_keywords": "TRADE DOLLAR;420 GRAINS 900 FINE;1873-1885",
     "local_id_rules": "Heavier than Morgan/Seated dollars (27.22g); watch for chopmarks & counterfeits",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1299,7 +1421,9 @@
     "ocr_keywords": "ONE DOLLAR;E PLURIBUS UNUM;1878-1921",
     "local_id_rules": "Carson City (CC) mintmarks carry strong premium; check VAMs",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1320,7 +1444,9 @@
     "ocr_keywords": "ONE DOLLAR;PEACE;1921-1935",
     "local_id_rules": "1921 High Relief one-year type; 1928-P lowest business mintage",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1341,7 +1467,9 @@
     "ocr_keywords": "ONE DOLLAR;EISENHOWER;1971-1978",
     "local_id_rules": "1972 Type 1/2/3 Earth reverses; 1976 Type 1 (thick) vs Type 2 (thin) lettering",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1362,7 +1490,9 @@
     "ocr_keywords": "ONE DOLLAR;S;1971-1976",
     "local_id_rules": "Blue/Brown Ikes struck only at San Francisco (S); check weight (24.59g)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1383,7 +1513,9 @@
     "ocr_keywords": "ONE DOLLAR;1979-1999",
     "local_id_rules": "1979-P Wide Rim (Near Date) variety; none struck 1982-1998",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1404,7 +1536,9 @@
     "ocr_keywords": "ONE DOLLAR;2000-2026",
     "local_id_rules": "2000-P Cheerios Dollar pattern tail feathers; edge lettering started 2009",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1425,7 +1559,9 @@
     "ocr_keywords": "ONE DOLLAR;2007-2020",
     "local_id_rules": "Check 2007 Washington/Adams Missing Edge Lettering (Godless Dollar) errors",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1446,7 +1582,9 @@
     "ocr_keywords": "ONE DOLLAR;2018-2026",
     "local_id_rules": "Collector NIFC issues; check reverse proof and proof finishes",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1467,7 +1605,9 @@
     "ocr_keywords": "1 DOLLAR;1849-1854",
     "local_id_rules": "Smallest US gold coin diameter (13mm); 1849-C Open Wreath rarity",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1486,9 +1626,11 @@
     "asw_ozt": "0.0",
     "agw_ozt": "0.0484",
     "ocr_keywords": "1 DOLLAR;1854-1856",
-    "local_id_rules": "Short-lived larger planchet; 1855-D and 1856-D keys",
+    "local_id_rules": "Short-lived larger planchet; 1855-D and 1856-S keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1509,7 +1651,9 @@
     "ocr_keywords": "1 DOLLAR;1856-1889",
     "local_id_rules": "1861-D Confederate/US Civil War key date",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1530,7 +1674,9 @@
     "ocr_keywords": "2 1/2 D.;1840-1907",
     "local_id_rules": "1848 CAL. counterstamp; 1854-S and 1875 keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1551,7 +1697,9 @@
     "ocr_keywords": "2 1/2 DOLLARS;1908-1929",
     "local_id_rules": "Incuse design; 1911-D Strong D & Weak D key date",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1572,7 +1720,9 @@
     "ocr_keywords": "3 DOLLARS;1854-1889",
     "local_id_rules": "1854-D and 1873 keys; 1870-S unique rarity",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1593,7 +1743,9 @@
     "ocr_keywords": "FIVE D.;1839-1908",
     "local_id_rules": "No Motto (1839-66) and With Motto (1866-1908); 1854-S rarity",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1614,7 +1766,9 @@
     "ocr_keywords": "FIVE DOLLARS;1908-1929",
     "local_id_rules": "1909-O one-year New Orleans gold key; 1929 key date",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1635,7 +1789,9 @@
     "ocr_keywords": "TEN D.;1838-1907",
     "local_id_rules": "No Motto (1838-66) and With Motto (1866-1907); 1870-CC & 1875 keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1656,7 +1812,9 @@
     "ocr_keywords": "TEN DOLLARS;1907-1933",
     "local_id_rules": "46 edge stars (1907-11) and 48 edge stars (1912-33); 1920-S & 1933 keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1677,7 +1835,9 @@
     "ocr_keywords": "TWENTY D.;TWENTY DOLLARS;1850-1907",
     "local_id_rules": "Type 1 (1850-66), Type 2 TWENTY D. (1866-76), Type 3 TWENTY DOLLARS (1877-1907)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "record_type": "US_SERIES",
@@ -1698,6 +1858,8 @@
     "ocr_keywords": "TWENTY DOLLARS;1907-1933",
     "local_id_rules": "1907 High Relief Roman Numerals; 1907-08 No Motto; 1908-33 With Motto",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

@@ -1,0 +1,66 @@
+{
+  "pokemon": [
+    [
+      "ex13",
+      "100/110",
+      "Rayquaza Star",
+      "Ultra Rare"
+    ],
+    [
+      "swsh7",
+      "189/203",
+      "Dragonite V",
+      "Ultra Rare"
+    ],
+    [
+      "swsh11",
+      "184/196",
+      "Aerodactyl V",
+      "Ultra Rare"
+    ],
+    [
+      "sv4",
+      "244/182",
+      "Roaring Moon ex",
+      "Special Illustration Rare"
+    ]
+  ],
+  "mtg": [
+    [
+      "LEA",
+      "278",
+      "Volcanic Island",
+      "Rare"
+    ],
+    [
+      "CMR",
+      "200",
+      "Dockside Extortionist",
+      "Mythic"
+    ],
+    [
+      "C16",
+      "12",
+      "Rhystic Study",
+      "Common"
+    ],
+    [
+      "JUD",
+      "10",
+      "Survival of the Fittest",
+      "Rare"
+    ],
+    [
+      "TMP",
+      "24",
+      "Sliver Queen",
+      "Rare"
+    ],
+    [
+      "CMM",
+      "401",
+      "Edgar Markov",
+      "Mythic"
+    ]
+  ]
+}

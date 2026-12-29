@@ -9,7 +9,9 @@
     "year_start": 1893,
     "year_end": 1893,
     "mint_or_refiner": "U.S. Mint (San Francisco)",
-    "valid_mint_marks": ["S"],
+    "valid_mint_marks": [
+      "S"
+    ],
     "metal_type": "SILVER",
     "purity": "0.900000",
     "weight_value": "0.773440",
@@ -23,16 +25,34 @@
     "mintage": 100000,
     "is_key_date": true,
     "is_high_counterfeit_risk": true,
-    "catalog_numbers": {"PCGS": "7226", "KM": "110"},
-    "keywords": ["1893-S MORGAN", "1893 S MORGAN DOLLAR"],
-    "secondary_keywords": ["MORGAN", "ONE DOLLAR", "KEY DATE"],
+    "catalog_numbers": {
+      "PCGS": "7226",
+      "KM": "110"
+    },
+    "keywords": [
+      "1893-S MORGAN",
+      "1893 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR",
+      "KEY DATE"
+    ],
     "extra_specs": {
-      "ping_hz": [6220, 12440],
+      "ping_hz": [
+        6220,
+        12440
+      ],
       "key_tier": "KEY_DATE",
-      "diagnostics": ["Slanted 1 over denticle", "Die scratch in T of LIBERTY"]
+      "diagnostics": [
+        "Slanted 1 over denticle",
+        "Die scratch in T of LIBERTY"
+      ]
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1909_s_vdb",
@@ -44,7 +64,9 @@
     "year_start": 1909,
     "year_end": 1909,
     "mint_or_refiner": "U.S. Mint (San Francisco)",
-    "valid_mint_marks": ["S"],
+    "valid_mint_marks": [
+      "S"
+    ],
     "metal_type": "COPPER",
     "purity": "0.950000",
     "weight_value": "0.099990",
@@ -58,14 +80,28 @@
     "mintage": 484000,
     "is_key_date": true,
     "is_high_counterfeit_risk": true,
-    "catalog_numbers": {"PCGS": "2428", "KM": "132"},
-    "keywords": ["1909-S VDB", "1909 S VDB CENT"],
-    "secondary_keywords": ["WHEAT CENT", "KEY DATE LINCOLN"],
+    "catalog_numbers": {
+      "PCGS": "2428",
+      "KM": "132"
+    },
+    "keywords": [
+      "1909-S VDB",
+      "1909 S VDB CENT"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "KEY DATE LINCOLN"
+    ],
     "extra_specs": {
-      "diagnostics": ["Genuine S mint mark has parallel serifs", "Slanted crossbar on B in V.D.B."]
+      "diagnostics": [
+        "Genuine S mint mark has parallel serifs",
+        "Slanted crossbar on B in V.D.B."
+      ]
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_mercury_1916_d",
@@ -77,7 +113,9 @@
     "year_start": 1916,
     "year_end": 1916,
     "mint_or_refiner": "U.S. Mint (Denver)",
-    "valid_mint_marks": ["D"],
+    "valid_mint_marks": [
+      "D"
+    ],
     "metal_type": "SILVER",
     "purity": "0.900000",
     "weight_value": "0.072340",
@@ -91,14 +129,27 @@
     "mintage": 264000,
     "is_key_date": true,
     "is_high_counterfeit_risk": true,
-    "catalog_numbers": {"PCGS": "4906", "KM": "140"},
-    "keywords": ["1916-D MERCURY", "1916 D DIME"],
-    "secondary_keywords": ["WINGED LIBERTY", "KEY DATE DIME"],
+    "catalog_numbers": {
+      "PCGS": "4906",
+      "KM": "140"
+    },
+    "keywords": [
+      "1916-D MERCURY",
+      "1916 D DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "KEY DATE DIME"
+    ],
     "extra_specs": {
-      "diagnostics": ["Triangular inner opening on genuine D mint mark"]
+      "diagnostics": [
+        "Triangular inner opening on genuine D mint mark"
+      ]
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_ase_1oz",
@@ -110,7 +161,12 @@
     "year_start": 1986,
     "year_end": 2030,
     "mint_or_refiner": "U.S. Mint",
-    "valid_mint_marks": ["W", "S", "P", ""],
+    "valid_mint_marks": [
+      "W",
+      "S",
+      "P",
+      ""
+    ],
     "metal_type": "SILVER",
     "purity": "0.999000",
     "weight_value": "1.000000",
@@ -121,16 +177,32 @@
     "thickness_mm": "2.98",
     "edge_type": "Reeded",
     "composition": "99.9% Silver",
-    "catalog_numbers": {"US_MINT": "ASE", "KM": "273"},
-    "keywords": ["AMERICAN SILVER EAGLE", "WALKING LIBERTY 1 OZ", "1 OZ FINE SILVER"],
-    "secondary_keywords": ["ONE DOLLAR", "E PLURIBUS UNUM"],
+    "catalog_numbers": {
+      "US_MINT": "ASE",
+      "KM": "273"
+    },
+    "keywords": [
+      "AMERICAN SILVER EAGLE",
+      "WALKING LIBERTY 1 OZ",
+      "1 OZ FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "ONE DOLLAR",
+      "E PLURIBUS UNUM"
+    ],
     "extra_specs": {
-      "ping_hz": [5920, 11850, 16400],
+      "ping_hz": [
+        5920,
+        11850,
+        16400
+      ],
       "tube_capacity": 20,
       "capsule_code": "H40.6"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "ca_silver_maple_1oz",
@@ -142,7 +214,9 @@
     "year_start": 1988,
     "year_end": 2030,
     "mint_or_refiner": "Royal Canadian Mint",
-    "valid_mint_marks": [""],
+    "valid_mint_marks": [
+      ""
+    ],
     "metal_type": "SILVER",
     "purity": "0.999900",
     "weight_value": "1.000000",
@@ -153,16 +227,33 @@
     "thickness_mm": "3.29",
     "edge_type": "Reeded",
     "composition": "99.99% Silver",
-    "catalog_numbers": {"RCM": "SML", "KM": "187"},
-    "keywords": ["CANADIAN SILVER MAPLE", "FINE SILVER 1 OZ ARGENT PUR", "MAPLE LEAF 9999"],
-    "secondary_keywords": ["5 DOLLARS", "ELIZABETH II", "CHARLES III"],
+    "catalog_numbers": {
+      "RCM": "SML",
+      "KM": "187"
+    },
+    "keywords": [
+      "CANADIAN SILVER MAPLE",
+      "FINE SILVER 1 OZ ARGENT PUR",
+      "MAPLE LEAF 9999"
+    ],
+    "secondary_keywords": [
+      "5 DOLLARS",
+      "ELIZABETH II",
+      "CHARLES III"
+    ],
     "extra_specs": {
-      "ping_hz": [6450, 12900, 17800],
+      "ping_hz": [
+        6450,
+        12900,
+        17800
+      ],
       "tube_capacity": 25,
       "capsule_code": "H38"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "vintage_engelhard_10oz_p_series",
@@ -183,16 +274,27 @@
     "gross_weight_grams": "311.0350",
     "composition": "99.9% Fine Silver",
     "is_key_date": true,
-    "catalog_numbers": {"ALLENGELHARD": "10OZ-P"},
-    "keywords": ["ENGELHARD 10 OZ", "P SERIES POURED", "ENGELHARD POURED"],
-    "secondary_keywords": ["999+ FINE SILVER", "P LOAF"],
+    "catalog_numbers": {
+      "ALLENGELHARD": "10OZ-P"
+    },
+    "keywords": [
+      "ENGELHARD 10 OZ",
+      "P SERIES POURED",
+      "ENGELHARD POURED"
+    ],
+    "secondary_keywords": [
+      "999+ FINE SILVER",
+      "P LOAF"
+    ],
     "extra_specs": {
       "refiner": "Engelhard",
       "vintage_premium_tier": "HIGH",
       "estimated_mintage": 25000
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "roman_denarius_trajan",
@@ -215,15 +317,28 @@
     "thickness_mm": "1.80",
     "edge_type": "Plain / Hammered",
     "composition": "95% Silver",
-    "catalog_numbers": {"RIC": "RIC II Trajan 115", "SEAR": "Sear 3125"},
-    "keywords": ["TRAJAN DENARIUS", "ROMAN IMPERIAL TRAJAN", "IMP CAES NERVA TRAIAN"],
-    "secondary_keywords": ["AVG GERM", "P M TR P COS", "ROMAN SILVER"],
+    "catalog_numbers": {
+      "RIC": "RIC II Trajan 115",
+      "SEAR": "Sear 3125"
+    },
+    "keywords": [
+      "TRAJAN DENARIUS",
+      "ROMAN IMPERIAL TRAJAN",
+      "IMP CAES NERVA TRAIAN"
+    ],
+    "secondary_keywords": [
+      "AVG GERM",
+      "P M TR P COS",
+      "ROMAN SILVER"
+    ],
     "extra_specs": {
       "ruler": "Trajan",
       "era": "Roman Imperial",
       "dynasty": "Nerva-Antonine"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

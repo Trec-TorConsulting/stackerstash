@@ -1,134 +1,288 @@
 {
-  "version": "2026.12.24",
+  "version": "2026.12.29",
   "schema_version": "2.0.0",
   "policy": "facts-only-no-static-usd-prices",
   "source_table_count": 16,
-  "total_rows": 7652,
+  "total_rows": 1710,
   "license_summary": {
-    "CC-BY-SA-4.0": 398,
-    "Clean-Room-Facts": 1885,
-    "Public-Domain": 5369
+    "CC-BY-SA-4.0": 87,
+    "Clean-Room-Facts": 471,
+    "Public-Domain": 1152
   },
   "chunks": {
     "metallurgy_specs": {
       "file": "chunks/metallurgy_specs.json",
-      "sha256": "35df29089c3568648f12844a8341344488fe95969f9aa3af1ad01f1b0d6fe839",
-      "bytes": 17585,
+      "sha256": "0db481e3c2d595037910388bab258710d504c1bf61a3fb23fa1974711c38db70",
+      "bytes": 20445,
       "row_count": 22
     },
     "coin_master_catalog": {
       "file": "chunks/coin_master_catalog.json",
-      "sha256": "d91ec4850c55bdb0621a528a5436f8b9d78e8b1c0cf39fe26a66d4507b9a481d",
-      "bytes": 2847023,
-      "row_count": 5277
+      "sha256": "9cf175305e20303443f3b41e5b79cf710400829bd4578ea2dd739a41a14947e5",
+      "bytes": 641688,
+      "row_count": 1060
     },
     "varieties_and_errors": {
       "file": "chunks/varieties_and_errors.json",
-      "sha256": "09540fd805aba7f9ca001e83d0261fe51d2b1d4486ebe08ae6cdf55ba3e33c18",
-      "bytes": 708409,
-      "row_count": 766
+      "sha256": "b0c9773505a4fd3b83a8bde95c796f921692b4d6d8459f533eb52a010a69c64f",
+      "bytes": 83111,
+      "row_count": 78
     },
     "slab_and_barcode_rules": {
       "file": "chunks/slab_and_barcode_rules.json",
-      "sha256": "32573445f8b219136873bea9ede81cc682433c623985b0f71545fd5181284a03",
-      "bytes": 7215,
+      "sha256": "94fe03cdcc04195dbac9813769a66a84e72d7148a98f0bd3c36fbbd0edf4659b",
+      "bytes": 8892,
       "row_count": 13
     },
     "pmd_rules": {
       "file": "chunks/pmd_rules.json",
-      "sha256": "af50788602ac327e979e20006625b215a458f25087b02e72538322aec38a96a1",
-      "bytes": 1528,
+      "sha256": "30cf2b6bc4a2a0100d304e8b2d769242757d1bababfa64bc62f7e6ee458d153f",
+      "bytes": 2020,
       "row_count": 4
     },
     "us_series": {
       "file": "chunks/us_series.json",
-      "sha256": "49b1b359de5c71a3f7e60e7dd6f333a14c7cf95772ec5810b1d73affbdb6612c",
-      "bytes": 55057,
+      "sha256": "9e03f895521f9d2a3cd7e95c4caf77448c4fa9f0b7068fb3f65bf14f4ed7f944",
+      "bytes": 64210,
       "row_count": 81
     },
     "modern_bullion": {
       "file": "chunks/modern_bullion.json",
-      "sha256": "36aa47464127bc0d462c7e2f001089e1f20b33aa20cceefc90709be709027100",
-      "bytes": 19232,
+      "sha256": "5d4061cafb46f8175f83b92e001fa391f963bd90e337e4ece85945ffd17bb095",
+      "bytes": 22101,
       "row_count": 23
     },
     "counterfeit_diagnostics": {
       "file": "chunks/counterfeit_diagnostics.json",
-      "sha256": "59116dc4dff6808ee23cd87b0faa9ce8f8239f8f3342f145eba8e693f9be2982",
-      "bytes": 22639,
+      "sha256": "393d94212abe48413711d2fef3757b479eddcc95e066ea8335ab12142783e986",
+      "bytes": 25950,
       "row_count": 24
     },
     "world_ancient": {
       "file": "chunks/world_ancient.json",
-      "sha256": "fd7394580d6e2f5c4dbd402bec4fc174464196d13c918a324cf39f3c70aafc4b",
-      "bytes": 283517,
-      "row_count": 405
+      "sha256": "5ec036bff432def4fe84e893b140db8fed8eaa951aec247c5f03637d405255cf",
+      "bytes": 74068,
+      "row_count": 94
     },
     "banknotes": {
       "file": "chunks/banknotes.json",
-      "sha256": "63aa48fe0d1068ed3466e3bb66836f3c1c602592142eea26e49d583844e4b811",
-      "bytes": 190467,
-      "row_count": 230
+      "sha256": "6b8dfa414f4c442981ec30cd8a802b54c217d235d89dae12a0885de507c8f1ed",
+      "bytes": 33078,
+      "row_count": 33
     },
     "cards_ocr": {
       "file": "chunks/cards_ocr.json",
-      "sha256": "98ead1e0fcaf97a4e2dc9c5486db2a583da464ea5746f3c7d0163a047c961af2",
-      "bytes": 129366,
-      "row_count": 163
+      "sha256": "22785dcd238bdc9900ccf51fa5ce4254449cfe85b831003b34ab3ea02ae4aa32",
+      "bytes": 29415,
+      "row_count": 31
     },
     "bullion_refiners": {
       "file": "chunks/bullion_refiners.json",
-      "sha256": "bb55e03bf28131967def50b71be4404efb3e71c9038b4e2364b20257ee18d816",
-      "bytes": 352357,
-      "row_count": 491
+      "sha256": "84b6a1e18aef5aebdff89687868cdbe28ec9d338eb1024bbdaa8833c8d31a713",
+      "bytes": 86944,
+      "row_count": 94
     },
     "storage_fit": {
       "file": "chunks/storage_fit.json",
-      "sha256": "5d07532480555b0014af5c9b4f3213974346dfaebb19d7124dec438e21eef120",
-      "bytes": 18698,
+      "sha256": "0c9e759d4d9e009431d8f0afb8b057baca94a6a1aa558fe5879dc73583d7081b",
+      "bytes": 22612,
       "row_count": 33
     },
     "fractional_cards": {
       "file": "chunks/fractional_cards.json",
-      "sha256": "e1d74455b32dc8f2179051b84608062fc9447c85b753066effbbba22085205a7",
-      "bytes": 20035,
+      "sha256": "297f30019002450c18bc9898adb9a7829b00ba1fbdba5eade63cfa28524cf7af",
+      "bytes": 23941,
       "row_count": 31
     },
     "collector_sets": {
       "file": "chunks/collector_sets.json",
-      "sha256": "ebf6aec25bfeac5feca228215c0d5579777829c7269954bc255389d1fd36a60c",
-      "bytes": 30367,
+      "sha256": "1e9e3c8bc4caaa1e61dbeafc13ec44a77ea83fdd010876d9173fe0a71eef0195",
+      "bytes": 36267,
       "row_count": 44
     },
     "dealer_rules": {
       "file": "chunks/dealer_rules.json",
-      "sha256": "4782ddcf269593bcdaa32c207a5cbf73345a4fe5103c1c6f8f64874b00c066ec",
-      "bytes": 37737,
+      "sha256": "3f908df82b804e99ac8160f8841f492e2606a10c237109fab1c5a858261ab168",
+      "bytes": 44277,
       "row_count": 45
     },
     "metallurgy": {
       "file": "chunks/metallurgy.json",
-      "sha256": "35df29089c3568648f12844a8341344488fe95969f9aa3af1ad01f1b0d6fe839",
-      "bytes": 17585,
+      "sha256": "0db481e3c2d595037910388bab258710d504c1bf61a3fb23fa1974711c38db70",
+      "bytes": 20445,
       "row_count": 22
     },
     "key_dates": {
       "file": "chunks/key_dates.json",
-      "sha256": "d91ec4850c55bdb0621a528a5436f8b9d78e8b1c0cf39fe26a66d4507b9a481d",
-      "bytes": 2847023,
-      "row_count": 5277
+      "sha256": "9cf175305e20303443f3b41e5b79cf710400829bd4578ea2dd739a41a14947e5",
+      "bytes": 641688,
+      "row_count": 1060
     },
     "varieties_errors": {
       "file": "chunks/varieties_errors.json",
-      "sha256": "09540fd805aba7f9ca001e83d0261fe51d2b1d4486ebe08ae6cdf55ba3e33c18",
-      "bytes": 708409,
-      "row_count": 766
+      "sha256": "b0c9773505a4fd3b83a8bde95c796f921692b4d6d8459f533eb52a010a69c64f",
+      "bytes": 83111,
+      "row_count": 78
     },
     "verification_profiles": {
       "file": "chunks/verification_profiles.json",
       "sha256": "8090dd7ab7224213fb6ee9b0c7bc18dcfbcf19dbd59b64e765c9404259e308f4",
       "bytes": 17539,
       "row_count": 32
+    }
+  },
+  "checklists": {
+    "complete": true,
+    "required_failures": [],
+    "domains": {
+      "banknotes": [
+        {
+          "name": "core",
+          "domain": "banknotes",
+          "tier": "required",
+          "source": "banknotes",
+          "expected": 2,
+          "covered": 2,
+          "missing": 0,
+          "failing": 0,
+          "missing_ids": [],
+          "failing_entries": [],
+          "passed": true
+        }
+      ],
+      "bullion": [
+        {
+          "name": "core",
+          "domain": "bullion",
+          "tier": "required",
+          "source": "modern_bullion",
+          "expected": 3,
+          "covered": 3,
+          "missing": 0,
+          "failing": 0,
+          "missing_ids": [],
+          "failing_entries": [],
+          "passed": true
+        }
+      ],
+      "cards": [
+        {
+          "name": "core",
+          "domain": "cards",
+          "tier": "required",
+          "source": "tcg_packs",
+          "expected": 5,
+          "covered": 5,
+          "missing": 0,
+          "failing": 0,
+          "missing_ids": [],
+          "failing_entries": [],
+          "passed": true
+        }
+      ],
+      "goldbacks": [
+        {
+          "name": "core",
+          "domain": "goldbacks",
+          "tier": "required",
+          "source": "banknotes",
+          "expected": 1,
+          "covered": 1,
+          "missing": 0,
+          "failing": 0,
+          "missing_ids": [],
+          "failing_entries": [],
+          "passed": true
+        }
+      ],
+      "grading": [
+        {
+          "name": "core",
+          "domain": "grading",
+          "tier": "required",
+          "source": "slab_and_barcode_rules",
+          "expected": 8,
+          "covered": 8,
+          "missing": 0,
+          "failing": 0,
+          "missing_ids": [],
+          "failing_entries": [],
+          "passed": true
+        }
+      ],
+      "star_runs": [
+        {
+          "name": "core",
+          "domain": "star_runs",
+          "tier": "required",
+          "source": "packs:banknotes/us_star_runs.json",
+          "expected": 2,
+          "covered": 2,
+          "missing": 0,
+          "failing": 0,
+          "missing_ids": [],
+          "failing_entries": [],
+          "passed": true
+        }
+      ],
+      "us_coins": [
+        {
+          "name": "core",
+          "domain": "us_coins",
+          "tier": "required",
+          "source": "coin_master_catalog",
+          "expected": 7,
+          "covered": 7,
+          "missing": 0,
+          "failing": 0,
+          "missing_ids": [],
+          "failing_entries": [],
+          "passed": true
+        },
+        {
+          "name": "target_expansion",
+          "domain": "us_coins",
+          "tier": "target",
+          "source": "coin_master_catalog",
+          "expected": 3,
+          "covered": 3,
+          "missing": 0,
+          "failing": 0,
+          "missing_ids": [],
+          "failing_entries": [],
+          "passed": true
+        }
+      ],
+      "varieties": [
+        {
+          "name": "core",
+          "domain": "varieties",
+          "tier": "required",
+          "source": "varieties_and_errors",
+          "expected": 5,
+          "covered": 5,
+          "missing": 0,
+          "failing": 0,
+          "missing_ids": [],
+          "failing_entries": [],
+          "passed": true
+        }
+      ],
+      "world_coins": [
+        {
+          "name": "core",
+          "domain": "world_coins",
+          "tier": "required",
+          "source": "world_ancient",
+          "expected": 2,
+          "covered": 2,
+          "missing": 0,
+          "failing": 0,
+          "missing_ids": [],
+          "failing_entries": [],
+          "passed": true
+        }
+      ]
     }
   }
 }

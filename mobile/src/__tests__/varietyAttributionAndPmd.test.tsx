@@ -22,7 +22,8 @@ describe('mobile attribution utilities & itemSpecs', () => {
     expect(normalizeAttributionCode('coneca', 'ddo 2')).toBe('DDO-002');
     expect(routeCatalogCodeToField('o-101')).toEqual({ overton_number: 'O-101' });
     expect(routeCatalogCodeToField('s-1', 'Early Large Cent')).toEqual({ sheldon_number: 'S-1' });
-    expect(findDieMarkerOverlay({ series: 'Lincoln Cent', year: 1955 }).id).toBe('lincoln_1955_ddo');
+    expect(findDieMarkerOverlay({ series: 'Lincoln Cent', year: 1955 })?.id).toBe('lincoln_1955_ddo');
+    expect(findDieMarkerOverlay({ series: 'Morgan Dollar', year: 1901, mintMark: 'P' })).toBeNull();
   });
 
   it('includes Overton, Sheldon, CONECA, and PMD fields in buildSpecCards', () => {
@@ -58,6 +59,11 @@ describe('mobile DieMarkerOverlay & PmdTriageWizard & FilterModal', () => {
     expect(getByTestId('die-marker-overlay')).toBeTruthy();
     await fireEvent.press(getByText('3x'));
     expect(getByText('Loupe 3x')).toBeTruthy();
+  });
+
+  it('hides DieMarkerOverlay when no marker matches', async () => {
+    const { queryByTestId } = await render(<DieMarkerOverlay series="Morgan Dollar" year={1901} mintMark="P" />);
+    expect(queryByTestId('die-marker-overlay')).toBeNull();
   });
 
   it('walks PmdTriageWizard to MACHINE_DOUBLING outcome', async () => {

@@ -18,7 +18,9 @@
     "ocr_keywords": "LIBERTY, IN GOD WE TRUST, 50 DOLLARS, 1 OZ FINE GOLD",
     "local_id_guardrails": "Gross weight is 33.931g (heavier than 31.103g pure gold coins due to copper/silver alloy); 1986-1991 use Roman numerals",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-BULL-002",
@@ -34,12 +36,14 @@
     "gross_weight_g": "16.966",
     "net_bullion_ozt": "0.5",
     "diameter_mm": "27.0",
-    "thickness_mm": "2.15",
+    "thickness_mm": "2.24",
     "edge_type": "Reeded",
     "ocr_keywords": "LIBERTY, 25 DOLLARS, 1/2 OZ FINE GOLD",
     "local_id_guardrails": "Type 2 reverse introduced mid-2021 (Jenny Norris eagle portrait) with anti-counterfeit reeded edge variation",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "Wikipedia",
+    "citation_locator": "https://en.wikipedia.org/wiki/American_Gold_Eagle"
   },
   {
     "corpus_id": "P6-BULL-003",
@@ -55,12 +59,14 @@
     "gross_weight_g": "8.483",
     "net_bullion_ozt": "0.25",
     "diameter_mm": "22.0",
-    "thickness_mm": "1.78",
+    "thickness_mm": "1.83",
     "edge_type": "Reeded",
     "ocr_keywords": "LIBERTY, 10 DOLLARS, 1/4 OZ FINE GOLD",
     "local_id_guardrails": "Check for Type 1 (family of eagles) vs Type 2 (close-up eagle head) on 2021 issues",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "Wikipedia",
+    "citation_locator": "https://en.wikipedia.org/wiki/American_Gold_Eagle"
   },
   {
     "corpus_id": "P6-BULL-004",
@@ -81,7 +87,9 @@
     "ocr_keywords": "LIBERTY, 5 DOLLARS, 1/10 OZ FINE GOLD",
     "local_id_guardrails": "Same diameter as a dime (17.91mm vs 16.50mm) but significantly heavier (3.393g vs 2.268g)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-BULL-005",
@@ -102,7 +110,9 @@
     "ocr_keywords": "LIBERTY, 50 DOLLARS, 1 OZ .9999 FINE GOLD, E PLURIBUS UNUM",
     "local_id_guardrails": "2008-W fractional Gold Buffaloes (1/2,1/4,1/10 oz) are one-year-only key collector issues",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-BULL-006",
@@ -123,7 +133,9 @@
     "ocr_keywords": "LIBERTY, IN GOD WE TRUST, 1 OZ FINE SILVER, ONE DOLLAR",
     "local_id_guardrails": "Type 1 (Mercanti heraldic eagle 1986-2021) vs Type 2 (Damstra landing eagle mid-2021-present with interrupted reed security notch)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-BULL-007",
@@ -144,7 +156,9 @@
     "ocr_keywords": "LIBERTY, 100 DOLLARS, 1 OZ .9995 PLATINUM",
     "local_id_guardrails": "Highest face value ($100) of any regular-issue US Mint coin; proof issues feature changing annual reverse designs",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-BULL-008",
@@ -165,7 +179,9 @@
     "ocr_keywords": "LIBERTY, 25 DOLLARS, 1 OZ .9995 PALLADIUM",
     "local_id_guardrails": "Obverse features Winged Liberty (Mercury dime design); reverse features 1907 AIA gold medal eagle",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-COMM-001",
@@ -186,7 +202,9 @@
     "ocr_keywords": "LIBERTY, ONE DOLLAR, IN GOD WE TRUST, E PLURIBUS UNUM",
     "local_id_guardrails": "1983-2018 issues contain 0.7734 oz ASW (same as Morgan/Peace); 2019+ issues contain 0.859 oz of .999 fine silver",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-COMM-002",
@@ -194,10 +212,10 @@
     "sub_category": "MODERN_GOLD_5D",
     "series_code": "MOD-COMMEM-5G",
     "series_name": "Modern U.S. Commemorative $5 Gold",
-    "start_year": "1984.0",
+    "start_year": "1986",
     "end_year": "2026.0",
     "valid_mint_marks": "P, D, S, W",
-    "composition": "90% Au / 10% Cu (1984-2018); 99.99% Au (2019-present)",
+    "composition": "90% Au / 10% Cu (1986-present; verify individual issues)",
     "purity_fineness": "0.9",
     "gross_weight_g": "8.359",
     "net_bullion_ozt": "0.2419",
@@ -207,7 +225,9 @@
     "ocr_keywords": "LIBERTY, FIVE DOLLARS, IN GOD WE TRUST",
     "local_id_guardrails": "Contains 0.2419 oz AGW (matching classic Pre-1933 $5 Half Eagle specs)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "NGC",
+    "citation_locator": "https://www.ngccoin.com/redirects/coin-explorer/619614/"
   },
   {
     "corpus_id": "P6-COMM-003",
@@ -228,7 +248,9 @@
     "ocr_keywords": "UNITED STATES OF AMERICA, HALF DOLLAR, IN GOD WE TRUST",
     "local_id_guardrails": "50 distinct designs (Columbian,Panama-Pacific,Pilgrim,Stone Mountain,Oregon Trail,Texas,Booker T. Washington,Carver); watch for cleaning/friction",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-SERIES-001",
@@ -249,7 +271,9 @@
     "ocr_keywords": "UNITED STATES OF AMERICA, QUARTER DOLLAR, E PLURIBUS UNUM",
     "local_id_guardrails": "5 states per year in order of ratification (DE,PA,NJ,GA,CT in 1999 through OK,NM,AZ,AK,HI in 2008); silver proofs weigh 6.25g",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-SERIES-002",
@@ -270,7 +294,9 @@
     "ocr_keywords": "DISTRICT OF COLUMBIA, PUERTO RICO, GUAM, AMERICAN SAMOA, U.S. VIRGIN ISLANDS, NORTHERN MARIANA ISLANDS",
     "local_id_guardrails": "Lower circulating mintages than 1999-2008 State Quarters due to 2009 recession; check DC Duke Ellington DDR",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-SERIES-003",
@@ -291,7 +317,9 @@
     "ocr_keywords": "UNITED STATES OF AMERICA, QUARTER DOLLAR, E PLURIBUS UNUM",
     "local_id_guardrails": "56 designs; 2019-W and 2020-W minted at 2 million per design exclusively for circulation (2020-W includes V75 privy mark)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-SERIES-004",
@@ -312,7 +340,9 @@
     "ocr_keywords": "LIBERTY, IN GOD WE TRUST, QUARTER DOLLAR",
     "local_id_guardrails": "20 designs (5 per year) featuring Laura Gardin Fraser right-facing Washington obverse; check 2022 Maya Angelou die chips and 2023 Bessie Coleman/Jovita Idar varieties",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-SERIES-005",
@@ -333,7 +363,9 @@
     "ocr_keywords": "UNITED STATES OF AMERICA, $1, IN GOD WE TRUST, E PLURIBUS UNUM",
     "local_id_guardrails": "Date and mintmark are incused on the edge (except 2009+ where In God We Trust moved to obverse); check for missing edge lettering errors and 2012+ NIFC (Not Intended For Circulation) issues",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-SERIES-006",
@@ -354,7 +386,9 @@
     "ocr_keywords": "UNITED STATES OF AMERICA, $1, IN GOD WE TRUST",
     "local_id_guardrails": "NIFC series (not released into general circulation); features Statue of Liberty obverse with privy mark on 2019+ issues",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-SERIES-007",
@@ -375,7 +409,9 @@
     "ocr_keywords": "LIBERTY, IN GOD WE TRUST, E PLURIBUS UNUM, FIVE CENTS",
     "local_id_guardrails": "4 commemorative reverses (Peace Medal,Keelboat,American Bison,Ocean in View); check 2005-D Speared Bison die gouge",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-SERIES-008",
@@ -396,7 +432,9 @@
     "ocr_keywords": "LIBERTY, IN GOD WE TRUST, ONE CENT, 2009",
     "local_id_guardrails": "4 reverses (Birthplace,Formative Years,Professional Life,Presidency); Mint Set coins struck in 95% copper (3.11g); check Formative Years DDR (extra thumb/finger)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-ALBUM-001",
@@ -417,7 +455,9 @@
     "ocr_keywords": "Type Set, Dansco 7070, Half Cent, Large Cent, Flying Eagle, Indian Head, Seated Liberty, Barber, Morgan, Peace",
     "local_id_guardrails": "Tracks 1 representative coin per major US design type across Half Cents, Cents, Two/Three Cents, Nickels, Half Dimes, Dimes, Quarters, Halves, Dollars, and Commemoratives",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-ALBUM-002",
@@ -438,7 +478,9 @@
     "ocr_keywords": "Lincoln Cent, Wheat Penny, 1909-1940",
     "local_id_guardrails": "89 total slots; flags 1909-S VDB, 1909-S, 1914-D, 1922 Plain, and 1931-S as Key Dates and 1910-S through 1915-S, 1924-D, 1926-S as Semi-Keys",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-ALBUM-003",
@@ -459,7 +501,9 @@
     "ocr_keywords": "Morgan Dollar, 1878-1921, Carson City, New Orleans",
     "local_id_guardrails": "97 standard date/mintmark slots (excluding 1895 Proof-only); automatically highlights 1893-S, 1889-CC, 1895-O, 1895-S, and 1879-CC as major stoppers",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "corpus_id": "P6-ALBUM-004",
@@ -480,6 +524,8 @@
     "ocr_keywords": "American Silver Eagle, 1986-Present, Burnished, Proof, Reverse Proof",
     "local_id_guardrails": "Tracks standard bullion date run plus collector W/S/P burnished, proof, and reverse proof key issues (1995-W,2019-S ERP,2020-W V75)",
     "source_name": "US_MINT_PD",
-    "license": "Public-Domain"
+    "license": "Public-Domain",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   }
 ]

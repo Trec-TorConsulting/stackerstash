@@ -1471,12 +1471,15 @@ def match_static_reference(
     upper = text.upper()
     hints = hints or {}
 
-    # Check versioned hot Redis / Django cache
+    # Check versioned hot Redis / Django cache (includes corpus bundle version)
+    from apps.catalog.corpus_views import get_current_corpus_bundle_version
+
+    bundle_ver = get_current_corpus_bundle_version()
     try:
         cache_ver = cache.get("ref:match:version") or 1
     except Exception:
         cache_ver = 1
-    cache_key = f"ref:match:m{CATALOG_MATCHER_VERSION}:v{cache_ver}:{hashlib.sha256((upper + json.dumps(hints, sort_keys=True, default=str)).encode()).hexdigest()}"
+    cache_key = f"ref:match:m{CATALOG_MATCHER_VERSION}:b{bundle_ver}:v{cache_ver}:{hashlib.sha256((upper + json.dumps(hints, sort_keys=True, default=str)).encode()).hexdigest()}"
     try:
         cached = cache.get(cache_key)
         if cached is not None:

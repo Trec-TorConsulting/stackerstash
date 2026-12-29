@@ -28,7 +28,9 @@
       "key_tier": "KEY_DATE",
       "relief": "HIGH",
       "type_note": "Only high-relief circulation issue of the series.",
-      "designer": "Anthony de Francisci"
+      "designer": "Anthony de Francisci",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -41,7 +43,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1922",
@@ -71,7 +75,9 @@
     "extra_specs": {
       "relief": "LOW",
       "variety_note": "Circulation strikes are low relief. A few 1922 high-relief pieces exist.",
-      "designer": "Anthony de Francisci"
+      "designer": "Anthony de Francisci",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -84,7 +90,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1922_d",
@@ -115,7 +123,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -128,7 +138,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1922_s",
@@ -159,7 +171,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -172,7 +186,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1923",
@@ -201,7 +217,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -214,7 +232,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1923_d",
@@ -245,7 +265,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -258,7 +280,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1923_s",
@@ -289,7 +313,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -302,7 +328,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1924",
@@ -331,7 +359,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -344,7 +374,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1924_s",
@@ -375,7 +407,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -388,7 +422,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1925",
@@ -417,7 +453,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -430,7 +468,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1925_s",
@@ -461,7 +501,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -474,7 +516,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1926",
@@ -503,7 +547,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -516,7 +562,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1926_d",
@@ -547,7 +595,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -560,7 +610,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1926_s",
@@ -591,7 +643,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -604,7 +658,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1927",
@@ -634,7 +690,9 @@
     "extra_specs": {
       "key_tier": "SEMI_KEY",
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -647,7 +705,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1927_d",
@@ -678,7 +738,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -691,7 +753,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1927_s",
@@ -723,7 +787,9 @@
     "extra_specs": {
       "key_tier": "SEMI_KEY",
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -736,7 +802,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1928",
@@ -766,7 +834,9 @@
     "extra_specs": {
       "key_tier": "KEY_DATE",
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -779,7 +849,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1928_s",
@@ -810,7 +882,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -823,7 +897,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1934",
@@ -853,7 +929,9 @@
     "extra_specs": {
       "key_tier": "SEMI_KEY",
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -866,7 +944,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1934_d",
@@ -897,7 +977,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -910,7 +992,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1934_s",
@@ -943,7 +1027,9 @@
       "key_tier": "KEY_DATE",
       "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -956,7 +1042,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1935",
@@ -985,7 +1073,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -998,7 +1088,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1935_s",
@@ -1029,7 +1121,9 @@
     ],
     "extra_specs": {
       "designer": "Anthony de Francisci",
-      "relief": "LOW"
+      "relief": "LOW",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1042,7 +1136,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_1964_d",
@@ -1074,7 +1170,9 @@
     "extra_specs": {
       "all_destroyed": true,
       "match_policy": "Not a surviving issue. The entire production was melted.",
-      "mintage_note": "316,106 coins were struck at Denver and then melted. None were released."
+      "mintage_note": "316,106 coins were struck at Denver and then melted. None were released.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1087,7 +1185,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_2021",
@@ -1115,7 +1215,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "design_note": "2021 commemorative Peace dollar in .999 silver at the traditional 26.73 g gross weight. Further .999 Peace dollars were struck in later years."
+      "design_note": "2021 commemorative Peace dollar in .999 silver at the traditional 26.73 g gross weight. Further .999 Peace dollars were struck in later years.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1128,6 +1230,8 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

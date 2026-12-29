@@ -26,7 +26,9 @@
     ],
     "extra_specs": {
       "type_note": "Type 1 raised mound, FIVE CENTS on the mound.",
-      "design_family": "FIVE CENTS on raised mound"
+      "design_family": "FIVE CENTS on raised mound",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -39,7 +41,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1913_d_type1",
@@ -70,7 +74,9 @@
     ],
     "extra_specs": {
       "type_note": "Type 1 raised mound, FIVE CENTS on the mound.",
-      "design_family": "FIVE CENTS on raised mound"
+      "design_family": "FIVE CENTS on raised mound",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -83,7 +89,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1913_s_type1",
@@ -114,7 +122,9 @@
     ],
     "extra_specs": {
       "type_note": "Type 1 raised mound, FIVE CENTS on the mound.",
-      "design_family": "FIVE CENTS on raised mound"
+      "design_family": "FIVE CENTS on raised mound",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -127,7 +137,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1913_type2",
@@ -155,7 +167,9 @@
       "FIVE CENTS"
     ],
     "extra_specs": {
-      "type_note": "Type 2, FIVE CENTS in recess, line under the buffalo."
+      "type_note": "Type 2, FIVE CENTS in recess, line under the buffalo.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -168,7 +182,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1913_d_type2",
@@ -198,7 +214,9 @@
       "FIVE CENTS"
     ],
     "extra_specs": {
-      "type_note": "Type 2, FIVE CENTS in recess, line under the buffalo."
+      "type_note": "Type 2, FIVE CENTS in recess, line under the buffalo.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -211,7 +229,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1913_s_type2",
@@ -243,7 +263,9 @@
     "extra_specs": {
       "key_tier": "KEY_DATE",
       "counterfeit_target": true,
-      "type_note": "Type 2 recessed FIVE CENTS. Lowest regular Buffalo mintage after the overdate and three-legged variety."
+      "type_note": "Type 2 recessed FIVE CENTS. Lowest regular Buffalo mintage after the overdate and three-legged variety.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -256,7 +278,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1914",
@@ -283,7 +307,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -295,7 +322,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1914_d",
@@ -325,7 +354,9 @@
       "FIVE CENTS"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -338,7 +369,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1914_s",
@@ -367,7 +400,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -379,7 +415,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1915",
@@ -406,7 +444,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -418,7 +459,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1915_d",
@@ -447,7 +490,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -459,7 +505,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1915_s",
@@ -489,7 +537,9 @@
       "FIVE CENTS"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -502,7 +552,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1916",
@@ -529,7 +581,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -541,7 +596,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1916_d",
@@ -570,7 +627,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -582,7 +642,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1916_s",
@@ -611,7 +673,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -623,7 +688,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1917",
@@ -650,7 +717,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -662,7 +732,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1917_d",
@@ -691,7 +763,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -703,7 +778,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1917_s",
@@ -732,7 +809,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -744,7 +824,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1918",
@@ -771,7 +853,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -783,7 +868,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1918_d",
@@ -816,7 +903,9 @@
       "varieties": [
         "us_variety_buffalo_1918_7_d"
       ],
-      "mintage_note": "Business-strike figure 8,362,000. Includes the 1918/7-D overdate."
+      "mintage_note": "Business-strike figure 8,362,000. Includes the 1918/7-D overdate.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -829,7 +918,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1918_s",
@@ -858,7 +949,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -870,7 +964,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1919",
@@ -897,7 +993,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -909,7 +1008,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1919_d",
@@ -938,7 +1039,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -950,7 +1054,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1919_s",
@@ -979,7 +1085,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -991,7 +1100,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1920",
@@ -1018,7 +1129,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1030,7 +1144,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1920_d",
@@ -1059,7 +1175,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1071,7 +1190,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1920_s",
@@ -1100,7 +1221,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1112,7 +1236,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1921",
@@ -1139,7 +1265,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1151,7 +1280,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1921_s",
@@ -1181,7 +1312,9 @@
       "FIVE CENTS"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1194,7 +1327,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1923",
@@ -1221,7 +1356,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1233,7 +1371,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1923_s",
@@ -1262,7 +1402,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1274,7 +1417,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1924",
@@ -1301,7 +1446,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1313,7 +1461,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1924_d",
@@ -1342,7 +1492,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1354,7 +1507,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1924_s",
@@ -1384,7 +1539,9 @@
       "FIVE CENTS"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1397,7 +1554,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1925",
@@ -1424,7 +1583,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1436,7 +1598,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1925_d",
@@ -1465,7 +1629,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1477,7 +1644,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1925_s",
@@ -1506,7 +1675,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1518,7 +1690,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1926",
@@ -1545,7 +1719,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1557,7 +1734,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1926_d",
@@ -1586,7 +1765,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1598,7 +1780,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1926_s",
@@ -1628,7 +1812,9 @@
       "FIVE CENTS"
     ],
     "extra_specs": {
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1641,7 +1827,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1927",
@@ -1668,7 +1856,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1680,7 +1871,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1927_d",
@@ -1709,7 +1902,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1721,7 +1917,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1927_s",
@@ -1750,7 +1948,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1762,7 +1963,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1928",
@@ -1789,7 +1992,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1801,7 +2007,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1928_d",
@@ -1830,7 +2038,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1842,7 +2053,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1928_s",
@@ -1871,7 +2084,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1883,7 +2099,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1929",
@@ -1910,7 +2128,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1922,7 +2143,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1929_d",
@@ -1951,7 +2174,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1963,7 +2189,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1929_s",
@@ -1992,7 +2220,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -2004,7 +2235,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1930",
@@ -2031,7 +2264,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -2043,7 +2279,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1930_s",
@@ -2072,7 +2310,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -2084,7 +2325,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1931_s",
@@ -2114,7 +2357,9 @@
       "FIVE CENTS"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2127,7 +2372,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1934",
@@ -2154,7 +2401,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -2166,7 +2416,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1934_d",
@@ -2195,7 +2447,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -2207,7 +2462,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1935",
@@ -2234,7 +2491,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -2246,7 +2506,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1935_d",
@@ -2275,7 +2537,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -2287,7 +2552,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1935_s",
@@ -2316,7 +2583,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -2328,7 +2598,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1936",
@@ -2356,7 +2628,9 @@
       "FIVE CENTS"
     ],
     "extra_specs": {
-      "proof_mintage": 4420
+      "proof_mintage": 4420,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2369,7 +2643,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1936_d",
@@ -2401,7 +2677,9 @@
     "extra_specs": {
       "varieties": [
         "1936-D 3-1/2 legs (die abrasion), not given its own row"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2414,7 +2692,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1936_s",
@@ -2443,7 +2723,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -2455,7 +2738,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1937",
@@ -2483,7 +2768,9 @@
       "FIVE CENTS"
     ],
     "extra_specs": {
-      "proof_mintage": 5769
+      "proof_mintage": 5769,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2496,7 +2783,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1937_d",
@@ -2528,7 +2817,9 @@
     "extra_specs": {
       "varieties": [
         "us_variety_buffalo_1937_d_three_leg"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2541,7 +2832,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1937_s",
@@ -2570,7 +2863,10 @@
       "INDIAN HEAD NICKEL",
       "FIVE CENTS"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -2582,7 +2878,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_buffalo_1938_d",
@@ -2615,7 +2913,9 @@
       "varieties": [
         "us_variety_buffalo_1938_d_over_s"
       ],
-      "series_note": "Final Buffalo nickel. Struck only at Denver. 1938 Philadelphia and San Francisco nickels are Jeffersons."
+      "series_note": "Final Buffalo nickel. Struck only at Denver. 1938 Philadelphia and San Francisco nickels are Jeffersons.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2628,6 +2928,8 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

@@ -1,0 +1,10 @@
+# tier: required
+# domain: cards
+# source: tcg_packs
+# description: Core verified trading card entries across TCGdex, Scryfall, and YGOProDeck
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+mtg_alpha_black_lotus,"{""set_code"":""LEA"",""card_number"":""232""}","{""card_name"":""Black Lotus""}",Scryfall,https://scryfall.com/card/lea/232/black-lotus
+mtg_alpha_timetwister,"{""set_code"":""LEA"",""card_number"":""84""}","{""card_name"":""Timetwister""}",Scryfall,https://scryfall.com/card/lea/84/timetwister
+mtg_alpha_ancestral_recall,"{""set_code"":""LEA"",""card_number"":""47""}","{""card_name"":""Ancestral Recall""}",Scryfall,https://scryfall.com/card/lea/47/ancestral-recall
+ygo_mirror_force,"{""set_code"":""MRD"",""card_number"":""MRD-138""}","{""card_name"":""Mirror Force""}",YGOPRODeck,https://db.ygoprodeck.com/api-guide/
+pkm_base1_charizard,"{""set_code"":""base1"",""card_number"":""4/102""}","{""card_name"":""Charizard""}",TCGdex,https://api.tcgdex.net/v2/en/cards/base1-4

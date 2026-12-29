@@ -457,6 +457,7 @@ def _upsert_pack(
 def seed_core_collection_packs() -> int:
     """Idempotent CORE seeds: full checklists derived from static identify packs/DB."""
     created = 0
+    active_set_keys: set[str] = set()
     series_slots = _load_series_slots_from_db()
     if not series_slots or sum(len(v) for v in series_slots.values()) < 50:
         # Prefer fixtures when DB corpus is empty/demo-scale
@@ -468,6 +469,7 @@ def seed_core_collection_packs() -> int:
         if len(slots) < 2:
             continue
         set_key = _SERIES_SET_KEYS.get(series) or _slug(series)
+        active_set_keys.add(set_key)
         # Stable alias for wheat matching used by vault items / tests
         match_series = series
         if series == "Lincoln Wheat Cent":
@@ -494,6 +496,7 @@ def seed_core_collection_packs() -> int:
         }
         for d in ("1/4", "1/2", "1", "2", "5", "10", "25", "50", "100")
     ]
+    active_set_keys.add("goldbacks")
     if _upsert_pack(
         set_key="goldbacks",
         name="Goldbacks",
@@ -512,6 +515,7 @@ def seed_core_collection_packs() -> int:
         {"slot_key": "1-20", "label": "1/20 oz Frack", "label_match": "1/20"},
         {"slot_key": "1-10", "label": "1/10 oz Frack", "label_match": "1/10"},
     ]
+    active_set_keys.add("frack-aurum")
     if _upsert_pack(
         set_key="frack-aurum",
         name="Frack / Aurum",
@@ -546,6 +550,7 @@ def seed_core_collection_packs() -> int:
                     }
                 )
             sk = _slug(f"{game}-{set_code}")[:120]
+            active_set_keys.add(sk)
             if _upsert_pack(
                 set_key=sk,
                 name=f"{game} {cards[0].set_name}",
@@ -560,6 +565,7 @@ def seed_core_collection_packs() -> int:
 
     # Minimal Pokémon Base fallback if no card rows yet (keeps category covered)
     if not CollectionPack.objects.filter(category=CollectionPack.Category.CARD).exists():
+        active_set_keys.add("pokemon-base")
         if _upsert_pack(
             set_key="pokemon-base",
             name="Pokémon Base Set",
@@ -572,5 +578,10 @@ def seed_core_collection_packs() -> int:
             supports_condition_cues=False,
         ):
             created += 1
+
+    # Prune stale SEEDED packs derived from retracted records (leave LEARNED/user packs untouched).
+    CollectionPack.objects.filter(provenance=CollectionPack.Provenance.SEEDED).exclude(
+        set_key__in=active_set_keys
+    ).delete()
 
     return created

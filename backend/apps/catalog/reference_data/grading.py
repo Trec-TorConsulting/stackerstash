@@ -53,8 +53,8 @@ COIN_STRIKE_DESIGNATIONS: dict[str, dict[str, str]] = {
     "CAM": {"code": "CAM", "name": "Cameo", "service": "PCGS/NGC", "desc": "Frosted devices contrasting with mirror fields on proofs"},
     "DCAM": {"code": "DCAM", "name": "Deep Cameo", "service": "PCGS", "desc": "Heavy frost on all devices with deep reflective fields"},
     "UC": {"code": "UC", "name": "Ultra Cameo", "service": "NGC", "desc": "NGC equivalent to Deep Cameo (DCAM)"},
-    "FB": {"code": "FB", "name": "Full Bands", "service": "PCGS", "desc": "Completely split horizontal crossbands on Mercury Dimes or Roosevelts"},
-    "FSB": {"code": "FSB", "name": "Full Split Bands", "service": "NGC", "desc": "NGC designation for split bands on Mercury Dimes"},
+    "FB": {"code": "FB", "name": "Full Bands", "service": "PCGS/NGC", "desc": "Completely split horizontal crossbands on Mercury Dimes or Roosevelts"},
+    "FSB": {"code": "FSB", "name": "Full Split Bands", "service": "ANACS", "desc": "ANACS designation for split bands on Mercury Dimes"},
     "FS": {"code": "FS", "name": "Full Steps", "service": "PCGS/NGC", "desc": "5 or 6 complete uninterrupted steps on Monticello (Jefferson Nickels)"},
     "FBL": {"code": "FBL", "name": "Full Bell Lines", "service": "PCGS/NGC", "desc": "Complete horizontal lower bell lines on Franklin Halves"},
     "FH": {"code": "FH", "name": "Full Head", "service": "PCGS/NGC", "desc": "Complete hair line and ear hole on Standing Liberty Quarters"},
@@ -91,7 +91,7 @@ CARD_CONDITION_SCALES: dict[str, str] = {
 
 CARD_CENTERING_RUBRICS: dict[str, dict[str, Any]] = {
     "PSA_10": {"service": "PSA", "grade": "10", "front_tolerance": "55/45 to 60/40", "back_tolerance": "75/25", "desc": "Gem Mint standard"},
-    "PSA_9": {"service": "PSA", "grade": "9", "front_tolerance": "65/35", "back_tolerance": "90/10", "desc": "Mint standard"},
+    "PSA_9": {"service": "PSA", "grade": "9", "front_tolerance": "60/40", "back_tolerance": "90/10", "desc": "Mint standard (with discretionary leeway)"},
     "PSA_8": {"service": "PSA", "grade": "8", "front_tolerance": "70/30", "back_tolerance": "90/10", "desc": "Near Mint-Mint standard"},
     "BGS_BLACK_LABEL": {"service": "BGS", "grade": "10 Black Label", "front_tolerance": "50/50", "back_tolerance": "50/50", "desc": "Perfect subgrades 10/10/10/10"},
     "BGS_PRISTINE_10": {"service": "BGS", "grade": "10 Pristine", "front_tolerance": "50/50 to 55/45", "back_tolerance": "60/40", "desc": "Three 10s and one 9.5 subgrade minimum"},

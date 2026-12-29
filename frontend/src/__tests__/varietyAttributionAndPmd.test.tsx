@@ -55,16 +55,14 @@ describe("attribution utilities", () => {
     expect(routeCatalogCodeToField("XYZ")).toEqual({});
   });
 
-  it("finds specific overlays and falls back safely", () => {
-    expect(findDieMarkerOverlay({ series: "Lincoln Cent", year: 1955, mintMark: "P" }).id).toBe(
+  it("finds specific overlays and returns none when nothing matches", () => {
+    expect(findDieMarkerOverlay({ series: "Lincoln Cent", year: 1955, mintMark: "P" })?.id).toBe(
       "lincoln_1955_ddo"
     );
-    expect(findDieMarkerOverlay({ series: "Capped Bust Half Dollar" }).id).toBe(
+    expect(findDieMarkerOverlay({ series: "Capped Bust Half Dollar" })?.id).toBe(
       "capped_bust_half_overton"
     );
-    expect(findDieMarkerOverlay({ series: "Unknown Series", year: 2020 }).id).toBe(
-      "generic_variety_fallback"
-    );
+    expect(findDieMarkerOverlay({ series: "Unknown Series", year: 2020 })).toBeNull();
   });
 });
 
@@ -100,6 +98,11 @@ describe("DieMarkerOverlay", () => {
   it("renders reverse-only overlay without photos", () => {
     render(<DieMarkerOverlay series="Buffalo Nickel" year={1937} mintMark="D" />);
     expect(screen.getByText("Front Right Leg")).toBeInTheDocument();
+  });
+
+  it("hides the overlay when no marker matches", () => {
+    const { container } = render(<DieMarkerOverlay series="Morgan Dollar" year={1901} mintMark="P" />);
+    expect(container).toBeEmptyDOMElement();
   });
 });
 

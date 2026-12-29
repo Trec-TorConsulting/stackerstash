@@ -1,12 +1,12 @@
 [
   {
-    "ref_key": "us_fr_237_1899_silver_cert",
+    "ref_key": "us_fr_226_1899_silver_cert",
     "record_kind": "BANKNOTE",
     "country": "United States",
     "title": "1899 $1 Silver Certificate 'Black Eagle'",
     "series": "1899",
     "denomination": "$1",
-    "friedberg_number": "Fr. 237",
+    "friedberg_number": "Fr. 226",
     "seal_color": "Blue",
     "size_class": "LARGE",
     "width_mm": "187.00",
@@ -22,10 +22,14 @@
     ],
     "extra_specs": {
       "obverse_vignette": "American Bald Eagle perched on flag above Lincoln & Grant",
-      "popular_name": "Black Eagle"
+      "popular_name": "Black Eagle",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "ref_key": "us_fr_1600_1928_red_seal",
@@ -50,10 +54,14 @@
     ],
     "extra_specs": {
       "popular_name": "1928 Red Seal Dollar",
-      "mintage": 1656000
+      "mintage": 1656000,
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -85,13 +93,17 @@
       "popular_name": "Funnyback",
       "obligation": "United States Note",
       "print_note": "About 1,872,012 printed. Most were released in Puerto Rico in 1948-1949 rather than in the initial U.S. release.",
-      "correction_note": "The root demo row us_fr_1600_1928_red_seal assigns Fr. 1600 to this red-seal note. Friedberg Fr. 1500 is the 1928 $1 United States Note. Fr. 1600 is the silver certificate."
+      "correction_note": "The root demo row us_fr_1600_1928_red_seal assigns Fr. 1600 to this red-seal note. Friedberg Fr. 1500 is the 1928 $1 United States Note. Fr. 1600 is the silver certificate.",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1500_1928_us_note",
     "record_kind": "BANKNOTE",
-    "title": "1928 $1 United States Note (Red Seal)"
+    "title": "1928 $1 United States Note (Red Seal)",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -122,13 +134,17 @@
     "extra_specs": {
       "popular_name": "Funnyback",
       "obligation": "Silver Certificate",
-      "correction_note": "Authoritative Fr. 1600 row. Do not use the root demo key us_fr_1600_1928_red_seal for this Friedberg number."
+      "correction_note": "Authoritative Fr. 1600 row. Do not use the root demo key us_fr_1600_1928_red_seal for this Friedberg number.",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1600_1928_silver_cert",
     "record_kind": "BANKNOTE",
-    "title": "1928 $1 Silver Certificate (Funnyback)"
+    "title": "1928 $1 Silver Certificate (Funnyback)",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -157,13 +173,17 @@
     ],
     "extra_specs": {
       "obligation": "Silver Certificate",
-      "popular_name": "Funnyback"
+      "popular_name": "Funnyback",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1601_1928a_silver_cert",
     "record_kind": "BANKNOTE",
-    "title": "1928A $1 Silver Certificate"
+    "title": "1928A $1 Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -191,13 +211,17 @@
       "SILVER CERTIFICATE"
     ],
     "extra_specs": {
-      "obligation": "Silver Certificate"
+      "obligation": "Silver Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1602_1928b_silver_cert",
     "record_kind": "BANKNOTE",
-    "title": "1928B $1 Silver Certificate"
+    "title": "1928B $1 Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -226,13 +250,17 @@
     ],
     "extra_specs": {
       "scarce": true,
-      "obligation": "Silver Certificate"
+      "obligation": "Silver Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1603_1928c_silver_cert",
     "record_kind": "BANKNOTE",
-    "title": "1928C $1 Silver Certificate"
+    "title": "1928C $1 Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -260,13 +288,17 @@
     ],
     "extra_specs": {
       "scarce": true,
-      "obligation": "Silver Certificate"
+      "obligation": "Silver Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1604_1928d_silver_cert",
     "record_kind": "BANKNOTE",
-    "title": "1928D $1 Silver Certificate"
+    "title": "1928D $1 Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -296,13 +328,17 @@
     "extra_specs": {
       "scarce": true,
       "key_small_size_note": true,
-      "obligation": "Silver Certificate"
+      "obligation": "Silver Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1605_1928e_silver_cert",
     "record_kind": "BANKNOTE",
-    "title": "1928E $1 Silver Certificate"
+    "title": "1928E $1 Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -329,13 +365,17 @@
       "FR 1606"
     ],
     "extra_specs": {
-      "obligation": "Silver Certificate"
+      "obligation": "Silver Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1606_1934_silver_cert",
     "record_kind": "BANKNOTE",
-    "title": "1934 $1 Silver Certificate"
+    "title": "1934 $1 Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -363,13 +403,17 @@
       "SILVER CERTIFICATE"
     ],
     "extra_specs": {
-      "obligation": "Silver Certificate"
+      "obligation": "Silver Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1607_1935_silver_cert",
     "record_kind": "BANKNOTE",
-    "title": "1935 $1 Silver Certificate"
+    "title": "1935 $1 Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -401,13 +445,17 @@
       "related": [
         "Fr. 2300 Hawaii",
         "Fr. 2306 North Africa"
-      ]
+      ],
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1608_1935a_silver_cert",
     "record_kind": "BANKNOTE",
-    "title": "1935A $1 Silver Certificate"
+    "title": "1935A $1 Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -436,13 +484,17 @@
     ],
     "extra_specs": {
       "obligation": "Silver Certificate",
-      "index_note": "Late small-size $1 silver certificate. Confirm the series letter before using a narrower Friedberg suffix."
+      "index_note": "Late small-size $1 silver certificate. Confirm the series letter before using a narrower Friedberg suffix.",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1619_1957_silver_cert",
     "record_kind": "BANKNOTE",
-    "title": "1957 $1 Silver Certificate"
+    "title": "1957 $1 Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -473,13 +525,17 @@
     "extra_specs": {
       "overprint": "HAWAII",
       "wwii_emergency": true,
-      "popular_name": "Hawaii overprint"
+      "popular_name": "Hawaii overprint",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_2300_1935a_hawaii",
     "record_kind": "BANKNOTE",
-    "title": "1935A $1 Hawaii Silver Certificate"
+    "title": "1935A $1 Hawaii Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -509,13 +565,17 @@
     "extra_specs": {
       "overprint": "None on the face beyond the yellow seal",
       "wwii_emergency": true,
-      "popular_name": "North Africa yellow seal"
+      "popular_name": "North Africa yellow seal",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_2306_1935a_north_africa",
     "record_kind": "BANKNOTE",
-    "title": "1935A $1 North Africa Silver Certificate"
+    "title": "1935A $1 North Africa Silver Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -544,13 +604,17 @@
     ],
     "extra_specs": {
       "obligation": "United States Note",
-      "size": "Large"
+      "size": "Large",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_40_1923_legal_tender",
     "record_kind": "BANKNOTE",
-    "title": "1923 $1 Legal Tender Note"
+    "title": "1923 $1 Legal Tender Note",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -579,13 +643,17 @@
     ],
     "extra_specs": {
       "popular_name": "Bison",
-      "signature_note": "Fr. 122 is the common Speelman-White signature combination of the 1901 $10."
+      "signature_note": "Fr. 122 is the common Speelman-White signature combination of the 1901 $10.",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_122_1901_bison",
     "record_kind": "BANKNOTE",
-    "title": "1901 $10 Legal Tender Note (Bison)"
+    "title": "1901 $10 Legal Tender Note (Bison)",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -615,13 +683,17 @@
     "extra_specs": {
       "popular_name": "Chief",
       "portrait": "Chief Running Antelope",
-      "signature_note": "Fr. 281 is the common Speelman-White $5 Chief."
+      "signature_note": "Fr. 281 is the common Speelman-White $5 Chief.",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_281_1899_chief",
     "record_kind": "BANKNOTE",
-    "title": "1899 $5 Silver Certificate (Chief)"
+    "title": "1899 $5 Silver Certificate (Chief)",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -647,13 +719,17 @@
     ],
     "extra_specs": {
       "popular_name": "Educational",
-      "signature_note": "Fr. 224 is one signature variety of the 1896 $1. Fr. 225 is the other."
+      "signature_note": "Fr. 224 is one signature variety of the 1896 $1. Fr. 225 is the other.",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_224_1896_educational",
     "record_kind": "BANKNOTE",
-    "title": "1896 $1 Silver Certificate (Educational)"
+    "title": "1896 $1 Silver Certificate (Educational)",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -680,13 +756,17 @@
       "FR 1173"
     ],
     "extra_specs": {
-      "obligation": "Gold Certificate"
+      "obligation": "Gold Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1173_1922_gold_cert",
     "record_kind": "BANKNOTE",
-    "title": "1922 $10 Gold Certificate"
+    "title": "1922 $10 Gold Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -713,13 +793,17 @@
       "FR 2400"
     ],
     "extra_specs": {
-      "obligation": "Gold Certificate"
+      "obligation": "Gold Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_2400_1928_10_gold",
     "record_kind": "BANKNOTE",
-    "title": "1928 $10 Gold Certificate"
+    "title": "1928 $10 Gold Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -746,13 +830,17 @@
       "FR 2402"
     ],
     "extra_specs": {
-      "obligation": "Gold Certificate"
+      "obligation": "Gold Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_2402_1928_20_gold",
     "record_kind": "BANKNOTE",
-    "title": "1928 $20 Gold Certificate"
+    "title": "1928 $20 Gold Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -779,13 +867,17 @@
       "FR 2404"
     ],
     "extra_specs": {
-      "obligation": "Gold Certificate"
+      "obligation": "Gold Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_2404_1928_50_gold",
     "record_kind": "BANKNOTE",
-    "title": "1928 $50 Gold Certificate"
+    "title": "1928 $50 Gold Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -812,13 +904,17 @@
       "FR 2405"
     ],
     "extra_specs": {
-      "obligation": "Gold Certificate"
+      "obligation": "Gold Certificate",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_2405_1928_100_gold",
     "record_kind": "BANKNOTE",
-    "title": "1928 $100 Gold Certificate"
+    "title": "1928 $100 Gold Certificate",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -846,13 +942,17 @@
     ],
     "extra_specs": {
       "obligation": "United States Note",
-      "portrait": "Thomas Jefferson"
+      "portrait": "Thomas Jefferson",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1501_1928_2_us_note",
     "record_kind": "BANKNOTE",
-    "title": "1928 $2 United States Note"
+    "title": "1928 $2 United States Note",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -879,13 +979,17 @@
       "FR 1525"
     ],
     "extra_specs": {
-      "obligation": "United States Note"
+      "obligation": "United States Note",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1525_1928_5_us_note",
     "record_kind": "BANKNOTE",
-    "title": "1928 $5 United States Note"
+    "title": "1928 $5 United States Note",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -910,13 +1014,17 @@
     ],
     "extra_specs": {
       "obligation": "United States Note",
-      "index_note": "Last red-seal $2 before the 1976 Federal Reserve Note."
+      "index_note": "Last red-seal $2 before the 1976 Federal Reserve Note.",
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1513_1963_2_us_note",
     "record_kind": "BANKNOTE",
-    "title": "1963 $2 United States Note"
+    "title": "1963 $2 United States Note",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "United States",
@@ -959,13 +1067,17 @@
       "signatures_typical": [
         "Granahan",
         "Dillon"
-      ]
+      ],
+      "citation_publisher": "Bureau of Engraving and Printing",
+      "citation_locator": "https://www.bep.gov/currency/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "us_fr_1900_1963_1_frn",
     "record_kind": "BANKNOTE",
-    "title": "1963 $1 Federal Reserve Note"
+    "title": "1963 $1 Federal Reserve Note",
+    "citation_publisher": "Bureau of Engraving and Printing",
+    "citation_locator": "https://www.bep.gov/currency/"
   },
   {
     "country": "Canada",
@@ -990,13 +1102,17 @@
     ],
     "extra_specs": {
       "index_stub": true,
-      "review_pick_number": true
+      "review_pick_number": true,
+      "citation_publisher": "Bank of Canada",
+      "citation_locator": "https://www.bankofcanada.ca/banknotes/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "world_pick_ca_1954_1",
     "record_kind": "BANKNOTE",
-    "title": "1954 Canada $1 (Modified Portrait index stub)"
+    "title": "1954 Canada $1 (Modified Portrait index stub)",
+    "citation_publisher": "Bank of Canada",
+    "citation_locator": "https://www.bankofcanada.ca/banknotes/"
   },
   {
     "country": "China",
@@ -1021,13 +1137,17 @@
       "MAO"
     ],
     "extra_specs": {
-      "index_stub": true
+      "index_stub": true,
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "world_pick_cn_1999_1",
     "record_kind": "BANKNOTE",
-    "title": "1999 China 1 Yuan"
+    "title": "1999 China 1 Yuan",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "country": "Japan",
@@ -1053,13 +1173,17 @@
     ],
     "extra_specs": {
       "index_stub": true,
-      "portrait": "Hideyo Noguchi"
+      "portrait": "Hideyo Noguchi",
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "world_pick_jp_2004_1000",
     "record_kind": "BANKNOTE",
-    "title": "2004 Japan 1000 Yen"
+    "title": "2004 Japan 1000 Yen",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "country": "United Kingdom",
@@ -1085,13 +1209,17 @@
     ],
     "extra_specs": {
       "index_stub": true,
-      "review_pick_number": true
+      "review_pick_number": true,
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "world_pick_gb_polymer_5",
     "record_kind": "BANKNOTE",
-    "title": "Bank of England £5 polymer (index stub)"
+    "title": "Bank of England £5 polymer (index stub)",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "country": "Australia",
@@ -1117,13 +1245,17 @@
     ],
     "extra_specs": {
       "index_stub": true,
-      "review_pick_number": true
+      "review_pick_number": true,
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "world_pick_au_1992_5",
     "record_kind": "BANKNOTE",
-    "title": "Australia $5 polymer (index stub)"
+    "title": "Australia $5 polymer (index stub)",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "country": "Switzerland",
@@ -1148,12 +1280,16 @@
     ],
     "extra_specs": {
       "index_stub": true,
-      "review_pick_number": true
+      "review_pick_number": true,
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "world_pick_ch_10_francs",
     "record_kind": "BANKNOTE",
-    "title": "Switzerland 10 Francs (index stub)"
+    "title": "Switzerland 10 Francs (index stub)",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   }
 ]

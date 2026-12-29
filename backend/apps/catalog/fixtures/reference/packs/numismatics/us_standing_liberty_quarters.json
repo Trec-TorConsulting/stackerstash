@@ -30,7 +30,9 @@
       "counterfeit_target": true,
       "type_note": "Type 1 bare breast, no stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -43,7 +45,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1917_type1",
@@ -72,7 +76,9 @@
     "extra_specs": {
       "type_note": "Type 1 bare breast, no stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -85,7 +91,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1917_d_type1",
@@ -116,7 +124,9 @@
     "extra_specs": {
       "type_note": "Type 1 bare breast, no stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -129,7 +139,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1917_s_type1",
@@ -160,7 +172,9 @@
     "extra_specs": {
       "type_note": "Type 1 bare breast, no stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -173,7 +187,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1917_type2",
@@ -202,7 +218,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -215,7 +233,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1917_d_type2",
@@ -246,7 +266,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -259,7 +281,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1917_s_type2",
@@ -290,7 +314,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -303,7 +329,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1918",
@@ -332,7 +360,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -345,7 +375,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1918_d",
@@ -376,7 +408,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -389,7 +423,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1918_s",
@@ -423,7 +459,9 @@
       ],
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -436,7 +474,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1919",
@@ -465,7 +505,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -478,7 +520,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1919_d",
@@ -510,7 +554,9 @@
       "key_tier": "SEMI_KEY",
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -523,7 +569,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1919_s",
@@ -555,7 +603,9 @@
       "key_tier": "SEMI_KEY",
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -568,7 +618,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1920",
@@ -597,7 +649,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -610,7 +664,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1920_d",
@@ -641,7 +697,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -654,7 +712,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1920_s",
@@ -685,7 +745,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -698,7 +760,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1921",
@@ -728,7 +792,9 @@
       "key_tier": "SEMI_KEY",
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -741,7 +807,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1923",
@@ -770,7 +838,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -783,7 +853,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1923_s",
@@ -815,7 +887,9 @@
       "key_tier": "SEMI_KEY",
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -828,7 +902,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1924",
@@ -857,7 +933,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -870,7 +948,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1924_d",
@@ -901,7 +981,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -914,7 +996,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1924_s",
@@ -945,7 +1029,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "pedestal",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -958,7 +1044,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1925",
@@ -987,7 +1075,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1000,7 +1090,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1926",
@@ -1029,7 +1121,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1042,7 +1136,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1926_d",
@@ -1073,7 +1169,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1086,7 +1184,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1926_s",
@@ -1117,7 +1217,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1130,7 +1232,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1927",
@@ -1159,7 +1263,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1172,7 +1278,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1927_d",
@@ -1204,7 +1312,9 @@
       "key_tier": "SEMI_KEY",
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1217,7 +1327,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1927_s",
@@ -1250,7 +1362,9 @@
       "counterfeit_target": true,
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1263,7 +1377,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1928",
@@ -1292,7 +1408,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1305,7 +1423,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1928_d",
@@ -1336,7 +1456,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1349,7 +1471,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1928_s",
@@ -1380,7 +1504,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1393,7 +1519,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1929",
@@ -1422,7 +1550,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1435,7 +1565,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1929_d",
@@ -1466,7 +1598,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1479,7 +1613,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1929_s",
@@ -1510,7 +1646,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1523,7 +1661,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1930",
@@ -1552,7 +1692,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1565,7 +1707,9 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_slq_1930_s",
@@ -1596,7 +1740,9 @@
     "extra_specs": {
       "type_note": "Type 2 chain mail and stars under the eagle.",
       "date_style": "recessed",
-      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+      "strike_note": "Full Head is a strike designation, not a separate date or mint.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1609,6 +1755,8 @@
     "diameter_mm": "24.30",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

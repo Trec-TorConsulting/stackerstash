@@ -67,9 +67,12 @@ def lookup_image_cache(
     """Look up cached candidate by exact SHA-256 or per-image perceptual dHash tuple."""
     if not images:
         return None
+    from apps.catalog.corpus_views import get_current_corpus_bundle_version
+
+    bundle_ver = get_current_corpus_bundle_version()
     sha256, dhashes = compute_images_fingerprint(images)
     primary_dhash = dhashes[0] if dhashes else ""
-    redis_key = f"vision:idcache:{workspace.id}:{sha256}"
+    redis_key = f"vision:idcache:{bundle_ver}:{workspace.id}:{sha256}"
     try:
         cached = cache.get(redis_key)
         if isinstance(cached, dict) and cached.get("parsed_candidate"):
@@ -82,7 +85,7 @@ def lookup_image_cache(
     exact = ImageIdentificationCache.objects.filter(
         active_q, workspace=workspace, sha256=sha256
     ).first()
-    if exact and exact.parsed_candidate:
+    if exact and exact.parsed_candidate and exact.parsed_candidate.get("_corpus_bundle_version") == bundle_ver:
         ImageIdentificationCache.objects.filter(id=exact.id).update(hit_count=F("hit_count") + 1)
         data = {
             "provider_used": exact.provider_used,
@@ -104,6 +107,8 @@ def lookup_image_cache(
         )
         for entry in recent:
             cand = entry.parsed_candidate or {}
+            if cand.get("_corpus_bundle_version") != bundle_ver:
+                continue
             if cand.get("category") in {"PAPER", "SLAB"}:
                 continue
             entry_dhashes = entry.dhashes if isinstance(entry.dhashes, list) and entry.dhashes else []
@@ -140,6 +145,10 @@ def store_image_cache(
 ) -> None:
     if not images or not parsed_candidate:
         return
+    from apps.catalog.corpus_views import get_current_corpus_bundle_version
+
+    bundle_ver = get_current_corpus_bundle_version()
+    stamped_candidate = {**parsed_candidate, "_corpus_bundle_version": bundle_ver}
     sha256, dhashes = compute_images_fingerprint(images)
     primary_dhash = dhashes[0] if dhashes else ""
     expires_at = timezone.now() + timedelta(days=_DB_CACHE_TTL_DAYS)
@@ -151,15 +160,15 @@ def store_image_cache(
             "dhashes": dhashes,
             "image_count": len(images),
             "provider_used": provider_used,
-            "parsed_candidate": parsed_candidate,
+            "parsed_candidate": stamped_candidate,
             "expires_at": expires_at,
         },
     )
-    redis_key = f"vision:idcache:{workspace.id}:{sha256}"
+    redis_key = f"vision:idcache:{bundle_ver}:{workspace.id}:{sha256}"
     try:
         cache.set(
             redis_key,
-            {"provider_used": provider_used, "parsed_candidate": parsed_candidate},
+            {"provider_used": provider_used, "parsed_candidate": stamped_candidate},
             _CACHE_TTL_SECONDS,
         )
     except Exception as exc:
