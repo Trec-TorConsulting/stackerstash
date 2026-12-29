@@ -84,7 +84,7 @@ The system SHALL store static grading centering tolerances and subgrade rubrics 
 
 #### Scenario: Ground raw card grade estimate with official centering rubric
 - **WHEN** a user views `EstimatedGradeCard` or runs grading ROI analysis for a raw `CARD` item
-- **THEN** the system surfaces the target service's centering threshold (such as PSA 10 `55/45`–`60/40` front / `75/25` back or BGS Black Label `50/50`) alongside fee-backed `grading_upside_usd`
+- **THEN** the system surfaces the target service's centering threshold (such as PSA 10 `55/45`–`55/45` front / `75/25` back or BGS Black Label `50/50`) alongside fee-backed `grading_upside_usd`
 
 ### Requirement: Tiered trading card catalog synchronization
 The system SHALL synchronize all available sets from Scryfall, TCGdex, and YGOProDeck without an arbitrary `[:15]` slice, enforce `resp.raise_for_status()`, send required `User-Agent`/`Accept` headers, and bound outbound response sizes.
