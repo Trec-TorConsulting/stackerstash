@@ -1061,6 +1061,12 @@ from .reference_models import (  # noqa: E402
     StaticMarketBaseline,
     StaticNumismaticSpec,
 )
+from .stewardship_models import (  # noqa: E402
+    CorpusChangeProposal,
+    CorpusCorrectionReport,
+    CorpusIntakeFeed,
+    CorpusSuppression,
+)
 
 __all__ = [
     "TROY_OZ_GRAMS",
@@ -1088,6 +1094,10 @@ __all__ = [
     "CorpusEstimate",
     "CorpusAlias",
     "CorpusFieldSource",
+    "CorpusCorrectionReport",
+    "CorpusChangeProposal",
+    "CorpusSuppression",
+    "CorpusIntakeFeed",
     "CollectionPack",
     "CollectionPackSlot",
     "CollectionLearning",

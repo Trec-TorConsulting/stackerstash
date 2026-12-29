@@ -138,3 +138,10 @@ After deploying a corpus retraction release (new `bundle_version` in `data/corpu
 - **Activation & rollback**: `activate_visual_release(release_id)` atomically retires the prior `ACTIVE` release and refuses activation on `model_version` mismatch.
 - **Calibration**: Run `python3 scripts/calibrate_visual_thresholds.py --eval-json <heldout.json> --precision-target 0.95`. Any category missing the precision target stays `enabled: false` in `VISUAL_CATEGORY_THRESHOLDS`.
 - **Health endpoint**: `GET /api/v1/vision/visual-index/status` (staff/superuser only).
+
+## Knowledge Base Stewardship & Intake (`kb-foundation-6`)
+
+- **Review queue**: User error reports (`POST /api/v1/catalog/reference/stewardship/reports`), learned checklist proposals (`CorpusChangeProposal`), and intake feed items all require operator review before entering published corpus data.
+- **Urgent suppression**: Operators can immediately suppress a record or field via `POST /api/v1/catalog/reference/stewardship/suppressions` (takes effect immediately in search/detail responses).
+- **Approved export**: `GET /api/v1/catalog/reference/stewardship/proposals/export` outputs approved changes to apply to `data/corpus/` via the standard release pipeline.
+- **Freshness tracking**: `GET /api/v1/catalog/reference/stewardship/feeds/overdue` lists feeds past their review interval or with recent errors.

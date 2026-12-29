@@ -1,0 +1,63 @@
+[
+  {
+    "guide_id": "care_copper_coins",
+    "title": "Copper Coin Handling & Storage",
+    "categories": ["COIN"],
+    "metals": ["COPPER"],
+    "summary": "Preserve original red or brown surfaces by avoiding abrasive contact, skin oils, and soft PVC flips.",
+    "steps": [
+      "Hold coins strictly by the edges over a soft lint-free pad using clean hands or nitrile gloves.",
+      "Store in inert Mylar/PET flips (such as Saflip), archival cardboard 2x2s, or properly sized hard acrylic capsules.",
+      "Do not rub, dip, polish, or scrub copper coins; abrasive contact permanently destroys mint luster and collector value.",
+      "Keep storage dry with silica gel packs away from sulfurous paper, rubber bands, or heat fluctuations."
+    ]
+  },
+  {
+    "guide_id": "care_silver_gold_coins",
+    "title": "Silver & Gold Coin Conservation",
+    "categories": ["COIN", "ROUND"],
+    "metals": ["SILVER", "GOLD"],
+    "summary": "Protect delicate bullion and classic silver/gold surfaces from hairlines and reactive plastics.",
+    "steps": [
+      "Store individual pieces in direct-fit acrylic capsules, archival tubes, or inert Mylar flips.",
+      "Do not wipe milk spots, toning, or dust with cloths or harsh chemical dips.",
+      "Inspect older plastic flips for soft vinyl odor or green residue (PVC risk) and re-house into inert Mylar if suspected."
+    ]
+  },
+  {
+    "guide_id": "care_bullion_bars",
+    "title": "Bullion Bar & Assay Card Protection",
+    "categories": ["BAR"],
+    "metals": ["GOLD", "SILVER", "PLATINUM", "PALLADIUM", "COPPER"],
+    "summary": "Keep sealed assay packaging intact to preserve refiner verification and resale liquidity.",
+    "steps": [
+      "Leave CertiPAMP, Valcambi, and Geiger bars inside their original sealed assay cards or capsules.",
+      "Place assay cards into archival poly sleeves to prevent scuffs on serial windows.",
+      "Avoid bending breakaway CombiBar sheets or exposing serialized surfaces to moisture."
+    ]
+  },
+  {
+    "guide_id": "care_paper_money",
+    "title": "Banknote & Goldback Storage",
+    "categories": ["PAPER"],
+    "metals": ["NONE", "GOLD", "SILVER"],
+    "summary": "Prevent folds, foxing, and plasticizer transfer on currency notes and gold-foil notes.",
+    "steps": [
+      "Handle notes flat with dry, oil-free hands or archival tongs; never fold or crease corners.",
+      "Use stiff, acid-free, PVC-free Mylar/PET currency sleeves.",
+      "Do not iron, press, bleach, or tape torn notes; store away from direct UV light and high humidity."
+    ]
+  },
+  {
+    "guide_id": "care_trading_cards",
+    "title": "Trading & Sports Card Archival Care",
+    "categories": ["CARD"],
+    "metals": ["NONE"],
+    "summary": "Protect card corners, edges, and foil surfaces from whitening and warping.",
+    "steps": [
+      "Place each card in an acid-free penny sleeve before inserting into a semi-rigid holder or rigid toploader.",
+      "Store upright in cool, dry archival boxes away from direct sunlight to minimize foil curling.",
+      "Do not apply solvents or abrasive cloths to glossy or holofoil surfaces."
+    ]
+  }
+]

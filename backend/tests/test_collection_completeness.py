@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone as dt_tz
+from datetime import UTC, datetime
 from unittest import mock
 
 import pytest
@@ -69,8 +69,15 @@ def test_learning_cache_warm_and_promote():
     row.confidence = PROMOTE_MIN_CONFIDENCE
     row.distinct_vault_hits = PROMOTE_MIN_VAULT_HITS
     row.save()
+    from apps.catalog.stewardship_models import CorpusChangeProposal
+
     assert maybe_promote(row) is not None
-    assert CollectionPack.objects.filter(set_key="test-set").exists()
+    assert CorpusChangeProposal.objects.filter(
+        proposal_kind=CorpusChangeProposal.Kind.LEARNED_CHECKLIST,
+        source_ref="test-set",
+        status=CorpusChangeProposal.Status.PENDING,
+    ).exists()
+    assert not CollectionPack.objects.filter(set_key="test-set").exists()
 
     low = write_set_learning(
         "low-conf",
@@ -157,8 +164,8 @@ def test_workspace_settings_completeness_owner_only(api_client, user_a, viewer_u
 @pytest.mark.django_db
 def test_uplift_market_window_and_flags(user_a):
     _user, workspace, _token = user_a
-    closed = datetime(2026, 12, 15, 3, 0, tzinfo=dt_tz.utc)
-    open_t = datetime(2026, 12, 15, 15, 0, tzinfo=dt_tz.utc)
+    closed = datetime(2026, 12, 15, 3, 0, tzinfo=UTC)
+    open_t = datetime(2026, 12, 15, 15, 0, tzinfo=UTC)
     assert metals_market_open(closed) is False
     assert metals_market_open(open_t) is True
     select_vaults_for_nightly_uplift(now=closed)
