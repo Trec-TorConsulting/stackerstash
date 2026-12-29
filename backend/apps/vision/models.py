@@ -200,3 +200,27 @@ class IdentificationFallbackDailyRollup(models.Model):
         ordering = ["-day", "-event_count"]
 
 
+class VisualIndexRelease(models.Model):
+    """Immutable versioned visual reference index release supporting atomic activation/rollback."""
+
+    class Status(models.TextChoices):
+        BUILDING = "BUILDING", "Building"
+        ACTIVE = "ACTIVE", "Active"
+        RETIRED = "RETIRED", "Retired"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    version = models.CharField(max_length=64, unique=True)
+    model_version = models.CharField(max_length=64, db_index=True)
+    corpus_version = models.CharField(max_length=64, blank=True, default="")
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.BUILDING, db_index=True)
+    item_count = models.PositiveIntegerField(default=0)
+    manifest_sha256 = models.CharField(max_length=64, blank=True, default="")
+    coverage_summary = models.JSONField(default=dict, blank=True)
+    activated_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+
+

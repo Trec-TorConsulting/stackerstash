@@ -595,7 +595,7 @@ With no usable vision BYOK credential, identification SHALL run Stage 2A server-
 The system SHALL support an optional CPU-based ONNX visual embedding tier querying a deployment-wide, tenant-safe reference index (`pgvector` on Postgres; NumPy cosine fallback on SQLite). High-similarity matches passing the confidence gate with grounded OCR/barcode fields SHALL resolve as `VISUAL_EMBEDDING` without calling a VLM or consuming allowance; partial matches SHALL inject top-K hints into the user prompt only. Missing weights or an empty index SHALL degrade as a no-op.
 
 #### Scenario: High-similarity visual match with grounded OCR short-circuits locally
-- **WHEN** Stage 2B finds a top-1 reference match with cosine similarity `>= 0.90`, top-1 minus top-2 margin `>= 0.06`, and OCR/barcode supplies the required category instance fields so `evaluate_confidence_gate()` passes
+- **WHEN** Stage 2B finds a top-1 reference match meeting the category's calibrated similarity and margin thresholds (defaults `>= 0.90` and `>= 0.06`), and OCR/barcode supplies the required category instance fields so `evaluate_confidence_gate()` passes
 - **THEN** identification returns `provider_used: "VISUAL_EMBEDDING"`, makes zero VLM calls, and does not decrement the owner's monthly platform vision allowance
 
 #### Scenario: Visual narrowing hit enriches downstream VLM user prompt

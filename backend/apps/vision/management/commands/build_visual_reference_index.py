@@ -15,7 +15,8 @@ from apps.vision.embeddings import (
     compute_image_embedding,
     pack_embedding,
 )
-from apps.vision.models import PublicCertIdentity, VisualReferenceEmbedding
+from apps.vision.models import VisualReferenceEmbedding
+from apps.vision.visual_library import compute_manifest_sha256, validate_visual_manifest
 from config.safe_http import create_safe_httpx_client, read_bounded_response
 
 _MAX_IMAGE_BYTES = 10 * 1024 * 1024
@@ -113,27 +114,18 @@ class Command(BaseCommand):
             entries.extend(item for item in loaded if isinstance(item, dict))
 
         if include_certs:
-            for cert in PublicCertIdentity.objects.exclude(official_images=[]):
-                ref_key = f"cert:{cert.grading_service}:{cert.cert_number}".lower()
-                title = cert.title or f"{cert.year} {cert.series} {cert.denomination}".strip()
-                for idx, url in enumerate(cert.official_images[:2]):
-                    if not isinstance(url, str):
-                        continue
-                    side = (
-                        VisualReferenceEmbedding.Side.OBVERSE
-                        if idx == 0
-                        else VisualReferenceEmbedding.Side.REVERSE
-                    )
-                    entries.append(
-                        {
-                            "reference_key": ref_key,
-                            "title": title or ref_key,
-                            "series": cert.series,
-                            "category": "SLAB",
-                            "side": side,
-                            "image_path": url,
-                        }
-                    )
+            raise CommandError(
+                "--include-public-certs is disabled: certification-lookup images lack redistribution licenses."
+            )
+
+        accepted, rejected = validate_visual_manifest(entries)
+        if rejected:
+            for rej in rejected:
+                self.stderr.write(
+                    f"Rejected manifest entry {rej['index']} ({rej['reference_key']}): {rej['reason']}"
+                )
+        entries = accepted
+        _ = compute_manifest_sha256(entries)
 
         indexed = 0
         skipped = 0

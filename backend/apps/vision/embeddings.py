@@ -27,6 +27,24 @@ logger = logging.getLogger(__name__)
 VISUAL_SHORT_CIRCUIT_MIN_SIM = 0.90
 VISUAL_SHORT_CIRCUIT_MIN_MARGIN = 0.06
 VISUAL_HINT_MIN_SIM = 0.75
+
+
+def get_category_thresholds(category: str) -> dict[str, Any]:
+    """Return calibrated visual short-circuit thresholds and enabled flag for a category."""
+    cat = str(category or "COIN").strip().upper()
+    overrides = getattr(settings, "VISUAL_CATEGORY_THRESHOLDS", None) or {}
+    entry = overrides.get(cat) if isinstance(overrides, dict) else None
+    if isinstance(entry, dict):
+        return {
+            "min_sim": float(entry.get("min_sim", VISUAL_SHORT_CIRCUIT_MIN_SIM)),
+            "min_margin": float(entry.get("min_margin", VISUAL_SHORT_CIRCUIT_MIN_MARGIN)),
+            "enabled": bool(entry.get("enabled", True)),
+        }
+    return {
+        "min_sim": VISUAL_SHORT_CIRCUIT_MIN_SIM,
+        "min_margin": VISUAL_SHORT_CIRCUIT_MIN_MARGIN,
+        "enabled": True,
+    }
 _EMBEDDER_RETRY_BACKOFF_SECONDS = 60.0
 
 _EMBEDDER_LOCK = threading.Lock()

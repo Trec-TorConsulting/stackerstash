@@ -17,7 +17,7 @@ from PIL import Image
 
 from apps.vision import embeddings
 from apps.vision.management.commands.build_visual_reference_index import _load_image_bytes
-from apps.vision.models import PublicCertIdentity, VisualReferenceEmbedding
+from apps.vision.models import VisualReferenceEmbedding
 
 
 def _jpeg_bytes(color=(120, 120, 120)) -> bytes:
@@ -315,10 +315,6 @@ def test_match_visual_embedding_and_format_hints():
 
 @pytest.mark.django_db
 def test_build_visual_reference_index_command_and_tenant_safety(tmp_path):
-    from datetime import timedelta
-
-    from django.utils import timezone
-
     # Tenant-safety schema assertions
     field_names = {f.name for f in VisualReferenceEmbedding._meta.get_fields()}
     assert "workspace" not in field_names
@@ -348,10 +344,21 @@ def test_build_visual_reference_index_command_and_tenant_safety(tmp_path):
                     "series": "American Silver Eagle",
                     "category": "COIN",
                     "side": "BAD_SIDE",
+                    "source": "Smithsonian Open Access",
+                    "license": "CC0-1.0",
+                    "attribution": "National Numismatic Collection",
                     "image_path": str(img_file),
                 },
                 {"reference_key": "", "title": "Skip", "image_path": str(img_file)},
-                {"reference_key": "no-img", "title": "Skip", "image_path": str(tmp_path / "gone.jpg")},
+                {
+                    "reference_key": "no-img",
+                    "title": "Skip",
+                    "side": "OBVERSE",
+                    "source": "Smithsonian Open Access",
+                    "license": "CC0-1.0",
+                    "attribution": "National Numismatic Collection",
+                    "image_path": str(tmp_path / "gone.jpg"),
+                },
             ]
         ),
         encoding="utf-8",
@@ -367,7 +374,7 @@ def test_build_visual_reference_index_command_and_tenant_safety(tmp_path):
         call_command("build_visual_reference_index", manifest=str(manifest), stdout=out)
     assert VisualReferenceEmbedding.objects.count() == 1
     assert VisualReferenceEmbedding.objects.first().side == VisualReferenceEmbedding.Side.OBVERSE
-    assert "Indexed 1 visual embeddings (skipped 2)." in out.getvalue()
+    assert "Indexed 1 visual embeddings (skipped 1)." in out.getvalue()
 
     # Empty vector / zero-norm blob skips cleanly
     with patch(
@@ -406,23 +413,9 @@ def test_build_visual_reference_index_command_and_tenant_safety(tmp_path):
     ):
         assert _load_image_bytes("https://example.com/a.jpg", allow_https=True) is None
 
-    # --include-public-certs opt-in path
-    PublicCertIdentity.objects.create(
-        grading_service="PCGS",
-        cert_number="53646429",
-        title="1963-D Quarter",
-        series="Washington Quarter",
-        official_images=[123, str(img_file)],
-        expires_at=timezone.now() + timedelta(days=30),
-    )
-    out2 = io.StringIO()
-    with patch(
-        "apps.vision.management.commands.build_visual_reference_index.compute_image_embedding",
-        return_value=[1.0, 0.0],
-    ):
-        call_command("build_visual_reference_index", include_public_certs=True, stdout=out2)
-    assert VisualReferenceEmbedding.objects.filter(reference_key="cert:pcgs:53646429").count() == 1
-    assert "Indexed 1" in out2.getvalue()
+    # --include-public-certs is now disallowed (rights unclear per kb-foundation-4)
+    with pytest.raises(CommandError, match="disabled"):
+        call_command("build_visual_reference_index", include_public_certs=True)
 
     # Keep Path unused? Remove? No, check lint.
     assert Path(img_file).exists()
