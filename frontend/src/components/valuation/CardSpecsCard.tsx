@@ -14,6 +14,7 @@ const PROVENANCE_BADGE: Record<string, string> = {
   USER: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
   STATIC_CATALOG: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
   POKEMON_TCG: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+  TCGDEX: "bg-amber-500/15 text-amber-300 border-amber-500/30",
   SCRYFALL: "bg-sky-500/15 text-sky-300 border-sky-500/30",
   PRICECHARTING: "bg-violet-500/15 text-violet-300 border-violet-500/30",
   PSA: "bg-rose-500/15 text-rose-300 border-rose-500/30",
@@ -155,7 +156,7 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
   function externalCatalogHref(key: string, val: string): string | null {
     if (key === "tcgplayer_url") return sanitizeExternalUrl(val, ["tcgplayer.com"]);
     if (key === "tcgplayer_id") return `https://www.tcgplayer.com/product/${encodeURIComponent(val)}`;
-    if (key === "pokemon_tcg_id") return `https://pokemontcg.io/cards/${encodeURIComponent(val)}`;
+    if (key === "tcgdex_id") return `https://tcgdex.net/cards/${encodeURIComponent(val)}`;
     if (key === "scryfall_id") return `https://scryfall.com/card/${encodeURIComponent(val)}`;
     return null;
   }

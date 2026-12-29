@@ -420,7 +420,7 @@ def _enrich_specs(
 
     # 2. Authentication, acoustic ping & counterfeit risk
     auth = get_authentication_profile(candidate.get("series") or candidate.get("title") or "")
-    if auth.get("ping_frequencies_hz") or auth.get("security_features") or auth.get("is_high_risk_counterfeit"):
+    if auth.get("ping_frequencies_hz") or auth.get("security_features") or auth.get("has_counterfeit_alert") or auth.get("is_high_risk_counterfeit"):
         specs["authentication"] = auth
 
     # 3. Storage fit (capsule, tube, toploader, sleeve)
@@ -1195,9 +1195,24 @@ def _match_from_database(
         card_game_hint = str(hints.get("card_game") or "").strip()
         card = None
         by_sn, by_set_index, all_cards = _get_card_snapshot()
+        from apps.catalog.pokemon_crosswalk import equivalent_pokemon_set_codes
+
         if set_code and card_num:
+            lookup_codes = (
+                equivalent_pokemon_set_codes(set_code)
+                if (not card_game_hint or "pok" in card_game_hint.lower())
+                else [set_code.lower()]
+            )
+            pool_rows: list[dict[str, Any]] = []
+            seen_refs: set[str] = set()
+            for lc in lookup_codes:
+                for row in by_sn.get((lc, card_num.lower()), []):
+                    rk = str(row.get("ref_key") or "")
+                    if rk not in seen_refs:
+                        seen_refs.add(rk)
+                        pool_rows.append(row)
             card = match_card_candidates(
-                by_sn.get((set_code.lower(), card_num.lower()), []),
+                pool_rows,
                 card_game=card_game_hint,
                 set_code=set_code,
                 set_name=str(hints.get("set_name") or ""),
@@ -1207,7 +1222,19 @@ def _match_from_database(
                 query_text=upper,
             )
         elif set_code and not card_num:
-            idx_rows = list(by_set_index.get(set_code.lower()) or [])
+            lookup_codes = (
+                equivalent_pokemon_set_codes(set_code)
+                if (not card_game_hint or "pok" in card_game_hint.lower())
+                else [set_code.lower()]
+            )
+            idx_rows: list[dict[str, Any]] = []
+            seen_refs = set()
+            for lc in lookup_codes:
+                for r in by_set_index.get(lc) or []:
+                    rk = str(r.get("ref_key") or "")
+                    if rk not in seen_refs:
+                        seen_refs.add(rk)
+                        idx_rows.append(r)
             if card_game_hint:
                 idx_rows = [
                     r for r in idx_rows if (r.get("card_game") or "").upper() == card_game_hint.upper()

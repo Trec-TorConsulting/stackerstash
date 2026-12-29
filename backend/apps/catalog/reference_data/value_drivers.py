@@ -209,18 +209,20 @@ ERROR_AND_VARIETY_CATALOG: dict[str, dict[str, Any]] = {
     "WOUNDED_EAGLE": {
         "code": "WOUNDED_EAGLE",
         "label": "Wounded Eagle Variety (FS-901)",
-        "patterns": (
-            re.compile(r"\bWOUNDED\s+EAGLE\b|\bFS-?901\b", re.I),
-        ),
+        "patterns": (re.compile(r"\bWOUNDED\s+EAGLE\b", re.I),),
+        "scoped_code_patterns": (re.compile(r"\bFS-?901\b", re.I),),
+        "required_series_pattern": re.compile(r"\bSACAGAWEA\b", re.I),
+        "required_year": 2000,
         "premium_tier": "KEY_DATE_COLLECTIBLE",
         "valuation_note": "2000-P Sacagawea 'Wounded Eagle' die gouge variety (major premium over face value).",
     },
     "CHEERIOS_DOLLAR": {
         "code": "CHEERIOS_DOLLAR",
         "label": "Cheerios Sacagawea Variety (FS-902)",
-        "patterns": (
-            re.compile(r"\bCHEERIOS\b|\bFS-?902\b", re.I),
-        ),
+        "patterns": (re.compile(r"\bCHEERIOS\b", re.I),),
+        "scoped_code_patterns": (re.compile(r"\bFS-?902\b", re.I),),
+        "required_series_pattern": re.compile(r"\bSACAGAWEA\b", re.I),
+        "required_year": 2000,
         "premium_tier": "KEY_DATE_COLLECTIBLE",
         "valuation_note": "Rare 2000-P Cheerios pattern reverse tail-feathers variety (high numismatic value).",
     },
@@ -297,13 +299,18 @@ def detect_value_drivers(
     error_type: str = "",
     slab_designation: str = "",
     grading_service: str = "",
+    series: str = "",
+    year: str | int | None = None,
 ) -> dict[str, Any]:
     """Detect privy marks, mint errors/varieties, and slab tier value drivers."""
     combined = " ".join(
         part.strip()
-        for part in (text, variety, error_type, slab_designation)
+        for part in (text, series, str(year or ""), variety, error_type, slab_designation)
         if isinstance(part, str) and part.strip()
     )
+    series_blob = f"{series} {text}".strip()
+    yr_match = re.search(r"\b(1[7-9]\d{2}|20[0-3]\d)\b", str(year or "") or text)
+    yr_int = int(yr_match.group(1)) if yr_match else None
     privy_matches: list[dict[str, str]] = []
     seen_privy_codes: set[str] = set()
     for key, entry in PRIVY_MARK_CATALOG.items():
@@ -325,7 +332,16 @@ def detect_value_drivers(
     error_matches: list[dict[str, str]] = []
     seen_err_codes: set[str] = set()
     for entry in ERROR_AND_VARIETY_CATALOG.values():
-        if any(pat.search(combined) for pat in entry["patterns"]):
+        matched = any(pat.search(combined) for pat in entry["patterns"])
+        if not matched and entry.get("scoped_code_patterns"):
+            code_hit = any(pat.search(combined) for pat in entry["scoped_code_patterns"])
+            req_series = entry.get("required_series_pattern")
+            req_year = entry.get("required_year")
+            if code_hit:
+                series_ok = req_series is None or bool(req_series.search(series_blob))
+                year_ok = req_year is None or (yr_int is not None and yr_int == req_year)
+                matched = series_ok and year_ok
+        if matched:
             code = str(entry["code"])
             if code not in seen_err_codes:
                 seen_err_codes.add(code)
@@ -383,18 +399,18 @@ def detect_value_drivers(
     }
 
 
-SERIES_YEAR_RANGES: tuple[tuple[re.Pattern[str], str, int, int], ...] = (
-    (re.compile(r"\bbarber\s+half\b", re.I), "Barber Half Dollar", 1892, 1915),
-    (re.compile(r"\bbarber\s+quarter\b", re.I), "Barber Quarter", 1892, 1916),
-    (re.compile(r"\bbarber\s+dime\b", re.I), "Barber Dime", 1892, 1916),
-    (re.compile(r"\bmorgan\b.*\bdollar\b|\bdollar\b.*\bmorgan\b", re.I), "Morgan Dollar", 1878, 1921),
-    (re.compile(r"\bpeace\b.*\bdollar\b|\bdollar\b.*\bpeace\b", re.I), "Peace Dollar", 1921, 1935),
-    (re.compile(r"\bcapped\s+bust\s+half\b", re.I), "Capped Bust Half Dollar", 1807, 1839),
-    (re.compile(r"\bwalking\s+liberty\s+half\b", re.I), "Walking Liberty Half Dollar", 1916, 1947),
-    (re.compile(r"\bfranklin\s+half\b", re.I), "Franklin Half Dollar", 1948, 1963),
-    (re.compile(r"\bmercury\s+dime\b", re.I), "Mercury Dime", 1916, 1945),
-    (re.compile(r"\bstanding\s+liberty\s+quarter\b", re.I), "Standing Liberty Quarter", 1916, 1930),
-    (re.compile(r"\bbuffalo\s+nickel\b", re.I), "Buffalo Nickel", 1913, 1938),
+SERIES_YEAR_RANGES: tuple[tuple[re.Pattern[str], str, tuple[tuple[int, int], ...]], ...] = (
+    (re.compile(r"\bbarber\s+half\b", re.I), "Barber Half Dollar", ((1892, 1915),)),
+    (re.compile(r"\bbarber\s+quarter\b", re.I), "Barber Quarter", ((1892, 1916),)),
+    (re.compile(r"\bbarber\s+dime\b", re.I), "Barber Dime", ((1892, 1916),)),
+    (re.compile(r"\bmorgan\b.*\bdollar\b|\bdollar\b.*\bmorgan\b", re.I), "Morgan Dollar", ((1878, 1921), (2021, 2030))),
+    (re.compile(r"\bpeace\b.*\bdollar\b|\bdollar\b.*\bpeace\b", re.I), "Peace Dollar", ((1921, 1935), (2021, 2030))),
+    (re.compile(r"\bcapped\s+bust\s+half\b", re.I), "Capped Bust Half Dollar", ((1807, 1839),)),
+    (re.compile(r"\bwalking\s+liberty\s+half\b", re.I), "Walking Liberty Half Dollar", ((1916, 1947),)),
+    (re.compile(r"\bfranklin\s+half\b", re.I), "Franklin Half Dollar", ((1948, 1963),)),
+    (re.compile(r"\bmercury\s+dime\b", re.I), "Mercury Dime", ((1916, 1945),)),
+    (re.compile(r"\bstanding\s+liberty\s+quarter\b", re.I), "Standing Liberty Quarter", ((1916, 1930),)),
+    (re.compile(r"\bbuffalo\s+nickel\b", re.I), "Buffalo Nickel", ((1913, 1938),)),
 )
 
 
@@ -414,10 +430,11 @@ def detect_valuation_anomalies(
     yr_int = int(yr_match.group(1)) if yr_match else None
 
     if yr_int is not None and combined:
-        for pat, label, min_y, max_y in SERIES_YEAR_RANGES:
-            if pat.search(combined) and not (min_y <= yr_int <= max_y):
+        for pat, label, periods in SERIES_YEAR_RANGES:
+            if pat.search(combined) and not any(min_y <= yr_int <= max_y for min_y, max_y in periods):
+                ranges_str = ", ".join(f"{min_y}-{max_y}" for min_y, max_y in periods)
                 warnings.append(
-                    f"Series-year mismatch: {label} was minted {min_y}-{max_y}, not {yr_int}; verify date/OCR before trusting price."
+                    f"Series-year mismatch: {label} was minted {ranges_str}, not {yr_int}; verify date/OCR before trusting price."
                 )
                 break
 

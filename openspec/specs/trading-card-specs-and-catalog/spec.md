@@ -18,11 +18,11 @@ The system SHALL store and expose structured card attributes on `CARD` items (an
 - **THEN** the item displays `LP (Lightly Played)` as its raw condition without requiring a third-party slab grade
 
 ### Requirement: External TCG and card catalog enrichment
-The system SHALL enrich `CARD` items with authoritative set, numbering, rarity, and external catalog identifiers (`pokemon_tcg_id`, `tcgplayer_id`, `scryfall_id`, `pricecharting_id`) from zero-key public APIs (such as Pokémon TCG API and Scryfall) or local reference data during appraisal, recording field-level provenance.
+The system SHALL enrich `CARD` items with authoritative set, numbering, rarity, and external catalog identifiers (`tcgdex_id`, `tcgplayer_id`, `scryfall_id`, `pricecharting_id`) from zero-key public APIs (such as TCGdex and Scryfall) or local reference data during appraisal, recording field-level provenance.
 
 #### Scenario: Enriching a Pokémon card via Pokémon TCG API
 - **WHEN** a `CARD` item has `card_game="Pokémon"` and a recognizable card name and number or set
-- **THEN** the enrichment step queries the Pokémon TCG reference/API, populates missing set code, rarity, artist, and `pokemon_tcg_id`, and records provenance without overwriting user-entered values
+- **THEN** the enrichment step queries the TCGdex reference/API, populates missing set code, rarity, artist, and `tcgdex_id`, and records provenance without overwriting user-entered values
 
 #### Scenario: Enriching a Magic: The Gathering card via Scryfall
 - **WHEN** a `CARD` item has `card_game="Magic: The Gathering"` and a recognizable card name and set
@@ -87,7 +87,7 @@ The system SHALL store static grading centering tolerances and subgrade rubrics 
 - **THEN** the system surfaces the target service's centering threshold (such as PSA 10 `55/45`–`60/40` front / `75/25` back or BGS Black Label `50/50`) alongside fee-backed `grading_upside_usd`
 
 ### Requirement: Tiered trading card catalog synchronization
-The system SHALL synchronize all available sets from Scryfall, Pokémon TCG, and YGOProDeck without an arbitrary `[:15]` slice, enforce `resp.raise_for_status()`, send required `User-Agent`/`Accept` headers, and bound outbound response sizes.
+The system SHALL synchronize all available sets from Scryfall, TCGdex, and YGOProDeck without an arbitrary `[:15]` slice, enforce `resp.raise_for_status()`, send required `User-Agent`/`Accept` headers, and bound outbound response sizes.
 
 #### Scenario: Weekly multi-franchise TCG set and checklist sync
 - **WHEN** the weekly catalog sync task runs
@@ -98,7 +98,7 @@ The system SHALL synchronize all available sets from Scryfall, Pokémon TCG, and
 - **THEN** the system updates `StaticGradingReference` card population baselines (PSA, BGS, CGC, SGC, TAG) and indexes newly launched card sets without interrupting offline lookup availability
 
 #### Scenario: Full set catalog ingested during weekly sync
-- **WHEN** `run_weekly_static_sync` fetches sets from Scryfall, Pokémon TCG, or YGOProDeck
+- **WHEN** `run_weekly_static_sync` fetches sets from Scryfall, TCGdex, or YGOProDeck
 - **THEN** it iterates over all returned sets without truncating to `[:15]` and records non-2xx HTTP responses in `ReferenceSyncLog.errors`
 
 #### Scenario: Upstream rate limit or 5xx error surfaced
@@ -153,7 +153,7 @@ The system SHALL expand card reference coverage via permitted public set/card fe
 - **THEN** it upserts set/card identity indexes from permitted sources and does not insert TCGPlayer/PriceCharting price matrices into static reference tables
 
 ### Requirement: Opt-in downloadable TCG franchise packs
-The system SHALL keep the default offline static corpus under 4 MB (Coins + Banknotes + Bullion) and SHALL expose opt-in, SHA-256-versioned downloadable TCG franchise packs (`pokemon`, `mtg`, `yugioh`) built from openly licensed bulk datasets (`PokemonTCG/pokemon-tcg-data`, `MTGJSON`/Scryfall Bulk, `YGOPRODeck`) with zero copyrighted artwork or proprietary price grids, synced into IndexedDB on Web and `expo-sqlite` on Mobile.
+The system SHALL keep the default offline static corpus under 4 MB (Coins + Banknotes + Bullion) and SHALL expose opt-in, SHA-256-versioned downloadable TCG franchise packs (`pokemon`, `mtg`, `yugioh`) built from openly licensed bulk datasets (`tcgdex/cards-database`, `MTGJSON`/Scryfall Bulk, `YGOPRODeck`) with zero copyrighted artwork or proprietary price grids, synced into IndexedDB on Web and `expo-sqlite` on Mobile.
 
 #### Scenario: User opts into Pokémon TCG offline pack
 - **WHEN** a user enables the Pokémon TCG pack in Settings on Web or Mobile
@@ -169,3 +169,29 @@ Native Mobile `ScanReviewScreen` SHALL expose editable `card_game`, `set_name`, 
 #### Scenario: Mobile user edits card fields before saving scanned card
 - **WHEN** a user scans a trading card on iOS or Android and opens review
 - **THEN** all 9 card attribute fields are visible and editable before saving to the vault
+
+### Requirement: Legacy Pokémon identifiers keep resolving
+The system SHALL maintain a mapping from legacy Pokémon set and card identifiers to current ones. Lookups, stored records and saved items that use a legacy identifier SHALL resolve to the same card without creating duplicates.
+
+#### Scenario: Legacy set code
+- **WHEN** a lookup uses the legacy code `sv1` and number 25
+- **THEN** it resolves to the same card as `sv01` number 25
+
+#### Scenario: Resync
+- **WHEN** weekly sync runs over records created from the old provider
+- **THEN** matching records are updated in place
+
+#### Scenario: Unmapped identifier
+- **WHEN** a legacy identifier has no mapping
+- **THEN** the record is kept, flagged for review, and not guessed
+
+### Requirement: Retired provider is unused
+The system SHALL make no requests to pokemontcg.io and SHALL NOT show links to it. Historical valuation records that name the old provider SHALL remain readable.
+
+#### Scenario: Card detail
+- **WHEN** a user opens a Pokémon card saved with only a legacy identifier
+- **THEN** no pokemontcg.io link is shown
+
+#### Scenario: History
+- **WHEN** a past valuation names the old provider
+- **THEN** it still displays

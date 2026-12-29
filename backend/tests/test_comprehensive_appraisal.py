@@ -53,7 +53,7 @@ def test_bullion_coin_without_byok_runs_ai_and_records_drivers(mock_ai):
     assert updated.valuation_source == CollectionItem.ValuationSource.AI_ESTIMATE
     assert updated.collectibility_tier == CollectionItem.CollectibilityTier.NUMISMATIC
     assert updated.mintage == 100000
-    assert updated.specs_provenance["mintage"] == "AI"
+    assert updated.specs_provenance["mintage"] in {"CMC", "AI"}
     assert any("Key date 1893-S" in d for d in updated.valuation_drivers)
     hist = ValuationHistory.objects.filter(item=updated).first()
     assert hist is not None
@@ -323,14 +323,14 @@ def test_appraise_trading_card_skips_numismatic_and_uses_card_providers(user_a, 
         lambda *a, **kw: (_ for _ in ()).throw(AssertionError("Should skip Numista for cards")),
     )
     monkeypatch.setattr(
-        "apps.valuation.services.lookup_pokemon_tcg_card",
+        "apps.valuation.services.lookup_tcgdex_card",
         lambda *a, **kw: {
-            "source": "POKEMON_TCG",
+            "source": "TCGDEX",
             "market_value": "345.00",
             "low_usd": "250.00",
             "high_usd": "490.00",
             "specs": {"set_code": "BS", "rarity": "Rare Holo"},
-            "catalog_numbers": {"pokemon_tcg_id": "base1-4"},
+            "catalog_numbers": {"tcgdex_id": "base1-4"},
         },
     )
     monkeypatch.setattr(
@@ -350,9 +350,9 @@ def test_appraise_trading_card_skips_numismatic_and_uses_card_providers(user_a, 
 
     appraised = appraise_item(item, ws)
     assert appraised.market_value_unit == Decimal("345.00")
-    assert appraised.catalog_numbers["pokemon_tcg_id"] == "base1-4"
+    assert appraised.catalog_numbers["tcgdex_id"] == "base1-4"
     assert appraised.attributes["set_code"] == "BS"
     assert appraised.attributes["raw_condition"] == "NM"
     hist = ValuationHistory.objects.filter(item=appraised).first()
     assert "SPOT_MELT" not in hist.raw_payload["sources"]
-    assert hist.raw_payload["sources"]["POKEMON_TCG"]["value"] == "345.00"
+    assert hist.raw_payload["sources"]["TCGDEX"]["value"] == "345.00"

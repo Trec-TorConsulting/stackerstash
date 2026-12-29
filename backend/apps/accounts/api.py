@@ -1798,6 +1798,11 @@ def list_credentials(request):
 @settings_router.put("/credentials/{provider}", response=CredentialOut)
 def upsert_credential(request, provider: str, payload: CredentialIn):
     require_owner(request)
+    if provider == "POKEMON_TCG_API_KEY":
+        raise HttpError(
+            400,
+            "POKEMON_TCG_API_KEY has been retired. Pokémon card lookups now use the keyless TCGdex API.",
+        )
     valid_providers = dict(ProviderCredential.Provider.choices)
     if provider not in valid_providers:
         raise HttpError(400, f"Unsupported provider: {provider}")
@@ -1838,6 +1843,11 @@ def upsert_credential(request, provider: str, payload: CredentialIn):
 @settings_router.delete("/credentials/{provider}", response={204: None})
 def delete_credential(request, provider: str):
     require_owner(request)
+    if provider == "POKEMON_TCG_API_KEY":
+        raise HttpError(
+            400,
+            "POKEMON_TCG_API_KEY has been retired. Pokémon card lookups now use the keyless TCGdex API.",
+        )
     if provider not in dict(ProviderCredential.Provider.choices):
         raise HttpError(400, f"Unsupported provider: {provider}")
     ProviderCredential.objects.filter(

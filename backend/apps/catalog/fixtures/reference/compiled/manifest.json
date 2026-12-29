@@ -126,8 +126,8 @@
     },
     "verification_profiles": {
       "file": "chunks/verification_profiles.json",
-      "sha256": "21d4b99348877568bc8d90a77a27f651901f1959175cde13e0887396e724eccb",
-      "bytes": 20194,
+      "sha256": "dc6d27f5485360739fc995ed6f65efe5e2d5d844fb14e899e670ab0e068805cb",
+      "bytes": 20216,
       "row_count": 32
     }
   },

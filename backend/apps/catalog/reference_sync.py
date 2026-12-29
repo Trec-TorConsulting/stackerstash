@@ -1254,51 +1254,70 @@ def sync_flagship_card_checklists(http_client: httpx.Client) -> dict[str, Any]:
             hard_errors.append(msg)
             logger.warning("Flagship %s set %s sync failed with no local fallback: %s", kind, set_key, exc)
 
-    # Pokémon TCG (paginated), isolated per set
+    # Pokémon TCG (via keyless TCGdex v2), isolated per set
+    from apps.catalog.pokemon_crosswalk import resolve_legacy_set_id, resolve_tcgdex_set_id
+
     for set_id in FLAGSHIP_POKEMON_SET_IDS:
         try:
-            page = 1
-            while page <= 20:
-                url = f"https://api.pokemontcg.io/v2/cards?q=set.id:{set_id}&page={page}&pageSize=250"
-                payload = _fetch_sync_json(http_client, url)
-                data = payload.get("data", []) if isinstance(payload, dict) else []
-                if not data:
-                    break
-                with transaction.atomic():
-                    for card in data:
-                        number = str(card.get("number") or "").strip()
-                        name = str(card.get("name") or "").strip()
-                        if not number or not name:
-                            continue
-                        set_obj = card.get("set") or {}
-                        set_name = str(set_obj.get("name") or set_id)
-                        code = str(set_obj.get("ptcgoCode") or set_id).upper()
-                        ref_key = f"pokemon_{set_id}_{number}".lower().replace(" ", "_")[:120]
-                        StaticCardSpec.objects.update_or_create(
-                            ref_key=ref_key,
-                            defaults={
-                                "card_game": "Pokémon",
-                                "set_name": set_name,
-                                "set_code": code or set_id.upper(),
-                                "card_number": number,
-                                "card_name": name[:200],
-                                "rarity": str(card.get("rarity") or "")[:64],
-                                "artist": str(card.get("artist") or "")[:120],
-                                "release_year": int(str(set_obj.get("releaseDate", "1999"))[:4])
-                                if set_obj.get("releaseDate")
-                                else 1999,
-                                "sync_tier": "WEEKLY",
-                                "source_name": "POKEMON_TCG_PUBLIC",
-                                "external_ids": {"pokemon_tcg_id": card.get("id"), "set_id": set_id},
-                                "extra_specs": {"flagship_checklist": True, "no_price_grid": True},
-                                "keywords": [name.upper(), number, code, set_name.upper()],
-                            },
+            tcgdex_set_id = resolve_tcgdex_set_id(set_id) or set_id
+            url = f"https://api.tcgdex.net/v2/en/sets/{tcgdex_set_id}"
+            payload = _fetch_sync_json(http_client, url)
+            cards = payload.get("cards", []) if isinstance(payload, dict) else []
+            if not cards:
+                continue
+            set_name = str(payload.get("name") or set_id)
+            release_raw = str(payload.get("releaseDate") or "1999")[:4]
+            release_year = int(release_raw) if release_raw.isdigit() else 1999
+            legacy_id = resolve_legacy_set_id(tcgdex_set_id) or set_id
+            with transaction.atomic():
+                for card in cards:
+                    number = str(card.get("localId") or card.get("number") or "").strip()
+                    name = str(card.get("name") or "").strip()
+                    if not number or not name:
+                        continue
+                    tcgdex_card_id = str(card.get("id") or f"{tcgdex_set_id}-{number}")
+                    # Preserve existing legacy ref_key when present so records update in place.
+                    existing = (
+                        StaticCardSpec.objects.filter(
+                            ref_key__in=[
+                                f"pokemon_{legacy_id}_{number}".lower().replace(" ", "_")[:120],
+                                f"pokemon_{tcgdex_set_id}_{number}".lower().replace(" ", "_")[:120],
+                            ]
                         )
-                        upserted += 1
-                total_count = int((payload.get("totalCount") or 0) if isinstance(payload, dict) else 0)
-                if page * 250 >= total_count or len(data) < 250:
-                    break
-                page += 1
+                        .first()
+                    )
+                    ref_key = (
+                        existing.ref_key
+                        if existing is not None
+                        else f"pokemon_{legacy_id}_{number}".lower().replace(" ", "_")[:120]
+                    )
+                    ext_ids = dict(existing.external_ids or {}) if existing is not None else {}
+                    ext_ids["tcgdex_id"] = tcgdex_card_id
+                    ext_ids["tcgdex_set_id"] = tcgdex_set_id
+                    ext_ids.setdefault("set_id", legacy_id)
+                    code = (existing.set_code if existing and existing.set_code else tcgdex_set_id.upper())
+                    extra = dict(existing.extra_specs or {}) if existing is not None else {}
+                    extra.update({"flagship_checklist": True, "no_price_grid": True})
+                    extra.pop("needs_crosswalk_review", None)
+                    StaticCardSpec.objects.update_or_create(
+                        ref_key=ref_key,
+                        defaults={
+                            "card_game": "Pokémon",
+                            "set_name": set_name,
+                            "set_code": code,
+                            "card_number": number,
+                            "card_name": name[:200],
+                            "rarity": str(card.get("rarity") or (existing.rarity if existing else ""))[:64],
+                            "artist": str(card.get("illustrator") or card.get("artist") or (existing.artist if existing else ""))[:120],
+                            "release_year": release_year,
+                            "sync_tier": "WEEKLY",
+                            "source_name": "TCGDEX_PUBLIC",
+                            "external_ids": ext_ids,
+                            "extra_specs": extra,
+                            "keywords": [name.upper(), number, code, set_name.upper()],
+                        },
+                    )
+                    upserted += 1
         except Exception as exc:
             _record_set_failure("pokemon", set_id, exc)
 
@@ -1359,7 +1378,7 @@ def _fetch_sync_json(http_client: httpx.Client, url: str) -> Any:
     for attempt in range(3):
         try:
             resp = http_client.get(url, headers=_SYNC_HEADERS)
-            # Include 500: pokemontcg.io intermittently returns Internal Server Error.
+            # Include 500: upstream public card APIs intermittently return Internal Server Error.
             if resp.status_code in {429, 500, 502, 503, 504} and attempt < 2:
                 time.sleep(0.25 * (2**attempt))
                 continue
@@ -1430,34 +1449,62 @@ def run_weekly_static_sync(
                 logger.warning("Scryfall sets sync skipped: %s", exc)
                 errors.append(f"Scryfall: {exc}")
 
-            # 2. Pokémon TCG Sets
+            # 2. Pokémon TCG Sets (via keyless TCGdex v2)
             try:
-                payload = _fetch_sync_json(http_client, "https://api.pokemontcg.io/v2/sets")
-                data = payload.get("data", []) if isinstance(payload, dict) else []
-                with transaction.atomic():
-                    for s in data:
-                        sid = str(s.get("id") or "").lower()
-                        name = str(s.get("name") or "")
-                        if sid and name:
-                            ref_key = f"pokemon_set_{sid}"
+                from apps.catalog.pokemon_crosswalk import resolve_legacy_set_id, resolve_tcgdex_set_id
+
+                data = _fetch_sync_json(http_client, "https://api.tcgdex.net/v2/en/sets")
+                seen_tcgdex_sets: set[str] = set()
+                if isinstance(data, list):
+                    with transaction.atomic():
+                        for s in data:
+                            sid = str(s.get("id") or "").lower().strip()
+                            name = str(s.get("name") or "").strip()
+                            if not sid or not name:
+                                continue
+                            seen_tcgdex_sets.add(sid)
+                            legacy_id = resolve_legacy_set_id(sid)
+                            candidate_keys = [f"pokemon_set_{sid}"]
+                            if legacy_id and legacy_id != sid:
+                                candidate_keys.insert(0, f"pokemon_set_{legacy_id}")
+                            existing = StaticCardSpec.objects.filter(ref_key__in=candidate_keys).first()
+                            ref_key = existing.ref_key if existing is not None else f"pokemon_set_{sid}"
+                            ext_ids = dict(existing.external_ids or {}) if existing is not None else {}
+                            ext_ids["tcgdex_set_id"] = sid
+                            extra = dict(existing.extra_specs or {}) if existing is not None else {}
+                            extra.pop("needs_crosswalk_review", None)
+                            rel = str(s.get("releaseDate") or "")[:4]
                             StaticCardSpec.objects.update_or_create(
                                 ref_key=ref_key,
                                 defaults={
                                     "card_game": "Pokémon",
                                     "set_name": name,
-                                    "set_code": str(s.get("ptcgoCode") or sid).upper(),
+                                    "set_code": (existing.set_code if existing and existing.set_code else sid.upper()),
                                     "card_number": "SET_INDEX",
                                     "card_name": f"{name} Set Index",
-                                    "release_year": int(str(s.get("releaseDate", "2000"))[:4]) if s.get("releaseDate") else None,
+                                    "release_year": int(rel) if rel.isdigit() else (existing.release_year if existing else None),
                                     "sync_tier": "WEEKLY",
-                                    "source_name": "POKEMON_TCG_PUBLIC",
-                                    "external_ids": {"pokemon_tcg_set_id": sid},
+                                    "source_name": "TCGDEX_PUBLIC",
+                                    "external_ids": ext_ids,
+                                    "extra_specs": extra,
                                 },
                             )
                             total_upserted += 1
+                        # Flag any legacy Pokémon set records with no crosswalk or TCGdex match for manual review.
+                        for row in StaticCardSpec.objects.filter(card_game="Pokémon", card_number="SET_INDEX"):
+                            row_ext = dict(row.external_ids or {})
+                            if row_ext.get("tcgdex_set_id") in seen_tcgdex_sets:
+                                continue
+                            raw_legacy = row.ref_key.removeprefix("pokemon_set_").lower()
+                            if resolve_tcgdex_set_id(raw_legacy) not in seen_tcgdex_sets:
+                                row_extra = dict(row.extra_specs or {})
+                                if not row_extra.get("needs_crosswalk_review"):
+                                    row_extra["needs_crosswalk_review"] = True
+                                    row.extra_specs = row_extra
+                                    row.save(update_fields=["extra_specs"])
             except Exception as exc:
-                logger.warning("Pokemon TCG sets sync skipped: %s", exc)
-                errors.append(f"PokemonTCG: {exc}")
+                logger.warning("TCGdex sets sync skipped: %s", exc)
+                errors.append(f"TCGdex: {exc}")
 
             # 3. YGOProDeck Yu-Gi-Oh! Sets
             try:

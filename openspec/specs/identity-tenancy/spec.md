@@ -48,7 +48,7 @@ The system SHALL isolate all collection items, containers, photos, valuations, a
 - **THEN** Vault B can receive the public grade and identity facts and cannot receive Vault A's market value, raw provider body, or item
 
 ### Requirement: Encrypted BYOK API key vault
-The system SHALL allow each vault owner to store, update, and delete personal API credentials (Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, PCGS, Greysheet, Numista, NumisMedia, eBay, PriceCharting, PSA, Pokémon TCG, TCGplayer, Collectr, Ollama URL/Model) encrypted at rest and never returned in plaintext after save, automatically falling back to the owner's default vault credential when a secondary vault has no per-vault override.
+The system SHALL allow each vault owner to store, update, and delete personal API credentials (Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, PCGS, Greysheet, Numista, NumisMedia, eBay, PriceCharting, PSA, TCGplayer, Collectr, Ollama URL/Model) encrypted at rest and never returned in plaintext after save, automatically falling back to the owner's default vault credential when a secondary vault has no per-vault override.
 
 #### Scenario: Save and mask provider key
 - **WHEN** a user saves a Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, or PCGS API key in settings for the active vault
@@ -344,3 +344,10 @@ The system SHALL store a per-workspace `collection_completeness_report_enabled` 
 #### Scenario: User updates experience_mode from settings or header toggle
 - **WHEN** an authenticated user sends `PATCH /api/v1/accounts/me` with `{"experience_mode": "ADVANCED"}`
 - **THEN** the server validates the enum, persists it on `User`, and returns `"experience_mode": "ADVANCED"` on subsequent `/me` and auth bootstrap calls
+
+### Requirement: Retired Pokémon TCG credentials are removed
+The system SHALL delete stored Pokémon TCG API keys, SHALL reject new ones, and SHALL hide the setting on web and mobile.
+
+#### Scenario: Old client
+- **WHEN** an older client submits a Pokémon TCG key
+- **THEN** the request is rejected with a message that the provider is retired

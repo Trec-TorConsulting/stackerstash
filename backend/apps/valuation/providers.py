@@ -932,132 +932,237 @@ def lookup_psa_cert(
     return None
 
 
-def _select_pokemon_tcg_price(prices: dict[str, Any], card_finish: str = "") -> tuple[Decimal | None, Decimal | None, Decimal | None]:
+_TCGDEX_BASE_URL = "https://api.tcgdex.net/v2/en"
+_TCGDEX_VARIANT_ALIASES: dict[str, str] = {
+    "1st-edition-holofoil": "1st-edition-holofoil",
+    "1steditionholofoil": "1st-edition-holofoil",
+    "1st-edition-normal": "1st-edition-normal",
+    "1steditionnormal": "1st-edition-normal",
+    "reverse-holofoil": "reverse-holofoil",
+    "reverseholofoil": "reverse-holofoil",
+    "unlimited-holofoil": "unlimited-holofoil",
+    "unlimitedholofoil": "unlimited-holofoil",
+    "holofoil": "holofoil",
+    "normal": "normal",
+}
+
+
+def _to_price_dec(v: Any) -> Decimal | None:
+    if v is None:
+        return None
+    try:
+        d = Decimal(str(v)).quantize(Decimal("0.01"))
+        return d if d > 0 else None
+    except Exception:
+        return None
+
+
+def _select_tcgdex_price(
+    prices: dict[str, Any],
+    card_finish: str = "",
+    card_edition: str = "",
+) -> tuple[Decimal | None, Decimal | None, Decimal | None, str | None]:
+    """Select a variant-matched USD price from a TCGdex ``pricing.tcgplayer`` dict.
+
+    Returns ``(market, low, high, variant_key)``. When multiple variants are priced
+    and the caller's finish/edition does not uniquely identify one, returns
+    ``(None, None, None, None)`` rather than guessing.
+    """
     if not isinstance(prices, dict) or not prices:
-        return None, None, None
-    finish_low = card_finish.strip().lower()
-    preferred_keys: list[str] = []
-    if "1st" in finish_low:
-        preferred_keys.extend(["1stEditionHolofoil", "1stEditionNormal"])
-    if "reverse" in finish_low:
-        preferred_keys.append("reverseHolofoil")
-    if "holo" in finish_low or "foil" in finish_low:
-        preferred_keys.append("holofoil")
-    preferred_keys.extend(["holofoil", "normal", "reverseHolofoil", "1stEditionHolofoil", "unlimitedHolofoil"])
+        return None, None, None, None
 
-    chosen: dict[str, Any] | None = None
-    for key in preferred_keys:
-        if isinstance(prices.get(key), dict) and prices[key].get("market"):
-            chosen = prices[key]
-            break
-    if not chosen:
-        for val in prices.values():
-            if isinstance(val, dict) and (val.get("market") or val.get("mid")):
-                chosen = val
+    priced_variants: dict[str, dict[str, Any]] = {}
+    for raw_k, val in prices.items():
+        if not isinstance(val, dict):
+            continue
+        canon_k = _TCGDEX_VARIANT_ALIASES.get(raw_k.strip().lower(), raw_k.strip().lower())
+        market = _to_price_dec(val.get("marketPrice") or val.get("market") or val.get("midPrice") or val.get("mid"))
+        if market is not None:
+            priced_variants[canon_k] = val
+
+    if not priced_variants:
+        return None, None, None, None
+
+    cue = f"{card_finish or ''} {card_edition or ''}".strip().lower()
+    is_1st = "1st" in cue or "first edition" in cue
+    is_reverse = "reverse" in cue
+    is_holo = ("holo" in cue or "foil" in cue) and not is_reverse
+    is_normal = ("normal" in cue or "non-holo" in cue or "non holo" in cue) and not is_holo and not is_reverse
+    is_unlimited = "unlimited" in cue
+
+    chosen_key: str | None = None
+    if is_1st and is_holo:
+        chosen_key = "1st-edition-holofoil" if "1st-edition-holofoil" in priced_variants else None
+    elif is_1st and is_normal:
+        chosen_key = "1st-edition-normal" if "1st-edition-normal" in priced_variants else None
+    elif is_1st:
+        matches = [k for k in priced_variants if k.startswith("1st-edition")]
+        chosen_key = matches[0] if len(matches) == 1 else None
+    elif is_reverse:
+        chosen_key = "reverse-holofoil" if "reverse-holofoil" in priced_variants else None
+    elif is_unlimited and is_holo:
+        for k in ("unlimited-holofoil", "holofoil"):
+            if k in priced_variants:
+                chosen_key = k
                 break
-    if not chosen:
-        return None, None, None
+    elif is_holo:
+        non_1st_holo = [k for k in priced_variants if k in {"holofoil", "unlimited-holofoil"}]
+        if "holofoil" in priced_variants:
+            chosen_key = "holofoil"
+        elif len(non_1st_holo) == 1:
+            chosen_key = non_1st_holo[0]
+    elif is_normal:
+        chosen_key = "normal" if "normal" in priced_variants else None
+    elif len(priced_variants) == 1:
+        chosen_key = next(iter(priced_variants))
 
-    def _to_dec(v: Any) -> Decimal | None:
-        if v is None:
-            return None
-        try:
-            d = Decimal(str(v)).quantize(Decimal("0.01"))
-            return d if d > 0 else None
-        except Exception:
-            return None
+    if chosen_key is None or chosen_key not in priced_variants:
+        return None, None, None, None
 
-    market = _to_dec(chosen.get("market") or chosen.get("mid"))
-    low = _to_dec(chosen.get("low"))
-    high = _to_dec(chosen.get("high"))
-    return market, low, high
+    chosen = priced_variants[chosen_key]
+    market = _to_price_dec(chosen.get("marketPrice") or chosen.get("market") or chosen.get("midPrice") or chosen.get("mid"))
+    low = _to_price_dec(chosen.get("lowPrice") or chosen.get("low"))
+    high = _to_price_dec(chosen.get("highPrice") or chosen.get("high"))
+    return market, low, high, chosen_key
 
 
-def lookup_pokemon_tcg_card(
+def _extract_tcgdex_card_from_list(
+    cards: list[dict[str, Any]],
+    *,
+    clean_num: str,
+    target_set_id: str | None,
+) -> dict[str, Any] | None:
+    if not cards:
+        return None
+    if target_set_id:
+        for c in cards:
+            cid = str(c.get("id") or "").lower()
+            lid = str(c.get("localId") or "").strip().lower()
+            if cid.startswith(f"{target_set_id}-") and (not clean_num or lid == clean_num.lower()):
+                return c
+    if clean_num:
+        exact_num = [c for c in cards if str(c.get("localId") or "").strip().lower() == clean_num.lower()]
+        if len(exact_num) == 1:
+            return exact_num[0]
+        if exact_num:
+            return exact_num[0]
+    return cards[0] if len(cards) == 1 else None
+
+
+def lookup_tcgdex_card(
     title: str,
     set_name: str = "",
+    set_code: str = "",
     card_number: str = "",
     card_finish: str = "",
-    api_key: str = "",
+    card_edition: str = "",
+    tcgdex_id: str = "",
     timeout: float = 10.0,
 ) -> dict[str, Any] | None:
-    """Query Pokémon TCG API (zero-key or optional X-Api-Key) for card specs and TCGplayer prices."""
-    if not title:
+    """Query keyless TCGdex v2 API for Pokémon card metadata and variant-matched TCGplayer prices."""
+    if not title and not tcgdex_id:
         return None
     from django.core.cache import cache
 
-    cache_key = _card_cache_key("pokemon_tcg", title, set_name, card_number, card_finish)
+    from apps.catalog.pokemon_crosswalk import resolve_pokemon_card_id, resolve_tcgdex_set_id
+
+    clean_num = card_number.split("/")[0].strip() if card_number else ""
+    canon_id = resolve_pokemon_card_id(tcgdex_id) or (tcgdex_id.strip() if tcgdex_id else "")
+    target_set_id = resolve_tcgdex_set_id(set_code) or resolve_tcgdex_set_id(set_name)
+    if not canon_id and target_set_id and clean_num:
+        canon_id = f"{target_set_id}-{clean_num}"
+
+    cache_key = _card_cache_key(
+        "tcgdex",
+        canon_id or title,
+        set_name,
+        f"{set_code}:{card_number}",
+        f"{card_finish}:{card_edition}",
+    )
     cached = cache.get(cache_key)
     if cached is not None:
         return cached or None
 
-    clean_num = card_number.split("/")[0].strip() if card_number else ""
-    query_parts = [f'name:"{title.strip()}"']
-    if clean_num:
-        query_parts.append(f'number:"{clean_num}"')
-    if set_name:
-        query_parts.append(f'set.name:"{set_name.strip()}"')
-
     headers: dict[str, str] = {"Accept": "application/json"}
-    if api_key:
-        headers["X-Api-Key"] = api_key
-
     try:
+        card: dict[str, Any] | None = None
         with httpx.Client(timeout=timeout) as client:
-            resp = client.get(
-                "https://api.pokemontcg.io/v2/cards",
-                params={"q": " ".join(query_parts), "pageSize": 5},
-                headers=headers,
-            )
-            resp.raise_for_status()
-            data = resp.json()
-        cards = data.get("data") or []
-        if not cards and set_name:
-            # Retry without strict set.name filter
-            fallback_q = " ".join(query_parts[:2])
-            with httpx.Client(timeout=timeout) as client:
-                resp = client.get(
-                    "https://api.pokemontcg.io/v2/cards",
-                    params={"q": fallback_q, "pageSize": 5},
-                    headers=headers,
-                )
+            if canon_id:
+                resp = client.get(f"{_TCGDEX_BASE_URL}/cards/{canon_id}", headers=headers)
+                if resp.status_code == 200:
+                    card = resp.json()
+                elif resp.status_code != 404:
+                    resp.raise_for_status()
+            if card is None and title:
+                params: dict[str, str] = {"name": title.strip()}
+                if clean_num:
+                    params["localId"] = clean_num
+                resp = client.get(f"{_TCGDEX_BASE_URL}/cards", params=params, headers=headers)
                 resp.raise_for_status()
-                cards = (resp.json() or {}).get("data") or []
-        if not cards:
+                summaries = resp.json()
+                if isinstance(summaries, list):
+                    picked = _extract_tcgdex_card_from_list(
+                        summaries,
+                        clean_num=clean_num,
+                        target_set_id=target_set_id,
+                    )
+                    if picked and picked.get("id"):
+                        detail_resp = client.get(
+                            f"{_TCGDEX_BASE_URL}/cards/{picked['id']}",
+                            headers=headers,
+                        )
+                        detail_resp.raise_for_status()
+                        card = detail_resp.json()
+
+        if not isinstance(card, dict) or not card.get("id"):
             cache.set(cache_key, False, timeout=3600)
             return None
 
-        card = cards[0]
         set_obj = card.get("set") or {}
-        tcgplayer = card.get("tcgplayer") or {}
-        market, low, high = _select_pokemon_tcg_price(tcgplayer.get("prices") or {}, card_finish)
-        total_cards = set_obj.get("printedTotal") or set_obj.get("total")
-        num_str = str(card.get("number") or "")
+        card_count = set_obj.get("cardCount") or {}
+        total_cards = card_count.get("official") or card_count.get("total")
+        num_str = str(card.get("localId") or card.get("number") or "")
         full_num = f"{num_str}/{total_cards}" if num_str and total_cards else num_str
 
+        pricing = card.get("pricing") or {}
+        tcgplayer = pricing.get("tcgplayer") or {}
+        market, low, high, variant_key = _select_tcgdex_price(
+            tcgplayer,
+            card_finish=card_finish,
+            card_edition=card_edition,
+        )
+        resolved_id = str(card.get("id") or "")
+        catalog_numbers: dict[str, str] = {"tcgdex_id": resolved_id}
+        tcgplayer_id = pricing.get("tcgplayerId") or tcgplayer.get("productId") or card.get("tcgplayerId")
+        if tcgplayer_id:
+            catalog_numbers["tcgplayer_id"] = str(tcgplayer_id)
+
         res = {
-            "source": "POKEMON_TCG",
+            "source": "TCGDEX",
             "market_value": str(market) if market is not None else None,
             "low_usd": str(low) if low is not None else None,
             "high_usd": str(high) if high is not None else None,
+            "matched_variant": variant_key,
             "specs": {
                 "card_game": "Pokémon",
                 "set_name": str(set_obj.get("name") or ""),
-                "set_code": str(set_obj.get("ptcgoCode") or set_obj.get("id") or ""),
+                "set_code": str(set_obj.get("id") or "").upper(),
                 "card_number": full_num,
                 "rarity": str(card.get("rarity") or ""),
-                "artist": str(card.get("artist") or ""),
+                "artist": str(card.get("illustrator") or card.get("artist") or ""),
             },
-            "catalog_numbers": {
-                "pokemon_tcg_id": str(card.get("id") or ""),
-                **({"tcgplayer_url": str(tcgplayer["url"])} if tcgplayer.get("url") else {}),
+            "catalog_numbers": catalog_numbers,
+            "raw": {
+                "id": resolved_id,
+                "name": card.get("name"),
+                "tcgplayer": tcgplayer,
+                "matched_variant": variant_key,
             },
-            "raw": {"id": card.get("id"), "name": card.get("name"), "tcgplayer": tcgplayer},
         }
         cache.set(cache_key, res, timeout=43200)
         return res
     except Exception as exc:
-        logger.warning("Pokémon TCG lookup failed for %r: %s", title, exc)
+        logger.warning("TCGdex lookup failed for %r: %s", title or tcgdex_id, exc)
         return None
 
 

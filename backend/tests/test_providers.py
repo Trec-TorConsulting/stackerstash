@@ -154,33 +154,30 @@ def test_card_cert_verification_urls():
 
 
 @patch("apps.valuation.providers.httpx.Client")
-def test_lookup_pokemon_tcg_and_scryfall_and_pricecharting(mock_client_cls):
+def test_lookup_tcgdex_and_scryfall_and_pricecharting(mock_client_cls):
     from django.core.cache import cache
 
     from apps.valuation.providers import (
-        lookup_pokemon_tcg_card,
         lookup_pricecharting_card,
         lookup_scryfall_card,
+        lookup_tcgdex_card,
     )
 
     cache.clear()
 
     poke_resp = MagicMock(status_code=200)
     poke_resp.json.return_value = {
-        "data": [
-            {
-                "id": "base1-4",
-                "name": "Charizard",
-                "number": "4",
-                "rarity": "Rare Holo",
-                "artist": "Mitsuhiro Arita",
-                "set": {"id": "base1", "name": "Base", "ptcgoCode": "BS", "printedTotal": 102},
-                "tcgplayer": {
-                    "url": "https://prices.pokemontcg.io/tcgplayer/base1-4",
-                    "prices": {"holofoil": {"low": 250.0, "market": 345.0, "high": 490.0}},
-                },
-            }
-        ]
+        "id": "base1-4",
+        "name": "Charizard",
+        "localId": "4",
+        "rarity": "Rare Holo",
+        "illustrator": "Mitsuhiro Arita",
+        "set": {"id": "base1", "name": "Base", "cardCount": {"official": 102, "total": 102}},
+        "pricing": {
+            "tcgplayer": {
+                "holofoil": {"lowPrice": 250.0, "marketPrice": 345.0, "highPrice": 490.0},
+            },
+        },
     }
     scryfall_resp = MagicMock(status_code=200)
     scryfall_resp.json.return_value = {
@@ -204,11 +201,11 @@ def test_lookup_pokemon_tcg_and_scryfall_and_pricecharting(mock_client_cls):
     mock_client.get.side_effect = [poke_resp, scryfall_resp, pc_resp]
     mock_client_cls.return_value = mock_client
 
-    poke = lookup_pokemon_tcg_card("Charizard", set_name="Base", card_number="4/102", card_finish="Holo")
+    poke = lookup_tcgdex_card("Charizard", set_name="Base", set_code="base1", card_number="4/102", card_finish="Holo")
     assert poke is not None
     assert poke["market_value"] == "345.00"
-    assert poke["catalog_numbers"]["pokemon_tcg_id"] == "base1-4"
-    assert poke["specs"]["set_code"] == "BS"
+    assert poke["catalog_numbers"]["tcgdex_id"] == "base1-4"
+    assert poke["specs"]["set_code"] == "BASE1"
 
     mtg = lookup_scryfall_card("Black Lotus", set_code="LEA")
     assert mtg is not None
@@ -396,7 +393,7 @@ def test_all_valuation_providers_comprehensive_branches():
         _filter_comp_listings,
         _get_tcgplayer_token,
         _hydrate_cached_specs,
-        _select_pokemon_tcg_price,
+        _select_tcgdex_price,
         _trim_outliers,
         build_cert_verification_url,
         fetch_spot_prices_from_gold_api,
@@ -409,10 +406,10 @@ def test_all_valuation_providers_comprehensive_branches():
         lookup_numismedia,
         lookup_numista_specs,
         lookup_pcgs_cert,
-        lookup_pokemon_tcg_card,
         lookup_pricecharting_card,
         lookup_psa_cert,
         lookup_scryfall_card,
+        lookup_tcgdex_card,
         lookup_tcgplayer_price,
     )
 
@@ -431,7 +428,7 @@ def test_all_valuation_providers_comprehensive_branches():
     assert lookup_goldback_exchange_benchmark("ASE", "", "", Decimal("30.00")) is None
     assert lookup_goldback_exchange_benchmark("Goldback", "", "1", Decimal("0.00")) is None
     assert lookup_psa_cert("", "tok") is None
-    assert lookup_pokemon_tcg_card("", api_key="k") is None
+    assert lookup_tcgdex_card("") is None
     assert lookup_scryfall_card("") is None
     assert lookup_pricecharting_card("", api_key="k") is None
     assert lookup_collectr_price("", api_key="k") is None
@@ -442,15 +439,15 @@ def test_all_valuation_providers_comprehensive_branches():
     assert _trim_outliers([Decimal("0"), Decimal("0"), Decimal("0"), Decimal("0")]) == [
         Decimal("0"), Decimal("0"), Decimal("0"), Decimal("0")
     ]
-    assert _select_pokemon_tcg_price({}) == (None, None, None)
-    assert _select_pokemon_tcg_price(
+    assert _select_tcgdex_price({}) == (None, None, None, None)
+    assert _select_tcgdex_price(
         {"1stEditionHolofoil": {"market": "20.00"}}, card_finish="1st Edition"
-    ) == (Decimal("20.00"), None, None)
-    assert _select_pokemon_tcg_price(
+    ) == (Decimal("20.00"), None, None, "1st-edition-holofoil")
+    assert _select_tcgdex_price(
         {"reverseHolofoil": {"mid": "12.50"}, "broken": "str"}, card_finish="Reverse Holo"
-    ) == (Decimal("12.50"), None, None)
-    assert _select_pokemon_tcg_price({"onlyEmpty": {"market": "bad"}}) == (None, None, None)
-    assert _select_pokemon_tcg_price({"holofoil": {"low": "5.00"}}) == (None, None, None)
+    ) == (Decimal("12.50"), None, None, "reverse-holofoil")
+    assert _select_tcgdex_price({"onlyEmpty": {"market": "bad"}}) == (None, None, None, None)
+    assert _select_tcgdex_price({"holofoil": {"low": "5.00"}}) == (None, None, None, None)
 
     with respx.mock(assert_all_called=False) as router:
         # gold-api error on copper + valid gold
@@ -562,14 +559,12 @@ def test_all_valuation_providers_comprehensive_branches():
         router.post("https://api.ebay.com/identity/v1/oauth2/token").mock(side_effect=httpx.ConnectError("ebay err"))
         assert lookup_ebay_sold_comps("ASE", "cid", "csec") is None
 
-        # Pokemon TCG fallback & cache & exception
-        router.get("https://api.pokemontcg.io/v2/cards").mock(
-            side_effect=[httpx.Response(200, json={"data": []}), httpx.Response(200, json={"data": []})]
-        )
-        assert lookup_pokemon_tcg_card("Mew", set_name="Fossil", card_number="8/62", api_key="pk") is None
-        assert lookup_pokemon_tcg_card("Mew", set_name="Fossil", card_number="8/62", api_key="pk") is None  # cache False
-        router.get("https://api.pokemontcg.io/v2/cards").mock(side_effect=httpx.ConnectError("ptcg down"))
-        assert lookup_pokemon_tcg_card("Lugia") is None
+        # TCGdex fallback & cache & exception
+        router.get("https://api.tcgdex.net/v2/en/cards").mock(return_value=httpx.Response(200, json=[]))
+        assert lookup_tcgdex_card("Mew", set_name="Fossil", card_number="8/62") is None
+        assert lookup_tcgdex_card("Mew", set_name="Fossil", card_number="8/62") is None  # cache False
+        router.get("https://api.tcgdex.net/v2/en/cards").mock(side_effect=httpx.ConnectError("tcgdex down"))
+        assert lookup_tcgdex_card("Lugia") is None
 
         # Scryfall etched, error obj, cache, bad price
         router.get("https://api.scryfall.com/cards/named").mock(

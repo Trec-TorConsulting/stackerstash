@@ -415,7 +415,7 @@ describe("Valuation & Specs UI Components", () => {
 
     expect(screen.getByText("Card Specifications")).toBeInTheDocument();
     expect(screen.getByText("4/102")).toBeInTheDocument();
-    expect(screen.getByText("POKEMON TCG ID")).toBeInTheDocument();
+    expect(screen.getByText(/POKEMON_TCG_ID: base1-4/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Edit Specs/i }));
     const finishInput = screen.getByDisplayValue("Holo");

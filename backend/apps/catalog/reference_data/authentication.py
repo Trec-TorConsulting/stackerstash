@@ -49,6 +49,68 @@ def has_sourced_reed_count(profile: dict[str, Any] | None) -> bool:
     return bool(source and reed is not None)
 
 
+_FRACTIONAL_SIZE_RE = re.compile(
+    r"\b(1/20|1/10|1/8|1/5|1/4|1/2|2\s*oz|5\s*oz|10\s*oz|50\s*g|100\s*g|1\s*kg|kilo|tenth|quarter\s+oz|half\s+oz)\b",
+    re.I,
+)
+
+
+def _profile_metal(row: dict[str, Any]) -> str:
+    alloy = str(row.get("alloy") or "").upper()
+    if alloy.startswith("AU"):
+        return "GOLD"
+    if alloy.startswith("AG"):
+        return "SILVER"
+    if alloy.startswith("PT"):
+        return "PLATINUM"
+    if alloy.startswith("PD"):
+        return "PALLADIUM"
+    if alloy.startswith("CU"):
+        return "COPPER"
+    return ""
+
+
+def _infer_blob_metal(blob: str, metal_type: str = "") -> str:
+    mt = (metal_type or "").strip().upper()
+    if mt in {"GOLD", "SILVER", "PLATINUM", "PALLADIUM", "COPPER"}:
+        return mt
+    if re.search(r"\bGOLD\b", blob):
+        return "GOLD"
+    if re.search(r"\bSILVER\b", blob):
+        return "SILVER"
+    if re.search(r"\bPLATINUM\b", blob):
+        return "PLATINUM"
+    if re.search(r"\bPALLADIUM\b", blob):
+        return "PALLADIUM"
+    return ""
+
+
+def _profile_size_token(key: str) -> str:
+    for tok in ("1_10OZ", "1_4OZ", "1_2OZ", "1_20OZ", "2OZ", "5OZ", "10OZ", "1OZ"):
+        if tok in key:
+            return tok
+    return ""
+
+
+def _blob_size_token(blob: str) -> str:
+    if re.search(r"\b1/10\b|\bTENTH\b", blob):
+        return "1_10OZ"
+    if re.search(r"\b1/4\b|\bQUARTER\s+(?:OZ|OUNCE)\b", blob):
+        return "1_4OZ"
+    if re.search(r"\b1/2\b|\bHALF\s+(?:OZ|OUNCE)\b", blob):
+        return "1_2OZ"
+    if re.search(r"\b1/20\b", blob):
+        return "1_20OZ"
+    if re.search(r"\b(?:2|5|10)\s*(?:OZ|OZT|OUNCE)\b", blob):
+        m = re.search(r"\b(2|5|10)\s*(?:OZ|OZT|OUNCE)\b", blob)
+        return f"{m.group(1)}OZ" if m else ""
+    if re.search(r"\b(?:1\s*(?:KG|KILO)|50\s*G|100\s*G)\b", blob):
+        return "OTHER_SIZE"
+    if re.search(r"\b1\s*(?:OZ|OZT|OUNCE)\b", blob):
+        return "1OZ"
+    return ""
+
+
 def get_physical_profile_for_item(
     title: str = "",
     series: str = "",
@@ -57,32 +119,40 @@ def get_physical_profile_for_item(
 ) -> dict[str, Any] | None:
     """Resolve the canonical physical & multi-mode ping profile for an item.
 
-    Distinguishes 2016+ Chinese Silver Pandas (30.00 g) from pre-2016 (31.103 g).
+    Matches by product, metal, size, and year; abstains (returns None) when no
+    profile accurately fits the requested size, metal, or era.
     """
     blob = f"{series or ''} {title or ''}".upper()
     year_int: int | None = None
     if year is not None:
-        m = re.search(r"\b(1[7-9]\d{2}|20[0-2]\d)\b", str(year))
+        m = re.search(r"\b(1[7-9]\d{2}|20[0-3]\d)\b", str(year))
         year_int = int(m.group(1)) if m else None
     if year_int is None:
-        m = re.search(r"\b(1[7-9]\d{2}|20[0-2]\d)\b", blob)
+        m = re.search(r"\b(1[7-9]\d{2}|20[0-3]\d)\b", blob)
         year_int = int(m.group(1)) if m else None
 
+    item_metal = _infer_blob_metal(blob, metal_type)
+    item_size = _blob_size_token(blob)
+
     # Special-case year-gated Chinese Silver Panda weight transition (2016+)
-    if "PANDA" in blob and "GOLD" not in blob:
+    if "PANDA" in blob and item_metal != "GOLD" and "GOLD" not in blob:
+        if item_size and item_size != "1OZ":
+            return None
         if year_int is not None and year_int >= 2016:
             return PING_FREQUENCIES_HZ.get("CHINESE_SILVER_PANDA_2016_PLUS")
         return PING_FREQUENCIES_HZ.get("CHINESE_SILVER_PANDA_PRE2016")
 
     # Fractional Gold Eagles checked before 1 oz AGE
-    if "GOLD EAGLE" in blob or "AMERICAN EAGLE" in blob and "GOLD" in blob:
-        if "1/10" in blob or "TENTH" in blob:
+    if "GOLD EAGLE" in blob or ("AMERICAN EAGLE" in blob and item_metal == "GOLD"):
+        if item_size == "1_10OZ":
             return PING_FREQUENCIES_HZ.get("AMERICAN_GOLD_EAGLE_1_10OZ")
-        if "1/4" in blob or "QUARTER OZ" in blob:
+        if item_size == "1_4OZ":
             return PING_FREQUENCIES_HZ.get("AMERICAN_GOLD_EAGLE_1_4OZ")
-        if "1/2" in blob or "HALF OZ" in blob:
+        if item_size == "1_2OZ":
             return PING_FREQUENCIES_HZ.get("AMERICAN_GOLD_EAGLE_1_2OZ")
-        return PING_FREQUENCIES_HZ.get("AMERICAN_GOLD_EAGLE_1OZ")
+        if item_size in {"", "1OZ"}:
+            return PING_FREQUENCIES_HZ.get("AMERICAN_GOLD_EAGLE_1OZ")
+        return None
 
     for row in CANONICAL_PHYSICAL_PROFILES:
         if row["key"].startswith("CHINESE_SILVER_PANDA"):
@@ -90,6 +160,12 @@ def get_physical_profile_for_item(
         if row.get("year_min") and (year_int is None or year_int < row["year_min"]):
             continue
         if row.get("year_max") and (year_int is None or year_int > row["year_max"]):
+            continue
+        row_metal = _profile_metal(row)
+        if item_metal and row_metal and item_metal != row_metal:
+            continue
+        row_size = _profile_size_token(row["key"])
+        if item_size and row_size and item_size != row_size:
             continue
         if any(kw in blob for kw in row.get("match_keywords", [])):
             # Guard Buffalo Nickel vs Gold Buffalo
@@ -260,14 +336,8 @@ def get_authentication_profile(ref_key_or_text: str) -> dict[str, Any]:
     text = (ref_key_or_text or "").strip()
     upper = text.upper()
 
-    # Ping specs
-    ping_data = None
-    for key, data in PING_FREQUENCIES_HZ.items():
-        clean_key = key.replace("_", " ")
-        d_title = data["title"].upper()
-        if key in upper or clean_key in upper or d_title in upper or (len(upper) >= 6 and upper in d_title):
-            ping_data = data
-            break
+    # Ping specs (delegate to size/metal/era-aware selector first)
+    ping_data = get_physical_profile_for_item(title=text)
 
     # High risk counterfeit checks
     counterfeit_alert = None
@@ -276,10 +346,20 @@ def get_authentication_profile(ref_key_or_text: str) -> dict[str, Any]:
             counterfeit_alert = alert
             break
 
+    is_classic_us_gold = bool(
+        re.search(r"\b(?:QUARTER\s+EAGLE|HALF\s+EAGLE|DOUBLE\s+EAGLE|SAINT[- ]GAUDENS|LIBERTY\s+HEAD|INDIAN\s+HEAD|\$2\.50|\$5\s+GOLD|\$10\s+GOLD|\$20\s+GOLD)\b", upper)
+    )
+    yr_m = re.search(r"\b(1[7-9]\d{2}|20[0-3]\d)\b", upper)
+    yr_val = int(yr_m.group(1)) if yr_m else None
+
     mint_key = ""
     if "MAPLE" in upper or "ROYAL CANADIAN" in upper:
         mint_key = "ROYAL_CANADIAN_MINT"
-    elif "EAGLE" in upper or "US MINT" in upper or "AMERICAN" in upper:
+    elif (
+        not is_classic_us_gold
+        and ("SILVER EAGLE" in upper or "GOLD EAGLE" in upper or "AMERICAN EAGLE" in upper or "ASE" in re.findall(r"[A-Z0-9]+", upper))
+        and (yr_val is None or yr_val >= 2021)
+    ):
         mint_key = "US_MINT"
     elif "BRITANNIA" in upper or "ROYAL MINT" in upper:
         mint_key = "ROYAL_MINT_UK"
@@ -289,9 +369,11 @@ def get_authentication_profile(ref_key_or_text: str) -> dict[str, Any]:
         mint_key = "PAMP_SUISSE"
 
     measured_ping = ping_data if has_measured_acoustic_profile(ping_data) else None
+    has_alert = counterfeit_alert is not None
 
     return {
-        "has_counterfeit_alert": counterfeit_alert is not None,
+        "has_counterfeit_alert": has_alert,
+        "is_high_risk_counterfeit": has_alert,
         "counterfeit_alert": counterfeit_alert,
         "ping_specs": measured_ping,
         "ping_frequencies_hz": measured_ping,

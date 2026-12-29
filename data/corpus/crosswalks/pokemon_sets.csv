@@ -1,0 +1,34 @@
+legacy_set_id,tcgdex_set_id,set_code,set_name,status,notes
+base1,base1,BS,Base Set,MAPPED,Same id in TCGdex
+base,base1,BS,Base Set,MAPPED,Alias for Base Set
+bs,base1,BS,Base Set,MAPPED,Legacy short code alias
+base2,base2,JU,Jungle,MAPPED,Same id in TCGdex
+jungle,base2,JU,Jungle,MAPPED,Alias for Jungle
+base3,base3,FO,Fossil,MAPPED,Same id in TCGdex
+fossil,base3,FO,Fossil,MAPPED,Alias for Fossil
+base5,base5,TR,Team Rocket,MAPPED,Same id in TCGdex
+teamrocket,base5,TR,Team Rocket,MAPPED,Alias for Team Rocket
+neo1,neo1,N1,Neo Genesis,MAPPED,Same id in TCGdex
+neo2,neo2,N2,Neo Discovery,MAPPED,Same id in TCGdex
+neo3,neo3,N3,Neo Revelation,MAPPED,Same id in TCGdex
+neo4,neo4,N4,Neo Destiny,MAPPED,Same id in TCGdex
+ex16,ex16,PK,EX Power Keepers,MAPPED,Same id in TCGdex
+swsh7,swsh7,EVS,Evolving Skies,MAPPED,Same id in TCGdex
+swsh8,swsh8,FST,Fusion Strike,MAPPED,Same id in TCGdex
+swsh11,swsh11,LOR,Lost Origin,MAPPED,Same id in TCGdex
+swsh12,swsh12,SIT,Silver Tempest,MAPPED,Same id in TCGdex
+swsh12pt5,swsh12.5,CRZ,Crown Zenith,MAPPED,pt5 normalized to dot
+sv1,sv01,SVI,Scarlet & Violet,MAPPED,Zero-padded in TCGdex
+sv2,sv02,PAL,Paldea Evolved,MAPPED,Zero-padded in TCGdex
+sv3,sv03,OBF,Obsidian Flames,MAPPED,Zero-padded in TCGdex
+sv3pt5,sv03.5,MEW,151,MAPPED,Zero-padded and pt5 normalized to dot
+sv4,sv04,PAR,Paradox Rift,MAPPED,Zero-padded in TCGdex
+sv4pt5,sv04.5,PAF,Paldean Fates,MAPPED,Zero-padded and pt5 normalized to dot
+sv5,sv05,TEF,Temporal Forces,MAPPED,Zero-padded in TCGdex
+sv6,sv06,TWM,Twilight Masquerade,MAPPED,Zero-padded in TCGdex
+sv6pt5,sv06.5,SFA,Shrouded Fable,MAPPED,Zero-padded and pt5 normalized to dot
+sv7,sv07,SCR,Stellar Crown,MAPPED,Zero-padded in TCGdex
+sv8,sv08,SSP,Surging Sparks,MAPPED,Zero-padded in TCGdex
+sv8pt5,sv08.5,PRE,Prismatic Evolutions,MAPPED,Zero-padded and pt5 normalized to dot
+sv9,sv09,JTG,Journey Together,MAPPED,Zero-padded in TCGdex
+sv10,sv10,DRI,Destined Rivals,MAPPED,Same id in TCGdex

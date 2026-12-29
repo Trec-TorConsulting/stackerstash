@@ -90,10 +90,6 @@ const PROVIDER_NAMES: Record<string, { name: string; desc: string }> = {
     name: 'PSA Cert API Token',
     desc: 'PSA graded trading card cert verification.',
   },
-  POKEMON_TCG_API_KEY: {
-    name: 'Pokémon TCG API Key',
-    desc: 'Card set metadata and market pricing.',
-  },
   PRICECHARTING_API_KEY: {
     name: 'PriceCharting API Key',
     desc: 'Graded and raw card comp pricing.',

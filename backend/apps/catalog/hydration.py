@@ -623,15 +623,44 @@ _ALLOY_SG_TARGETS: tuple[tuple[str, Decimal], ...] = (
     ("clad", Decimal("8.92")),
 )
 
-_SINGLE_MINT_TO_NAME = {
-    "P": "U.S. Mint",
-    "D": "U.S. Mint",
-    "S": "U.S. Mint",
-    "W": "U.S. Mint",
-    "O": "U.S. Mint",
-    "CC": "U.S. Mint",
-    "M": "Mexican Mint",
+_COUNTRY_SINGLE_MINT_TO_NAME: dict[str, dict[str, str]] = {
+    "US": {
+        "P": "U.S. Mint",
+        "D": "U.S. Mint",
+        "S": "U.S. Mint",
+        "W": "U.S. Mint",
+        "O": "U.S. Mint",
+        "CC": "U.S. Mint",
+    },
+    "MX": {
+        "M": "Mexican Mint",
+        "MO": "Mexican Mint",
+    },
+    "DE": {
+        "A": "Staatliche Münze Berlin",
+        "D": "Bayerisches Hauptmünzamt (Munich)",
+        "F": "Staatliche Münze Stuttgart",
+        "G": "Staatliche Münze Karlsruhe",
+        "J": "Hamburgische Münze",
+    },
 }
+
+
+def _resolve_single_mint_name(mint_mark: str, country: str, title: str = "") -> str | None:
+    import re
+
+    mm = (mint_mark or "").strip().upper()
+    if not mm:
+        return None
+    country_u = (country or "").strip().upper()
+    title_u = (title or "").strip().upper()
+    if re.search(r"\b(?:GERMANY|GERMAN|DEUTSCHLAND|DEUTSCHES|THIRD\s+REICH|WEIMAR)\b", country_u):
+        return _COUNTRY_SINGLE_MINT_TO_NAME["DE"].get(mm)
+    if "MEX" in country_u or (not country_u and ("LIBERTAD" in title_u or "PESO" in title_u)):
+        return _COUNTRY_SINGLE_MINT_TO_NAME["MX"].get(mm)
+    if re.search(r"\b(?:UNITED\s+STATES|U\.?S\.?A?|AMERICA)\b", country_u):
+        return _COUNTRY_SINGLE_MINT_TO_NAME["US"].get(mm)
+    return None
 
 
 def _infer_sg_target(item: CollectionItem) -> Decimal | None:
@@ -754,11 +783,15 @@ def enrich_item_from_new_corpus_fields(
             provenance[field] = source
             updated.append(field)
 
-    # 1. Clean 1-char mint_or_refiner values on coins/slabs/rounds
+    # 1. Clean 1-char mint_or_refiner values on coins/slabs/rounds (strictly scoped by country)
     ref_raw = (item.mint_or_refiner or "").strip()
+    resolved_mint_name = (
+        _resolve_single_mint_name(ref_raw, item.country or "", item.title or "")
+        if len(ref_raw) == 1
+        else None
+    )
     if (
-        len(ref_raw) == 1
-        and ref_raw.upper() in _SINGLE_MINT_TO_NAME
+        resolved_mint_name
         and item.category in (
             CollectionItem.Category.COIN,
             CollectionItem.Category.SLAB,
@@ -771,10 +804,8 @@ def enrich_item_from_new_corpus_fields(
             item.mint_mark = mm
             provenance["mint_mark"] = "CORPUS"
             updated.append("mint_mark")
-        country_u = (item.country or "").upper()
-        mint_name = "Mexican Mint" if (mm == "M" and ("MEX" in country_u or "LIBERTAD" in (item.title or "").upper() or "PESO" in (item.title or "").upper())) else _SINGLE_MINT_TO_NAME[mm]
         if mm != "B":
-            item.mint_or_refiner = mint_name
+            item.mint_or_refiner = resolved_mint_name
             provenance["mint_or_refiner"] = "CORPUS"
             updated.append("mint_or_refiner")
 
@@ -1147,13 +1178,17 @@ def _lookup_compiled_tcg_card(
                 logger.debug("Compiled TCG pack load skipped: %s", exc)
         _TCG_PACK_CACHE = {"by_key": by_key, "all_rows": all_rows}
 
+    from apps.catalog.pokemon_crosswalk import equivalent_pokemon_set_codes
+
     sc_l = (set_code or "").strip().lower()
     cn_l = (card_number or "").strip().lower()
-    pool = (
-        _TCG_PACK_CACHE["by_key"].get((sc_l, cn_l), [])
-        if (sc_l and cn_l)
-        else _TCG_PACK_CACHE["all_rows"]
-    )
+    if sc_l and cn_l:
+        codes = equivalent_pokemon_set_codes(sc_l) if (not card_game or "pok" in card_game.lower()) else [sc_l]
+        pool: list[dict[str, str]] = []
+        for lc in codes:
+            pool.extend(_TCG_PACK_CACHE["by_key"].get((lc, cn_l), []))
+    else:
+        pool = _TCG_PACK_CACHE["all_rows"]
     return match_card_candidates(
         pool,
         card_game=card_game,

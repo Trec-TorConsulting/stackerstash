@@ -225,15 +225,15 @@ def parse_stamped_purity(text: str) -> Decimal | None:
     if not raw or _PLATED_RE.search(raw):
         return None
     upper = raw.upper()
-    m_dec = re.search(r"(?:^|\s|\.)(99999|9999|9995|999|995|958|925|9167|900)\b", upper)
-    if m_dec:
-        return Decimal(f"0.{m_dec.group(1)}")
     m_dot = re.search(r"\b999\.9\b", upper)
     if m_dot:
         return Decimal("0.9999")
     m_dot5 = re.search(r"\b999\.5\b", upper)
     if m_dot5:
         return Decimal("0.9995")
+    m_dec = re.search(r"(?:^|\s|\.)(99999|9999|9995|999|995|958|925|9167|900)\b(?!\.\d)", upper)
+    if m_dec:
+        return Decimal(f"0.{m_dec.group(1)}")
     if re.search(r"\b24\s*K(?:T|ARAT)?\b", upper):
         return Decimal("0.9999")
     if re.search(r"\b22\s*K(?:T|ARAT)?\b", upper):
@@ -867,13 +867,13 @@ def apply_stamped_weight_and_metal_to_item(item: Any) -> bool:
     return changed
 
 
-_POST_1964_CLAD_DENOM_RE = re.compile(
-    r"\b(?:cent|penny|nickel|dime|quarter|half\s+dollar)\b",
-    re.I,
-)
+_US_COUNTRY_RE = re.compile(r"\b(?:united\s+states|u\.?s\.?a?|america)\b", re.I)
+_CANADA_COUNTRY_RE = re.compile(r"\bcanada\b|\bcanadian\b", re.I)
+_MEXICO_COUNTRY_RE = re.compile(r"\bmexico\b|\bmexican\b", re.I)
 _EXPLICIT_PRECIOUS_COIN_RE = re.compile(
-    r"\b(?:silver\s+proof|silver\s+eagle|90%\s+silver|40%\s+silver|\.999\s*silver|"
-    r"silver\s+dollar|wartime\s+silver|gold\s+eagle|gold\s+buffalo)\b",
+    r"\b(?:silver\s+proof|gold\s+proof|platinum\s+proof|palladium\s+proof|"
+    r"silver\s+eagle|90%\s+silver|40%\s+silver|99\.9%\s*silver|\.9999?\s*(?:fine\s+)?silver|"
+    r"silver\s+dollar|wartime\s+silver|gold\s+eagle|gold\s+buffalo|commemorative|bullion)\b",
     re.I,
 )
 
@@ -953,8 +953,18 @@ def normalize_item_physical_specs(item: Any) -> bool:
                 _set("weight_value", Decimal("1.000000"))
                 _set("weight_unit", "OZ_AVDP")
 
-    # 3. Known-series override: 1957–1967 Mexico 1 Peso (16g * 10% silver = 0.051441 ozt)
-    elif "mexico" in lower and "peso" in lower and re.search(r"\b19(?:5[7-9]|6[0-7])\b", f"{year_str} {lower}"):
+    from apps.catalog.reference_data.constants import parse_canonical_denomination
+    from apps.catalog.us_circulating import is_precious_collector_issue
+
+    country_str = str(getattr(item, "country", "") or "").strip()
+    country_l = country_str.lower()
+    denom_code = parse_canonical_denomination(denom, title, series)
+    # 3. Known-series override: 1957–1967 Mexico 1 Peso ONLY (never 5 or 10 pesos)
+    if (
+        (_MEXICO_COUNTRY_RE.search(country_l) or (not country_l and _MEXICO_COUNTRY_RE.search(lower)))
+        and denom_code == "ONE_PESO"
+        and re.search(r"\b19(?:5[7-9]|6[0-7])\b", f"{year_str} {lower}")
+    ):
         _set("metal_type", "SILVER")
         _set("weight_value", Decimal("16.000000"))
         _set("weight_unit", "G")
@@ -970,6 +980,15 @@ def normalize_item_physical_specs(item: Any) -> bool:
             parse_goldback_denomination,
         )
 
+        is_us_item = bool(_US_COUNTRY_RE.search(country_l)) or (
+            not country_l
+            and bool(re.search(r"\b(?:united\s+states|u\.s\.|usa|lincoln|jefferson|roosevelt|washington|kennedy|franklin|mercury|standing\s+liberty|walking\s+liberty|morgan|peace)\b", lower))
+            and not _CANADA_COUNTRY_RE.search(lower)
+            and not _MEXICO_COUNTRY_RE.search(lower)
+        )
+        is_canadian_item = bool(_CANADA_COUNTRY_RE.search(country_l)) or (not country_l and bool(_CANADA_COUNTRY_RE.search(lower)))
+        is_precious_collector = is_precious_collector_issue(title, series, denom, notes, str(getattr(item, "grade", "") or ""))
+
         if is_goldback_text(title, series, denom, notes):
             gb_denom = parse_goldback_denomination(denom, title, notes)
             gb_wt = get_goldback_weight_ozt(gb_denom)
@@ -981,7 +1000,8 @@ def normalize_item_physical_specs(item: Any) -> bool:
 
         # 5. S-mint US Silver Proof Quarters (1992-2018 90% silver; 2019+ 99.9% silver)
         elif (
-            "quarter" in lower
+            is_us_item
+            and denom_code == "QUARTER"
             and "silver" in lower
             and ("proof" in lower or mm_str == "S" or bool(re.search(r"\b(?:199\d|20[0-2]\d)-S\b", title, re.I)))
         ):
@@ -999,15 +1019,16 @@ def normalize_item_physical_specs(item: Any) -> bool:
                 _set("purity", Decimal("0.900000"))
 
         # 6. Post-1964 clad US circulating coins mis-tagged as precious metal
-        else:
+        # Strictly scoped to United States, whole-term circulating denominations, and non-collector issues.
+        elif is_us_item and not is_canadian_item and denom_code in {"CENT", "NICKEL", "DIME", "QUARTER", "HALF_DOLLAR"}:
             m_yr = re.search(r"\b(19[6-9]\d|20[0-3]\d)\b", f"{year_str} {title}")
             yr_num = int(m_yr.group(1)) if m_yr else 0
-            is_s_proof = mm_str == "S" and ("proof" in lower or "pf" in str(getattr(item, "grade", "") or "").lower())
-            is_40_half = "half dollar" in lower and 1965 <= yr_num <= 1970
+            is_s_proof = mm_str == "S" and ("proof" in lower or "pf" in str(getattr(item, "grade", "") or "").lower() or "pr" in str(getattr(item, "grade", "") or "").lower())
+            is_40_half = denom_code == "HALF_DOLLAR" and 1965 <= yr_num <= 1970
             if (
                 yr_num >= 1965
-                and _POST_1964_CLAD_DENOM_RE.search(lower)
                 and not _EXPLICIT_PRECIOUS_COIN_RE.search(lower)
+                and not is_precious_collector
                 and not is_s_proof
                 and not is_40_half
                 and str(getattr(item, "metal_type", "") or "").upper() in {"SILVER", "GOLD", "PLATINUM", "PALLADIUM"}

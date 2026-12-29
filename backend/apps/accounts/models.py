@@ -398,7 +398,6 @@ class ProviderCredential(models.Model):
         EBAY_CLIENT_SECRET = "EBAY_CLIENT_SECRET", "eBay App Client Secret"
         PRICECHARTING_API_KEY = "PRICECHARTING_API_KEY", "PriceCharting API Key"
         PSA_API_TOKEN = "PSA_API_TOKEN", "PSA Cert API Token"
-        POKEMON_TCG_API_KEY = "POKEMON_TCG_API_KEY", "Pokémon TCG API Key"
         TCGPLAYER_CLIENT_ID = "TCGPLAYER_CLIENT_ID", "TCGplayer API Client ID"
         TCGPLAYER_CLIENT_SECRET = "TCGPLAYER_CLIENT_SECRET", "TCGplayer API Client Secret"
         COLLECTR_API_KEY = "COLLECTR_API_KEY", "Collectr API Key"
