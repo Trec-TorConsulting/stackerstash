@@ -8,7 +8,7 @@ refund can leak at most one unit for that owner/month.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone as dt_timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from django.conf import settings
@@ -16,6 +16,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.accounts.models import PlanTier, User, Workspace, get_user_entitlement_status
+from apps.accounts.platform_settings import get_platform_bool
 
 # Launch contract: Free, Plus, Unlimited, Dealer Pro.
 PLATFORM_VISION_LIMITS: dict[str, int] = {
@@ -75,8 +76,8 @@ def platform_gemini_configured() -> bool:
 def current_utc_period(now: datetime | None = None) -> str:
     stamp = now or timezone.now()
     if timezone.is_naive(stamp):
-        stamp = timezone.make_aware(stamp, dt_timezone.utc)
-    stamp = stamp.astimezone(dt_timezone.utc)
+        stamp = timezone.make_aware(stamp, UTC)
+    stamp = stamp.astimezone(UTC)
     return f"{stamp.year:04d}-{stamp.month:02d}"
 
 
@@ -84,9 +85,9 @@ def period_reset_at(period: str) -> datetime:
     year_s, month_s = period.split("-", 1)
     year, month = int(year_s), int(month_s)
     if month == 12:
-        nxt = datetime(year + 1, 1, 1, tzinfo=dt_timezone.utc)
+        nxt = datetime(year + 1, 1, 1, tzinfo=UTC)
     else:
-        nxt = datetime(year, month + 1, 1, tzinfo=dt_timezone.utc)
+        nxt = datetime(year, month + 1, 1, tzinfo=UTC)
     return nxt
 
 
@@ -144,7 +145,7 @@ def reserve_platform_vision_unit(owner: User) -> bool:
 
     Raises ``PlatformVisionQuotaExceeded`` when the limit would be exceeded.
     """
-    if not bool(getattr(settings, "BILLING_ENFORCE_TIERS", True)):
+    if not get_platform_bool("BILLING_ENFORCE_TIERS", True):
         return False
     if not platform_gemini_configured():
         return False
@@ -181,7 +182,7 @@ def reserve_platform_vision_unit(owner: User) -> bool:
 
 def refund_platform_vision_unit(owner: User) -> None:
     """Undo one reserved unit for the current UTC month (locked)."""
-    if not bool(getattr(settings, "BILLING_ENFORCE_TIERS", True)):
+    if not get_platform_bool("BILLING_ENFORCE_TIERS", True):
         return
     period = current_utc_period()
     from apps.accounts.models import PlatformVisionUsage

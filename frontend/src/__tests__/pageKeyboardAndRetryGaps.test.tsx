@@ -58,6 +58,26 @@ describe("AdminPortalPage keyboard tabs", () => {
     vi.spyOn(apiModule.api, "adminOverview").mockResolvedValue({} as never);
     vi.spyOn(apiModule.api, "adminUsers").mockResolvedValue([]);
     vi.spyOn(apiModule.api, "adminWorkspaces").mockResolvedValue([]);
+    vi.spyOn(apiModule.api, "adminBillingSettings").mockResolvedValue({
+      can_edit: true,
+      readiness: {
+        stripe_live_mode: null,
+        stripe_monthly_tiers_ready: [],
+        stripe_annual_tiers_ready: [],
+        stripe_checkout_ready: false,
+        stripe_webhook_ready: false,
+        apple_iap_ready: false,
+        google_play_ready: false,
+        enforce_tiers: true,
+        app_base_url: "https://stackerstash.com",
+        webhook_urls: {
+          stripe: "https://stackerstash.com/api/v1/billing/webhook",
+          apple_asn: "https://stackerstash.com/api/v1/billing/iap/apple-notifications",
+          google_rtdn: "https://stackerstash.com/api/v1/billing/iap/google-rtdn",
+        },
+      },
+      settings: [],
+    });
     shell(<AdminPortalPage currentUser={STAFF} />);
     const tablist = await screen.findByRole("tablist", { name: "Admin sections" });
     const tabs = screen.getAllByRole("tab");

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { AdminBillingSettingsSection } from "../components/admin/AdminBillingSettingsSection";
 import { useToast } from "../components/ToastProvider";
 import {
   api,
@@ -30,7 +31,7 @@ interface AdminPortalPageProps {
 export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
   const qc = useQueryClient();
   const toast = useToast();
-  const [tab, setTab] = useState<"users" | "workspaces">("users");
+  const [tab, setTab] = useState<"users" | "workspaces" | "billing">("users");
   const [userSearch, setUserSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive" | "admins">("all");
   const [workspaceSearch, setWorkspaceSearch] = useState("");
@@ -356,6 +357,21 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
           }`}
         >
           Workspaces
+        </button>
+        <button
+          id="admin-tab-billing"
+          type="button"
+          role="tab"
+          aria-selected={tab === "billing"}
+          aria-controls="admin-panel"
+          onClick={() => setTab("billing")}
+          className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+            tab === "billing"
+              ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+              : "text-slate-400 hover:text-slate-200 hover:bg-slate-900"
+          }`}
+        >
+          Billing &amp; Payments
         </button>
       </div>
 
@@ -692,6 +708,9 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
           </div>
         </div>
       )}
+
+      {/* Billing & Payments Tab */}
+      {tab === "billing" && <AdminBillingSettingsSection />}
       </div>
     </div>
   );

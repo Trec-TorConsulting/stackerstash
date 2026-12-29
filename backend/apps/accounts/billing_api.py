@@ -1,10 +1,8 @@
 import logging
 from datetime import UTC, datetime
 from typing import Any
-from uuid import UUID
 
 import stripe
-from django.conf import settings
 from django.db import IntegrityError, transaction
 from ninja import Router, Schema
 from ninja.errors import HttpError
@@ -22,6 +20,7 @@ from .models import (
     get_user_entitlement_status,
     record_audit_event,
 )
+from .platform_settings import get_platform_bool, get_platform_setting
 
 logger = logging.getLogger(__name__)
 billing_router = Router(tags=["Billing"])
@@ -169,7 +168,7 @@ PAID_TIERS = (PlanTier.PLUS, PlanTier.UNLIMITED, PlanTier.DEALER_PRO)
 def _price_id_for_tier(tier: str, interval: str = BillingInterval.MONTHLY) -> str:
     """Map `(tier, billing_interval)` to its configured Stripe Price ID (empty when unset)."""
     name = _PRICE_SETTING_NAMES.get((tier, interval))
-    return getattr(settings, name, "") if name else ""
+    return get_platform_setting(name, "") if name else ""
 
 
 def _tier_interval_for_price_id(price_id: str) -> tuple[str, str] | None:
@@ -177,7 +176,7 @@ def _tier_interval_for_price_id(price_id: str) -> tuple[str, str] | None:
     if not price_id:
         return None
     for (tier, interval), name in _PRICE_SETTING_NAMES.items():
-        configured = getattr(settings, name, "")
+        configured = get_platform_setting(name, "")
         if configured and configured == price_id:
             return str(tier), str(interval)
     return None
@@ -265,7 +264,7 @@ def cancel_stripe_subscription_for_user(user: User) -> None:
         return
     if sub.status in {AccountSubscription.Status.CANCELED}:
         return
-    secret_key = getattr(settings, "STRIPE_SECRET_KEY", "")
+    secret_key = get_platform_setting("STRIPE_SECRET_KEY")
     if not secret_key:
         return
     try:
@@ -281,7 +280,7 @@ def cancel_stripe_subscription_for_user(user: User) -> None:
 
 def sync_subscription_from_stripe(sub: AccountSubscription) -> None:
     """Sync AccountSubscription tier/status from live Stripe state when clearing an override."""
-    secret_key = getattr(settings, "STRIPE_SECRET_KEY", "")
+    secret_key = get_platform_setting("STRIPE_SECRET_KEY")
     if sub.stripe_subscription_id and secret_key:
         try:
             client = _get_stripe_client(secret_key)
@@ -322,7 +321,7 @@ def sync_subscription_from_stripe(sub: AccountSubscription) -> None:
 
 @billing_router.get("/plans", response=list[PlanOut])
 def list_plans(request):
-    secret_ready = bool(getattr(settings, "STRIPE_SECRET_KEY", ""))
+    secret_ready = bool(get_platform_setting("STRIPE_SECRET_KEY"))
     ordered = (
         PlanTier.FREE,
         PlanTier.PLUS,
@@ -367,7 +366,7 @@ def billing_status(request):
         cancel_at_period_end=ent["cancel_at_period_end"],
         current_period_end=ent["current_period_end"],
         has_stripe_customer=ent["has_stripe_customer"],
-        checkout_configured=bool(getattr(settings, "STRIPE_SECRET_KEY", "")),
+        checkout_configured=bool(get_platform_setting("STRIPE_SECRET_KEY")),
         purchase_rail=rail["purchase_rail"],
         can_start_stripe_checkout=rail["can_start_stripe_checkout"],
         can_start_native_iap=rail["can_start_native_iap"],
@@ -394,7 +393,7 @@ def create_checkout_session(request, payload: CheckoutIn):
     if interval not in BillingInterval.values:
         raise HttpError(400, "billing_interval must be 'monthly' or 'annual'.")
 
-    secret_key = getattr(settings, "STRIPE_SECRET_KEY", "")
+    secret_key = get_platform_setting("STRIPE_SECRET_KEY")
     price_id = _price_id_for_tier(tier, interval)
     if not secret_key or not price_id:
         raise HttpError(503, "Stripe Checkout is not configured on this server.")
@@ -436,7 +435,7 @@ def create_checkout_session(request, payload: CheckoutIn):
             sub.stripe_customer_id = str(customer["id"])
             sub.save(update_fields=["stripe_customer_id", "updated_at"])
 
-        base_url = getattr(settings, "APP_BASE_URL", "https://stackerstash.com").rstrip("/")
+        base_url = get_platform_setting("APP_BASE_URL", "https://stackerstash.com").rstrip("/")
         session = client.v1.checkout.sessions.create(
             params={
                 "mode": "subscription",
@@ -480,7 +479,7 @@ def create_checkout_session(request, payload: CheckoutIn):
 @billing_router.post("/portal", response=PortalSessionOut, auth=WorkspaceAuth())
 def create_portal_session(request):
     enforce_rate_limit(request, "billing_portal", identifier=str(request.user.id))
-    secret_key = getattr(settings, "STRIPE_SECRET_KEY", "")
+    secret_key = get_platform_setting("STRIPE_SECRET_KEY")
     if not secret_key:
         raise HttpError(503, "Stripe Billing Portal is not configured on this server.")
 
@@ -489,7 +488,7 @@ def create_portal_session(request):
         raise HttpError(400, "No Stripe customer record is linked to this account yet.")
 
     client = _get_stripe_client(secret_key)
-    base_url = getattr(settings, "APP_BASE_URL", "https://stackerstash.com").rstrip("/")
+    base_url = get_platform_setting("APP_BASE_URL", "https://stackerstash.com").rstrip("/")
     try:
         session = client.v1.billing_portal.sessions.create(
             params={
@@ -530,7 +529,7 @@ def _resolve_webhook_user(obj: dict[str, Any]) -> User | None:
 @billing_router.post("/webhook")
 @transaction.atomic
 def stripe_webhook(request):
-    webhook_secret = getattr(settings, "STRIPE_WEBHOOK_SECRET", "")
+    webhook_secret = get_platform_setting("STRIPE_WEBHOOK_SECRET")
     if not webhook_secret:
         raise HttpError(503, "Stripe webhook secret is not configured.")
 
@@ -715,15 +714,15 @@ class IAPVerifyIn(Schema):
 
 
 def _iap_enforce() -> bool:
-    return bool(getattr(settings, "BILLING_ENFORCE_TIERS", False))
+    return get_platform_bool("BILLING_ENFORCE_TIERS", False)
 
 
 def _expected_google_package() -> str:
-    return (getattr(settings, "GOOGLE_PLAY_PACKAGE_NAME", "") or "com.stackerstash.mobile").strip()
+    return get_platform_setting("GOOGLE_PLAY_PACKAGE_NAME", "com.stackerstash.mobile") or "com.stackerstash.mobile"
 
 
 def _expected_apple_bundle() -> str:
-    return (getattr(settings, "APPLE_BUNDLE_ID", "") or "com.stackerstash.mobile").strip()
+    return get_platform_setting("APPLE_BUNDLE_ID", "com.stackerstash.mobile") or "com.stackerstash.mobile"
 
 
 def _assert_iap_app_id(platform: str, package_name: str = "", bundle_id: str = "") -> None:
@@ -742,7 +741,7 @@ def _assert_iap_app_id(platform: str, package_name: str = "", bundle_id: str = "
 
 def _verify_apple_receipt(receipt_data: str, transaction_id: str) -> bool:
     """Verify an Apple App Store receipt/JWS using configured APPLE_SHARED_SECRET or StoreKit 2 JWS."""
-    shared_secret = getattr(settings, "APPLE_SHARED_SECRET", "") or ""
+    shared_secret = get_platform_setting("APPLE_SHARED_SECRET")
     if not shared_secret:
         if _iap_enforce():
             raise HttpError(
@@ -770,7 +769,7 @@ def _verify_apple_receipt(receipt_data: str, transaction_id: str) -> bool:
 
 def _verify_google_purchase(product_id: str, purchase_token: str) -> bool:
     """Verify a Google Play subscription purchase token via Play Developer API when configured."""
-    sa_json = getattr(settings, "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", "") or ""
+    sa_json = get_platform_setting("GOOGLE_PLAY_SERVICE_ACCOUNT_JSON")
     if not sa_json:
         if _iap_enforce():
             raise HttpError(
@@ -976,7 +975,7 @@ def apple_server_notifications(request):
     if not isinstance(body, dict) or not body.get("signedPayload"):
         raise HttpError(400, "Missing signedPayload.")
 
-    if _iap_enforce() and not (getattr(settings, "APPLE_SHARED_SECRET", "") or ""):
+    if _iap_enforce() and not get_platform_setting("APPLE_SHARED_SECRET"):
         raise HttpError(503, "Apple ASN verification is not configured (APPLE_SHARED_SECRET).")
 
     try:
@@ -1063,7 +1062,7 @@ def google_play_rtdn(request):
     if not isinstance(body, dict) or not (body.get("message") or {}).get("data"):
         raise HttpError(400, "Missing Pub/Sub message data.")
 
-    if _iap_enforce() and not (getattr(settings, "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", "") or ""):
+    if _iap_enforce() and not get_platform_setting("GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"):
         raise HttpError(
             503,
             "Google Play RTDN verification is not configured (GOOGLE_PLAY_SERVICE_ACCOUNT_JSON).",

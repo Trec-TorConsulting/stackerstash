@@ -7,6 +7,7 @@ from .models import (
     AccountSubscription,
     ExternalIdentity,
     NewsletterSubscriber,
+    PlatformSetting,
     ProductFeedback,
     ProviderCredential,
     User,
@@ -66,6 +67,13 @@ class ProviderCredentialAdmin(admin.ModelAdmin):
     list_display = ("workspace", "provider", "masked_hint", "updated_at")
     list_filter = ("provider",)
     readonly_fields = ("masked_hint", "updated_at")
+    exclude = ("encrypted_value",)
+
+
+@admin.register(PlatformSetting)
+class PlatformSettingAdmin(admin.ModelAdmin):
+    list_display = ("key", "masked_hint", "updated_by", "updated_at")
+    readonly_fields = ("masked_hint", "updated_by", "updated_at")
     exclude = ("encrypted_value",)
 
 
