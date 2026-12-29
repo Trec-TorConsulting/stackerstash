@@ -1,7 +1,15 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
+
+
+def load_storage_fit_corpus(*, chunks_dir: Path | None = None) -> list[dict[str, Any]]:
+    """Load storage fit recommendations from the compiled storage_fit corpus chunk."""
+    from apps.catalog.corpus_runtime import load_compiled_chunk
+
+    return load_compiled_chunk("storage_fit", chunks_dir=chunks_dir)
 
 # ---------------------------------------------------------------------------
 # Coin Diameter to Air-Tite & Lighthouse Capsule Mapping

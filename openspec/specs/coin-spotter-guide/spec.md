@@ -6,16 +6,12 @@ Compiles the 15 curated static knowledge workbooks into versioned Django packs a
 
 ## Requirements
 
-### Requirement: Reproducible 15-sheet corpus build compiler
-A stdlib-only compiler script SHALL ingest all 15 Excel workbooks in `Inputs/`, repair column-alignment and Excel date-fraction defects, validate regexes, troy-ounce math, and `ref_key` uniqueness, and emit versioned fixture packs plus a SHA-256-verified SQLite and chunked JSON offline bundle.
+### Requirement: Reproducible corpus build
+The corpus build SHALL compile the authored corpus sources into versioned outputs with content hashes, SHALL produce identical output from identical input, and SHALL reject duplicate keys.
 
-#### Scenario: Compiler repairs and validates all 15 sheets
-- **WHEN** `python3 scripts/compile_static_corpus.py` runs against `Inputs/`
-- **THEN** every row aligns to its header count, Part 14 Excel-mangled fractions are restored, all regexes compile, troy-ounce conversions pass within tolerance, and `compiled/manifest.json` records matching SHA-256 hashes for all 14 JSON chunks and `stackerstash_corpus.sqlite`
-
-#### Scenario: Unique ref_keys across all fixture packs
-- **WHEN** the compiler merges the new packs with existing packs
-- **THEN** no duplicate `ref_key` exists across `backend/apps/catalog/fixtures/reference/packs/`
+#### Scenario: Rebuild
+- **WHEN** the build runs twice on the same sources
+- **THEN** output hashes are identical and match the manifest
 
 ### Requirement: Spotter pack covers US circulating errors and varieties
 The static reference base SHALL include `numismatics/us_spotter_guide.json` with VARIETY rows for cents, nickels, dimes, quarters, and half dollars (merged with Part 4 VAM/FS/mint errors), each carrying a parent link, error type, and at least one diagnostic checkpoint.

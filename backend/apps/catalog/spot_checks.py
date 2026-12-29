@@ -367,6 +367,13 @@ def _transition_and_metallurgy_checks(candidate: dict[str, Any], specs: dict[str
     return checks
 
 
+def load_pmd_rules() -> list[dict[str, Any]]:
+    """Load post-mint damage triage rules from the compiled pmd_rules corpus chunk."""
+    from apps.catalog.corpus_runtime import load_compiled_chunk
+
+    return load_compiled_chunk("pmd_rules")
+
+
 def build_spot_checks(
     candidate: dict[str, Any],
     specs: dict[str, Any] | None = None,

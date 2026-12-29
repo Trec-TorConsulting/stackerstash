@@ -4,6 +4,18 @@ import re
 from decimal import Decimal
 from typing import Any
 
+
+def load_goldback_corpus_rules() -> list[dict[str, Any]]:
+    """Load Goldback rows from the compiled banknotes corpus chunk."""
+    from apps.catalog.corpus_runtime import load_compiled_chunk
+
+    return [
+        row
+        for row in load_compiled_chunk("banknotes")
+        if "GOLDBACK" in str(row.get("asset_class") or "").upper()
+        or "goldback" in str(row.get("note_or_series_type") or "").lower()
+    ]
+
 # All official Goldback denominations (1 Goldback = 1/1,000 ozt 24K .9999 gold)
 GOLDBACK_DENOMINATION_WEIGHTS: dict[str, Decimal] = {
     "1/4": Decimal("0.000250"),
