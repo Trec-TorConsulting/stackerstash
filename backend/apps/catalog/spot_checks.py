@@ -201,6 +201,8 @@ def _make_check(
 
 
 def _transition_and_metallurgy_checks(candidate: dict[str, Any], specs: dict[str, Any]) -> list[dict[str, Any]]:
+    from apps.catalog.reference_data.constants import parse_canonical_denomination
+
     checks: list[dict[str, Any]] = []
     title_l = str(candidate.get("title") or "").lower()
     series_l = str(candidate.get("series") or "").lower()
@@ -208,17 +210,15 @@ def _transition_and_metallurgy_checks(candidate: dict[str, Any], specs: dict[str
     country_l = str(candidate.get("country") or "").lower()
     metal_u = str(candidate.get("metal_type") or "").upper()
     year = _extract_year_int(candidate)
-    is_us = not country_l or any(k in country_l for k in ("united states", "u.s", "usa", "america"))
+    is_us = bool(country_l) and bool(re.search(r"\b(?:united\s+states|u\.?s\.?a?|america)\b", country_l))
 
     if is_us and year is not None:
-        is_nickel = "5 cent" in denom_l or "nickel" in series_l or "nickel" in title_l
-        is_dime = "10 cent" in denom_l or "dime" in series_l or "dime" in title_l
-        is_quarter = "25 cent" in denom_l or "quarter" in series_l or "quarter" in title_l
-        is_half = "50 cent" in denom_l or "half" in series_l or "half" in title_l
-        is_cent = (
-            not (is_nickel or is_dime or is_quarter or is_half)
-            and ("cent" in denom_l or "lincoln" in series_l or "cent" in title_l or "penny" in title_l)
-        )
+        denom_code = parse_canonical_denomination(denom_l, title_l, series_l)
+        is_nickel = denom_code == "NICKEL"
+        is_dime = denom_code == "DIME"
+        is_quarter = denom_code == "QUARTER"
+        is_half = denom_code == "HALF_DOLLAR"
+        is_cent = denom_code == "CENT"
 
         if is_cent and year == 1943:
             checks.append(
@@ -259,7 +259,7 @@ def _transition_and_metallurgy_checks(candidate: dict[str, Any], specs: dict[str
                     priority=2,
                 )
             )
-        elif is_cent and year < 1982 and year != 1943:
+        elif is_cent and 1864 <= year <= 1981 and year != 1943:
             checks.append(
                 _make_check(
                     kind="COMPOSITION",
@@ -495,12 +495,15 @@ def build_spot_checks(
 
     # 5. Counterfeit & physical diagnostics (authentication dict + Part 7)
     auth = specs.get("authentication")
-    if isinstance(auth, dict) and auth.get("is_high_risk_counterfeit"):
+    if isinstance(auth, dict) and (auth.get("has_counterfeit_alert") or auth.get("is_high_risk_counterfeit")):
+        alert = auth.get("counterfeit_alert") if isinstance(auth.get("counterfeit_alert"), dict) else {}
+        alert_target = alert.get("target") or auth.get("target") or title
+        alert_diags = alert.get("diagnostics") or auth.get("diagnostics") or []
         raw_checks.append(
             _make_check(
                 kind="AUTHENTICITY",
-                title=f"Counterfeit Risk Check: {auth.get('target') or title}",
-                how_to_check=[str(d) for d in (auth.get("diagnostics") or [])],
+                title=f"Counterfeit Risk Check: {alert_target}",
+                how_to_check=[str(d) for d in alert_diags],
                 priority=1,
             )
         )

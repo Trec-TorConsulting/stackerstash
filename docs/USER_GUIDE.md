@@ -118,7 +118,7 @@ Stacker Stash includes an **Import / Migrate** wizard on the **Collection** page
   - **OpenAI & Claude setup**: create a key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys) or [console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys), then paste it into the matching card under **Settings → API Keys (BYOK)**. If a provider is rate-limited (HTTP 429), Stacker Stash pauses that provider for two minutes and moves to the next one. Model names can be overridden with the `OPENAI_VISION_MODEL`, `OPENAI_TEXT_MODEL`, `ANTHROPIC_VISION_MODEL`, and `ANTHROPIC_TEXT_MODEL` environment variables (see `.env.example`).
   - **Coin & paper pricing / specs**: `PCGS` (PCGS Public API token), `GREYSHEET_KEY` + `GREYSHEET_TOKEN` (Greysheet CDN), `NUMISTA_KEY`, `NUMISMEDIA_KEY` (NumisMedia FMV).
   - **Marketplace comps**: `EBAY_CLIENT_ID` + `EBAY_CLIENT_SECRET` (eBay sold/active listings).
-  - **Trading cards**: `PRICECHARTING_API_KEY`, `PSA_API_TOKEN` (PSA cert lookups), `POKEMON_TCG_API_KEY`, `TCGPLAYER_CLIENT_ID` + `TCGPLAYER_CLIENT_SECRET`, `COLLECTR_API_KEY`.
+  - **Trading cards**: `PRICECHARTING_API_KEY`, `PSA_API_TOKEN` (PSA cert lookups), `TCGPLAYER_CLIENT_ID` + `TCGPLAYER_CLIENT_SECRET`, `COLLECTR_API_KEY` (Pokémon lookups use the keyless TCGdex API; `POKEMON_TCG_API_KEY` is retired).
 
 ---
 

@@ -273,6 +273,7 @@
       "key": "BRITISH_GOLD_BRITANNIA_1OZ",
       "title": "British Gold Britannia 1 oz (24K)",
       "alloy": "Au9999",
+      "year_min": 2013,
       "weight_g": 31.103,
       "weight_tolerance_g": 0.08,
       "diameter_mm": 32.69,

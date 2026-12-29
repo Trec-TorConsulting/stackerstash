@@ -12,7 +12,7 @@ Packs are additive. The root files in the parent directory (`numismatics.json`, 
 - `EXTENDED` — major varieties, sovereign hallmarks, scarce star runs, world circulating majors
 - `INDEX` — durable card set stubs (`card_number` `SET_INDEX`)
 
-Every row has a non-empty `source_name` (for example `US_MINT_PUBLISHED`, `STACKER_STASH_CURATED`, `ROYAL_CANADIAN_MINT`, `POKEMON_TCG_PUBLIC` via weekly sync).
+Every row has a non-empty `source_name` (for example `US_MINT_PUBLISHED`, `STACKER_STASH_CURATED`, `ROYAL_CANADIAN_MINT`, `TCGDEX_PUBLIC` via weekly sync).
 
 ## Generators
 

@@ -73,12 +73,33 @@ _BULLION_STAMP_RE = re.compile(
     r"\b(?:FINE\s+(?:GOLD|SILVER)|BULLION|\.9999?|9999?\s*(?:GOLD|SILVER)|TROY|OZT|1/\d+\s*(?:OZ|OZT))\b",
     re.I,
 )
+_PRECIOUS_COLLECTOR_RE = re.compile(
+    r"\b(?:SILVER\s+PROOF|GOLD\s+PROOF|PLATINUM\s+PROOF|PALLADIUM\s+PROOF|"
+    r"99\.9%\s*SILVER|\.9999?\s*(?:FINE\s+)?(?:SILVER|GOLD|PLATINUM|PALLADIUM)|"
+    r"FINE\s+(?:SILVER|GOLD|PLATINUM|PALLADIUM)|90%\s+SILVER|40%\s+SILVER|"
+    r"AMERICAN\s+(?:SILVER|GOLD|PLATINUM|PALLADIUM)\s+EAGLE|GOLD\s+BUFFALO|"
+    r"COMMEMORATIVE|SILVER\s+SET|LIMITED\s+EDITION\s+SILVER)\b",
+    re.I,
+)
 _MICRO_ROUND_RE = re.compile(r"\b(?:micro\s+gold|micro\s+silver|fractional\s+round)\b", re.I)
 
 
 def _combined(*parts: str | None) -> str:
     # Skip non-strings (MagicMock attrs on partial test doubles, etc.).
     return " ".join(p for p in parts if isinstance(p, str) and p)
+
+
+def is_precious_collector_issue(*parts: str | None) -> bool:
+    """True for proof, commemorative, or bullion precious-metal issues exempt from clad overrides."""
+    text = _combined(*parts)
+    if not text:
+        return False
+    if _PRECIOUS_COLLECTOR_RE.search(text):
+        return True
+    # Catch "2026-S Proof Silver Dime" / "Silver Proof" / "S Proof" + silver cue
+    if re.search(r"\bSILVER\b", text, re.I) and re.search(r"\b(?:PROOF|PF[-\s]?\d{2}|PR[-\s]?\d{2}|COMMEMORATIVE|BULLION|ENHANCED|REVERSE\s+PROOF)\b", text, re.I):
+        return True
+    return False
 
 
 def is_circulating_us_coin_context(*parts: str | None) -> bool:
@@ -93,6 +114,8 @@ def is_emerging_liberty_dime(*parts: str | None) -> bool:
     """Detect 2026 Emerging Liberty / Semiquincentennial dime from text + legends."""
     text = _combined(*parts)
     if not text or _MULTI_COIN_SET_RE.search(text):
+        return False
+    if is_precious_collector_issue(text):
         return False
     if _BULLION_STAMP_RE.search(text) and not _ONE_DIME_RE.search(text):
         return False
@@ -111,7 +134,7 @@ def is_emerging_liberty_dime(*parts: str | None) -> bool:
 def is_semiquincentennial_half_dollar(*parts: str | None) -> bool:
     """Detect 2026 Semiquincentennial Half Dollar ('Knowledge is the Only Guardian of True Liberty')."""
     text = _combined(*parts)
-    if not text:
+    if not text or is_precious_collector_issue(text):
         return False
     if _BULLION_STAMP_RE.search(text) and not re.search(r"\bHALF\s*DOLLAR\b|\b50\s*CENTS?\b", text, re.I):
         return False
@@ -144,6 +167,9 @@ def normalize_us_circulating_candidate(candidate: dict[str, Any]) -> dict[str, A
     series = str(candidate.get("series") or "")
     denomination = str(candidate.get("denomination") or "")
     mint = str(candidate.get("mint_or_refiner") or "")
+    grade = str(candidate.get("grade") or "")
+    if is_precious_collector_issue(title, notes, series, denomination, mint, grade):
+        return candidate
 
     if is_semiquincentennial_half_dollar(title, notes, series, denomination, mint):
         spec = SEMIQUINCENTENNIAL_HALF_DOLLAR
@@ -243,8 +269,9 @@ def apply_emerging_liberty_specs_to_item(item: Any) -> bool:
         _field("series"),
         _field("denomination"),
         _field("mint_or_refiner"),
+        _field("grade"),
     ]
-    if not is_emerging_liberty_dime(*parts):
+    if is_precious_collector_issue(*parts) or not is_emerging_liberty_dime(*parts):
         return False
 
     changed = False

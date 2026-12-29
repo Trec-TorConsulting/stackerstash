@@ -208,6 +208,51 @@ CONSTITUTIONAL_MULTIPLIERS: dict[str, dict[str, Any]] = {
 
 
 # ---------------------------------------------------------------------------
+# Canonical Whole-Term Denomination Parser
+# ---------------------------------------------------------------------------
+_CANONICAL_DENOMINATION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    # Longest compound US gold & fractional denominations first so substrings never misfire
+    ("DOUBLE_EAGLE", re.compile(r"\b(?:double\s+eagle|twenty\s+dollars?|20\s+dollars?)\b|\$20(?:\.00)?(?!\d)", re.I)),
+    ("HALF_EAGLE", re.compile(r"\b(?:half\s+eagle|five\s+dollars?|5\s+dollars?)\b|\$5(?:\.00)?(?!\d)", re.I)),
+    ("QUARTER_EAGLE", re.compile(r"\b(?:quarter\s+eagle|2\.50\s+dollars?|two\s+and\s+(?:a\s+)?half\s+dollars?)\b|\$2\.50?(?!\d)", re.I)),
+    ("EAGLE_10", re.compile(r"\b(?:ten\s+dollars?|10\s+dollars?|(?:liberty\s+head|indian\s+head|coronet)\s+eagle)\b|\$10(?:\.00)?(?!\d)", re.I)),
+    ("THREE_DOLLAR", re.compile(r"\b(?:three\s+dollars?|3\s+dollars?)\b|\$3(?:\.00)?(?!\d)", re.I)),
+    ("HALF_CENT", re.compile(r"\b(?:half\s*[-\s]?cent|1/2\s*[-\s]?cent|0\.5\s*[-\s]?cent|1/2\s*c)\b|½\s*¢?", re.I)),
+    ("HALF_DIME", re.compile(r"\b(?:half\s*[-\s]?dime|half\s*[-\s]?disme)\b", re.I)),
+    ("TWO_CENT", re.compile(r"\b(?:two\s*[-\s]?cents?|2\s*[-\s]?cents?|2c)\b", re.I)),
+    ("THREE_CENT", re.compile(r"\b(?:three\s*[-\s]?cents?|3\s*[-\s]?cents?|3c|trime)\b", re.I)),
+    ("TWENTY_CENT", re.compile(r"\b(?:twenty\s*[-\s]?cents?|20\s*[-\s]?cents?|20c)\b", re.I)),
+    ("HALF_DOLLAR", re.compile(r"\b(?:half\s*[-\s]?dollar|fifty\s*[-\s]?cents?|50\s*[-\s]?cents?|50c)\b|\$0?\.50(?!\d)|50¢", re.I)),
+    ("QUARTER", re.compile(r"\b(?:quarter\s*[-\s]?dollar|quarter|twenty[-\s]?five\s*[-\s]?cents?|25\s*[-\s]?cents?|25c)\b|\$0?\.25(?!\d)|25¢", re.I)),
+    ("DIME", re.compile(r"\b(?:one\s+dime|dime|ten\s*[-\s]?cents?|10\s*[-\s]?cents?|10c)\b|\$0?\.10(?!\d)|10¢", re.I)),
+    ("NICKEL", re.compile(r"\b(?:nickel|five\s*[-\s]?cents?|5\s*[-\s]?cents?|5c)\b|\$0?\.05(?!\d)|5¢", re.I)),
+    ("CENT", re.compile(r"\b(?:one\s+cent|large\s+cent|indian\s+head\s+cent|wheat\s+cent|lincoln\s+cent|cent|penny|1\s*[-\s]?cent|1c)\b|\$0?\.01(?!\d)|1¢", re.I)),
+    ("DOLLAR", re.compile(r"\b(?:one\s+dollar|silver\s+dollar|dollar)\b|\$1(?:\.00)?(?!\d)", re.I)),
+    # Mexican pesos (longest compound first)
+    ("TEN_PESOS", re.compile(r"\b(?:diez\s+pesos|ten\s+pesos|10\s+pesos)\b", re.I)),
+    ("FIVE_PESOS", re.compile(r"\b(?:cinco\s+pesos|five\s+pesos|5\s+pesos)\b", re.I)),
+    ("ONE_PESO", re.compile(r"\b(?:un\s+peso|one\s+peso|1\s+peso)\b", re.I)),
+    ("PESO", re.compile(r"\bpeso\b", re.I)),
+)
+
+
+def parse_canonical_denomination(denomination: str, title: str = "", series: str = "") -> str | None:
+    """Resolve a denomination string as a whole term (longest compound phrase first).
+
+    Prevents substrings like 'half cent', 'half dime', 'quarter eagle', 'half eagle',
+    or 'double eagle' from matching 'cent', 'dime', 'quarter', or 'half dollar'.
+    """
+    for candidate in (denomination, series, title):
+        raw = (candidate or "").strip()
+        if not raw:
+            continue
+        for code, pat in _CANONICAL_DENOMINATION_PATTERNS:
+            if pat.search(raw):
+                return code
+    return None
+
+
+# ---------------------------------------------------------------------------
 # Transition-Year Metal Rules
 # ---------------------------------------------------------------------------
 def detect_transition_year_metal(
@@ -226,13 +271,18 @@ def detect_transition_year_metal(
         return None
 
     c_norm = (country or "").strip().lower()
+    if not c_norm:
+        return None
     d_norm = (denomination or "").strip().lower()
+    denom_code = parse_canonical_denomination(denomination)
+    if denom_code is None:
+        return None
     mm_norm = (mint_mark or "").strip().upper()
 
     # United States (word-boundary match so Australia/Austria/Russia/Prussia never match)
     if re.search(r"\b(?:united\s+states|u\.?s\.?a?|america)\b", c_norm):
         # Dimes, Quarters
-        if any(d in d_norm for d in ("dime", "10c", "10 cent", "ten cent", "quarter", "25c", "25 cent")):
+        if denom_code in {"DIME", "QUARTER"}:
             if yr <= 1964:
                 return {
                     "metal_type": "SILVER",
@@ -250,7 +300,7 @@ def detect_transition_year_metal(
             }
 
         # Half Dollars
-        if any(d in d_norm for d in ("half", "50c", "50 cent")):
+        if denom_code == "HALF_DOLLAR":
             if yr <= 1964:
                 return {
                     "metal_type": "SILVER",
@@ -276,7 +326,7 @@ def detect_transition_year_metal(
             }
 
         # War Nickels (1942-1945)
-        if any(d in d_norm for d in ("nickel", "5c")):
+        if denom_code == "NICKEL":
             if yr == 1942 and mm_norm in ("P", ""):
                 return {
                     "metal_type": "DUAL_COMPOSITION",
@@ -305,7 +355,7 @@ def detect_transition_year_metal(
             }
 
         # Susan B. Anthony Dollar (1979-P Wide vs Narrow Rim transition)
-        if ("anthony" in d_norm or "sba" in d_norm or ("dollar" in d_norm and yr == 1979)):
+        if denom_code == "DOLLAR" and ("anthony" in d_norm or "sba" in d_norm or yr == 1979):
             if yr == 1979 and mm_norm in ("P", ""):
                 return {
                     "metal_type": "NONE",
@@ -317,8 +367,10 @@ def detect_transition_year_metal(
                     "transition_variants": ["WIDE_RIM", "NARROW_RIM"],
                 }
 
-        # Lincoln Cents (1943 steel & 1982 copper vs zinc transition)
-        if any(d in d_norm for d in ("cent", "penny", "1c")):
+        # Lincoln Cents (1943 steel & 1864-1981 bronze & 1982 copper/zinc transition)
+        if denom_code == "CENT":
+            if yr < 1864:
+                return None
             if yr == 1943:
                 return {
                     "metal_type": "STEEL",
@@ -357,9 +409,7 @@ def detect_transition_year_metal(
             }
 
     # Canada (silver denominations only)
-    if "canada" in c_norm and any(
-        d in d_norm for d in ("10c", "10 cent", "dime", "25c", "25 cent", "quarter", "50c", "50 cent", "half", "dollar", "$1")
-    ):
+    if re.search(r"\bcanada\b", c_norm) and denom_code in {"DIME", "QUARTER", "HALF_DOLLAR", "DOLLAR"}:
         if yr <= 1919:
             return {
                 "metal_type": "SILVER",
@@ -385,7 +435,7 @@ def detect_transition_year_metal(
                 "is_precious_metal": True,
             }
         if yr == 1968:
-            if any(d in d_norm for d in ("dollar", "$1")):
+            if denom_code == "DOLLAR":
                 return {
                     "metal_type": "NONE",
                     "purity": Decimal("0.000000"),

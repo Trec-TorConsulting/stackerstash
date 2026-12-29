@@ -25,9 +25,9 @@ from .providers import (
     lookup_greysheet,
     lookup_numismedia,
     lookup_numista_specs,
-    lookup_pokemon_tcg_card,
     lookup_pricecharting_card,
     lookup_scryfall_card,
+    lookup_tcgdex_card,
     lookup_tcgplayer_price,
     lookup_zero_key_public_comps,
 )
@@ -1243,7 +1243,6 @@ def appraise_item(
     tcgplayer_secret = _get_workspace_secret(workspace, ProviderCredential.Provider.TCGPLAYER_CLIENT_SECRET)
     collectr_key = _get_workspace_secret(workspace, ProviderCredential.Provider.COLLECTR_API_KEY)
     psa_token = _get_workspace_secret(workspace, ProviderCredential.Provider.PSA_API_TOKEN)
-    pokemon_tcg_key = _get_workspace_secret(workspace, ProviderCredential.Provider.POKEMON_TCG_API_KEY)
 
     from apps.vision.services import _sanitize_error_message, estimate_item_value_with_ai
 
@@ -1306,12 +1305,16 @@ def appraise_item(
         card_num = str(attrs.get("card_number") or "")
         finish = str(attrs.get("card_finish") or "")
         if "pok" in game:
-            return lookup_pokemon_tcg_card(
+            cat_nums = item.catalog_numbers if isinstance(item.catalog_numbers, dict) else {}
+            existing_id = str(cat_nums.get("tcgdex_id") or cat_nums.get("pokemon_tcg_id") or "")
+            return lookup_tcgdex_card(
                 item.title,
                 set_name=set_name,
+                set_code=set_code,
                 card_number=card_num,
                 card_finish=finish,
-                api_key=pokemon_tcg_key,
+                card_edition=str(attrs.get("card_edition") or ""),
+                tcgdex_id=existing_id,
             )
         if "magic" in game or "mtg" in game:
             return lookup_scryfall_card(

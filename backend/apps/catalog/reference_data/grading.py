@@ -389,16 +389,16 @@ _DETAILS_ENUM_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 )
 
 _STRIKE_TOKEN_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"\bDMPL\b", re.I), "DMPL"),
-    (re.compile(r"\bDPL\b", re.I), "DPL"),
-    (re.compile(r"\bPL\b", re.I), "PL"),
-    (re.compile(r"\bDCAM\b", re.I), "DCAM"),
+    (re.compile(r"\bDMPL\b|\bDEEP\s+MIRROR\s+PROOFLIKE\b", re.I), "DMPL"),
+    (re.compile(r"\bDPL\b|\bDEEP\s+PROOFLIKE\b", re.I), "DPL"),
+    (re.compile(r"\bPL\b|\bPROOFLIKE\b", re.I), "PL"),
+    (re.compile(r"\bDCAM\b|\bDEEP\s+CAMEO\b", re.I), "DCAM"),
     (re.compile(r"\bUCAM\b|\bULTRA\s+CAMEO\b|\bUC\b", re.I), "UCAM"),
     (re.compile(r"\bCAM\b|\bCAMEO\b", re.I), "CAM"),
     (re.compile(r"\bFSB\b|\bFULL\s+SPLIT\s+BANDS?\b", re.I), "FSB"),
     (re.compile(r"\bFBL\b|\bFULL\s+BELL\s+LINES?\b", re.I), "FBL"),
     (re.compile(r"\bFB\b|\bFULL\s+BANDS?\b", re.I), "FB"),
-    (re.compile(r"\bFS\b|\bFULL\s+STEPS?\b", re.I), "FS"),
+    (re.compile(r"\bFS\b(?!\s*[-#]?\s*\d)|\bFULL\s+STEPS?\b", re.I), "FS"),
     (re.compile(r"\bFH\b|\bFULL\s+HEAD\b", re.I), "FH"),
 )
 
@@ -517,6 +517,23 @@ def _is_proof_grade(grade_text: str) -> bool:
     return bool(re.search(r"\b(?:PF|PR|PROOF)[-\s]*\d*\b", grade_text or "", re.I))
 
 
+def _matches_series_pattern(pattern: str, haystack: str) -> bool:
+    p = (pattern or "").strip().lower()
+    if not p:
+        return False
+    return bool(re.search(rf"(?<![a-z0-9]){re.escape(p)}(?![a-z0-9])", haystack))
+
+
+def _rule_matches_series(rule: dict[str, Any], haystack: str) -> bool:
+    excludes = rule.get("exclude_series_patterns") or []
+    if excludes and any(_matches_series_pattern(p, haystack) for p in excludes):
+        return False
+    patterns = rule.get("series_patterns") or []
+    if not patterns:
+        return True
+    return any(_matches_series_pattern(p, haystack) for p in patterns)
+
+
 def get_eligible_designations_for_series(
     series: str = "",
     *,
@@ -538,14 +555,12 @@ def get_eligible_designations_for_series(
             if is_proof or not grade:
                 allowed_strike.append(code)
             continue
-        patterns = rule.get("series_patterns") or []
-        if not has_series_hint or any(p in haystack for p in patterns):
+        if not has_series_hint or _rule_matches_series(rule, haystack):
             allowed_strike.append(code)
 
     allowed_color = ["NONE"]
     for code, rule in color_cfg.items():
-        patterns = rule.get("series_patterns") or []
-        if not has_series_hint or any(p in haystack for p in patterns):
+        if not has_series_hint or _rule_matches_series(rule, haystack):
             allowed_color.append(code)
 
     return {
@@ -578,8 +593,7 @@ def validate_designation_for_series(
                         f"strike_designation '{strike_code}' is only valid for {rule['eligible_series_label']}."
                     )
             else:
-                patterns = rule.get("series_patterns") or []
-                if patterns and not any(p in haystack for p in patterns):
+                if not _rule_matches_series(rule, haystack):
                     raise ValueError(
                         f"strike_designation '{strike_code}' is not valid for '{series or title}'. "
                         f"Eligible series: {rule['eligible_series_label']}."
@@ -589,8 +603,7 @@ def validate_designation_for_series(
     if color_code and color_code != "NONE":
         rule = (DESIGNATION_ELIGIBILITY.get("color") or {}).get(color_code)
         if rule:
-            patterns = rule.get("series_patterns") or []
-            if patterns and not any(p in haystack for p in patterns):
+            if not _rule_matches_series(rule, haystack):
                 raise ValueError(
                     f"color_designation '{color_code}' is not valid for '{series or title}'. "
                     f"Eligible series: {rule['eligible_series_label']}."

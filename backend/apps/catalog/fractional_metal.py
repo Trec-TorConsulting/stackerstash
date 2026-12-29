@@ -497,8 +497,8 @@ def normalize_fractional_metal_candidate(candidate: dict[str, Any]) -> dict[str,
     from apps.catalog.weight_and_metal import parse_stamped_metal
 
     inferred_metal = parse_stamped_metal(_combined_text(title, notes, series, denomination))
-    if metal in {"", "NONE"}:
-        candidate["metal_type"] = inferred_metal or "GOLD"
+    if metal in {"", "NONE"} and inferred_metal:
+        candidate["metal_type"] = inferred_metal
 
     try:
         purity = Decimal(str(candidate.get("purity") or 0))
@@ -619,8 +619,8 @@ def apply_fractional_specs_to_item(item: Any, text_parts: list[str] | None = Non
         changed = True
 
     metal = str(getattr(item, "metal_type", "") or "")
-    if metal in {"", "NONE"} and prov.get("metal_type") != "USER":
-        item.metal_type = inferred_part_metal or "GOLD"
+    if metal in {"", "NONE"} and inferred_part_metal and prov.get("metal_type") != "USER":
+        item.metal_type = inferred_part_metal
         prov["metal_type"] = "FRACTIONAL_CATALOG"
         changed = True
 

@@ -38,6 +38,7 @@ export interface DesignationRule {
   label: string;
   eligible_series_label: string;
   series_patterns: string[];
+  exclude_series_patterns?: string[];
   proof_only?: boolean;
 }
 
@@ -73,6 +74,23 @@ export function findPhotogradeSeries(series?: string, title?: string): Photograd
   return null;
 }
 
+function matchesSeriesPattern(pattern: string, haystack: string): boolean {
+  const p = (pattern || '').trim().toLowerCase();
+  if (!p) return false;
+  const escaped = p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![a-z0-9])${escaped}(?![a-z0-9])`).test(haystack);
+}
+
+function ruleMatchesSeries(rule: DesignationRule, haystack: string): boolean {
+  const excludes = rule.exclude_series_patterns ?? [];
+  if (excludes.length > 0 && excludes.some((p) => matchesSeriesPattern(p, haystack))) {
+    return false;
+  }
+  const patterns = rule.series_patterns ?? [];
+  if (patterns.length === 0) return true;
+  return patterns.some((p) => matchesSeriesPattern(p, haystack));
+}
+
 export function getEligibleDesignations(
   series?: string,
   title?: string,
@@ -88,14 +106,14 @@ export function getEligibleDesignations(
       if (isProof || !grade) strike.push({ code, label: rule.label });
       continue;
     }
-    if (!hasHint || rule.series_patterns.some((p) => haystack.includes(p))) {
+    if (!hasHint || ruleMatchesSeries(rule, haystack)) {
       strike.push({ code, label: rule.label });
     }
   }
 
   const color: LabeledOption[] = [{ code: 'NONE', label: 'None' }];
   for (const [code, rule] of Object.entries(COLOR_DESIGNATION_RULES)) {
-    if (!hasHint || rule.series_patterns.some((p) => haystack.includes(p))) {
+    if (!hasHint || ruleMatchesSeries(rule, haystack)) {
       color.push({ code, label: rule.label });
     }
   }

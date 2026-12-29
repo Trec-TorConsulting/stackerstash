@@ -70,12 +70,12 @@ def test_run_weekly_static_sync_mocked_http():
         "data": [{"code": "dmu", "name": "Dominaria United", "released_at": "2022-09-09", "id": "uuid-123"}]
     }
 
-    # Mock Pokemon
+    # Mock Pokemon (TCGdex v2)
     mock_resp_pokemon = MagicMock()
     mock_resp_pokemon.status_code = 200
-    mock_resp_pokemon.json.return_value = {
-        "data": [{"id": "sv1", "name": "Scarlet & Violet", "ptcgoCode": "SVI", "releaseDate": "2023/03/31"}]
-    }
+    mock_resp_pokemon.json.return_value = [
+        {"id": "sv01", "name": "Scarlet & Violet", "releaseDate": "2023-03-31"}
+    ]
 
     # Mock Yugioh
     mock_resp_yugioh = MagicMock()
@@ -84,17 +84,17 @@ def test_run_weekly_static_sync_mocked_http():
 
     mock_resp_empty = MagicMock()
     mock_resp_empty.status_code = 200
-    mock_resp_empty.json.return_value = {"data": [], "totalCount": 0, "has_more": False}
+    mock_resp_empty.json.return_value = {"data": [], "cards": [], "totalCount": 0, "has_more": False}
 
     def get_router(url, **kwargs):
         if "api.scryfall.com/sets" in url:
             return mock_resp_scryfall
         if "api.scryfall.com/cards" in url:
             return mock_resp_empty
-        if "pokemontcg.io/v2/sets" in url:
-            return mock_resp_pokemon
-        if "pokemontcg.io/v2/cards" in url:
+        if "api.tcgdex.net/v2/en/sets/" in url:
             return mock_resp_empty
+        if "api.tcgdex.net/v2/en/sets" in url:
+            return mock_resp_pokemon
         if "ygoprodeck" in url:
             return mock_resp_yugioh
         raise ValueError(f"Unexpected url: {url}")
@@ -104,7 +104,7 @@ def test_run_weekly_static_sync_mocked_http():
     res = run_weekly_static_sync(offline=False, client=mock_client)
     assert res["status"] == "SUCCESS"
     assert StaticCardSpec.objects.filter(ref_key="mtg_set_dmu").exists()
-    assert StaticCardSpec.objects.filter(ref_key="pokemon_set_sv1").exists()
+    assert StaticCardSpec.objects.filter(ref_key="pokemon_set_sv01").exists()
     assert StaticCardSpec.objects.filter(ref_key="yugioh_set_ra01").exists()
 
 
@@ -135,7 +135,7 @@ def test_flagship_pokemon_500_soft_when_base_seeded():
 
     def get_router(url, **kwargs):
         resp = MagicMock()
-        if "pokemontcg.io/v2/cards" in url:
+        if "api.tcgdex.net/v2/en/sets/" in url:
             resp.status_code = 500
             resp.content = b'{"error":"boom"}'
             resp.raise_for_status.side_effect = httpx.HTTPStatusError(
@@ -167,19 +167,19 @@ def test_flagship_pokemon_500_soft_when_base_seeded():
             resp.status_code = 200
             resp.json.return_value = {"data": []}
             return resp
-        if "pokemontcg.io/v2/sets" in url:
-            resp.status_code = 200
-            resp.json.return_value = {"data": []}
-            return resp
-        if "ygoprodeck" in url:
-            resp.status_code = 200
-            resp.json.return_value = []
-            return resp
-        if "pokemontcg.io/v2/cards" in url:
+        if "api.tcgdex.net/v2/en/sets/" in url:
             resp.status_code = 500
             resp.raise_for_status.side_effect = httpx.HTTPStatusError(
                 "500", request=MagicMock(), response=resp
             )
+            return resp
+        if "api.tcgdex.net/v2/en/sets" in url:
+            resp.status_code = 200
+            resp.json.return_value = []
+            return resp
+        if "ygoprodeck" in url:
+            resp.status_code = 200
+            resp.json.return_value = []
             return resp
         if "api.scryfall.com/cards" in url:
             resp.status_code = 200
@@ -211,7 +211,7 @@ def test_fetch_sync_json_retries_http_500():
     ok.json.return_value = {"data": []}
     mock_client.get.side_effect = [fail, fail, ok]
     with patch("time.sleep", return_value=None):
-        payload = _fetch_sync_json(mock_client, "https://api.pokemontcg.io/v2/cards?q=set.id:base1")
+        payload = _fetch_sync_json(mock_client, "https://api.tcgdex.net/v2/en/sets/base1")
     assert payload == {"data": []}
     assert mock_client.get.call_count == 3
 

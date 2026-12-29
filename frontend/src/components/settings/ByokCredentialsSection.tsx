@@ -34,11 +34,10 @@ const PROVIDER_GROUPS: { title: string; subtitle: string; providers: string[] }[
   {
     title: "Trading & Collectible Cards (Optional BYOK)",
     subtitle:
-      "Pokémon TCG API and Scryfall work without keys; add optional keys for PriceCharting, PSA Certs, and higher Pokémon TCG quotas.",
+      "TCGdex and Scryfall work without keys; add optional keys for PriceCharting, PSA Certs, TCGplayer, and Collectr.",
     providers: [
       "PRICECHARTING_API_KEY",
       "PSA_API_TOKEN",
-      "POKEMON_TCG_API_KEY",
       "TCGPLAYER_CLIENT_ID",
       "TCGPLAYER_CLIENT_SECRET",
       "COLLECTR_API_KEY",
@@ -68,7 +67,6 @@ const PROVIDER_HINTS: Record<string, string> = {
   TCGPLAYER_CLIENT_SECRET: "Optional TCGplayer OAuth2 Client Secret",
   COLLECTR_API_KEY: "Optional Collectr Partner API Key",
   PSA_API_TOKEN: "PSA Public API bearer token (cert metadata & pop report)",
-  POKEMON_TCG_API_KEY: "Optional Pokémon TCG API key (pokemontcg.io — higher rate limit)",
 };
 
 const PROVIDER_LINKS: Record<string, { label: string; url: string }> = {
@@ -112,7 +110,6 @@ const PROVIDER_LINKS: Record<string, { label: string; url: string }> = {
   },
   COLLECTR_API_KEY: { label: "Collectr API Portal", url: "https://www.getcollectr.com/api" },
   PSA_API_TOKEN: { label: "Get token in PSA Public API", url: "https://www.psacard.com/publicapi" },
-  POKEMON_TCG_API_KEY: { label: "Pokémon TCG Dev Portal", url: "https://dev.pokemontcg.io/" },
 };
 
 interface ByokCredentialsSectionProps {
