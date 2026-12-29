@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "asset_classes": [
+    "COIN",
+    "BULLION",
+    "BANKNOTE",
+    "TRADING_CARD",
+    "VARIETY"
+  ],
+  "metals": [
+    "GOLD",
+    "SILVER",
+    "PLATINUM",
+    "PALLADIUM",
+    "COPPER",
+    "NICKEL",
+    "BRONZE",
+    "BRASS",
+    "ZINC",
+    "STEEL",
+    "BIMETALLIC",
+    "PAPER",
+    "POLYMER",
+    "CARDSTOCK",
+    "NONE"
+  ],
+  "finishes": [
+    "BUSINESS",
+    "PROOF",
+    "REVERSE_PROOF",
+    "BURNISHED",
+    "SPECIMEN",
+    "PROOFLIKE",
+    "UNCIRCULATED",
+    "NORMAL",
+    "HOLOFOIL",
+    "REVERSE_HOLO",
+    "FIRST_EDITION",
+    "SHADOWLESS",
+    "FOIL",
+    "ETCHED"
+  ],
+  "error_classes": [
+    "DDO",
+    "DDR",
+    "RPM",
+    "OMM",
+    "OVERDATE",
+    "DIE_VARIETY",
+    "DIE_CLASH",
+    "DIE_CRACK",
+    "CUD",
+    "OFF_CENTER",
+    "BROADSTRIKE",
+    "WRONG_PLANCHET",
+    "CLIPPED_PLANCHET",
+    "MISSING_EDGE_LETTERING",
+    "MULE",
+    "STRIKE_THROUGH",
+    "LAMINATION",
+    "MISALIGNED_DIE",
+    "DOUBLED_EAR",
+    "TRANSITIONAL",
+    "MISPRINT",
+    "OTHER"
+  ],
+  "review_statuses": [
+    "DRAFT",
+    "REVIEWED",
+    "RETRACTED"
+  ],
+  "licenses": [
+    "CC0-1.0",
+    "PUBLIC_DOMAIN",
+    "CC-BY-4.0",
+    "CC-BY-SA-4.0",
+    "MIT",
+    "APACHE-2.0",
+    "FACTUAL_NON_COPYRIGHTABLE",
+    "PROPRIETARY_SERVER_ONLY",
+    "PROHIBITED"
+  ],
+  "estimate_kinds": [
+    "SURVIVAL_TOTAL",
+    "SURVIVAL_MS",
+    "SURVIVAL_MS65",
+    "POPULATION_ESTIMATE"
+  ],
+  "size_classes": [
+    "SMALL",
+    "LARGE",
+    "FRACTIONAL",
+    "CONTINENTAL",
+    "COLONIAL",
+    "STANDARD",
+    "OVERSIZED"
+  ],
+  "metal_densities_g_cm3": {
+    "GOLD": 19.32,
+    "SILVER": 10.49,
+    "PLATINUM": 21.45,
+    "PALLADIUM": 12.02,
+    "COPPER": 8.96,
+    "NICKEL": 8.90,
+    "BRONZE": 8.80,
+    "BRASS": 8.53,
+    "ZINC": 7.14,
+    "STEEL": 7.85
+  }
+}

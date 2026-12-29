@@ -274,7 +274,365 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "schema": None,
         "indexes": [],
     },
+    # Canonical layered issue model tables (kb-foundation-1)
+    {
+        "name": "sources",
+        "file": "sources.csv",
+        "pk": "source_id",
+        "canonical": True,
+        "schema": None,
+        "indexes": [],
+    },
+    {
+        "name": "issuers",
+        "file": "issuers.csv",
+        "pk": "issuer_id",
+        "canonical": True,
+        "schema": None,
+        "indexes": [],
+    },
+    {
+        "name": "mints",
+        "file": "mints.csv",
+        "pk": "mint_id",
+        "canonical": True,
+        "schema": None,
+        "indexes": [],
+    },
+    {
+        "name": "types",
+        "file": "types.csv",
+        "pk": "type_id",
+        "canonical": True,
+        "schema": None,
+        "indexes": [],
+    },
+    {
+        "name": "specs",
+        "file": "specs.csv",
+        "pk": "spec_id",
+        "canonical": True,
+        "schema": None,
+        "indexes": [],
+    },
+    {
+        "name": "issues",
+        "file": "issues.csv",
+        "pk": "issue_id",
+        "canonical": True,
+        "schema": None,
+        "indexes": [],
+    },
+    {
+        "name": "estimates",
+        "file": "estimates.csv",
+        "pk": "estimate_id",
+        "canonical": True,
+        "schema": None,
+        "indexes": [],
+    },
+    {
+        "name": "aliases",
+        "file": "aliases.csv",
+        "pk": "alias_key",
+        "canonical": True,
+        "schema": None,
+        "indexes": [],
+    },
+    {
+        "name": "field_sources",
+        "file": "field_sources.csv",
+        "pk": None,
+        "canonical": True,
+        "schema": None,
+        "indexes": [],
+    },
 ]
+
+CANONICAL_TABLES = {
+    "sources",
+    "issuers",
+    "mints",
+    "types",
+    "specs",
+    "issues",
+    "estimates",
+    "aliases",
+    "field_sources",
+}
+_REVIEWED_CANONICAL_TABLES = ("issuers", "mints", "types", "specs", "issues", "estimates")
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_MIXED_DENOM_RE = re.compile(r"(?:\$\d+(?:\.\d+)?\s*[/,]\s*\$\d+)|(?:\b\d+c\s*[/,]\s*\d+c\b)", re.I)
+
+
+def _truthy(val: Any) -> bool:
+    return str(val or "").strip().lower() in {"1", "true", "yes"}
+
+
+def validate_canonical_corpus(
+    tables: dict[str, tuple[list[str], list[dict[str, Any]]]],
+    vocabularies_path: Path,
+) -> list[str]:
+    """Validate all canonical tables against provenance, license, vocab, and domain rules.
+
+    Collects ALL errors before raising a single ValueError so authors fix everything in one pass.
+    """
+    errors: list[str] = []
+    if not any(t in tables for t in CANONICAL_TABLES):
+        return errors
+    vocab = json.loads(vocabularies_path.read_text(encoding="utf-8")) if vocabularies_path.exists() else {}
+    v_asset = set(vocab.get("asset_classes") or [])
+    v_metal = set(vocab.get("metals") or [])
+    v_finish = set(vocab.get("finishes") or [])
+    v_error = set(vocab.get("error_classes") or [])
+    v_review = set(vocab.get("review_statuses") or [])
+    v_lic = set(vocab.get("licenses") or [])
+    v_est = set(vocab.get("estimate_kinds") or [])
+    v_size = set(vocab.get("size_classes") or [])
+    densities: dict[str, float] = vocab.get("metal_densities_g_cm3") or {}
+
+    sources_by_id: dict[str, dict[str, Any]] = {}
+    for idx, s in enumerate(tables.get("sources", ([], []))[1], start=2):
+        sid = str(s.get("source_id") or "").strip()
+        if not sid:
+            errors.append(f"[sources:{idx}] empty source_id")
+            continue
+        sources_by_id[sid] = s
+        lic = str(s.get("license") or "").strip()
+        if v_lic and lic not in v_lic:
+            errors.append(f"[sources:{sid}] unknown license {lic!r}")
+        if not _truthy(s.get("allow_storage")):
+            errors.append(f"[sources:{sid}] license does not permit storage (allow_storage=false)")
+
+    def _check_prov(tname: str, rec_id: str, r: dict[str, Any]) -> None:
+        sid = str(r.get("source_id") or "").strip()
+        if sid not in sources_by_id:
+            errors.append(f"[{tname}:{rec_id}] unregistered source_id {sid!r}")
+        rs = str(r.get("review_status") or "").strip().upper()
+        if v_review and rs not in v_review:
+            errors.append(f"[{tname}:{rec_id}] unknown review_status {rs!r}")
+        if rs == "REVIEWED":
+            rev = str(r.get("reviewer") or "").strip()
+            rdate = str(r.get("review_date") or "").strip()
+            if not rev or not _ISO_DATE_RE.match(rdate):
+                errors.append(f"[{tname}:{rec_id}] REVIEWED record missing reviewer or ISO review_date")
+
+    issuers_by_id: dict[str, dict[str, Any]] = {}
+    for r in tables.get("issuers", ([], []))[1]:
+        iid = str(r.get("issuer_id") or "").strip()
+        issuers_by_id[iid] = r
+        _check_prov("issuers", iid, r)
+
+    mints_by_id: dict[str, dict[str, Any]] = {}
+    for r in tables.get("mints", ([], []))[1]:
+        mid = str(r.get("mint_id") or "").strip()
+        mints_by_id[mid] = r
+        _check_prov("mints", mid, r)
+        if r.get("issuer_id") and r["issuer_id"] not in issuers_by_id:
+            errors.append(f"[mints:{mid}] dangling issuer_id {r['issuer_id']!r}")
+
+    types_by_id: dict[str, dict[str, Any]] = {}
+    for r in tables.get("types", ([], []))[1]:
+        tid = str(r.get("type_id") or "").strip()
+        types_by_id[tid] = r
+        _check_prov("types", tid, r)
+        if r.get("issuer_id") and r["issuer_id"] not in issuers_by_id:
+            errors.append(f"[types:{tid}] dangling issuer_id {r['issuer_id']!r}")
+        ac = str(r.get("asset_class") or "").strip()
+        if v_asset and ac not in v_asset:
+            errors.append(f"[types:{tid}] unknown asset_class {ac!r}")
+
+    specs_by_id: dict[str, dict[str, Any]] = {}
+    for r in tables.get("specs", ([], []))[1]:
+        spid = str(r.get("spec_id") or "").strip()
+        specs_by_id[spid] = r
+        _check_prov("specs", spid, r)
+        if r.get("type_id") and r["type_id"] not in types_by_id:
+            errors.append(f"[specs:{spid}] dangling type_id {r['type_id']!r}")
+        mt = str(r.get("metal_type") or "").strip()
+        if mt and v_metal and mt not in v_metal:
+            errors.append(f"[specs:{spid}] unknown metal_type {mt!r}")
+        sc = str(r.get("size_class") or "").strip()
+        if sc and v_size and sc not in v_size:
+            errors.append(f"[specs:{spid}] unknown size_class {sc!r}")
+        # Impossible bar volume check when dimensions + weight + metal density are all present
+        wt = _to_float_or_none(str(r.get("weight_g") or ""))
+        w_mm = _to_float_or_none(str(r.get("width_mm") or ""))
+        h_mm = _to_float_or_none(str(r.get("height_mm") or ""))
+        t_mm = _to_float_or_none(str(r.get("thickness_mm") or ""))
+        max_rho = densities.get(mt)
+        if wt and w_mm and h_mm and t_mm and max_rho and wt > 0 and w_mm > 0 and h_mm > 0 and t_mm > 0:
+            vol_cm3 = (w_mm * h_mm * t_mm) / 1000.0
+            implied_rho = wt / vol_cm3
+            if implied_rho > max_rho * 1.25:
+                errors.append(
+                    f"[specs:{spid}] impossible bar volume: implied density {implied_rho:.2f} g/cm3 exceeds {mt} ({max_rho} g/cm3)"
+                )
+
+    issues_by_id: dict[str, dict[str, Any]] = {}
+    seen_identities: set[tuple[str, ...]] = set()
+    for r in tables.get("issues", ([], []))[1]:
+        isuid = str(r.get("issue_id") or "").strip()
+        issues_by_id[isuid] = r
+        _check_prov("issues", isuid, r)
+        tid = str(r.get("type_id") or "").strip()
+        spid = str(r.get("spec_id") or "").strip()
+        iss_id = str(r.get("issuer_id") or "").strip()
+        mid = str(r.get("mint_id") or "").strip()
+        if tid and tid not in types_by_id:
+            errors.append(f"[issues:{isuid}] dangling type_id {tid!r}")
+        if spid and spid not in specs_by_id:
+            errors.append(f"[issues:{isuid}] dangling spec_id {spid!r}")
+        if iss_id and iss_id not in issuers_by_id:
+            errors.append(f"[issues:{isuid}] dangling issuer_id {iss_id!r}")
+        if mid and mid not in mints_by_id:
+            errors.append(f"[issues:{isuid}] dangling mint_id {mid!r}")
+
+        ac = str(r.get("asset_class") or "").strip()
+        if v_asset and ac not in v_asset:
+            errors.append(f"[issues:{isuid}] unknown asset_class {ac!r}")
+        fin = str(r.get("finish") or "").strip()
+        if fin and v_finish and fin not in v_finish:
+            errors.append(f"[issues:{isuid}] unknown finish {fin!r}")
+
+        is_agg = _truthy(r.get("is_aggregate"))
+        mintage_val = _to_int_or_none(str(r.get("mintage") or ""))
+        if is_agg and mintage_val is not None:
+            errors.append(f"[issues:{isuid}] aggregate record must not carry issue-level mintage={mintage_val}")
+        denom = str(r.get("denomination") or "").strip()
+        if not is_agg and denom and _MIXED_DENOM_RE.search(denom):
+            errors.append(f"[issues:{isuid}] mixed denominations in single issue: {denom!r}")
+
+        yr = _to_int_or_none(str(r.get("year") or ""))
+        if yr is not None:
+            if mid and mid in mints_by_id:
+                m_row = mints_by_id[mid]
+                m_ys = _to_int_or_none(str(m_row.get("year_start") or ""))
+                m_ye = _to_int_or_none(str(m_row.get("year_end") or ""))
+                if (m_ys is not None and yr < m_ys) or (m_ye is not None and yr > m_ye):
+                    errors.append(
+                        f"[issues:{isuid}] year {yr} outside mint {m_row.get('name')} operating years ({m_ys}-{m_ye or 'present'})"
+                    )
+            if tid and tid in types_by_id:
+                t_row = types_by_id[tid]
+                t_ys = _to_int_or_none(str(t_row.get("year_start") or ""))
+                t_ye = _to_int_or_none(str(t_row.get("year_end") or ""))
+                if (t_ys is not None and yr < t_ys) or (t_ye is not None and yr > t_ye):
+                    errors.append(
+                        f"[issues:{isuid}] year {yr} outside type {t_row.get('name')} date range ({t_ys}-{t_ye or 'present'})"
+                    )
+
+        ident = (
+            iss_id,
+            tid,
+            str(r.get("year") or ""),
+            str(r.get("year_start") or ""),
+            str(r.get("year_end") or ""),
+            str(r.get("inscribed_date") or ""),
+            mid,
+            str(r.get("design") or ""),
+            fin,
+            str(r.get("variant_key") or ""),
+            str(r.get("language") or ""),
+        )
+        if ident in seen_identities:
+            errors.append(f"[issues:{isuid}] duplicate canonical issue identity {ident!r}")
+        seen_identities.add(ident)
+
+    # Check estimates (survival <= mintage, vocab, FK)
+    for r in tables.get("estimates", ([], []))[1]:
+        eid = str(r.get("estimate_id") or "").strip()
+        _check_prov("estimates", eid, r)
+        ek = str(r.get("estimate_kind") or "").strip()
+        if v_est and ek not in v_est:
+            errors.append(f"[estimates:{eid}] unknown estimate_kind {ek!r}")
+        isuid = str(r.get("issue_id") or "").strip()
+        if isuid not in issues_by_id:
+            errors.append(f"[estimates:{eid}] dangling issue_id {isuid!r}")
+            continue
+        ev = _to_int_or_none(str(r.get("value") or ""))
+        im = _to_int_or_none(str(issues_by_id[isuid].get("mintage") or ""))
+        if ek.startswith("SURVIVAL") and ev is not None and im is not None and ev > im:
+            errors.append(f"[estimates:{eid}] survival estimate {ev} exceeds mintage {im} for {isuid}")
+
+    # Check aliases point to a real canonical entity
+    all_canon_ids = set(sources_by_id) | set(issuers_by_id) | set(mints_by_id) | set(types_by_id) | set(specs_by_id) | set(issues_by_id)
+    for r in tables.get("aliases", ([], []))[1]:
+        ak = str(r.get("alias_key") or "").strip()
+        cid = str(r.get("canonical_id") or "").strip()
+        if cid not in all_canon_ids:
+            errors.append(f"[aliases:{ak}] dangling canonical_id {cid!r}")
+
+    # Check field_sources overrides
+    for idx, r in enumerate(tables.get("field_sources", ([], []))[1], start=2):
+        rec_id = str(r.get("record_id") or "").strip()
+        if rec_id not in all_canon_ids:
+            errors.append(f"[field_sources:{idx}] dangling record_id {rec_id!r}")
+        _check_prov("field_sources", f"{rec_id}.{r.get('field_name')}", r)
+
+    # Check error_classification vocabulary on varieties_and_errors if populated
+    if v_error and "varieties_and_errors" in tables:
+        for r in tables["varieties_and_errors"][1]:
+            ec = str(r.get("error_class") or "").strip().upper()
+            if ec and ec not in v_error:
+                errors.append(f"[varieties_and_errors:{r.get('variety_id')}] unknown error_class {ec!r}")
+
+    if errors:
+        raise ValueError("Canonical corpus validation failed:\n" + "\n".join(f"  - {e}" for e in errors))
+    return errors
+
+
+def _filter_publishable_canonical(
+    tables: dict[str, tuple[list[str], list[dict[str, Any]]]],
+) -> tuple[dict[str, list[dict[str, Any]]], dict[str, list[dict[str, Any]]], dict[str, list[dict[str, Any]]], dict[str, int], dict[str, int], list[dict[str, str]]]:
+    """Filter DRAFT/RETRACTED and apply license redistribution & share-alike partitioning."""
+    sources_map = {str(s.get("source_id") or ""): s for s in tables.get("sources", ([], []))[1]}
+    public_rows: dict[str, list[dict[str, Any]]] = {}
+    server_only_rows: dict[str, list[dict[str, Any]]] = {}
+    share_alike_rows: dict[str, list[dict[str, Any]]] = {}
+    excluded_counts: dict[str, int] = {}
+    license_filtered_counts: dict[str, int] = {}
+    attributions: list[dict[str, str]] = []
+    seen_attr: set[str] = set()
+
+    for tname in _REVIEWED_CANONICAL_TABLES:
+        if tname not in tables:
+            continue
+        pub: list[dict[str, Any]] = []
+        srv: list[dict[str, Any]] = []
+        sa: list[dict[str, Any]] = []
+        excl = 0
+        lic_filt = 0
+        for r in tables[tname][1]:
+            if str(r.get("review_status") or "").upper() != "REVIEWED":
+                excl += 1
+                continue
+            src = sources_map.get(str(r.get("source_id") or ""), {})
+            if src.get("attribution_text") and src["source_id"] not in seen_attr:
+                seen_attr.add(src["source_id"])
+                attributions.append({
+                    "source_id": str(src["source_id"]),
+                    "license": str(src.get("license") or ""),
+                    "attribution_text": str(src["attribution_text"]),
+                })
+            if not _truthy(src.get("allow_redistribution", "true")) or not _truthy(src.get("allow_offline", "true")):
+                srv.append(r)
+                lic_filt += 1
+                continue
+            if _truthy(src.get("share_alike", "false")):
+                sa.append(r)
+                continue
+            pub.append(r)
+        public_rows[tname] = pub
+        if srv:
+            server_only_rows[tname] = srv
+        if sa:
+            share_alike_rows[tname] = sa
+        if excl:
+            excluded_counts[tname] = excl
+        if lic_filt:
+            license_filtered_counts[tname] = lic_filt
+    return public_rows, server_only_rows, share_alike_rows, excluded_counts, license_filtered_counts, attributions
 
 # Legacy chunk aliases kept in compiled runtime dir for existing spot_checks/tests compatibility.
 RUNTIME_CHUNK_ALIASES: dict[str, str] = {
@@ -501,6 +859,8 @@ def _validate_citations(
     usmint_re = re.compile(r"\bu\.?\s*s\.?\s*mint\b|\bus_mint\b", re.I)
 
     for tname, (_, rows) in tables.items():
+        if tname in CANONICAL_TABLES:
+            continue
         for idx, r in enumerate(rows, start=2):
             pub = str(r.get("citation_publisher") or "").strip()
             loc = str(r.get("citation_locator") or "").strip()
@@ -1057,10 +1417,24 @@ def compile_corpus(
         tables[tname] = (headers, rows)
 
     _validate_corpus(tables)
+    validate_canonical_corpus(tables, corpus_dir / "vocabularies.json")
     _validate_citations(tables, packs_dir)
     _validate_known_errors(tables, packs_dir, corpus_dir / "known_errors.csv")
     checklists_dir = corpus_dir / "checklists"
     _validate_sample_reviews(tables, checklists_dir)
+
+    (
+        pub_canon,
+        srv_canon,
+        sa_canon,
+        excluded_counts,
+        license_filtered_counts,
+        attributions,
+    ) = _filter_publishable_canonical(tables)
+    # Apply publish-time filtering to canonical tables before writing public bundles.
+    publish_tables: dict[str, tuple[list[str], list[dict[str, Any]]]] = dict(tables)
+    for tname, filtered_rows in pub_canon.items():
+        publish_tables[tname] = (tables[tname][0], filtered_rows)
     tcg_packs_dir = compiled_dir / "tcg_packs"
     if not (tcg_packs_dir / "manifest.json").exists():
         tcg_packs_dir = corpus_dir / "tcg_packs"
@@ -1079,7 +1453,7 @@ def compile_corpus(
         stale.unlink()
 
     sqlite_path = build_dir / "stackerstash_corpus.sqlite"
-    _build_sqlite(sqlite_path, tables, meta)
+    _build_sqlite(sqlite_path, publish_tables, meta)
     sqlite_bytes = sqlite_path.read_bytes()
     sqlite_gz_path = build_dir / "stackerstash_corpus.sqlite.gz"
     with sqlite_gz_path.open("wb") as raw_f:
@@ -1092,7 +1466,7 @@ def compile_corpus(
     total_rows = 0
     for spec in TABLE_SPECS:
         tname = spec["name"]
-        _, rows = tables[tname]
+        _, rows = publish_tables[tname]
         total_rows += len(rows)
         for r in rows:
             lic = str(r.get("license") or "Unknown")
@@ -1108,6 +1482,30 @@ def compile_corpus(
             "row_count": len(rows),
         }
 
+    # Emit share-alike datasets separately from public chunks
+    for tname, srows in sa_canon.items():
+        sname = f"share_alike_{tname}"
+        payload = json.dumps(srows, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        digest = _sha256_bytes(payload)
+        fname = f"{sname}.{digest[:12]}.json"
+        (build_chunks_dir / fname).write_bytes(payload)
+        build_chunks_manifest[sname] = {
+            "file": f"chunks/{fname}",
+            "sha256": digest,
+            "bytes": len(payload),
+            "row_count": len(srows),
+            "share_alike": True,
+        }
+
+    # Retain server-only (non-redistributable) records strictly outside public bundles
+    if srv_canon:
+        srv_dir = compiled_dir / "server_only"
+        srv_dir.mkdir(parents=True, exist_ok=True)
+        for tname, srows in srv_canon.items():
+            (srv_dir / f"{tname}.json").write_text(
+                json.dumps(srows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+
     build_manifest = {
         "version": meta["bundle_version"],
         "schema_version": meta["schema_version"],
@@ -1115,6 +1513,9 @@ def compile_corpus(
         "source_table_count": len(TABLE_SPECS),
         "total_rows": total_rows,
         "license_summary": dict(sorted(license_summary.items())),
+        "excluded_counts": excluded_counts,
+        "license_filtered_counts": license_filtered_counts,
+        "attributions": attributions,
         "sqlite": {
             "file": "stackerstash_corpus.sqlite",
             "sha256": _sha256_bytes(sqlite_bytes),
@@ -1139,7 +1540,7 @@ def compile_corpus(
     rt_chunks_manifest: dict[str, Any] = {}
     for spec in TABLE_SPECS:
         tname = spec["name"]
-        _, rows = tables[tname]
+        _, rows = publish_tables[tname]
         payload = json.dumps(rows, indent=2, ensure_ascii=False).encode("utf-8")
         (rt_chunks_dir / f"{tname}.json").write_bytes(payload)
         rt_chunks_manifest[tname] = {

@@ -29,11 +29,11 @@ class StaticNumismaticSpec(models.Model):
     year_end = models.IntegerField(null=True, blank=True)
     mint_or_refiner = models.CharField(max_length=120, blank=True, default="")
     valid_mint_marks = models.JSONField(default=list, blank=True)
-    metal_type = models.CharField(max_length=16, default="NONE")
-    purity = models.DecimalField(max_digits=7, decimal_places=6, default=Decimal("0.999000"))
-    weight_value = models.DecimalField(max_digits=14, decimal_places=6, default=Decimal("0.000000"))
+    metal_type = models.CharField(max_length=16, blank=True, default="")
+    purity = models.DecimalField(max_digits=7, decimal_places=6, null=True, blank=True, default=None)
+    weight_value = models.DecimalField(max_digits=14, decimal_places=6, null=True, blank=True, default=None)
     weight_unit = models.CharField(max_length=12, default="OZ_T")
-    fine_troy_oz = models.DecimalField(max_digits=14, decimal_places=6, default=Decimal("0.000000"))
+    fine_troy_oz = models.DecimalField(max_digits=14, decimal_places=6, null=True, blank=True, default=None)
     gross_weight_grams = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
     diameter_mm = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
     thickness_mm = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
@@ -87,7 +87,7 @@ class StaticBanknoteSpec(models.Model):
     charter_number = models.IntegerField(null=True, blank=True, db_index=True)
     frb_district = models.CharField(max_length=16, blank=True, default="")
     seal_color = models.CharField(max_length=32, blank=True, default="")
-    size_class = models.CharField(max_length=16, default="SMALL")
+    size_class = models.CharField(max_length=16, blank=True, default="")
     width_mm = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
     height_mm = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
     signatures = models.JSONField(default=list, blank=True)
@@ -310,3 +310,234 @@ class CorpusRepairEntry(models.Model):
 
     def __str__(self) -> str:
         return f"{self.item_id}.{self.field_name} ({self.action})"
+
+
+# ---------------------------------------------------------------------------
+# Canonical Layered Issue Model & Provenance Tables (kb-foundation-1)
+# ---------------------------------------------------------------------------
+
+
+class CorpusSource(models.Model):
+    """Registered corpus source with license and permitted-use metadata."""
+
+    source_id = models.CharField(max_length=40, primary_key=True)
+    publisher = models.CharField(max_length=160)
+    title = models.CharField(max_length=240)
+    locator = models.CharField(max_length=320, blank=True, default="")
+    license = models.CharField(max_length=48, db_index=True)
+    retrieval_date = models.DateField(null=True, blank=True)
+    allow_storage = models.BooleanField(default=True)
+    allow_redistribution = models.BooleanField(default=True)
+    allow_offline = models.BooleanField(default=True)
+    share_alike = models.BooleanField(default=False)
+    attribution_text = models.TextField(blank=True, default="")
+    registered_reviewer = models.CharField(max_length=80, blank=True, default="")
+
+    class Meta:
+        ordering = ["publisher", "title"]
+
+    def __str__(self) -> str:
+        return f"{self.publisher}: {self.title} [{self.source_id}]"
+
+
+class CorpusIssuer(models.Model):
+    """Canonical issuing authority (sovereign, historical empire, currency authority, TCG)."""
+
+    issuer_id = models.CharField(max_length=40, primary_key=True)
+    name = models.CharField(max_length=200, db_index=True)
+    iso_code = models.CharField(max_length=8, blank=True, default="")
+    entity_kind = models.CharField(max_length=32, blank=True, default="SOVEREIGN")
+    year_start = models.IntegerField(null=True, blank=True)
+    year_end = models.IntegerField(null=True, blank=True)
+    parent_issuer_id = models.CharField(max_length=40, blank=True, default="")
+    source = models.ForeignKey(CorpusSource, on_delete=models.PROTECT, related_name="issuers")
+    citation_locator = models.CharField(max_length=320, blank=True, default="")
+    review_status = models.CharField(max_length=16, default="REVIEWED", db_index=True)
+    reviewer = models.CharField(max_length=80, blank=True, default="")
+    review_date = models.DateField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self) -> str:
+        return f"{self.name} [{self.issuer_id}]"
+
+
+class CorpusMint(models.Model):
+    """Canonical mint facility with historical operating date range."""
+
+    mint_id = models.CharField(max_length=40, primary_key=True)
+    issuer = models.ForeignKey(CorpusIssuer, on_delete=models.PROTECT, related_name="mints")
+    name = models.CharField(max_length=160)
+    mint_mark = models.CharField(max_length=16, blank=True, default="", db_index=True)
+    city = models.CharField(max_length=120, blank=True, default="")
+    year_start = models.IntegerField(null=True, blank=True)
+    year_end = models.IntegerField(null=True, blank=True)
+    source = models.ForeignKey(CorpusSource, on_delete=models.PROTECT, related_name="mints")
+    citation_locator = models.CharField(max_length=320, blank=True, default="")
+    review_status = models.CharField(max_length=16, default="REVIEWED", db_index=True)
+    reviewer = models.CharField(max_length=80, blank=True, default="")
+    review_date = models.DateField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.mint_mark}) [{self.mint_id}]"
+
+
+class CorpusType(models.Model):
+    """Canonical design family / denomination type."""
+
+    type_id = models.CharField(max_length=40, primary_key=True)
+    issuer = models.ForeignKey(CorpusIssuer, on_delete=models.PROTECT, related_name="types")
+    asset_class = models.CharField(max_length=24, db_index=True)
+    name = models.CharField(max_length=240, db_index=True)
+    denomination = models.CharField(max_length=80, blank=True, default="")
+    year_start = models.IntegerField(null=True, blank=True)
+    year_end = models.IntegerField(null=True, blank=True)
+    era = models.CharField(max_length=120, blank=True, default="")
+    is_aggregate = models.BooleanField(default=False)
+    source = models.ForeignKey(CorpusSource, on_delete=models.PROTECT, related_name="types")
+    citation_locator = models.CharField(max_length=320, blank=True, default="")
+    review_status = models.CharField(max_length=16, default="REVIEWED", db_index=True)
+    reviewer = models.CharField(max_length=80, blank=True, default="")
+    review_date = models.DateField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["asset_class", "name"]
+
+    def __str__(self) -> str:
+        return f"{self.name} [{self.type_id}]"
+
+
+class CorpusSpec(models.Model):
+    """Physical specification for a dated period of a CorpusType (nullable unknowns)."""
+
+    spec_id = models.CharField(max_length=40, primary_key=True)
+    corpus_type = models.ForeignKey(CorpusType, on_delete=models.PROTECT, related_name="specs")
+    year_start = models.IntegerField(null=True, blank=True)
+    year_end = models.IntegerField(null=True, blank=True)
+    metal_type = models.CharField(max_length=24, blank=True, default="")
+    fineness = models.DecimalField(max_digits=7, decimal_places=6, null=True, blank=True)
+    composition = models.CharField(max_length=200, blank=True, default="")
+    weight_g = models.DecimalField(max_digits=12, decimal_places=4, null=True, blank=True)
+    weight_tolerance_g = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
+    diameter_mm = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    thickness_mm = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    width_mm = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    height_mm = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    edge_type = models.CharField(max_length=80, blank=True, default="")
+    size_class = models.CharField(max_length=24, blank=True, default="")
+    source = models.ForeignKey(CorpusSource, on_delete=models.PROTECT, related_name="specs")
+    citation_locator = models.CharField(max_length=320, blank=True, default="")
+    review_status = models.CharField(max_length=16, default="REVIEWED", db_index=True)
+    reviewer = models.CharField(max_length=80, blank=True, default="")
+    review_date = models.DateField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["corpus_type", "year_start"]
+
+    def __str__(self) -> str:
+        return f"Spec {self.spec_id} ({self.metal_type or 'unknown'})"
+
+
+class CorpusIssue(models.Model):
+    """Canonical issue across coins, bullion, banknotes, and trading cards."""
+
+    issue_id = models.CharField(max_length=40, primary_key=True)
+    corpus_type = models.ForeignKey(CorpusType, on_delete=models.PROTECT, related_name="issues")
+    spec = models.ForeignKey(CorpusSpec, on_delete=models.SET_NULL, null=True, blank=True, related_name="issues")
+    issuer = models.ForeignKey(CorpusIssuer, on_delete=models.PROTECT, related_name="issues")
+    mint = models.ForeignKey(CorpusMint, on_delete=models.SET_NULL, null=True, blank=True, related_name="issues")
+    asset_class = models.CharField(max_length=24, db_index=True)
+    title = models.CharField(max_length=280, db_index=True)
+    year = models.IntegerField(null=True, blank=True, db_index=True)
+    year_start = models.IntegerField(null=True, blank=True)
+    year_end = models.IntegerField(null=True, blank=True)
+    inscribed_date = models.CharField(max_length=40, blank=True, default="")
+    strike_period = models.CharField(max_length=40, blank=True, default="")
+    is_bce = models.BooleanField(default=False)
+    is_undated = models.BooleanField(default=False)
+    mint_mark = models.CharField(max_length=16, blank=True, default="")
+    design = models.CharField(max_length=160, blank=True, default="")
+    finish = models.CharField(max_length=32, blank=True, default="")
+    variant_key = models.CharField(max_length=120, blank=True, default="")
+    language = models.CharField(max_length=16, blank=True, default="")
+    denomination = models.CharField(max_length=80, blank=True, default="")
+    mintage = models.PositiveBigIntegerField(null=True, blank=True)
+    is_aggregate = models.BooleanField(default=False)
+    catalog_numbers = models.JSONField(default=dict, blank=True)
+    source = models.ForeignKey(CorpusSource, on_delete=models.PROTECT, related_name="issues")
+    citation_locator = models.CharField(max_length=320, blank=True, default="")
+    review_status = models.CharField(max_length=16, default="REVIEWED", db_index=True)
+    reviewer = models.CharField(max_length=80, blank=True, default="")
+    review_date = models.DateField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["asset_class", "title"]
+        indexes = [
+            models.Index(fields=["asset_class", "year"]),
+            models.Index(fields=["corpus_type", "year", "mint_mark"]),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.title} [{self.issue_id}]"
+
+
+class CorpusEstimate(models.Model):
+    """Estimated values (such as survival) stored strictly apart from factual fields."""
+
+    estimate_id = models.CharField(max_length=40, primary_key=True)
+    issue = models.ForeignKey(CorpusIssue, on_delete=models.CASCADE, related_name="estimates")
+    estimate_kind = models.CharField(max_length=32, db_index=True)
+    value = models.PositiveBigIntegerField()
+    estimator = models.CharField(max_length=160)
+    estimate_date = models.DateField(null=True, blank=True)
+    basis = models.TextField(blank=True, default="")
+    source = models.ForeignKey(CorpusSource, on_delete=models.PROTECT, related_name="estimates")
+    citation_locator = models.CharField(max_length=320, blank=True, default="")
+    review_status = models.CharField(max_length=16, default="REVIEWED", db_index=True)
+    reviewer = models.CharField(max_length=80, blank=True, default="")
+    review_date = models.DateField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["issue", "estimate_kind"]
+
+    def __str__(self) -> str:
+        return f"{self.issue_id} {self.estimate_kind}={self.value}"
+
+
+class CorpusAlias(models.Model):
+    """Maps legacy ref_keys and retired identifiers to canonical entity IDs."""
+
+    alias_key = models.CharField(max_length=160, primary_key=True)
+    canonical_id = models.CharField(max_length=40, db_index=True)
+    entity_kind = models.CharField(max_length=24, db_index=True)
+    reason = models.CharField(max_length=200, blank=True, default="")
+
+    class Meta:
+        ordering = ["alias_key"]
+
+    def __str__(self) -> str:
+        return f"{self.alias_key} -> {self.canonical_id}"
+
+
+class CorpusFieldSource(models.Model):
+    """Per-field provenance override for any canonical record."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    record_id = models.CharField(max_length=40, db_index=True)
+    field_name = models.CharField(max_length=64)
+    source = models.ForeignKey(CorpusSource, on_delete=models.PROTECT, related_name="field_overrides")
+    citation_locator = models.CharField(max_length=320, blank=True, default="")
+    review_status = models.CharField(max_length=16, default="REVIEWED")
+    reviewer = models.CharField(max_length=80, blank=True, default="")
+    review_date = models.DateField(null=True, blank=True)
+
+    class Meta:
+        unique_together = ("record_id", "field_name")
+        ordering = ["record_id", "field_name"]
+
+    def __str__(self) -> str:
+        return f"{self.record_id}.{self.field_name} -> {self.source_id}"

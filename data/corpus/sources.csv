@@ -1,0 +1,35 @@
+source_id,publisher,title,locator,license,retrieval_date,allow_storage,allow_redistribution,allow_offline,share_alike,attribution_text,registered_reviewer
+src_6GPXAQYQPJH8AKKWT94JZ7DGHA,StackerStash Canonical Registry,StackerStash Core Reference Taxonomy,data/corpus/manifest.yaml,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_6C54VQREN4D17NBQ4GEYKZQ4X2,U.S. Mint,US_MINT_PD,https://www.usmint.gov/learn/coins-and-medals/circulating-coins,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_4JK5QX4X582PNM7VQXH7T9NQYZ,U.S. Mint,US_MINT_PD_AND_PACKS,https://www.usmint.gov/learn/collecting-basics,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_3SDDT9H2TBCAC1Z3NHEA6QPWXT,NGC,US_MINT_PD_AND_PACKS,https://www.ngccoin.com/redirects/coin-explorer/14805/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_50XFAHCCGQ4280V91Y85JZNCCZ,Wikipedia,US_MINT_PD_AND_PACKS,https://en.wikipedia.org/wiki/United_States_half_dollar_mintage_figures,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_5T4A1D2P0PYP3KXY6RFW4K4GQP,U.S. Mint,STACKER_STASH_CLEAN_ROOM,https://www.usmint.gov/learn/collecting-basics,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_4YQ721NGENQYQ4ZV7SKV66EN7K,U.S. Mint,US_MINT_PD_DOMAIN10,https://www.usmint.gov/learn/collecting-basics,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_7YKA7VM181DHY9JTQNTS1X7DVV,NGC,STACKER_STASH_CLEAN_ROOM,https://www.ngccoin.com/redirects/coin-explorer/14001/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_6GSMXZ556D8B2NWY6FETGRFXTY,CoinNews,US_MINT_PD_AND_PACKS,https://www.coinnews.net/2025/01/14/u-s-mint-coin-production-in-2024-lowest-level-since-great-recession/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_3EVJKCHPFT257G47H55VRQHK6P,Wikipedia,US_MINT_PD,https://en.wikipedia.org/wiki/American_Gold_Eagle,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_5VW97YFMTCWR80J0KGCVACQ5RR,NGC,US_MINT_PD,https://www.ngccoin.com/redirects/coin-explorer/619614/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_23FNGC93Q67AEDH2Z4V6BEB4H1,American Numismatic Society / Nomisma,ANS_NOMISMA_CC_BY_SA,https://nomisma.org/,CC-BY-SA-4.0,2026-12-29,true,true,true,true,American Numismatic Society / Nomisma — ANS_NOMISMA_CC_BY_SA (CC-BY-SA-4.0),kb-foundation-1-conversion
+src_4TJ78JH9EWAYMXFVGXS8ZW9GBV,American Numismatic Society / Nomisma,ANS_NOMISMA_CC_BY_SA,https://nomisma.org/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_15F9M1K2ERRGPR99QKY8GPE1EV,Royal Canadian Mint,ROYAL_CANADIAN_MINT,https://www.mint.ca/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_22QSTFNARY44JXYF35NCJMRY3F,Numista,NUMISTA_FACTS,https://en.numista.com/catalogue/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_3Z3J5J1A23QB1M32NQMTRVQZP4,Casa de Moneda de México,BANXICO,https://www.gob.mx/cmm,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_7XGF5EGMF0A19DYHT1K14BBHGQ,The Royal Mint,ROYAL_MINT_UK,https://www.royalmint.com/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_2DDW9827WM9KDN5WXXD5EAP7XP,Numista,NUMISTA_FACTS,https://en.numista.com/catalogue/,CC-BY-SA-4.0,2026-12-29,true,true,true,true,Numista — NUMISTA_FACTS (CC-BY-SA-4.0),kb-foundation-1-conversion
+src_6F9DECX7984VC6FPXWZVDZ05A3,Münze Österreich,AUSTRIAN_MINT,https://www.muenzeoesterreich.at/eng/,CC-BY-SA-4.0,2026-12-29,true,true,true,true,Münze Österreich — AUSTRIAN_MINT (CC-BY-SA-4.0),kb-foundation-1-conversion
+src_0R3QEMQ5PXVC07S9CPJ4R564EY,Royal Canadian Mint,ROYAL_CANADIAN_MINT,https://www.mint.ca/,CC-BY-SA-4.0,2026-12-29,true,true,true,true,Royal Canadian Mint — ROYAL_CANADIAN_MINT (CC-BY-SA-4.0),kb-foundation-1-conversion
+src_4NANTZVEFQ2T2HDMZAPGSCP4Q4,Wikipedia,WIKIPEDIA_NUMISMATICS,https://de.wikipedia.org/wiki/Reichsmark,CC-BY-SA-4.0,2026-12-29,true,true,true,true,Wikipedia — WIKIPEDIA_NUMISMATICS (CC-BY-SA-4.0),kb-foundation-1-conversion
+src_32QD6XPZDBBV466GJWPTW16AYD,The Royal Mint,ROYAL_MINT_UK,https://www.royalmint.com/,CC-BY-SA-4.0,2026-12-29,true,true,true,true,The Royal Mint — ROYAL_MINT_UK (CC-BY-SA-4.0),kb-foundation-1-conversion
+src_5GXZ4HCTR1EYWGZT0T5X6KH2WX,Casa de Moneda de México,BANXICO,https://www.gob.mx/cmm,CC-BY-SA-4.0,2026-12-29,true,true,true,true,Casa de Moneda de México — BANXICO (CC-BY-SA-4.0),kb-foundation-1-conversion
+src_0C2TY4486NEGD7FSQN5CXSVH5N,South African Mint,SA_MINT,https://www.samint.co.za/,CC-BY-SA-4.0,2026-12-29,true,true,true,true,South African Mint — SA_MINT (CC-BY-SA-4.0),kb-foundation-1-conversion
+src_42E152KTX6BRHYAZ41AFWGW59C,Bureau of Engraving and Printing,BEP_PD,https://www.bep.gov/currency/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_466GN9XC69ERXGBQKV59HJ3WWM,Goldback Inc.,GOLDBACK_PUBLISHED,https://www.goldback.com/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_4B7427TSMRC9P46E8AXKKCFM7V,Bank of Canada,BANK_OF_CANADA,https://www.bankofcanada.ca/banknotes/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_5BXKGPGSKEPWBFDN87N79GB3H8,Bank of England,BANK_OF_ENGLAND,https://www.bankofengland.co.uk/banknotes,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_1MP7HGT0Z8JR6Q5JMT0NMGSDSS,European Central Bank,ECB_EUROSYSTEM,https://www.ecb.europa.eu/euro/banknotes/html/index.en.html,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_4TW8Y8P4Q1D42HKJFB2CV2GJF0,Banco de México,BANXICO,https://www.banxico.org.mx/banknotes-and-coins/,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_5A6GJ03AQ21JZH2SEZ6DYZ6ZYQ,Wikipedia,WIKIPEDIA_NUMISMATICS,https://en.wikipedia.org/wiki/Zimbabwean_one_hundred_trillion_dollar_note,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_3J98RAR3ZGJ2QG27A5F1CJPDCA,Scryfall,SCRYFALL_PUBLIC (facts-only),https://scryfall.com/card/lea/232/black-lotus,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_3XSZZKX0FPA0AF06HWT5C3T40F,TCGdex,TCGDEX_PUBLIC (facts-only),https://api.tcgdex.net/v2/en/cards/base1-1,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
+src_2CHC9AAK6P49Y0ZW9F6EYJC5W5,YGOPRODeck,YGOPRODECK_PUBLIC (facts-only),https://db.ygoprodeck.com/api/v7/cardinfo.php?id=89631139,FACTUAL_NON_COPYRIGHTABLE,2026-12-29,true,true,true,false,,kb-foundation-1-conversion
