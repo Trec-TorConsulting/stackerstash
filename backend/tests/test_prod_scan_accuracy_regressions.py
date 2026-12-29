@@ -326,3 +326,135 @@ def test_positive_static_precision_preserved(ocr_text: str, hints: dict, expecte
     assert res is not None
     assert res["key"] == expected_key
     assert res["candidate"]["catalog_matcher_version"] == CATALOG_MATCHER_VERSION
+
+
+@pytest.mark.django_db
+def test_ngc_degraded_ocr_escalates_to_vision_and_does_not_keep_hologram_serial(user_a, monkeypatch):
+    cache.clear()
+    _, ws, _ = user_a
+    ProviderCredential.objects.create(
+        workspace=ws,
+        provider=ProviderCredential.Provider.GROQ_API_KEY,
+        encrypted_value=encrypt_secret("fake-groq"),
+    )
+    ProviderCredential.objects.create(
+        workspace=ws,
+        provider=ProviderCredential.Provider.GEMINI,
+        encrypted_value=encrypt_secret("fake-gemini"),
+    )
+
+    degraded_ocr = (
+        "US MintSet\nPI7OULTRACAMEO\nFIRSTDAY OFISSUE\nNGC\n"
+        "INGOD\nLONGC\nNumismaticGuaranty Company\nNGCcoin.com/verify\n35665973"
+    )
+    called = {"text": 0, "vision": 0}
+
+    def fake_text_llm(*_a, **_k):
+        called["text"] += 1
+        return {
+            "parsed": {
+                "category": "SLAB",
+                "title": "US Mint Set Ultra Cameo",
+                "country": "United States",
+                "year": "",
+                "grading_service": "NGC",
+                "cert_number": "35665973",
+                "grade": "",
+                "ai_confidence": 0.85,
+            },
+            "raw": {},
+        }
+
+    def fake_gemini(*_a, **_k):
+        called["vision"] += 1
+        return {
+            "parsed": {
+                "category": "SLAB",
+                "title": "2024-S Clad 50C Kennedy Half Dollar",
+                "country": "United States",
+                "year": "2024",
+                "mint_mark": "S",
+                "denomination": "50 Cents",
+                "grading_service": "NGC",
+                "cert_number": "8166626-027",
+                "grade": "PF 70 ULTRA CAMEO",
+                "ai_confidence": 0.96,
+            },
+            "raw": {},
+        }
+
+    monkeypatch.setattr(services, "extract_text_from_images", lambda *_a, **_k: degraded_ocr)
+    monkeypatch.setattr(
+        "apps.catalog.reference_catalog.match_static_reference", lambda *_a, **_k: None
+    )
+    monkeypatch.setattr(services, "_call_openai_compat_chat", fake_text_llm)
+    monkeypatch.setattr(services, "_is_gemini_in_cooldown", lambda _ws: False)
+    monkeypatch.setattr(services, "_call_gemini_vision", fake_gemini)
+    monkeypatch.setattr(services, "_run_image_verification", lambda *_a, **_k: ("PASS", []))
+
+    res = services.identify_images([(_make_jpeg(), "image/jpeg")], ws)
+    assert called["vision"] >= 1
+    assert res["provider_used"] == "GEMINI"
+    assert res["candidate"]["year"] == "2024"
+    assert res["candidate"]["cert_number"] == "8166626-027"
+    assert res["candidate"]["grade"] == "PF70 ULTRA CAMEO"
+
+
+@pytest.mark.django_db
+def test_ngc_barcode_and_opaque_qr_override_ocr_cert_guess(user_a, monkeypatch):
+    import zxingcpp
+    from PIL import ImageOps
+
+    def _barcode_jpeg(payload: str, fmt_name: str) -> bytes:
+        bc = zxingcpp.create_barcode(payload, getattr(zxingcpp.BarcodeFormat, fmt_name))
+        arr = zxingcpp.write_barcode_to_image(bc, scale=4)
+        img = ImageOps.expand(Image.fromarray(arr).convert("RGB"), border=32, fill=(255, 255, 255))
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=95)
+        return buf.getvalue()
+
+    cache.clear()
+    _, ws, _ = user_a
+    ProviderCredential.objects.create(
+        workspace=ws,
+        provider=ProviderCredential.Provider.GEMINI,
+        encrypted_value=encrypt_secret("fake-gemini"),
+    )
+
+    obv = _barcode_jpeg("83478470008166626027", "Code128")
+    rev = _barcode_jpeg("https://www.ngccoin.com/certlookup/G47234NRJ8DCMRXD", "QRCode")
+
+    monkeypatch.setattr(
+        services,
+        "extract_text_from_images",
+        lambda *_a, **_k: "NGC Numismatic Guaranty Company 35665973",
+    )
+    monkeypatch.setattr(
+        "apps.catalog.reference_catalog.match_static_reference", lambda *_a, **_k: None
+    )
+    monkeypatch.setattr(services, "_is_gemini_in_cooldown", lambda _ws: False)
+    monkeypatch.setattr(
+        services,
+        "_call_gemini_vision",
+        lambda *_a, **_k: {
+            "parsed": {
+                "category": "SLAB",
+                "title": "2024-S Clad 50C Kennedy Half Dollar",
+                "country": "United States",
+                "year": "2024",
+                "mint_mark": "S",
+                "denomination": "50 Cents",
+                "grading_service": "NGC",
+                "cert_number": "35665973",
+                "grade": "PF 70 ULTRA CAMEO",
+                "ai_confidence": 0.95,
+            },
+            "raw": {},
+        },
+    )
+    monkeypatch.setattr(services, "_run_image_verification", lambda *_a, **_k: ("PASS", []))
+
+    res = services.identify_images([(obv, "image/jpeg"), (rev, "image/jpeg")], ws)
+    assert res["provider_used"] == "GEMINI"
+    assert res["candidate"]["grading_service"] == "NGC"
+    assert res["candidate"]["cert_number"] == "8166626-027"

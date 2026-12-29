@@ -44,7 +44,7 @@ def _get_ocr_engine() -> Any:
             return None
 
 
-def _preprocess_image_for_ocr(img_bytes: bytes, max_dimension: int = 800) -> bytes | None:
+def _preprocess_image_for_ocr(img_bytes: bytes, max_dimension: int = 1280) -> bytes | None:
     """Normalize EXIF orientation, enhance contrast, and resize for local OCR."""
     try:
         img, _ = safe_open_image(img_bytes, draft_max_dimension=max_dimension)
@@ -53,10 +53,43 @@ def _preprocess_image_for_ocr(img_bytes: bytes, max_dimension: int = 800) -> byt
         gray = ImageOps.grayscale(img)
         enhanced = ImageOps.autocontrast(gray, cutoff=1).convert("RGB")
         out = io.BytesIO()
-        enhanced.save(out, format="JPEG", quality=85)
+        enhanced.save(out, format="JPEG", quality=88)
         return out.getvalue()
     except Exception:
         return None
+
+
+def _preprocess_slab_label_crop(img_bytes: bytes, max_dimension: int = 1280) -> bytes | None:
+    """Crop the top 45% slab-label region and upscale/enhance for a second OCR pass."""
+    try:
+        img, _ = safe_open_image(img_bytes, draft_max_dimension=2048)
+        w, h = img.size
+        if h < 240 or w < 100:
+            return None
+        crop = img.crop((0, 0, w, int(h * 0.45)))
+        if max(crop.size) > max_dimension:
+            crop.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
+        elif max(crop.size) < 800:
+            scale = min(2.0, 800.0 / max(crop.size))
+            crop = crop.resize(
+                (max(1, int(crop.width * scale)), max(1, int(crop.height * scale))),
+                Image.Resampling.LANCZOS,
+            )
+        gray = ImageOps.grayscale(crop)
+        enhanced = ImageOps.autocontrast(gray, cutoff=1).convert("RGB")
+        out = io.BytesIO()
+        enhanced.save(out, format="JPEG", quality=88)
+        return out.getvalue()
+    except Exception:
+        return None
+
+
+_SLAB_CROP_TRIGGER_RE = re.compile(
+    r"\b(?:NGC|PCGS|ANACS|ICG|PMG|PSA|BGS|CGC|SGC|NGCCOIN|FIRST\s*DAY|ULTRA\s*CAMEO|ULTRACAMEO)\b",
+    re.I,
+)
+_ANY_YEAR_RE = re.compile(r"\b(?:1[7-9]\d{2}|20[0-3]\d)\b")
+_ANY_HYPHEN_CERT_RE = re.compile(r"\b\d{6,8}-\d{3}\b")
 
 
 def extract_text_from_images(
@@ -74,19 +107,16 @@ def extract_text_from_images(
     lines: list[str] = []
     seen: set[str] = set()
     total_chars = 0
-    for img_bytes, _ in images:
-        if deadline is not None and time.monotonic() >= deadline:
-            break
-        preprocessed = _preprocess_image_for_ocr(img_bytes)
-        if not preprocessed:
-            continue
+
+    def _collect_from_bytes(preprocessed: bytes) -> bool:
+        nonlocal total_chars
         try:
             result, _ = engine(preprocessed)
         except Exception as exc:
             logger.debug("RapidOCR failed on image: %s", exc)
-            continue
+            return False
         if not result:
-            continue
+            return False
         for entry in result:
             if not isinstance(entry, (list, tuple)) or len(entry) < 2:
                 continue
@@ -102,14 +132,44 @@ def extract_text_from_images(
                 lines.append(text)
                 total_chars += len(text) + 1
                 if len(lines) >= max_lines or total_chars >= max_chars:
-                    return "\n".join(lines)[:max_chars]
+                    return True
+        return False
+
+    for img_bytes, _ in images:
+        if deadline is not None and time.monotonic() >= deadline:
+            break
+        preprocessed = _preprocess_image_for_ocr(img_bytes)
+        if not preprocessed:
+            continue
+        if _collect_from_bytes(preprocessed):
+            return "\n".join(lines)[:max_chars]
+
+    # Conditional top-45% slab-label pass when slab cues exist but year or hyphenated cert is missing.
+    combined = "\n".join(lines)
+    if (
+        combined
+        and _SLAB_CROP_TRIGGER_RE.search(combined)
+        and (not _ANY_YEAR_RE.search(combined) or not _ANY_HYPHEN_CERT_RE.search(combined))
+        and (deadline is None or time.monotonic() < deadline)
+        and len(lines) < max_lines
+        and total_chars < max_chars
+    ):
+        for img_bytes, _ in images:
+            if deadline is not None and time.monotonic() >= deadline:
+                break
+            cropped = _preprocess_slab_label_crop(img_bytes)
+            if not cropped:
+                continue
+            if _collect_from_bytes(cropped):
+                return "\n".join(lines)[:max_chars]
+
     return "\n".join(lines)[:max_chars]
 
 
 _RETAIL_BARCODE_FORMATS = frozenset({"UPCA", "UPCE", "EAN13", "EAN8"})
 _SAFE_TOKEN_RE = re.compile(r"^[A-Za-z0-9-]{4,24}$")
 _PURE_CERT_DIGITS_RE = re.compile(r"^\d{7,10}$")
-_PURE_HYPHEN_CERT_RE = re.compile(r"^\d{7,8}-\d{3}$")
+_PURE_HYPHEN_CERT_RE = re.compile(r"^\d{6,8}-\d{3}$")
 _PURE_PRODUCT_CODE_RE = re.compile(r"^\d{8,14}$")
 _ASSAY_SERIAL_RE = re.compile(r"^[A-Z]{1,3}-?\d{5,10}$")
 _LABELED_SERIAL_RE = re.compile(
@@ -217,6 +277,24 @@ def _classify_barcode_payload(
                 "verification_url": str(parsed.get("verification_url") or ""),
                 "barcode_format": fmt,
             }
+        if bf == "URL_OPAQUE":
+            return {
+                "kind": "slab",
+                "cert_number": "",
+                "grading_service": str(parsed.get("grading_service") or "NGC"),
+                "grade": "",
+                "verification_url": str(parsed.get("verification_url") or ""),
+                "barcode_format": fmt,
+            }
+        if bf == "NGC_CODE128" and _PURE_HYPHEN_CERT_RE.fullmatch(cert):
+            return {
+                "kind": "slab",
+                "cert_number": cert,
+                "grading_service": "NGC",
+                "grade": "",
+                "verification_url": str(parsed.get("verification_url") or ""),
+                "barcode_format": fmt,
+            }
         if bf == "PCGS_COMPOSITE" and _SAFE_TOKEN_RE.fullmatch(cert):
             return {
                 "kind": "slab",
@@ -305,6 +383,15 @@ def _classify_barcode_payload(
     return {}
 
 
+_BARCODE_HOST_SERVICES: tuple[tuple[str, str], ...] = (
+    ("ngccoin.com", "NGC"),
+    ("pmgnotes.com", "PMG"),
+    ("pcgs.com", "PCGS"),
+    ("psacard.com", "PSA"),
+    ("cgccards.com", "CGC"),
+)
+
+
 def extract_barcode_payloads(
     images: list[tuple[bytes, str]],
     *,
@@ -321,6 +408,8 @@ def extract_barcode_payloads(
         "coa_url": "",
         "barcode_format": "",
     }
+    decoded_all: list[tuple[str, str]] = []
+    inferred_services: list[str] = []
     for img_bytes, _ in images:
         try:
             img, _ = safe_open_image(img_bytes, draft_max_dimension=1600)
@@ -333,22 +422,36 @@ def extract_barcode_payloads(
             continue
 
         for raw_text, fmt in decoded:
-            classified = _classify_barcode_payload(raw_text, fmt, context_hint=context_hint)
-            if not classified:
-                continue
-            if not aggregated["barcode_format"] and classified.get("barcode_format"):
-                aggregated["barcode_format"] = classified["barcode_format"]
-            for field in (
-                "cert_number",
-                "grading_service",
-                "grade",
-                "verification_url",
-                "serial_number",
-                "product_code",
-                "coa_url",
-            ):
-                if not aggregated[field] and classified.get(field):
-                    aggregated[field] = classified[field]
+            decoded_all.append((raw_text, fmt))
+            low = (raw_text or "").lower()
+            for host, svc in _BARCODE_HOST_SERVICES:
+                if host in low and svc not in inferred_services:
+                    inferred_services.append(svc)
+
+    effective_hint = f"{context_hint} {' '.join(inferred_services)}".strip()
+    has_cert_url = False
+    for raw_text, fmt in decoded_all:
+        classified = _classify_barcode_payload(raw_text, fmt, context_hint=effective_hint)
+        if not classified:
+            continue
+        if not aggregated["barcode_format"] and classified.get("barcode_format"):
+            aggregated["barcode_format"] = classified["barcode_format"]
+        cand_cert = str(classified.get("cert_number") or "")
+        cand_url = str(classified.get("verification_url") or "")
+        if cand_cert and cand_url and not has_cert_url:
+            aggregated["verification_url"] = cand_url
+            has_cert_url = True
+        for field in (
+            "cert_number",
+            "grading_service",
+            "grade",
+            "verification_url",
+            "serial_number",
+            "product_code",
+            "coa_url",
+        ):
+            if not aggregated[field] and classified.get(field):
+                aggregated[field] = classified[field]
     return aggregated
 
 
@@ -419,6 +522,7 @@ def parse_ocr_numismatic_hints(
 
     # 2. Grade
     grade = ""
+    slab_designation = ""
     if grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"}:
         card_grade_match = re.search(
             r"\b(?:GEM\s*MT|GEM\s*MINT|PRISTINE|MINT|NM-MT|NM|EX-MT|EX|VG-EX|VG|GOOD|PR)\s*(10|9\.5|9|8\.5|8|7\.5|7|6\.5|6|5|4|3|2|1)\b",
@@ -435,11 +539,33 @@ def parse_ocr_numismatic_hints(
                 grade = svc_grade_match.group(1)
     elif grading_service != "NONE":
         grade_match = re.search(
-            r"\b(?:CAC\s*)?((?:MS|PR|PF|AU|XF|EF|VF|VG|F|G|AG|FR|PO)\s*-?\s*\d{1,2}(?:\s*(?:UC|UCAM|DCAM|CAM|PL|DMPL|EPQ|PPQ|\+|★))?)\b",
+            r"\b(CAC\s+)?(MS|PR|PF|SP|AU|XF|EF|VF|VG|F|G|AG|FR|PO)\s*-?\s*([1-7][0-9O]|[1-9])(?:\s*(ULTRA\s*CAMEO|DEEP\s*CAMEO|CAMEO|UCAM|DCAM|CAM|UC|DMPL|PL|EPQ|PPQ|\+|★)|\b)",
             upper,
         )
         if grade_match:
-            grade = re.sub(r"\s+", " ", grade_match.group(1)).strip()
+            cac_prefix = (grade_match.group(1) or "").strip()
+            g_prefix = grade_match.group(2)
+            g_num_raw = grade_match.group(3)
+            g_num = g_num_raw.replace("O", "0")
+            desig_raw = re.sub(r"\s+", " ", (grade_match.group(4) or "")).strip()
+            if desig_raw == "ULTRACAMEO":
+                desig_raw = "ULTRA CAMEO"
+                slab_designation = "Ultra Cameo"
+            elif desig_raw == "DEEPCAMEO":
+                desig_raw = "DEEP CAMEO"
+                slab_designation = "Deep Cameo"
+            elif desig_raw == "ULTRA CAMEO":
+                slab_designation = "Ultra Cameo"
+            elif desig_raw == "DEEP CAMEO":
+                slab_designation = "Deep Cameo"
+            elif desig_raw == "CAMEO":
+                slab_designation = "Cameo"
+            core = (
+                f"{g_prefix} {g_num}"
+                if ("O" in g_num_raw or desig_raw in {"ULTRA CAMEO", "DEEP CAMEO", "CAMEO"})
+                else f"{g_prefix}{g_num}"
+            )
+            grade = " ".join(p for p in (cac_prefix, core, desig_raw) if p).strip()
         else:
             note_grade = re.search(r"\b([1-7]\d\s*(?:EPQ|PPQ))\b", upper)
             if note_grade:
@@ -450,29 +576,66 @@ def parse_ocr_numismatic_hints(
                 grade = "Genuine"
     else:
         sheldon_match = re.search(
-            r"\b((?:MS|PR|PF)\s*-?\s*\d{2}(?:\s*(?:UC|UCAM|DCAM|CAM|PL|DMPL|\+|★))?)\b",
+            r"\b(MS|PR|PF)\s*-?\s*([1-7][0-9O])(?:\s*(ULTRA\s*CAMEO|DEEP\s*CAMEO|CAMEO|UCAM|DCAM|CAM|UC|DMPL|PL|\+|★)|\b)",
             upper,
         )
         if sheldon_match:
-            grade = re.sub(r"\s+", " ", sheldon_match.group(1)).strip()
+            g_prefix = sheldon_match.group(1)
+            g_num_raw = sheldon_match.group(2)
+            g_num = g_num_raw.replace("O", "0")
+            desig_raw = re.sub(r"\s+", " ", (sheldon_match.group(3) or "")).strip()
+            if desig_raw == "ULTRACAMEO":
+                desig_raw = "ULTRA CAMEO"
+                slab_designation = "Ultra Cameo"
+            elif desig_raw == "DEEPCAMEO":
+                desig_raw = "DEEP CAMEO"
+                slab_designation = "Deep Cameo"
+            elif desig_raw == "ULTRA CAMEO":
+                slab_designation = "Ultra Cameo"
+            elif desig_raw == "DEEP CAMEO":
+                slab_designation = "Deep Cameo"
+            elif desig_raw == "CAMEO":
+                slab_designation = "Cameo"
+            core = (
+                f"{g_prefix} {g_num}"
+                if ("O" in g_num_raw or desig_raw in {"ULTRA CAMEO", "DEEP CAMEO", "CAMEO"})
+                else f"{g_prefix}{g_num}"
+            )
+            grade = " ".join(p for p in (core, desig_raw) if p).strip()
 
     # 3. Cert number. PCGS labels print spec/cert (5875.64/53646429); store the cert only.
+    from .barcode_parser import is_valid_cert_number_for_service
+
     cert_number = (barcode_hint or "").strip()
     hinted_slash = re.fullmatch(r"\d{3,7}\.\d{1,2}/(\d{7,10})", cert_number)
     if hinted_slash:
         cert_number = hinted_slash.group(1)
+    if (
+        cert_number
+        and grading_service in {"NGC", "PMG"}
+        and not is_valid_cert_number_for_service(grading_service, cert_number)
+    ):
+        cert_number = ""
     if not cert_number and grading_service != "NONE":
         pcgs_slash = re.search(r"\b\d{4,7}\.\d{1,2}/(\d{7,10})\b", upper)
-        ngc_dash = re.search(r"\b(\d{7,10}-\d{3})\b", upper)
-        cert_match = re.search(r"(?:CERT(?:\s*#|\s*NO\.?)?|#)\s*:?\s*(\d{7,10})\b", upper)
+        ngc_dash = re.search(r"\b(\d{6,8})[-–—](\d{3})\b", upper)
+        ngc_dot = (
+            re.search(r"(?<!\d)(\d{6,8})\.(\d{3})(?!\d|/)", upper)
+            if grading_service in {"NGC", "PMG"}
+            else None
+        )
+        cert_match = re.search(r"(?:CERT(?:\s*#|\s*NO\.?)?|#)\s*:?\s*(\d{6,8}-\d{3}|\d{7,10})\b", upper)
         if pcgs_slash:
             cert_number = pcgs_slash.group(1)
         elif ngc_dash:
-            cert_number = ngc_dash.group(1)
-        elif cert_match:
+            cert_number = f"{ngc_dash.group(1)}-{ngc_dash.group(2)}"
+        elif ngc_dot:
+            cert_number = f"{ngc_dot.group(1)}-{ngc_dot.group(2)}"
+        elif cert_match and is_valid_cert_number_for_service(grading_service, cert_match.group(1)):
             cert_number = cert_match.group(1)
-        else:
-            # Look for standalone 7-10 digit slab registry number
+        elif grading_service not in {"NGC", "PMG"}:
+            # Look for standalone 7-10 digit slab registry number (NEVER for NGC/PMG,
+            # where 8-digit reverse hologram security serials sit under the QR code).
             digits_match = re.search(r"\b(\d{7,10})\b", upper)
             if digits_match:
                 cert_number = digits_match.group(1)
@@ -561,7 +724,10 @@ def parse_ocr_numismatic_hints(
     mint_mark = ""
     mm_match = (
         re.search(r"(?<![0-9])(?:18|19|20)\d{2}\s*-\s*([PDSCOW])(?![A-Z0-9])", upper)
-        or re.search(r"(?<![0-9])(?:18|19|20)\d{2}\s*([PDSCOW])(?=$|[^A-Z0-9]|S1\b|AUSTR)", upper)
+        or re.search(
+            r"(?<![0-9])(?:18|19|20)\d{2}\s*([PDSCOW])(?=$|[^A-Z0-9]|(?:CLAD|SILVER|GOLD|PROOF|50C|25C|10C|5C|1C|S1\b|AUSTR))",
+            upper,
+        )
     )
     if mm_match:
         mint_mark = mm_match.group(1)
@@ -578,6 +744,20 @@ def parse_ocr_numismatic_hints(
             if pat.search(text):
                 denomination = label
                 break
+    if not denomination:
+        shorthand_c_match = re.search(
+            r"(?:^|[\s\-/]|CLAD|SILVER|GOLD|PROOF|(?:1[7-9]\d{2}|20[0-3]\d)[PDSCOW]?)(50|25|10|5|1)\s*C(?![A-Z0-9])",
+            upper,
+        )
+        if shorthand_c_match:
+            c_map = {
+                "50": "50 Cents",
+                "25": "25 Cents",
+                "10": "10 Cents",
+                "5": "5 Cents",
+                "1": "1 Cent",
+            }
+            denomination = c_map.get(shorthand_c_match.group(1), "")
 
     # 7. Metal, purity, weight
     # Circulating / plated novelty must not inherit bullion defaults.
@@ -618,7 +798,22 @@ def parse_ocr_numismatic_hints(
         country = "South Africa"
     elif any(kw in upper for kw in ("AUSTRIA", "AUSTRIAN", "PHILHARMONIC")):
         country = "Austria"
-    elif any(kw in upper for kw in ("UNITED STATES", "E PLURIBUS UNUM", "FEDERAL RESERVE", "LIBERTY", "IN GOD WE TRUST")):
+    elif any(
+        kw in upper
+        for kw in (
+            "UNITED STATES",
+            "E PLURIBUS UNUM",
+            "FEDERAL RESERVE",
+            "LIBERTY",
+            "IN GOD WE TRUST",
+            "US MINT",
+            "USMINT",
+            "INGOD",
+            "IN GOD",
+            "WE TRUST",
+            "WETRUST",
+        )
+    ):
         country = "United States"
 
     series = ""
@@ -846,7 +1041,7 @@ def parse_ocr_numismatic_hints(
         "grading_service": grading_service,
         "cert_number": cert_number,
         "grade": grade,
-        "slab_designation": "",
+        "slab_designation": slab_designation,
         "estimated_grade": shorthand.get("estimated_grade", ""),
         "variety": shorthand.get("variety", ""),
         "holder_type": holder_type,

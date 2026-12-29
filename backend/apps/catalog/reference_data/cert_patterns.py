@@ -62,8 +62,23 @@ CERT_VERIFICATION_URLS: dict[str, str] = {
     },
 }
 
+_NGC_OPAQUE_URL_RE = re.compile(
+    r"^https?://(?:www\.)?ngccoin\.com/certlookup/(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{10,24}/?(?:[?#].*)?$",
+    re.I,
+)
+_NGC_CODE128_20_RE = re.compile(r"^\d{20}$")
+_NGC_CONTEXT_RE = re.compile(r"(?:\b[CL]?NGC\b|NGCCOIN|NUMISMATIC\s+GUARANTY)", re.I)
+
 _URL_RULES: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
-    (str(r["service_code"]), re.compile(str(r["url_regex"]), re.I))
+    (
+        str(r["service_code"]),
+        re.compile(
+            str(r["url_regex"]).replace(r"\d{7,8}", r"\d{6,8}")
+            if str(r["service_code"]) in {"NGC", "PMG"}
+            else str(r["url_regex"]),
+            re.I,
+        ),
+    )
     for r in load_slab_and_barcode_rules()
     if r.get("service_code") and r.get("url_regex")
 )
@@ -129,6 +144,30 @@ def parse_slab_barcode(raw_code: str, *, context_hint: str = "") -> dict[str, An
                 "verification_url": build_cert_verification_url(service, cert) or "",
             }
 
+    # 1b. NGC Gen 6+ reverse opaque alphanumeric QR URL.
+    if _NGC_OPAQUE_URL_RE.fullmatch(cleaned):
+        return {
+            "grading_service": "NGC",
+            "cert_number": "",
+            "barcode_format": "URL_OPAQUE",
+            "candidate_services": ["NGC"],
+            "verification_url": cleaned,
+        }
+
+    # 1c. NGC 20-digit Code 128 barcode (only when NGC context is present).
+    if _NGC_CODE128_20_RE.fullmatch(cleaned) and _NGC_CONTEXT_RE.search(context_hint or ""):
+        invoice = cleaned[10:17].lstrip("0")
+        line = cleaned[17:20]
+        if len(invoice) >= 6 and int(line) > 0:
+            cert = f"{invoice}-{line}"
+            return {
+                "grading_service": "NGC",
+                "cert_number": cert,
+                "barcode_format": "NGC_CODE128",
+                "candidate_services": ["NGC"],
+                "verification_url": build_cert_verification_url("NGC", cert) or "",
+            }
+
     # 2. PCGS composite slab format: <spec>.<grade>/<cert> (e.g. 7226.64/12345678).
     m_pcgs = re.search(r"\b\d{3,7}\.\d{1,2}/(\d{7,9})\b", cleaned)
     if m_pcgs:
@@ -141,8 +180,8 @@ def parse_slab_barcode(raw_code: str, *, context_hint: str = "") -> dict[str, An
             "verification_url": build_cert_verification_url("PCGS", cert) or "",
         }
 
-    # 3. Literal hyphenated NGC / PMG format (e.g. 1234567-001).
-    m_hyphen = re.search(r"\b(\d{7,8}-\d{3})\b", cleaned)
+    # 3. Literal hyphenated NGC / PMG format (e.g. 1234567-001 or 317860-048).
+    m_hyphen = re.search(r"\b(\d{6,8}-\d{3})\b", cleaned)
     if m_hyphen:
         cert = m_hyphen.group(1)
         resolved = _disambiguate_from_context(HYPHENATED_CANDIDATES, context_hint)

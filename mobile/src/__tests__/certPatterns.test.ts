@@ -33,6 +33,21 @@ describe("mobile certPatterns (13-grader disambiguation)", () => {
     expect(ambig?.candidate_services).toContain("PSA");
 
     expect(parseSlabBarcode("1234567001")?.barcode_format).toBe("NUMERIC_AMBIGUOUS");
+    expect(parseSlabBarcode("83478470008166626027")).toBeNull();
+    expect(parseSlabBarcode("83478470008166626027", "NGC coin")).toEqual({
+      grading_service: "NGC",
+      cert_number: "8166626-027",
+      barcode_format: "NGC_CODE128",
+      candidate_services: ["NGC"],
+      verification_url: "https://www.ngccoin.com/certlookup/8166626-027/",
+    });
+    expect(parseSlabBarcode("https://www.ngccoin.com/certlookup/G47234NRJ8DCMRXD")).toEqual({
+      grading_service: "NGC",
+      cert_number: "",
+      barcode_format: "URL_OPAQUE",
+      candidate_services: ["NGC"],
+      verification_url: "https://www.ngccoin.com/certlookup/G47234NRJ8DCMRXD",
+    });
     expect(parseSlabBarcode("")).toBeNull();
   });
 });

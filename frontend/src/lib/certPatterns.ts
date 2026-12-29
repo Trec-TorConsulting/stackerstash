@@ -20,6 +20,8 @@ export type ParsedSlabBarcode = {
   cert_number: string;
   barcode_format:
     | "URL"
+    | "URL_OPAQUE"
+    | "NGC_CODE128"
     | "PCGS_COMPOSITE"
     | "HYPHENATED_NGC_PMG"
     | "TAG_ALNUM"
@@ -46,8 +48,8 @@ const NUMERIC_AMBIGUOUS_CANDIDATES = [
 const URL_RULES: ReadonlyArray<readonly [string, RegExp]> = [
   ["PCGS_BANKNOTE", /pcgs\.com\/banknote\/cert\/([A-Za-z0-9-]+)/i],
   ["PCGS", /pcgs\.com\/cert\/(\d{7,9})/i],
-  ["NGC", /ngccoin\.com\/certlookup\/(\d{7,8}(?:-\d{3})?)/i],
-  ["PMG", /pmgnotes\.com\/certlookup\/(\d{7,8}(?:-\d{3})?)/i],
+  ["NGC", /ngccoin\.com\/certlookup\/(\d{6,8}(?:-\d{3})?)/i],
+  ["PMG", /pmgnotes\.com\/certlookup\/(\d{6,8}(?:-\d{3})?)/i],
   ["CACG", /cacgrading\.com\/cert\/(\d{7,10})/i],
   ["CAC", /caccoin\.com\/verify-cert\/\?cert=(\d{7,10})/i],
   ["ANACS", /anacs\.com\/Verify\/CertVerification\.aspx\?cert=(\d{6,8})/i],
@@ -83,6 +85,11 @@ function disambiguate(candidates: string[], contextHint: string): string | null 
   return null;
 }
 
+const NGC_OPAQUE_URL_RE =
+  /^https?:\/\/(?:www\.)?ngccoin\.com\/certlookup\/(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{10,24}\/?(?:[?#].*)?$/i;
+const NGC_CODE128_20_RE = /^\d{20}$/;
+const NGC_CONTEXT_RE = /(?:\b[CL]?NGC\b|NGCCOIN|NUMISMATIC\s+GUARANTY)/i;
+
 export function parseSlabBarcode(
   rawCode: string,
   contextHint = ""
@@ -104,6 +111,33 @@ export function parseSlabBarcode(
     }
   }
 
+  // 1b. NGC Gen 6+ reverse opaque alphanumeric QR URL.
+  if (NGC_OPAQUE_URL_RE.test(clean)) {
+    return {
+      grading_service: "NGC",
+      cert_number: "",
+      barcode_format: "URL_OPAQUE",
+      candidate_services: ["NGC"],
+      verification_url: clean,
+    };
+  }
+
+  // 1c. NGC 20-digit Code 128 barcode (only when NGC context is present).
+  if (NGC_CODE128_20_RE.test(clean) && NGC_CONTEXT_RE.test(contextHint || "")) {
+    const invoice = clean.slice(10, 17).replace(/^0+/, "");
+    const line = clean.slice(17, 20);
+    if (invoice.length >= 6 && Number.parseInt(line, 10) > 0) {
+      const cert = `${invoice}-${line}`;
+      return {
+        grading_service: "NGC",
+        cert_number: cert,
+        barcode_format: "NGC_CODE128",
+        candidate_services: ["NGC"],
+        verification_url: buildCertVerificationUrl("NGC", cert),
+      };
+    }
+  }
+
   // 2. PCGS composite format: e.g. 12345678.65/87654321
   const pcgsMatch = clean.match(/^(\d{3,8})\.(\d{1,2})\/(\d{7,9})$/);
   if (pcgsMatch) {
@@ -118,7 +152,7 @@ export function parseSlabBarcode(
   }
 
   // 3. Literal hyphenated NGC / PMG format (hyphen REQUIRED).
-  const hyphenMatch = clean.match(/\b(\d{7,8}-\d{3})\b/);
+  const hyphenMatch = clean.match(/\b(\d{6,8}-\d{3})\b/);
   if (hyphenMatch) {
     const resolved = disambiguate(HYPHENATED_CANDIDATES, contextHint);
     return {

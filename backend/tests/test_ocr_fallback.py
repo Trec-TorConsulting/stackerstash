@@ -79,7 +79,7 @@ def test_preprocess_image_for_ocr_outputs_downscaled_jpeg():
     assert processed is not None
     with Image.open(io.BytesIO(processed)) as out:
         assert out.format == "JPEG"
-        assert max(out.size) <= 1200
+        assert max(out.size) <= 1280
 
 
 def test_ocr_module_complete_branches():
