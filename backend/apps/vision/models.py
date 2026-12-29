@@ -156,3 +156,47 @@ class VisualReferenceEmbedding(models.Model):
         ]
         ordering = ["reference_key", "side"]
 
+
+class IdentificationFallbackEvent(models.Model):
+    """Aggregate-safe telemetry event recording why identification/appraisal escalated.
+
+    Deliberately excludes images, user/workspace identifiers, serial numbers, and cert numbers.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    resolving_stage = models.CharField(max_length=32, db_index=True)
+    escalation_reasons = models.JSONField(default=list, blank=True)
+    category = models.CharField(max_length=24, blank=True, default="", db_index=True)
+    resolved_issue_id = models.CharField(max_length=128, blank=True, default="")
+    best_candidate_type = models.CharField(max_length=128, blank=True, default="", db_index=True)
+    missing_fields = models.JSONField(default=list, blank=True)
+    corpus_grounded = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["created_at", "category"], name="vis_fb_created_cat_idx"),
+        ]
+
+
+class IdentificationFallbackDailyRollup(models.Model):
+    """Daily aggregated fallback counts for ranked coverage backlog reporting."""
+
+    day = models.DateField(db_index=True)
+    category = models.CharField(max_length=24, blank=True, default="")
+    resolving_stage = models.CharField(max_length=32, default="")
+    reason = models.CharField(max_length=64, default="")
+    missing_field = models.CharField(max_length=64, default="")
+    event_count = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["day", "category", "resolving_stage", "reason", "missing_field"],
+                name="uniq_vis_fb_daily_rollup",
+            )
+        ]
+        ordering = ["-day", "-event_count"]
+
+

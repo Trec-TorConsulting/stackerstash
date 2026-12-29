@@ -1681,18 +1681,17 @@ def appraise_item(
         if not comps_res and ai_raw.get("grounded_comps"):
             comps_res = ai_raw.get("grounded_comps")
             results["comps"] = comps_res
-        if isinstance(ai_raw.get("inferred_specs"), dict):
-            _merge_enriched_specs(item, [("AI", ai_raw["inferred_specs"])])
-            if apply_emerging_liberty_specs_to_item(item):
+        # Catalog facts come from corpus/authoritative providers only; never merge AI-inferred specs.
+        if apply_emerging_liberty_specs_to_item(item):
+            item.save()
+        else:
+            changed_frac = apply_fractional_specs_to_item(item)
+            changed_guard = normalize_item_physical_specs(item)
+            if changed_frac or changed_guard:
                 item.save()
-            else:
-                changed_frac = apply_fractional_specs_to_item(item)
-                changed_guard = normalize_item_physical_specs(item)
-                if changed_frac or changed_guard:
-                    item.save()
-            refresh_item_melt_from_latest_spot(item, spots)
-            bullion_bench, goldback_bench, fractional_bench = _benchmarks()
-            local_price_res = lookup_local_price(item, spots)
+        refresh_item_melt_from_latest_spot(item, spots)
+        bullion_bench, goldback_bench, fractional_bench = _benchmarks()
+        local_price_res = lookup_local_price(item, spots)
     else:
         note_platform_vision_use(skipped=True)
     _update_job_step(job, "ai", "DONE")

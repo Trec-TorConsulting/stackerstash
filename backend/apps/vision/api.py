@@ -211,3 +211,13 @@ def identify_item_from_photos(
     outcome = "identified" if result.get("provider") else "fallback"
     record_vision_outcome(outcome)
     return result
+
+
+@vision_router.get("/telemetry/backlog")
+def get_fallback_telemetry_backlog(request, days: int = 7):
+    """Operator-only ranked fallback backlog report (excludes PII, images, serials, certs)."""
+    if not (getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False)):
+        raise HttpError(403, "Operator access required.")
+    from .telemetry import build_fallback_backlog_report
+
+    return build_fallback_backlog_report(days=days)

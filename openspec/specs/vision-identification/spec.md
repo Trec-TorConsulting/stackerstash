@@ -176,7 +176,7 @@ The system SHALL run local in-process OCR when multimodal vision providers are u
 
 #### Scenario: Extract slab or banknote text via local OCR and text-only lookup
 - **WHEN** all multimodal vision providers fail or are unconfigured and the uploaded image contains readable slab, banknote, or coin text
-- **THEN** the system extracts text locally via OCR, parses structured hints (year, denomination, grading service, cert number, serial number, metal/purity), enriches them via text-only AI or PCGS/Numista/catalog lookup, and returns a populated candidate labeled with the fallback provider
+- **THEN** the system extracts text locally via OCR, parses structured hints (year, denomination, grading service, cert number, serial number, metal/purity), structures them via text-only AI and enriches catalog facts via PCGS/Numista/catalog lookup, and returns a populated candidate labeled with the fallback provider
 
 #### Scenario: Send OCR text without images to text-only fallback
 - **WHEN** local OCR extracts text and a lightweight text-only AI provider (such as Gemini Flash-Lite text, Groq, OpenRouter, or Ollama) is available
@@ -729,10 +729,9 @@ Local and server identification pipelines SHALL short-circuit before Vision AI /
 - **WHEN** a workspace enables `"Ask before paid BYOK Vision escalation"` and local matching falls below `0.88`
 - **THEN** the request pauses with `gate_decision = DEFERRED_OFFLINE` and `escalation_reasons`, prompting the user before invoking a paid BYOK Vision model
 
-### Requirement: Scan Preview Enrichment and RAG Grounding
-The vision identification pipeline SHALL lift survival, key-date tier, refiner, bar dimension, star-note rarity, and card fields into preview candidates and SHALL append concise local corpus RAG hints only to the user portion of the Vision AI prompt.
+### Requirement: Corpus facts in scan preview
+Preview candidates resolved to a corpus issue SHALL include that issue's available facts. Candidate context sent to AI SHALL be placed only in the per-request portion of the prompt.
 
-#### Scenario: Prompt prefix remains cache-safe
-- **WHEN** Vision AI escalates with a local corpus match
-- **THEN** the system instruction prefix `IDENTIFICATION_PROMPT` remains unchanged
-- **AND** up to three local corpus grounding facts are appended to the user prompt text
+#### Scenario: Cache-safe prompt
+- **WHEN** identification escalates with candidates
+- **THEN** the static instruction prefix is unchanged and candidates are in the per-request content

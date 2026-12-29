@@ -456,3 +456,17 @@ def lookup_public_cert_identity(grading_service: str, cert_number: str) -> dict[
     except Exception as exc:
         logger.debug("Redis public cert identity fill skipped: %s", exc)
     return identity or None
+
+
+def invalidate_legacy_identification_cache(workspace: Workspace | None = None) -> int:
+    """Delete cached image identifications written by the pre-grounding pipeline."""
+    qs = ImageIdentificationCache.objects.all()
+    if workspace is not None:
+        qs = qs.filter(workspace=workspace)
+    deleted = 0
+    for row in qs:
+        cand = row.parsed_candidate if isinstance(row.parsed_candidate, dict) else {}
+        if not cand.get("_corpus_grounded"):
+            row.delete()
+            deleted += 1
+    return deleted

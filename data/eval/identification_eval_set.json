@@ -1,0 +1,30 @@
+[
+  {
+    "id": "eval_morgan_1893s",
+    "ocr_text": "UNITED STATES OF AMERICA 1893 S ONE DOLLAR LIBERTY",
+    "hints": {"year": "1893", "denomination": "$1", "country": "United States"},
+    "expected_category": "COIN",
+    "expected_title_contains": "Morgan"
+  },
+  {
+    "id": "eval_lincoln_1909svdb",
+    "ocr_text": "IN GOD WE TRUST LIBERTY 1909 S ONE CENT VDB",
+    "hints": {"year": "1909", "denomination": "1 Cent", "country": "United States"},
+    "expected_category": "COIN",
+    "expected_title_contains": "Lincoln"
+  },
+  {
+    "id": "eval_ase_2024",
+    "ocr_text": "LIBERTY 2024 1 OZ FINE SILVER ONE DOLLAR",
+    "hints": {"year": "2024", "denomination": "$1", "country": "United States"},
+    "expected_category": "COIN",
+    "expected_title_contains": "Silver Eagle"
+  },
+  {
+    "id": "eval_unknown_medal",
+    "ocr_text": "CITY OF SPRINGFIELD ANNUAL PARADE 1978 NO CASH VALUE",
+    "hints": {"year": "1978"},
+    "expected_category": "OTHER",
+    "expect_not_in_catalog": true
+  }
+]
