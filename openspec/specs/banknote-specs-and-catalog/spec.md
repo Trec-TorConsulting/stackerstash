@@ -119,7 +119,7 @@ The system SHALL consolidate `grading/banknote.py` onto `reference_data/banknote
 - **THEN** the validator flags the signature mismatch for authentication review
 
 ### Requirement: Unified 12-state Goldback registry and exact fractional math
-All backend, Web, and Mobile modules SHALL share `goldback.py`'s canonical state list and exact fine-gold weights (`1/4 = 0.00025`, `1/2 = 0.0005`, `1 = 0.001`, `2 = 0.002`, `5 = 0.005`, `10 = 0.01`, `25 = 0.025`, `50 = 0.05`, `100 = 0.1` ozt), and both Web and Mobile SHALL provide an interactive Goldback denomination picker, FRB `A1`–`L12` decoder, and banknote edit controls.
+All backend, Web, and Mobile modules SHALL share `goldback.py`'s canonical state list and exact fine-gold weights (`1/4 = 0.00025`, `1/2 = 0.0005`, `1 = 0.001`, `2 = 0.002`, `3 = 0.003`, `5 = 0.005`, `10 = 0.01`, `25 = 0.025`, `50 = 0.05`, `100 = 0.1` ozt), and both Web and Mobile SHALL provide an interactive Goldback denomination picker, FRB `A1`–`L12` decoder, and banknote edit controls.
 
 #### Scenario: 1/2 Goldback resolves to 0.0005 ozt everywhere
 - **WHEN** a `1/2 Goldback` is parsed, saved, or compiled across backend, Web, or Mobile
