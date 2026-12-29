@@ -197,8 +197,9 @@ export async function runMobileOfflinePrecheck(params: {
     return { matched: false, confidence: 0, stage: 'NONE', candidate: null, spotChecks: [] };
   }
 
-  // 1. Slab cert regex check from cached slab rules
-  const slabRows = await getOfflineChunk('pmd_and_slab_rules');
+  // 1. Slab cert regex check from cached compiled slab_and_barcode_rules (+ pmd_rules)
+  const slabPrimary = await getOfflineChunk('slab_and_barcode_rules');
+  const slabRows = slabPrimary.length > 0 ? slabPrimary : await getOfflineChunk('pmd_rules');
   for (const row of slabRows) {
     if (String(row.table_type ?? '').toLowerCase() !== 'slab_rule') continue;
     const issuer = String(row.series_or_issuer ?? '').toUpperCase();

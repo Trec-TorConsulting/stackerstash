@@ -65,7 +65,7 @@ jobs:
           AWS_STORAGE_BUCKET_NAME: "stackerstash-ci-check"
         run: uv run python manage.py check --deploy --fail-level WARNING
       - name: Compile & validate static corpus (no Inputs/ required)
-        run: python3 scripts/compile_static_corpus.py --check-drift
+        run: python3 scripts/compile_static_corpus.py --check-drift && python3 scripts/check_offline_chunk_contract.py
       - name: Pytest 100% coverage
         working-directory: backend
         env:

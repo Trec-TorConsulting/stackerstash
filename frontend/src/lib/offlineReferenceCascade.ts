@@ -579,8 +579,12 @@ export function runLocalReferenceCascade(
     };
   }
 
-  // Stage 1: Slab cert regex match
-  const pmdAndSlab = bundle.chunks.pmd_and_slab_rules ?? [];
+  // Stage 1: Slab cert regex match (reads real compiled slab_and_barcode_rules + legacy fallback)
+  const pmdAndSlab = [
+    ...(bundle.chunks.slab_and_barcode_rules ?? []),
+    ...(bundle.chunks.pmd_rules ?? []),
+    ...(bundle.chunks.pmd_and_slab_rules ?? []),
+  ];
   for (const row of pmdAndSlab) {
     if (normLower(row.table_type) !== "slab_rule") continue;
     const issuer = normStr(row.series_or_issuer).toUpperCase();

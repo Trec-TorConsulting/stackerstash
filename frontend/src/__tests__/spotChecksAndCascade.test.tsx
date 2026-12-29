@@ -7,13 +7,15 @@ import type { SpotCheckItem } from "../lib/api";
 const SAMPLE_BUNDLE: OfflineCorpusBundle = {
   version: "test",
   chunks: {
-    pmd_and_slab_rules: [
+    slab_and_barcode_rules: [
       {
         table_type: "slab_rule",
         series_or_issuer: "PCGS",
         attribution_code: "^[0-9]{7,8}$",
         diagnostic_prompt_or_rule: "7-8 digit PCGS cert number",
       },
+    ],
+    pmd_rules: [
       {
         table_type: "pmd_filter",
         variety_or_rule_title: "Machine Doubling",
