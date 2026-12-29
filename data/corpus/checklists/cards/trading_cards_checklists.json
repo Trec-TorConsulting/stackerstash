@@ -1,0 +1,8 @@
+{
+  "permitted_open_feeds": ["TCGDEX_PUBLIC", "SCRYFALL_PUBLIC", "YGOPRODECK_PUBLIC"],
+  "graders": ["PSA", "BGS", "CGC", "SGC", "TAG"],
+  "sports_provider_evaluation": {
+    "status": "deferred_pending_commercial_api_license",
+    "note": "No unlicensed scraping of sports card checklists permitted; adapter interface ready."
+  }
+}
