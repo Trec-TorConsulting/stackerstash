@@ -313,3 +313,41 @@ def test_grounded_consensus_respects_daily_cap_and_requires_citations(user_a, se
     assert res["upserted"] == 1
     assert LocalPriceEntry.objects.filter(source_name="GROUNDED_CONSENSUS").count() == 1
 
+
+@pytest.mark.django_db
+def test_numista_sync_adapter_reads_db_platform_setting(settings):
+    from apps.accounts.models import PlatformSetting
+    from apps.catalog.models import StaticNumismaticSpec
+    from apps.valuation.pricing_sync import NumistaSyncAdapter
+
+    cache.clear()
+    settings.NUMISTA_SYNC_API_KEY = ""
+    settings.LOCAL_PRICING_NUMISTA_DAILY_BUDGET = 2
+    ps = PlatformSetting(key="NUMISTA_SYNC_API_KEY")
+    ps.set_value("db-numista-sync-key")
+    ps.save()
+
+    StaticNumismaticSpec.objects.create(
+        ref_key="us_peace_1922",
+        title="1922 Peace Dollar",
+        country="United States",
+        series="Peace Dollar",
+        year_start=1922,
+        metal_type="SILVER",
+        fine_troy_oz=Decimal("0.773451"),
+        catalog_numbers={"numista_type_id": 5580, "numista_issue_id": 9100},
+    )
+
+    def _handler(request: httpx.Request) -> httpx.Response:
+        assert request.headers.get("Numista-API-Key") == "db-numista-sync-key"
+        return httpx.Response(
+            200,
+            json={"currency": "USD", "prices": [{"grade": "AU", "price": 38.0}]},
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(_handler)) as client:
+        res = NumistaSyncAdapter().run(client=client, as_of_date=date(2026, 12, 19))
+
+    assert res["status"] == "SUCCESS"
+    assert res["upserted"] == 1
+

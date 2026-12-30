@@ -789,9 +789,13 @@ class NumistaSyncAdapter(PricingSyncAdapter):
         as_of_date: date | None = None,
         dry_run: bool = False,
     ) -> dict[str, Any]:
+        from apps.accounts.platform_settings import get_platform_setting
+
         today = as_of_date or timezone.now().date()
         api_key = str(
-            getattr(settings, "NUMISTA_SYNC_API_KEY", "") or os.getenv("NUMISTA_SYNC_API_KEY", "")
+            get_platform_setting("NUMISTA_SYNC_API_KEY", "")
+            or getattr(settings, "NUMISTA_SYNC_API_KEY", "")
+            or os.getenv("NUMISTA_SYNC_API_KEY", "")
         ).strip()
         if not api_key:
             return {"source": self.name, "upserted": 0, "status": "SKIPPED", "errors": []}
