@@ -96,33 +96,31 @@ def _detect_cac_bean_from_image(img_bytes: bytes) -> dict[str, Any] | None:
         cx1, cy1 = int(w * 0.78), int(h * 0.78)
         border_mask[cy0:cy1, cx0:cx1] = 0
 
-        min_area = max(36.0, (h * w) * 0.00025)
-        max_area = (h * w) * 0.025
+        min_area = max(48.0, (h * w) * 0.0004)
+        max_area = (h * w) * 0.012
 
-        # Green CAC bean HSV range
-        green_mask = cv2.inRange(hsv, np.array([38, 65, 55]), np.array([85, 255, 255]))
+        # Bright green CAC bean HSV range only; GOLD beans require OCR text confirmation
+        # to avoid false positives from warm lighting or gold-toned slab labels.
+        green_mask = cv2.inRange(hsv, np.array([40, 95, 65]), np.array([82, 255, 255]))
         green_mask = cv2.bitwise_and(green_mask, border_mask)
-        # Gold CAC bean HSV range
-        gold_mask = cv2.inRange(hsv, np.array([15, 95, 110]), np.array([34, 255, 255]))
-        gold_mask = cv2.bitwise_and(gold_mask, border_mask)
 
-        for tier, mask in (("GREEN", green_mask), ("GOLD", gold_mask)):
-            contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-            for cnt in contours:
-                area = cv2.contourArea(cnt)
-                if not (min_area <= area <= max_area):
-                    continue
-                x, y, bw, bh = cv2.boundingRect(cnt)
-                if bh == 0 or bw == 0:
-                    continue
-                aspect = bw / float(bh)
-                if 0.45 <= aspect <= 2.4:
-                    return {
-                        "service": "CAC",
-                        "tier": tier,
-                        "source": "CV",
-                        "confidence": 0.68,
-                    }
+        contours, _ = cv2.findContours(green_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        for cnt in contours:
+            area = cv2.contourArea(cnt)
+            if not (min_area <= area <= max_area):
+                continue
+            x, y, bw, bh = cv2.boundingRect(cnt)
+            if bh == 0 or bw == 0:
+                continue
+            aspect = bw / float(bh)
+            fill_ratio = area / float(bw * bh)
+            if 0.65 <= aspect <= 2.0 and fill_ratio >= 0.55:
+                return {
+                    "service": "CAC",
+                    "tier": "GREEN",
+                    "source": "CV",
+                    "confidence": 0.72,
+                }
     except Exception:
         return None
     return None
