@@ -18,6 +18,16 @@ export interface OnDeviceOcrResult {
   certCandidates: ParsedSlabBarcode[];
 }
 
+export interface CombinedOnDeviceOcrResult {
+  available: boolean;
+  fullText: string;
+  cert: ParsedSlabBarcode | null;
+  serialCandidates: string[];
+  certCandidates: ParsedSlabBarcode[];
+  barcodes: ParsedImageBarcode[];
+}
+
+const MAX_ONBOARD_OCR_CHARS = 4000;
 const US_SERIAL_RE = /\b([A-L*]\s?\d{8}\s?[A-Z*])(?![A-Z0-9*])/g;
 
 export function extractBanknoteSerials(text: string): string[] {
@@ -77,4 +87,93 @@ export async function detectDocumentRectangle(uri: string): Promise<NativeVision
 export async function liftSubjectFromImage(uri: string): Promise<string | null> {
   if (!StackersIosNative?.liftSubjectMask) return null;
   return StackersIosNative.liftSubjectMask(uri);
+}
+
+/**
+ * Run on-device Vision OCR and barcode detection across all supplied photo URIs,
+ * merging deduplicated text lines and re-parsing barcodes with full cross-side context.
+ */
+export async function extractOnDeviceScanInfo(
+  uris: Array<string | null | undefined>,
+): Promise<CombinedOnDeviceOcrResult> {
+  const cleanUris = uris.filter((u): u is string => Boolean(u && u.trim()));
+  if (!cleanUris.length || !isNativeVisionAvailable()) {
+    return {
+      available: false,
+      fullText: '',
+      cert: null,
+      serialCandidates: [],
+      certCandidates: [],
+      barcodes: [],
+    };
+  }
+
+  const results = await Promise.all(
+    cleanUris.map(async (u) => {
+      const [ocr, barcodes] = await Promise.all([
+        recognizeImageText(u).catch(
+          (): OnDeviceOcrResult => ({
+            available: false,
+            blocks: [],
+            fullText: '',
+            serialCandidates: [],
+            certCandidates: [],
+          }),
+        ),
+        detectImageBarcodes(u).catch((): ParsedImageBarcode[] => []),
+      ]);
+      return { ocr, barcodes };
+    }),
+  );
+
+  const lines: string[] = [];
+  const seenLines = new Set<string>();
+  for (const r of results) {
+    for (const rawLine of (r.ocr.fullText || '').split(/\r?\n/)) {
+      const trimmed = rawLine.trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLowerCase();
+      if (!seenLines.has(key)) {
+        seenLines.add(key);
+        lines.push(trimmed);
+      }
+    }
+  }
+  const fullText = lines.join('\n').slice(0, MAX_ONBOARD_OCR_CHARS);
+
+  const barcodes: ParsedImageBarcode[] = results.flatMap((r) =>
+    r.barcodes.map((b) => {
+      if (b.parsed && b.parsed.grading_service) return b;
+      const reparsed = parseSlabBarcode(b.value, fullText);
+      return reparsed ? { ...b, parsed: reparsed } : b;
+    }),
+  );
+
+  const certCandidates: ParsedSlabBarcode[] = [];
+  for (const r of results) {
+    for (const c of r.ocr.certCandidates) {
+      if (!certCandidates.some((existing) => existing.cert_number === c.cert_number)) {
+        certCandidates.push(c);
+      }
+    }
+  }
+
+  const cert = barcodes.find((b) => b.parsed)?.parsed ?? certCandidates[0] ?? null;
+
+  const serialCandidates = Array.from(
+    new Set([
+      ...results.flatMap((r) => r.ocr.serialCandidates),
+      ...extractBanknoteSerials(fullText),
+      ...extractBarSerials(fullText),
+    ]),
+  );
+
+  return {
+    available: results.some((r) => r.ocr.available),
+    fullText,
+    cert,
+    serialCandidates,
+    certCandidates,
+    barcodes,
+  };
 }

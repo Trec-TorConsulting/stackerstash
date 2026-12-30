@@ -157,13 +157,22 @@ describe('Geiger Silver Bar serial number capture & duplicate tracking (mobile)'
     );
 
     await fireEvent.changeText(getByTestId('item-name-input'), 'Geiger Edelmetalle 1 oz Silver Bar');
+
+    // Automatic onboard OCR pre-populates serial_number (reverse-first) on scan mount
+    await waitFor(() =>
+      expect(getByTestId('serial-number-input').props.value).toBe('A1234567'),
+    );
+    expect((NativeMod as any).default.recognizeImageText.mock.calls[0][0]).toContain('back');
+
+    // Clearing the serial triggers the Geiger required-serial guardrail and blocks save
+    await fireEvent.changeText(getByTestId('serial-number-input'), '');
     expect(await findByTestId('geiger-serial-required-banner')).toBeTruthy();
 
     await fireEvent.press(getByTestId('save-to-vault-btn'));
     expect(alertSpy).toHaveBeenCalledWith('Serial Number Required', GEIGER_SERIAL_REQUIRED_MESSAGE);
     expect(api.createItem).not.toHaveBeenCalled();
 
-    // Reverse-first Vision OCR populates serial_number directly
+    // Reverse-first manual Vision OCR re-scan repopulates serial_number directly
     await fireEvent.press(getByTestId('vision-ocr-btn'));
     await waitFor(() =>
       expect(getByTestId('serial-number-input').props.value).toBe('A1234567'),

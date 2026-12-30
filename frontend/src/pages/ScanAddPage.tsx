@@ -53,6 +53,10 @@ import {
 } from "../lib/autoCrop";
 import { evaluateImageFileGlare } from "../lib/cameraMetrics";
 import { mergeIdentifyFaces } from "../lib/identifyMerge";
+import {
+  extractBrowserOnboardOcr,
+  isBrowserOnboardOcrAvailable,
+} from "../lib/onboardOcr";
 import type { JunkSilverIntakePreset } from "../lib/valuationView";
 import {
   MAX_UPLOAD_FILE_BYTES,
@@ -808,11 +812,21 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       );
       if (controller.signal.aborted || seq !== identifySeqRef.current) return;
       const sanitizedHint = barcodeHint.trim().slice(0, 64) || undefined;
-      if (sanitizedHint || form.title.trim()) {
+      let onboardOcrText = "";
+      if (isBrowserOnboardOcrAvailable()) {
+        const onboard = await extractBrowserOnboardOcr(normalizedFiles);
+        if (controller.signal.aborted || seq !== identifySeqRef.current) return;
+        onboardOcrText = onboard.fullText;
+        if (onboardOcrText) {
+          setAiNotice("On-device OCR extracted text — running AI identification…");
+        }
+      }
+      const effectiveQueryText = [form.title.trim(), onboardOcrText].filter(Boolean).join("\n");
+      if (sanitizedHint || effectiveQueryText) {
         try {
           const { runOfflineScanPrecheck } = await import("../lib/offlineReferenceCascade");
           const pre = await runOfflineScanPrecheck({
-            queryText: form.title.trim(),
+            queryText: effectiveQueryText,
             barcodeHint: sanitizedHint,
           });
           if (pre.matched && pre.candidate && pre.offlineOnly) {
@@ -850,6 +864,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         {
           forceVisionAi: opts?.forceVisionAi,
           allowAiEscalation: opts?.forceVisionAi ? true : !askBeforeByok,
+          ...(onboardOcrText ? { ocrTextHint: onboardOcrText } : {}),
         },
       );
       if (controller.signal.aborted || seq !== identifySeqRef.current || !mountedRef.current) return;
@@ -1233,11 +1248,17 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
           let candidate: Partial<Awaited<ReturnType<typeof api.identifyImages>>["candidate"]> = {};
           let quotaDeferredItem = false;
           try {
+            let batchOcrHint = "";
+            if (isBrowserOnboardOcrAvailable()) {
+              const onboard = await extractBrowserOnboardOcr(normalized);
+              batchOcrHint = onboard.fullText;
+            }
             const res = await api.identifyImages(
               normalized,
               undefined,
               "upload",
-              fastBulkMode ? "fast_local" : "full"
+              fastBulkMode ? "fast_local" : "full",
+              batchOcrHint ? { ocrTextHint: batchOcrHint } : undefined,
             );
             candidate = res.candidate;
             quotaDeferredItem = Boolean(res.quota_deferred);

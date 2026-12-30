@@ -140,6 +140,24 @@ describe('api endpoint wrappers', () => {
     const parts = (init.body as any)._parts as [string, unknown][];
     expect(parts.filter(([k]) => k === 'files')).toHaveLength(2);
     expect(parts).toContainEqual(['intake_mode', 'camera']);
+    expect(parts.some(([k]) => k === 'barcode_hint')).toBe(false);
+    expect(parts.some(([k]) => k === 'ocr_text_hint')).toBe(false);
+
+    await api.identifyImages(['file:///1.jpg'], 'camera', {
+      barcodeHint: '6255905-034',
+      ocrTextHint: '  NGC MS 69\n2021 Morgan  ',
+    });
+    const hintParts = (lastCall().init.body as any)._parts as [string, unknown][];
+    expect(hintParts).toContainEqual(['barcode_hint', '6255905-034']);
+    expect(hintParts).toContainEqual(['ocr_text_hint', 'NGC MS 69\n2021 Morgan']);
+
+    await api.identifyImages(['file:///1.jpg'], 'camera', {
+      barcodeHint: 'invalid barcode with spaces!',
+      ocrTextHint: '   ',
+    });
+    const badParts = (lastCall().init.body as any)._parts as [string, unknown][];
+    expect(badParts.some(([k]) => k === 'barcode_hint')).toBe(false);
+    expect(badParts.some(([k]) => k === 'ocr_text_hint')).toBe(false);
 
     await api.importCsv('file:///c.csv');
     expect(lastCall().url).toBe('https://api.test/api/v1/catalog/items/import/csv');

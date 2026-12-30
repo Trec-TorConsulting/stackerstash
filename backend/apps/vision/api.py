@@ -22,7 +22,9 @@ from .services import _infer_image_mime, identify_images
 vision_router = Router(tags=["Vision"], auth=WorkspaceAuth())
 MAX_VISION_FILES = 4
 MAX_VISION_FILE_BYTES = 10 * 1024 * 1024
+MAX_OCR_TEXT_HINT_CHARS = 4000
 _BARCODE_HINT_RE = re.compile(r"^[A-Za-z0-9._/-]{1,32}$")
+_OCR_CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _SAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9_-]+")
 
 
@@ -170,6 +172,7 @@ def identify_item_from_photos(
     request,
     files: list[UploadedFile] = File(...),
     barcode_hint: str | None = Form(None),
+    ocr_text_hint: str | None = Form(None),
     intake_mode: Literal["camera", "upload"] = Form("camera"),
     identify_mode: Literal["full", "fast_local"] = Form("full"),
     force_vision_ai: bool = Form(False),
@@ -180,6 +183,11 @@ def identify_item_from_photos(
     cleaned_barcode = barcode_hint.strip() or None if isinstance(barcode_hint, str) else None
     if cleaned_barcode is not None and not _BARCODE_HINT_RE.match(cleaned_barcode):
         raise HttpError(400, "Invalid barcode_hint format.")
+    cleaned_ocr_hint = (
+        _OCR_CONTROL_RE.sub("", ocr_text_hint).strip()[:MAX_OCR_TEXT_HINT_CHARS] or None
+        if isinstance(ocr_text_hint, str)
+        else None
+    )
     if not files:
         raise HttpError(400, "At least one image file is required.")
     if len(files) > MAX_VISION_FILES:
@@ -203,6 +211,7 @@ def identify_item_from_photos(
             identify_mode=identify_mode,
             force_vision_ai=force_vision_ai,
             allow_ai_escalation=allow_ai_escalation,
+            client_ocr_text=cleaned_ocr_hint,
         )
     except Exception:
         record_vision_outcome("error")
