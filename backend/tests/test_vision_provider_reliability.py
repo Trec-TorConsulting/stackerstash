@@ -324,3 +324,129 @@ def test_vision_api_records_identified_metric_using_provider_used(api_client, us
         resp2 = api_client.post("/api/v1/vision/identify", data={"files": [_jpeg_file()]}, **auth)
         assert resp2.status_code == 200
         mock_metric.assert_called_with("fallback")
+
+
+@pytest.mark.django_db
+def test_identify_returns_ocr_catalog_on_first_pass_when_ollama_times_out_near_deadline(
+    user_a, settings, monkeypatch
+):
+    settings.PLATFORM_OLLAMA_URL = "http://ollama.local:11434"
+    settings.PLATFORM_OLLAMA_VISION_MODEL = "qwen3-vl:4b"
+    settings.PLATFORM_GEMINI_API_KEY = ""
+    _, ws, _ = user_a
+
+    now = [1000.0]
+    monkeypatch.setattr(services.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr("apps.vision.cache.lookup_image_cache", lambda *a, **kw: None)
+    monkeypatch.setattr(
+        services,
+        "extract_text_from_images",
+        lambda *a, **kw: "2024 NGC MS69 AMERICAN SILVER EAGLE 8166626-027",
+    )
+    monkeypatch.setattr("apps.catalog.reference_catalog.match_static_reference", lambda *a, **kw: None)
+    monkeypatch.setattr(
+        services,
+        "_try_live_cert_identification",
+        lambda **_kw: None,
+    )
+
+    def timeout_ollama(*_a, **_kw):
+        now[0] += 40.0  # Leave only ~2s before the 42s deadline.
+        raise RuntimeError("Ollama provider unavailable")
+
+    monkeypatch.setattr(services, "_call_ollama_vision", timeout_ollama)
+
+    res = services.identify_images([(_jpeg(), "image/jpeg")], ws)
+    assert res["provider_used"] == "OCR_CATALOG"
+    cand = res["candidate"]
+    assert cand["grading_service"] == "NGC"
+    assert cand["cert_number"] == "8166626-027"
+    assert cand["grade"] == "MS69"
+    assert str(cand["year"]) == "2024"
+    assert all("OCR fallback skipped" not in e for e in res.get("provider_errors", []))
+
+
+@pytest.mark.django_db
+def test_identify_falls_back_to_best_local_candidate_when_vision_fails_near_deadline(
+    user_a, settings, monkeypatch
+):
+    settings.PLATFORM_OLLAMA_URL = "http://ollama.local:11434"
+    settings.PLATFORM_GEMINI_API_KEY = ""
+    _, ws, _ = user_a
+
+    now = [2000.0]
+    monkeypatch.setattr(services.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr("apps.vision.cache.lookup_image_cache", lambda *a, **kw: None)
+    monkeypatch.setattr(services, "extract_text_from_images", lambda *a, **kw: "")
+    monkeypatch.setattr(
+        "apps.catalog.reference_catalog.match_static_reference",
+        lambda *_a, **_kw: {
+            "key": "us:morgan:1921",
+            "confidence": 0.78,
+            "candidate": {
+                "category": "COIN",
+                "title": "1921 Morgan Silver Dollar",
+                "series": "Morgan Dollar",
+                "year": "1921",
+                "country": "United States",
+                "denomination": "$1",
+                "metal_type": "SILVER",
+                "weight_value": "0.859",
+                "weight_unit": "OZ_T",
+                "purity": "0.9000",
+                "ai_confidence": 0.78,
+            },
+            "specs": {},
+        },
+    )
+
+    def timeout_ollama(*_a, **_kw):
+        now[0] += 40.0
+        raise RuntimeError("Ollama provider unavailable")
+
+    monkeypatch.setattr(services, "_call_ollama_vision", timeout_ollama)
+
+    res = services.identify_images([(_jpeg(), "image/jpeg")], ws)
+    assert res["provider_used"] == "OCR_CATALOG"
+    assert res["candidate"]["title"] == "1921 Morgan Silver Dollar"
+    assert res["candidate"]["series"] == "Morgan Dollar"
+
+
+def test_build_vision_composite_downscales_oversized_single_image():
+    small_bytes = _jpeg((200, 200))
+    assert services._build_vision_composite([(small_bytes, "image/jpeg")], max_side=768) == [
+        (small_bytes, "image/jpeg")
+    ]
+
+    large_bytes = _jpeg((1600, 1200))
+    out = services._build_vision_composite([(large_bytes, "image/jpeg")], max_side=768)
+    assert len(out) == 1
+    assert out[0][1] == "image/jpeg"
+    with Image.open(io.BytesIO(out[0][0])) as im:
+        assert max(im.size) <= 768
+
+
+@pytest.mark.django_db
+def test_client_ocr_text_caps_server_ocr_budget(user_a, monkeypatch):
+    _, ws, _ = user_a
+    now = 3000.0
+    monkeypatch.setattr(services.time, "monotonic", lambda: now)
+    monkeypatch.setattr("apps.vision.cache.lookup_image_cache", lambda *a, **kw: None)
+    monkeypatch.setattr("apps.catalog.reference_catalog.match_static_reference", lambda *a, **kw: None)
+
+    captured_deadline: list[float | None] = []
+
+    def fake_ocr(_imgs, deadline=None):
+        captured_deadline.append(deadline)
+        return ""
+
+    monkeypatch.setattr(services, "extract_text_from_images", fake_ocr)
+    services.identify_images(
+        [(_jpeg(), "image/jpeg")],
+        ws,
+        identify_mode="fast_local",
+        client_ocr_text="NGC MS69 2024",
+    )
+    assert len(captured_deadline) == 1
+    assert captured_deadline[0] is not None
+    assert (captured_deadline[0] - now) <= 2.6
