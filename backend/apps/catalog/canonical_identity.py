@@ -475,13 +475,54 @@ def canonicalize_identity_candidate(
 
     from apps.catalog.weight_and_metal import enforce_stamped_weight_and_metal_candidate
 
-    # 5. Circulating 2026 Semiquincentennial Half Dollar & Native American $1 normalization
+    # 5. Circulating 2026 Semiquincentennial Half Dollar, Native American $1, War Nickel & internal corpus code cleanup
     title_s = str(cand.get("title") or "")
     series_s = str(cand.get("series") or "")
     notes_s = str(cand.get("notes") or "")
     denom_s = str(cand.get("denomination") or "")
     metal_s = str(cand.get("metal_type") or "NONE").upper()
+
+    if re.fullmatch(r"[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+(?:-ALL)?", title_s.strip(), re.I):
+        clean_base = re.sub(r"(?:-ALL|_ALL)$", "", title_s.strip(), flags=re.I).replace("_", " ").strip().title()
+        cand["title"] = build_canonical_title_for_family(
+            year=year_norm,
+            mint_mark=str(cand.get("mint_mark") or ""),
+            title_series=clean_base,
+            variants=variants,
+        )
+        title_s = str(cand["title"])
+        if not series_s or "_" in series_s:
+            cand["series"] = clean_base
+            series_s = clean_base
+
     full_coin_blob = f"{title_s} {series_s} {notes_s} {ocr_text}".strip()
+
+    is_war_nickel = (
+        year_norm in {"1942", "1943", "1944", "1945"}
+        and (
+            bool(re.search(r"\bwar(?:time)?\s+nickel\b", full_coin_blob, re.I))
+            or (
+                metal_s == "SILVER"
+                and (
+                    "nickel" in full_coin_blob.lower()
+                    or denom_s.strip() in {".05", "5c", "5 Cents", "5 cents"}
+                )
+            )
+        )
+    )
+    if is_war_nickel:
+        cand["country"] = "United States"
+        cand["mint_or_refiner"] = "U.S. Mint"
+        cand["denomination"] = "5 Cents"
+        cand["series"] = "Jefferson Nickel"
+        cand["metal_type"] = "SILVER"
+        if not cand.get("weight_value") or float(cand.get("weight_value") or 0) <= 0:
+            cand["weight_value"] = 5.0
+            cand["weight_unit"] = "G"
+        cand["purity"] = 0.35
+        cand["gross_weight_grams"] = 5.0
+        cand["diameter_mm"] = 21.21
+        cand["composition"] = "56% Copper, 35% Silver, 9% Manganese"
 
     if _is_2026_semiquincentennial_half(full_coin_blob, year_norm, denom_s):
         cand["category"] = "SLAB" if safe_srv != "NONE" else "COIN"
