@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlparse
@@ -355,6 +356,15 @@ SETTING_SPECS: tuple[SettingSpec, ...] = (
         placeholder="eBay RuName",
     ),
     SettingSpec(
+        key="EBAY_MARKETPLACE_VERIFICATION_TOKEN",
+        label="eBay Account Deletion Verification Token",
+        group="syndication",
+        input_type="secret",
+        is_secret=True,
+        description="32-80 char verification token configured in eBay Developer Portal for Marketplace Account Deletion notifications.",
+        placeholder="32-80 character alphanumeric, hyphen, or underscore token",
+    ),
+    SettingSpec(
         key="SHOPIFY_APP_CLIENT_ID",
         label="Shopify App Client ID",
         group="syndication",
@@ -599,6 +609,20 @@ def get_platform_setting(key: str, default: str = "") -> str:
     return _env_setting_raw(key, default)
 
 
+def resolve_ebay_app_credentials(workspace) -> tuple[str, str]:
+    """Return (client_id, client_secret) from workspace BYOK or Global Settings fallback."""
+    from apps.accounts.models import ProviderCredential, resolve_workspace_secret
+
+    cid = resolve_workspace_secret(workspace, ProviderCredential.Provider.EBAY_CLIENT_ID)
+    secret = resolve_workspace_secret(workspace, ProviderCredential.Provider.EBAY_CLIENT_SECRET)
+    if cid and secret:
+        return cid, secret
+    return (
+        cid or get_platform_setting("EBAY_OAUTH_CLIENT_ID"),
+        secret or get_platform_setting("EBAY_OAUTH_CLIENT_SECRET"),
+    )
+
+
 def get_platform_bool(key: str, default: bool = False) -> bool:
     """Resolve a boolean platform setting: DB override -> Django settings/env -> default."""
     row = _db_setting_row(key)
@@ -676,6 +700,13 @@ def validate_platform_setting_value(key: str, raw_value: str) -> str:
         if lowered not in {"production", "sandbox"}:
             raise ValueError("EBAY_OAUTH_ENV must be production or sandbox.")
         return lowered
+
+    if key == "EBAY_MARKETPLACE_VERIFICATION_TOKEN" and value:
+        if not re.fullmatch(r"[A-Za-z0-9_-]{32,80}", value):
+            raise ValueError(
+                "EBAY_MARKETPLACE_VERIFICATION_TOKEN must be 32-80 characters of letters, numbers, underscores, or hyphens."
+            )
+        return value
 
     if spec.input_type == "boolean":
         lowered = value.lower()

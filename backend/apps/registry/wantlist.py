@@ -14,7 +14,6 @@ import httpx
 from django.utils import timezone
 
 from apps.accounts.email import send_email, send_wantlist_match_email
-from apps.accounts.models import ProviderCredential, resolve_workspace_secret
 from apps.catalog.models import CollectionItem
 
 from .engine import parse_grade_points
@@ -213,8 +212,9 @@ def check_want_list_targets(*, now=None, client: httpx.Client | None = None) -> 
                     continue
                 ws_id = want.workspace_id
                 if ws_id not in tokens:
-                    cid = resolve_workspace_secret(want.workspace, ProviderCredential.Provider.EBAY_CLIENT_ID)
-                    secret = resolve_workspace_secret(want.workspace, ProviderCredential.Provider.EBAY_CLIENT_SECRET)
+                    from apps.accounts.platform_settings import resolve_ebay_app_credentials
+
+                    cid, secret = resolve_ebay_app_credentials(want.workspace)
                     tokens[ws_id] = (
                         _get_ebay_token(http, cid, secret, "https://api.ebay.com/oauth/api_scope")
                         if cid and secret

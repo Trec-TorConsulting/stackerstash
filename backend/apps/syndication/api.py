@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from datetime import datetime
 from decimal import Decimal
@@ -549,3 +550,50 @@ def update_link(request, link_id: UUID, payload: LinkPatchIn):
         link.status = payload.status
     link.save()
     return _link_out(link)
+
+
+def _ebay_deletion_endpoint_url(request) -> str:
+    host = request.get_host()
+    is_local = host.startswith(("localhost", "127.0.0.1", "testserver"))
+    scheme = request.scheme if is_local else "https"
+    if not is_local and (request.is_secure() or request.META.get("HTTP_X_FORWARDED_PROTO") == "https"):
+        scheme = "https"
+    path = request.path.rstrip("/") or request.path
+    return f"{scheme}://{host}{path}"
+
+
+@syndication_router.get("/ebay/account-deletion", auth=None)
+def ebay_account_deletion_challenge(request, challenge_code: str = Query(...)):
+    """eBay Marketplace Account Deletion GET challenge-response verification."""
+    from apps.accounts.platform_settings import get_platform_setting
+
+    token = (get_platform_setting("EBAY_MARKETPLACE_VERIFICATION_TOKEN") or "").strip()
+    if not token:
+        raise HttpError(503, "eBay Marketplace Account Deletion verification token is not configured.")
+    endpoint_url = _ebay_deletion_endpoint_url(request)
+    digest = hashlib.sha256(f"{challenge_code}{token}{endpoint_url}".encode()).hexdigest()
+    return {"challengeResponse": digest}
+
+
+@syndication_router.post("/ebay/account-deletion", auth=None)
+def ebay_account_deletion_notify(request):
+    """eBay Marketplace Account Deletion POST notification handler."""
+    import json
+
+    try:
+        body = json.loads(request.body.decode("utf-8") or "{}")
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        body = {}
+    data = (body.get("notification") or {}).get("data") or {}
+    identifiers = {
+        str(val).strip().lower()
+        for val in (data.get("userId"), data.get("username"))
+        if str(val or "").strip()
+    }
+    removed = 0
+    if identifiers:
+        for conn in ChannelConnection.objects.filter(channel=ChannelConnection.Channel.EBAY):
+            if conn.shop_domain.strip().lower() in identifiers:
+                conn.delete()
+                removed += 1
+    return {"status": "acknowledged", "removed": removed}

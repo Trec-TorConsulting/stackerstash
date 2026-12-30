@@ -1280,3 +1280,77 @@ def test_default_settings_and_app_registered(settings):
     assert "apps.syndication" in settings.INSTALLED_APPS
     assert settings.SHOPIFY_API_VERSION and settings.EBAY_OAUTH_ENV in {"production", "sandbox"}
     assert Workspace._meta.get_field("owner") is not None
+
+
+@pytest.mark.django_db
+def test_ebay_marketplace_account_deletion_challenge_and_webhook(client, unlimited, settings):
+    import hashlib
+
+    from apps.accounts.models import PlatformSetting
+    from apps.accounts.platform_settings import validate_platform_setting_value
+
+    settings.ALLOWED_HOSTS = ["stackerstash.com", "testserver"]
+    _, ws, _ = unlimited
+    # Without token configured -> 503
+    missing = client.get("/api/v1/syndication/ebay/account-deletion?challenge_code=abc123")
+    assert missing.status_code == 503
+
+    token = validate_platform_setting_value(
+        "EBAY_MARKETPLACE_VERIFICATION_TOKEN",
+        "stackerstash_ebay_verify_token_1234567890",
+    )
+    ps = PlatformSetting(key="EBAY_MARKETPLACE_VERIFICATION_TOKEN")
+    ps.set_value(token)
+    ps.save()
+    resp = client.get(
+        "/api/v1/syndication/ebay/account-deletion?challenge_code=test_challenge_42",
+        HTTP_HOST="stackerstash.com",
+    )
+    assert resp.status_code == 200
+    expected = hashlib.sha256(
+        f"test_challenge_42{token}https://stackerstash.com/api/v1/syndication/ebay/account-deletion".encode()
+    ).hexdigest()
+    assert resp.json()["challengeResponse"] == expected
+
+    conn = ChannelConnection.objects.create(
+        workspace=ws,
+        channel=ChannelConnection.Channel.EBAY,
+        shop_domain="ebay_seller_99",
+        encrypted_tokens="enc",
+    )
+    post_resp = client.post(
+        "/api/v1/syndication/ebay/account-deletion",
+        data={
+            "metadata": {"topic": "MARKETPLACE_ACCOUNT_DELETION"},
+            "notification": {"data": {"username": "ebay_seller_99", "userId": "12345"}},
+        },
+        content_type="application/json",
+    )
+    assert post_resp.status_code == 200
+    assert post_resp.json() == {"status": "acknowledged", "removed": 1}
+    assert not ChannelConnection.objects.filter(id=conn.id).exists()
+
+
+@pytest.mark.django_db
+def test_ebay_global_settings_fallback_for_comps_and_wantlist(unlimited):
+    from apps.accounts.models import PlatformSetting, ProviderCredential
+    from apps.accounts.platform_settings import resolve_ebay_app_credentials
+
+    _, ws, _ = unlimited
+    cid_row = PlatformSetting(key="EBAY_OAUTH_CLIENT_ID")
+    cid_row.set_value("global-ebay-cid")
+    cid_row.save()
+    sec_row = PlatformSetting(key="EBAY_OAUTH_CLIENT_SECRET")
+    sec_row.set_value("global-ebay-sec")
+    sec_row.save()
+
+    assert resolve_ebay_app_credentials(ws) == ("global-ebay-cid", "global-ebay-sec")
+
+    byok_id = ProviderCredential(workspace=ws, provider=ProviderCredential.Provider.EBAY_CLIENT_ID)
+    byok_id.set_secret("byok-ebay-cid")
+    byok_id.save()
+    byok_sec = ProviderCredential(workspace=ws, provider=ProviderCredential.Provider.EBAY_CLIENT_SECRET)
+    byok_sec.set_secret("byok-ebay-sec")
+    byok_sec.save()
+
+    assert resolve_ebay_app_credentials(ws) == ("byok-ebay-cid", "byok-ebay-sec")
