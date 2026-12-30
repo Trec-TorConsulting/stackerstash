@@ -1236,8 +1236,9 @@ def appraise_item(
     gs_tok = _get_workspace_secret(workspace, ProviderCredential.Provider.GREYSHEET_TOKEN)
     numismedia_key = _get_workspace_secret(workspace, ProviderCredential.Provider.NUMISMEDIA_KEY)
     numista_key = _get_workspace_secret(workspace, ProviderCredential.Provider.NUMISTA_KEY)
-    ebay_id = _get_workspace_secret(workspace, ProviderCredential.Provider.EBAY_CLIENT_ID)
-    ebay_secret = _get_workspace_secret(workspace, ProviderCredential.Provider.EBAY_CLIENT_SECRET)
+    from apps.accounts.platform_settings import resolve_ebay_app_credentials
+
+    ebay_id, ebay_secret = resolve_ebay_app_credentials(workspace)
     pricecharting_key = _get_workspace_secret(workspace, ProviderCredential.Provider.PRICECHARTING_API_KEY)
     tcgplayer_id = _get_workspace_secret(workspace, ProviderCredential.Provider.TCGPLAYER_CLIENT_ID)
     tcgplayer_secret = _get_workspace_secret(workspace, ProviderCredential.Provider.TCGPLAYER_CLIENT_SECRET)
