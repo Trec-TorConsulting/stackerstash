@@ -132,7 +132,7 @@ Strict rules:
 - NEVER invent or guess a cert_number or serial_number. Only populate them if clearly legible in the image or barcode hint.
 - Check carefully whether the image shows a real physical item vs. a photo of a screen/monitor, a printed photo, a screenshot, or a synthetic/edited image. Set authenticity flags and add concise warnings if suspicious.
 - If the item is encapsulated in a third-party grading slab (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS, ICG, SEGS, PSA, BGS, CGC, SGC, TAG, etc.), set "category" to "SLAB", populate "grading_service", "grade", "cert_number" (the slab certification/registry number), and "slab_designation" (e.g., First Strike, Early Releases, DCAM, UCAM, PL, DMPL, EPQ, PPQ, Star, CAC, Pedigree, Gem Mint, Pristine). PCGS labels print the coin spec and the certification number as spec/cert (for example 5875.64/53646429). Put only the digits after the slash in "cert_number". For NGC and PMG slabs, "cert_number" is ALWAYS the hyphenated number printed on the FRONT label above the barcode (6-8 digits, hyphen, 3 digits, e.g., 8166626-027); NEVER use the 8-digit security/hologram serial printed under the QR code on the BACK of an NGC slab (e.g., 35665973).
-- STRICT ANTI-HALLUCINATION SLAB RULE: ONLY set "grading_service" to "PCGS", "NGC", "CACG", "ANACS", "ICG", "SEGS", "PMG", "PSA", "BGS", "CGC", "SGC", or "TAG" if that EXACT company name or logo is visibly legible on the slab label! Third-tier or unbranded holders (such as SGS / Star Grading Service with eagle/flag labels and 15-20 digit barcodes, NNC, INB, PCI) MUST use "grading_service": "OTHER". NEVER insert hyphens into barcodes that do not visibly have hyphens.
+- STRICT ANTI-HALLUCINATION SLAB RULE: ONLY set "grading_service" to "PCGS", "NGC", "CACG", "ANACS", "ICG", "SEGS", "PMG", "PSA", "BGS", "CGC", "SGC", or "TAG" if that EXACT company name or logo is visibly legible on the slab label! Third-tier or unbranded holders (such as SGS / Star Grading Service with eagle/flag labels and 15-20 digit barcodes, NNC, INB, PCI) MUST use "grading_service": "OTHER". NEVER insert hyphens into barcodes that do not visibly have hyphens. Coins in round acrylic capsules or 2x2 flips are raw coins ("category": "COIN", "grading_service": "NONE", "cert_number": ""), NOT graded slabs.
 - CANONICAL SOVEREIGN BULLION RULE: For 1 oz sovereign bullion coins (American Silver Eagle, American Gold Eagle, American Gold Buffalo, Canadian Maple Leaf, British Britannia, Austrian Philharmonic, South African Krugerrand), ALWAYS set weight_value=1.0 and weight_unit="OZ_T" (NEVER "31.1 G"), use the official year printed on the coin/holder, and use canonical series/titles like "2026 American Silver Eagle" (without trailing "$1" or "1 oz").
 - PRIVY MARKS, MINT ERRORS & DIE VARIETIES: Carefully inspect obverse and reverse fields for any visible privy marks, mint errors, or die varieties (e.g., DDO/DDR Doubled Die, RPM/OMM, Off-Center, Broadstrike, Wrong Planchet, Cud, Clipped Planchet, Missing Edge Lettering). Record any visibly observed privy/variety in "variety" (and include it in "title"), and any mint error in "error_type".
 - For trading cards, Pokémon cards, Magic: The Gathering, Yu-Gi-Oh!, Lorcana, One Piece, or sports cards (Topps, Panini, Upper Deck, Bowman, etc.): set "category" to "CARD" (or "SLAB" if inside a PSA/BGS/CGC/SGC/TAG slab), default "metal_type" to "NONE" and "weight_value" to 0 for paper/cardstock, BUT if the card is an actual precious-metal card (solid gold/silver/copper metal card, minted metal collectible, stated troy weight or .999 fineness on the card/COA), set metal_type/weight/purity accordingly and keep category="CARD". Do not confuse finish names like "Gold Parallel" or "Gold Holofoil" with actual metal content. Populate "card_game" (e.g. "Pokémon", "Magic: The Gathering", "Basketball", "Baseball", "Football"), "set_name" (including insert/subset name like "Quest for the Crown"), "set_code", "card_number" (e.g. "4/102", "256", "QC-7"), "serial_number" (for numbered parallels like "0644/2026" or "15/99" on front or back), "rarity", "card_finish" (Holo, Reverse Holo, Full Art, Alt Art, Foil, Refractor, Gold Parallel, Rookie Card / RC, etc.), "card_edition" (1st Edition, Shadowless, Unlimited, etc.), "language", and "raw_condition" (NM, LP, MP, HP, DMG) if ungraded.
@@ -443,13 +443,13 @@ def _normalize_candidate(
         )
     )
 
-    raw_cert = str(raw.get("cert_number") or (barcode_hint or "")).strip()
-    safe_cert = _coerce_cert_number(raw_cert, grading_service=grading_service)
-    if not safe_cert and barcode_hint:
+    raw_category = str(raw.get("category") or "").upper()
+    is_slab_or_graded = raw_category == "SLAB" or grading_service not in {"NONE", "", "UNKNOWN"}
+    raw_cert = str(raw.get("cert_number") or (barcode_hint or "")).strip() if is_slab_or_graded else ""
+    safe_cert = _coerce_cert_number(raw_cert, grading_service=grading_service) if is_slab_or_graded else ""
+    if is_slab_or_graded and not safe_cert and barcode_hint:
         safe_cert = _coerce_cert_number(str(barcode_hint), grading_service=grading_service)
     year_norm, notes_norm = _normalize_year_value(str(raw.get("year") or ""), str(raw.get("notes") or ""))
-
-    raw_category = str(raw.get("category") or "").upper()
     saw_flip = raw_category == "FLIPPER" or bool(
         re.search(r"\b2\s*x\s*2\b", f"{raw.get('notes') or ''} {raw.get('title') or ''}", re.I)
     )
@@ -478,7 +478,7 @@ def _normalize_candidate(
         "grading_service": grading_service,
         "cert_number": safe_cert,
         "grade": raw.get("grade") or "",
-        "slab_designation": raw.get("slab_designation") or "",
+        "slab_designation": (raw.get("slab_designation") or "") if is_slab_or_graded else "",
         "strike_designation": raw.get("strike_designation") or "NONE",
         "color_designation": raw.get("color_designation") or "NONE",
         "is_details_grade": bool(raw.get("is_details_grade") or False),

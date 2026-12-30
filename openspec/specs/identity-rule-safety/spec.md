@@ -153,3 +153,14 @@ The system SHALL provide a dry-run-capable repair that recomputes automatically 
 #### Scenario: Repair
 - **WHEN** an unlocked item lost its silver through the unscoped clad rule
 - **THEN** the repair restores the correct metal and records the prior value
+
+### Requirement: Sovereign bullion series respect minimum issue years
+Canonical identity normalization SHALL NOT classify a coin as American Silver Eagle or American Gold Eagle for years prior to 1986, nor as American Gold Buffalo for years prior to 2006. When a U.S. $1 coin dated 1878–1904 is misclassified as an American Silver Eagle, canonicalization SHALL re-route it to Morgan Dollar (`90% Silver`, `26.73 g`, `38.1 mm`).
+
+#### Scenario: 1889 U.S. dollar misclassified as American Silver Eagle
+- **WHEN** an 1889 U.S. $1 coin is passed to canonicalization as an American Silver Eagle
+- **THEN** it is re-routed to `1889 Morgan Silver Dollar` with `Morgan Dollar` series and 90% silver 26.73 g specs
+
+#### Scenario: Pre-1986 year on American Silver Eagle
+- **WHEN** a 1983 coin is passed to canonicalization as an American Silver Eagle
+- **THEN** the impossible `American Silver Eagle` series is cleared and 1 oz `.999` ASE standardization is not applied

@@ -771,8 +771,11 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     // Populate slab info if detected by vision AI and grading service is valid
     const rawService = candidate.grading_service ? candidate.grading_service.toUpperCase().trim() : '';
     const hasValidService = rawService !== '' && rawService !== 'NONE';
+    const normalizedCandCategory = candidate.category
+      ? normalizeIntakeCategory(candidate.category)
+      : '';
 
-    if (hasValidService || candidate.grade || candidate.cert_number) {
+    if (hasValidService || normalizedCandCategory === 'SLAB') {
       setIsGraded(true);
       if (hasValidService) {
         setGradingService(rawService);
@@ -781,12 +784,9 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       if (candidate.cert_number) setCertNumber(candidate.cert_number);
     } else if (!prefilledCert && !opts?.preserveCert) {
       // Clear stale slab mode when AI identifies an ungraded raw coin/item.
-      const normalizedCandCategory = candidate.category
-        ? normalizeIntakeCategory(candidate.category)
-        : '';
-      if ((normalizedCandCategory && normalizedCandCategory !== 'SLAB') || rawService === 'NONE') {
-        setIsGraded(false);
-      }
+      setIsGraded(false);
+      setCertNumber('');
+      setGrade('');
     }
     const candSerial =
       (candidate as { serial_number?: string; assay_serial?: string }).serial_number ||

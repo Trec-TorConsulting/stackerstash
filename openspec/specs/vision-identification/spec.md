@@ -418,6 +418,13 @@ When intake reads a stamped weight from 1/2000 troy ounce through 1 kilogram or 
 - **WHEN** identification reads a stamp of 1/2000 ozt on a gold round
 - **THEN** the saved item weight is 0.0005 troy ounces of gold
 
+### Requirement: Raw capsule and flip coins do not inherit spurious slab certs
+When vision identification classifies an item as a raw coin (`category != "SLAB"` and `grading_service == "NONE"`), candidate normalization SHALL clear `cert_number` and `slab_designation` even if a stray `barcode_hint` or hallucinated cert is present, and mobile scan review SHALL NOT enable graded slab mode or default to `PCGS` without a valid non-`NONE` grading service or `SLAB` category.
+
+#### Scenario: Raw coin in round capsule with stray barcode hint
+- **WHEN** a raw 1889 Morgan Dollar in a round acrylic capsule is identified with `category="COIN"`, `grading_service="NONE"`, and a spurious `barcode_hint`
+- **THEN** normalized `cert_number` and `slab_designation` are empty and scan review keeps graded slab mode disabled
+
 ### Requirement: Silverback intake fills silver weight
 When identification recognizes a Silverback, the system SHALL apply the published silver weight for that denomination. It SHALL NOT apply the Goldback gold formula of denomination divided by 1000.
 

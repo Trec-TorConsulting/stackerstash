@@ -223,12 +223,14 @@ def _canonical_bullion_family(
     notes: str,
     denomination: str,
     metal_type: str,
+    year: str = "",
 ) -> dict[str, Any] | None:
     blob = " ".join(p for p in (title, series, notes) if p)
     if _MULTI_COIN_OR_CUSTOM_RE.search(title) or _FRACTIONAL_OR_MULTI_OZ_RE.search(blob):
         return None
+    yr_int = int(year) if str(year or "").strip().isdigit() else None
 
-    if _ASE_RE.search(blob) and (
+    if _ASE_RE.search(blob) and (yr_int is None or yr_int >= 1986) and (
         metal_type in {"SILVER", "NONE", ""} or "SILVER" in blob.upper() or "$" in denomination
     ):
         return {
@@ -246,7 +248,7 @@ def _canonical_bullion_family(
             "composition": "99.9% Silver",
             "edge_type": "Reeded",
         }
-    if _AGE_RE.search(blob):
+    if _AGE_RE.search(blob) and (yr_int is None or yr_int >= 1986):
         return {
             "family_series": "American Gold Eagle",
             "title_series": "American Gold Eagle",
@@ -262,7 +264,7 @@ def _canonical_bullion_family(
             "composition": "91.67% Gold, 3% Silver, 5.33% Copper",
             "edge_type": "Reeded",
         }
-    if _BUFFALO_GOLD_RE.search(blob):
+    if _BUFFALO_GOLD_RE.search(blob) and (yr_int is None or yr_int >= 2006):
         return {
             "family_series": "American Gold Buffalo",
             "title_series": "American Gold Buffalo",
@@ -690,6 +692,41 @@ def canonicalize_identity_candidate(
         )
         return cand
 
+    # Guard impossible pre-1986 American Silver Eagle classifications (ASE started 1986).
+    if (
+        year_norm.isdigit()
+        and int(year_norm) < 1986
+        and _ASE_RE.search(f"{title_s} {series_s}")
+    ):
+        yr_int = int(year_norm)
+        if is_us_coin_ctx and 1878 <= yr_int <= 1904 and denom_s.strip().upper() in {"", "$1", "1 DOLLAR", "ONE DOLLAR"}:
+            cand["country"] = "United States"
+            cand["mint_or_refiner"] = "U.S. Mint"
+            cand["denomination"] = "$1"
+            cand["series"] = "Morgan Dollar"
+            cand["metal_type"] = "SILVER"
+            cand["purity"] = 0.900
+            cand["weight_value"] = 26.73
+            cand["weight_unit"] = "G"
+            cand["gross_weight_grams"] = 26.73
+            cand["diameter_mm"] = 38.1
+            cand["composition"] = "90% Silver, 10% Copper"
+            cand["edge_type"] = "Reeded"
+            cand["title"] = build_canonical_title_for_family(
+                year=year_norm,
+                mint_mark=str(cand.get("mint_mark") or ""),
+                title_series="Morgan Silver Dollar",
+                variants=variants,
+            )
+            return cand
+        if _ASE_RE.search(series_s):
+            cand["series"] = ""
+            series_s = ""
+        if _ASE_RE.search(title_s):
+            cleaned_ase = _ASE_RE.sub("", title_s).strip(" -–—")
+            cand["title"] = cleaned_ase or year_norm
+            title_s = cand["title"]
+
     # 6. Standardize 1 oz sovereign bullion families (e.g. 2026 American Silver Eagle)
     family = _canonical_bullion_family(
         title=title_s,
@@ -697,6 +734,7 @@ def canonicalize_identity_candidate(
         notes=notes_s,
         denomination=denom_s,
         metal_type=metal_s,
+        year=year_norm,
     )
     if family and _is_standard_1oz_weight(cand.get("weight_value"), str(cand.get("weight_unit") or "OZ_T")):
         cand["country"] = family["country"]

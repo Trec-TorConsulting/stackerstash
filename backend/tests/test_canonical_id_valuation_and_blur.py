@@ -372,3 +372,66 @@ def test_normalize_grade_code_cases():
     assert normalize_grade_code("ms 69") == "MS69"
     assert normalize_grade_code("PF-70 UCAM") == "PF70 UCAM"
     assert normalize_grade_code("10") == "10"
+
+
+def test_pre_1986_ase_reroutes_1889_to_morgan_and_rejects_1983_ase():
+    morgan = canonicalize_identity_candidate(
+        {
+            "category": "COIN",
+            "title": "1889 American Silver Eagle",
+            "country": "United States",
+            "year": "1889",
+            "series": "American Silver Eagle",
+            "denomination": "$1",
+            "metal_type": "SILVER",
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "purity": 0.999,
+        }
+    )
+    assert morgan["series"] == "Morgan Dollar"
+    assert morgan["title"] == "1889 Morgan Silver Dollar"
+    assert morgan["purity"] == 0.900
+    assert morgan["weight_value"] == 26.73
+    assert morgan["weight_unit"] == "G"
+    assert morgan["diameter_mm"] == 38.1
+
+    non_ase_1983 = canonicalize_identity_candidate(
+        {
+            "category": "COIN",
+            "title": "1983 American Silver Eagle",
+            "country": "United States",
+            "year": "1983",
+            "series": "American Silver Eagle",
+            "denomination": "$1",
+            "metal_type": "SILVER",
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "purity": 0.999,
+        }
+    )
+    assert "American Silver Eagle" not in non_ase_1983["series"]
+    assert "American Silver Eagle" not in non_ase_1983["title"]
+
+
+def test_raw_capsule_coin_clears_spurious_cert_and_slab_designation():
+    cand = _normalize_candidate(
+        {
+            "category": "COIN",
+            "title": "1889 Morgan Silver Dollar",
+            "country": "United States",
+            "year": "1889",
+            "series": "Morgan Dollar",
+            "denomination": "$1",
+            "metal_type": "SILVER",
+            "grading_service": "NONE",
+            "cert_number": "99999995",
+            "slab_designation": "99999995",
+            "notes": "Housed in a round acrylic capsule.",
+        },
+        barcode_hint="99999995",
+    )
+    assert cand["category"] == "COIN"
+    assert cand["grading_service"] == "NONE"
+    assert cand["cert_number"] == ""
+    assert cand["slab_designation"] == ""
