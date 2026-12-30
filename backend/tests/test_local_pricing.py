@@ -256,3 +256,138 @@ def test_reference_pricing_api_lookup_and_status(api_client, user_a):
     task_res = sync_daily_local_pricing_task(offline=True)
     assert task_res["total_upserted"] >= 50
 
+
+@pytest.mark.django_db
+def test_us_denom_fallbacks_and_common_baseline_buckets():
+    from apps.valuation.pricing_sync import run_daily_local_pricing_sync
+
+    cache.clear()
+    run_daily_local_pricing_sync(offline=True)
+
+    # 1. Generic post-1964 clad US coins without series name in title
+    penny_2025 = _make_item(
+        title="2025 Penny",
+        category=CollectionItem.Category.SLAB,
+        year="2025",
+        denomination="1 cent",
+        series="Final Circulation Cents",
+        metal_type="NONE",
+        fine_troy_oz=Decimal("0"),
+        melt_value_unit=Decimal("0"),
+        grading_service=CollectionItem.GradingService.NGC,
+        grade="BRILLIANT UNCIRCULATED",
+    )
+    assert build_canonical_pricing_keys(penny_2025)["primary_key"] == "coin:us:circulating_clad:cent"
+    assert lookup_local_price(penny_2025) is not None
+
+    q_2006 = _make_item(
+        title="2006 25 Cents (PCGS MS67)",
+        category=CollectionItem.Category.SLAB,
+        year="2006",
+        denomination="25 Cents",
+        series="",
+        metal_type="NONE",
+        fine_troy_oz=Decimal("0"),
+        melt_value_unit=Decimal("0"),
+        grading_service=CollectionItem.GradingService.PCGS,
+        grade="MS67",
+    )
+    assert build_canonical_pricing_keys(q_2006)["primary_key"] == "coin:us:circulating_clad:quarter"
+    assert lookup_local_price(q_2006) is not None
+
+    half_2026 = _make_item(
+        title="2026 Semiquincentennial Half Dollar",
+        category=CollectionItem.Category.SLAB,
+        year="2026",
+        denomination="50 Cents",
+        series="",
+        notes="encapsulated in case",
+        metal_type="NONE",
+        fine_troy_oz=Decimal("0"),
+        melt_value_unit=Decimal("0"),
+        grading_service=CollectionItem.GradingService.PCGS,
+        grade="MS65",
+    )
+    assert build_canonical_pricing_keys(half_2026)["primary_key"] == "coin:us:circulating_clad:half_dollar"
+    assert lookup_local_price(half_2026) is not None
+
+    # 2. Pre-1965 silver quarter & half without 'Washington'/'Walking Liberty' in title
+    q_1948 = _make_item(
+        title="1948 25 Cents",
+        category=CollectionItem.Category.COIN,
+        year="1948",
+        denomination="25 Cents",
+        series="",
+        metal_type="NONE",
+        fine_troy_oz=Decimal("0"),
+        melt_value_unit=Decimal("0"),
+        grading_service=CollectionItem.GradingService.PCGS,
+        grade="MS65",
+    )
+    assert build_canonical_pricing_keys(q_1948)["primary_key"] == "coin:us:washington_silver_quarter:1948:none"
+
+    q_1963 = _make_item(
+        title="1963-D",
+        category=CollectionItem.Category.SLAB,
+        year="1963",
+        mint_mark="D",
+        denomination="25C",
+        notes="Matched near Lincoln",
+        metal_type="SILVER",
+        fine_troy_oz=Decimal("0"),
+        melt_value_unit=Decimal("0"),
+        grading_service=CollectionItem.GradingService.PCGS,
+        grade="MS64",
+    )
+    assert build_canonical_pricing_keys(q_1963)["primary_key"] == "coin:us:washington_silver_quarter:1963:D"
+
+    h_1963 = _make_item(
+        title="1963 Half Dollar",
+        category=CollectionItem.Category.COIN,
+        year="1963",
+        denomination="50C",
+        series="",
+        metal_type="SILVER",
+        fine_troy_oz=Decimal("0"),
+        melt_value_unit=Decimal("0"),
+        grading_service=CollectionItem.GradingService.NONE,
+        grade="",
+    )
+    assert build_canonical_pricing_keys(h_1963)["primary_key"] == "coin:us:walking_liberty_half:1963:none"
+
+    # 3. Modern dollar fallback (1971 Ike Dollar with metal='SILVER' flag -> us_modern_dollar -> clad dollar)
+    ike_1971 = _make_item(
+        title="Ike Dollar",
+        category=CollectionItem.Category.SLAB,
+        year="1971",
+        denomination="$1",
+        series="Ike Dollar",
+        metal_type="SILVER",
+        fine_troy_oz=Decimal("0"),
+        melt_value_unit=Decimal("0"),
+        grading_service=CollectionItem.GradingService.ICG,
+        grade="GENUINE",
+    )
+    ike_keys = build_canonical_pricing_keys(ike_1971)
+    assert ike_keys["primary_key"] == "coin:us:us_modern_dollar:1971:none"
+    assert "coin:us:circulating_clad:dollar" in ike_keys["fallback_keys"]
+    assert lookup_local_price(ike_1971) is not None
+
+    # 4. Lincoln Cent PF67 (PR_PF) and 1909 VDB (ANY) resolve against coin:us:lincoln_cent:common VF baseline
+    pf_cent = _make_item(
+        title="1964 1 Cent Lincoln Cent (NGC PF67)",
+        category=CollectionItem.Category.SLAB,
+        year="1964",
+        denomination="1 Cent",
+        series="Lincoln Cent",
+        metal_type="NONE",
+        fine_troy_oz=Decimal("0"),
+        melt_value_unit=Decimal("0"),
+        grading_service=CollectionItem.GradingService.NGC,
+        grade="PF67",
+    )
+    pf_res = lookup_local_price(pf_cent)
+    assert pf_res is not None
+    assert pf_res["canonical_key"] == "coin:us:lincoln_cent:common"
+    assert pf_res["market_value"] >= Decimal("0.25")
+
