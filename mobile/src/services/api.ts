@@ -1085,7 +1085,12 @@ export const api = {
   identifyImages: async (
     fileUris: string[],
     intakeMode = 'camera',
-    options?: { forceVisionAi?: boolean; allowAiEscalation?: boolean },
+    options?: {
+      forceVisionAi?: boolean;
+      allowAiEscalation?: boolean;
+      barcodeHint?: string;
+      ocrTextHint?: string;
+    },
   ) => {
     const form = new FormData();
     for (let idx = 0; idx < fileUris.length; idx++) {
@@ -1095,6 +1100,14 @@ export const api = {
       form.append('files', filePart as unknown as Blob, filename);
     }
     form.append('intake_mode', intakeMode);
+    const trimmedBarcode = options?.barcodeHint?.trim();
+    if (trimmedBarcode && /^[A-Za-z0-9._/-]{1,32}$/.test(trimmedBarcode)) {
+      form.append('barcode_hint', trimmedBarcode);
+    }
+    const trimmedOcr = options?.ocrTextHint?.trim();
+    if (trimmedOcr) {
+      form.append('ocr_text_hint', trimmedOcr.slice(0, 4000));
+    }
     if (options?.forceVisionAi) {
       form.append('force_vision_ai', 'true');
     }

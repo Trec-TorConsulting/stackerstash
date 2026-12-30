@@ -2232,11 +2232,15 @@ export const api = {
     barcodeHint?: string,
     intakeMode: "camera" | "upload" = "camera",
     identifyMode: "full" | "fast_local" = "full",
-    options?: { forceVisionAi?: boolean; allowAiEscalation?: boolean }
+    options?: { forceVisionAi?: boolean; allowAiEscalation?: boolean; ocrTextHint?: string }
   ) => {
     const form = new FormData();
     files.forEach((f) => form.append("files", f));
     if (barcodeHint) form.append("barcode_hint", barcodeHint);
+    const trimmedOcr = options?.ocrTextHint?.trim();
+    if (trimmedOcr) {
+      form.append("ocr_text_hint", trimmedOcr.slice(0, 4000));
+    }
     form.append("intake_mode", intakeMode);
     if (identifyMode !== "full") {
       form.append("identify_mode", identifyMode);

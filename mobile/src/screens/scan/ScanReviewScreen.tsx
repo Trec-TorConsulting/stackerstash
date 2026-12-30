@@ -56,10 +56,9 @@ import { mergeIdentifyFaces, type FieldConflict } from '../../scan/identifyMerge
 import { normalizeImage } from '../../scan/normalizeImage';
 import { evaluateImageUriGlare } from '../../scan/assist/reviewGlare';
 import {
-  detectImageBarcodes,
+  extractOnDeviceScanInfo,
   isNativeVisionAvailable,
   liftSubjectFromImage,
-  recognizeImageText,
 } from '../../services/nativeVision';
 import { recordSuccessfulScanSave } from '../../services/storeReview';
 import {
@@ -436,19 +435,8 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     if (!orderedUris.length) return;
     setVisionBusy(true);
     try {
-      const results = await Promise.all(
-        orderedUris.map(async (u) => ({
-          ocr: await recognizeImageText(u),
-          barcodes: await detectImageBarcodes(u),
-        })),
-      );
-      const barcodeCert =
-        results.flatMap((r) => r.barcodes).find((b) => b.parsed)?.parsed ?? null;
-      const allCertCandidates = results.flatMap((r) => r.ocr.certCandidates);
-      const allSerials = Array.from(
-        new Set(results.flatMap((r) => r.ocr.serialCandidates)),
-      );
-      const cert = barcodeCert ?? allCertCandidates[0] ?? null;
+      const info = await extractOnDeviceScanInfo(orderedUris);
+      const { cert, serialCandidates: allSerials, available: anyAvailable } = info;
       if (cert) {
         setIsGraded(true);
         if (cert.grading_service) setGradingService(cert.grading_service);
@@ -458,7 +446,6 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       if (allSerials.length > 0) {
         setSerialNumber(allSerials[0]);
       }
-      const anyAvailable = results.some((r) => r.ocr.available);
       setAiNotice(
         cert
           ? `On-Device Vision found ${cert.grading_service || 'cert'} #${cert.cert_number}.`
@@ -577,16 +564,56 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
         return;
       }
 
+      // Run On-Device OCR first when available to maximize local extraction before calling AI.
+      let onDeviceText = '';
+      let onDeviceCert: {
+        grading_service?: string | null;
+        grade?: string | null;
+        cert_number: string;
+      } | null = null;
+      if (isNativeVisionAvailable()) {
+        try {
+          const ocrOrderedUris = (
+            category === 'BAR' || geigerBar || shapeMode === 'bar'
+              ? [nextReverse, nextObverse]
+              : [nextObverse, nextReverse]
+          ).filter(Boolean) as string[];
+          const onDevice = await extractOnDeviceScanInfo(ocrOrderedUris);
+          onDeviceText = onDevice.fullText;
+          onDeviceCert = onDevice.cert;
+          if (onDevice.cert && !certNumber.trim()) {
+            setIsGraded(true);
+            if (onDevice.cert.grading_service) setGradingService(onDevice.cert.grading_service);
+            if (onDevice.cert.grade) setGrade(onDevice.cert.grade);
+            setCertNumber(onDevice.cert.cert_number);
+          }
+          if (onDevice.serialCandidates.length > 0 && !serialNumber.trim()) {
+            setSerialNumber(onDevice.serialCandidates[0]);
+          }
+          if (onDevice.fullText || onDevice.cert || onDevice.serialCandidates.length > 0) {
+            setAiNotice('On-Device OCR extracted details — running AI identification…');
+          }
+        } catch {
+          // Fail open to AI identification if on-device OCR errors.
+        }
+      }
+
+      const effectiveBarcodeHint =
+        certNumber.trim() || onDeviceCert?.cert_number || prefilledCert?.cert_number || '';
+      const effectiveQueryText = [name?.trim() || '', onDeviceText].filter(Boolean).join('\n').trim();
+
       const askBeforeByok = override?.forceVisionAi ? false : await getAskBeforeByokEscalation();
-      if (!override?.forceVisionAi && (name?.trim() || certNumber?.trim())) {
+      if (!override?.forceVisionAi && (effectiveQueryText || effectiveBarcodeHint)) {
         const pre = await runMobileOfflinePrecheck({
-          queryText: name?.trim() || '',
-          barcodeHint: certNumber?.trim() || '',
+          queryText: effectiveQueryText,
+          barcodeHint: effectiveBarcodeHint,
         });
         if (pre.matched && pre.candidate && askBeforeByok) {
           setLastGateDecision('DEFERRED_OFFLINE');
           setLastProviderUsed('LOCAL_OFFLINE_CORPUS');
-          applyCandidate(pre.candidate as any);
+          applyCandidate(pre.candidate as any, {
+            preserveCert: Boolean(prefilledCert || onDeviceCert),
+          });
           setAiNotice('Matched locally from offline corpus (0 network / AI tokens).');
           return;
         }
@@ -594,6 +621,8 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       const response = await api.identifyImages(uris, 'camera', {
         forceVisionAi: override?.forceVisionAi,
         allowAiEscalation: override?.forceVisionAi ? true : !askBeforeByok,
+        ...(effectiveBarcodeHint ? { barcodeHint: effectiveBarcodeHint } : {}),
+        ...(onDeviceText ? { ocrTextHint: onDeviceText } : {}),
       });
       setLastGateDecision(response.gate_decision ?? null);
       setLastProviderUsed(response.provider_used ?? null);
@@ -615,7 +644,9 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
 
       if (candidates.length > 0) {
         setAiSuggestions(candidates);
-        applyCandidate(candidates[0]);
+        applyCandidate(candidates[0], {
+          preserveCert: Boolean(prefilledCert || onDeviceCert),
+        });
         if (response.warning) {
           const w = String(response.warning);
           // Cascade/OCR-skip telemetry is noisy — keep a short user-facing notice.
@@ -683,7 +714,10 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   }, [photosReady]);
 
   // Apply candidate metadata to form (never auto-creates vault items)
-  const applyCandidate = (candidate: VisionIdentifyCandidate) => {
+  const applyCandidate = (
+    candidate: VisionIdentifyCandidate,
+    opts?: { preserveCert?: boolean },
+  ) => {
     if (candidate.title || candidate.name) {
       setName((candidate.title || candidate.name || '').trim());
     }
@@ -745,7 +779,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       }
       if (candidate.grade) setGrade(candidate.grade);
       if (candidate.cert_number) setCertNumber(candidate.cert_number);
-    } else if (!prefilledCert) {
+    } else if (!prefilledCert && !opts?.preserveCert) {
       // Clear stale slab mode when AI identifies an ungraded raw coin/item.
       const normalizedCandCategory = candidate.category
         ? normalizeIntakeCategory(candidate.category)

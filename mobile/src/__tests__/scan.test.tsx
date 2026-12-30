@@ -510,6 +510,110 @@ describe('Scan Section Tests', () => {
       });
     });
 
+    it('runs on-device Vision OCR before AI identify, passes hints, and preserves cert/serial', async () => {
+      const NativeMod = require('stackers-ios-native');
+      const prevNative = NativeMod.default;
+      const callOrder: string[] = [];
+
+      NativeMod.default = {
+        recognizeImageText: jest.fn(async (uri: string) => {
+          callOrder.push(`ocr:${uri}`);
+          return uri.includes('obverse')
+            ? [
+                {
+                  text: 'PCGS MS65 1921 Morgan Dollar #48291045',
+                  confidence: 0.99,
+                  box: { x: 0, y: 0, width: 0.8, height: 0.1 },
+                },
+                {
+                  text: 'https://www.pcgs.com/cert/48291045',
+                  confidence: 0.99,
+                  box: { x: 0, y: 0.1, width: 0.8, height: 0.1 },
+                },
+              ]
+            : [
+                {
+                  text: 'A 9988776',
+                  confidence: 0.97,
+                  box: { x: 0, y: 0.2, width: 0.4, height: 0.1 },
+                },
+              ];
+        }),
+        detectImageBarcodes: jest.fn(async () => []),
+      };
+
+      (api.identifyImages as jest.Mock).mockImplementation(async () => {
+        callOrder.push('ai');
+        return {
+          provider_used: 'GEMINI',
+          candidate: {
+            title: '1921 Morgan Silver Dollar',
+            category: 'COIN',
+            grading_service: 'NONE',
+          },
+        };
+      });
+
+      try {
+        await render(
+          <QueryClientProvider client={queryClient}>
+            <ScanReviewScreen {...defaultProps} />
+          </QueryClientProvider>
+        );
+
+        await waitFor(() => {
+          expect(api.identifyImages).toHaveBeenCalledWith(
+            ['file:///path/obverse.jpg', 'file:///path/reverse.jpg'],
+            'camera',
+            expect.objectContaining({
+              barcodeHint: '48291045',
+              ocrTextHint: expect.stringContaining('PCGS MS65 1921 Morgan Dollar #48291045'),
+            })
+          );
+        });
+
+        expect(callOrder.indexOf('ocr:file:///path/obverse.jpg')).toBeGreaterThanOrEqual(0);
+        expect(callOrder.indexOf('ocr:file:///path/reverse.jpg')).toBeGreaterThanOrEqual(0);
+        expect(callOrder.indexOf('ai')).toBeGreaterThan(callOrder.indexOf('ocr:file:///path/obverse.jpg'));
+        expect(callOrder.indexOf('ai')).toBeGreaterThan(callOrder.indexOf('ocr:file:///path/reverse.jpg'));
+        expect(screen.getByTestId('serial-number-input').props.value).toBe('A9988776');
+        expect(screen.getByTestId('cert-number-input').props.value).toBe('48291045');
+      } finally {
+        NativeMod.default = prevNative;
+      }
+    });
+
+    it('proceeds directly to AI identify when on-device Vision throws', async () => {
+      const NativeMod = require('stackers-ios-native');
+      const prevNative = NativeMod.default;
+      NativeMod.default = {
+        recognizeImageText: jest.fn(async () => {
+          throw new Error('vision unavailable');
+        }),
+        detectImageBarcodes: jest.fn(async () => {
+          throw new Error('barcode unavailable');
+        }),
+      };
+      (api.identifyImages as jest.Mock).mockResolvedValue({
+        provider_used: 'GEMINI',
+        candidate: { title: '1922 Peace Dollar', category: 'COIN' },
+      });
+
+      try {
+        await render(
+          <QueryClientProvider client={queryClient}>
+            <ScanReviewScreen {...defaultProps} />
+          </QueryClientProvider>
+        );
+        await waitFor(() => {
+          expect(api.identifyImages).toHaveBeenCalled();
+          expect(screen.getByTestId('item-name-input').props.value).toBe('1922 Peace Dollar');
+        });
+      } finally {
+        NativeMod.default = prevNative;
+      }
+    });
+
     it('toggles contextual slab details and saves grading information', async () => {
       (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_slab_1', name: 'PCGS MS65 Morgan' });
       (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });

@@ -5,6 +5,7 @@ import {
   detectDocumentRectangle,
   detectImageBarcodes,
   extractBanknoteSerials,
+  extractOnDeviceScanInfo,
   isNativeVisionAvailable,
   liftSubjectFromImage,
   recognizeImageText,
@@ -95,6 +96,67 @@ describe('iOS Native Vision & Core NFC', () => {
     expect(rect?.confidence).toBe(0.9);
 
     expect(await liftSubjectFromImage('file:///coin.jpg')).toBe('file:///tmp/cutout.png');
+  });
+
+  it('merges multi-side OCR text, reparses barcodes with cross-side context, and handles failures gracefully', async () => {
+    expect(await extractOnDeviceScanInfo([])).toEqual({
+      available: false,
+      fullText: '',
+      cert: null,
+      serialCandidates: [],
+      certCandidates: [],
+      barcodes: [],
+    });
+    expect(await extractOnDeviceScanInfo(['file:///a.jpg'])).toMatchObject({
+      available: false,
+      fullText: '',
+      cert: null,
+    });
+
+    (NativeMod as any).default = {
+      recognizeImageText: jest.fn(async (uri: string) => {
+        if (uri.includes('bad')) throw new Error('ocr error');
+        if (uri.includes('front')) {
+          return [
+            { text: 'NGC', confidence: 0.99, box: { x: 0, y: 0, width: 0.2, height: 0.1 } },
+            { text: '   ', confidence: 0.5, box: { x: 0, y: 0, width: 0.1, height: 0.1 } },
+            { text: '2021 Morgan Dollar', confidence: 0.98, box: { x: 0, y: 0.2, width: 0.5, height: 0.1 } },
+          ];
+        }
+        return [
+          { text: 'ngc', confidence: 0.95, box: { x: 0, y: 0, width: 0.2, height: 0.1 } },
+          { text: 'A 1234567', confidence: 0.94, box: { x: 0, y: 0.4, width: 0.3, height: 0.1 } },
+          { text: 'https://www.pcgs.com/cert/48291045', confidence: 0.96, box: { x: 0, y: 0.5, width: 0.5, height: 0.1 } },
+        ];
+      }),
+      detectImageBarcodes: jest.fn(async (uri: string) => {
+        if (uri.includes('bad')) throw new Error('barcode error');
+        if (uri.includes('back')) {
+          return [
+            {
+              value: '6255905-034',
+              symbology: 'VNBarcodeSymbologyCode128',
+              box: { x: 0, y: 0, width: 0.4, height: 0.2 },
+            },
+          ];
+        }
+        return [];
+      }),
+    };
+
+    const combined = await extractOnDeviceScanInfo([
+      'file:///front.jpg',
+      'file:///back.jpg',
+      'file:///bad.jpg',
+    ]);
+    expect(combined.available).toBe(true);
+    expect(combined.fullText).toBe(
+      'NGC\n2021 Morgan Dollar\nA 1234567\nhttps://www.pcgs.com/cert/48291045',
+    );
+    expect(combined.cert?.cert_number).toBe('6255905-034');
+    expect(combined.cert?.grading_service).toBe('NGC');
+    expect(combined.serialCandidates).toContain('A1234567');
+    expect(combined.certCandidates.map((c) => c.cert_number)).toContain('48291045');
   });
 
   it('parses, scans, and writes NFC NDEF URLs safely', async () => {

@@ -2445,6 +2445,33 @@ def _try_live_cert_identification(
     )
 
 
+_OCR_CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+def _merge_ocr_texts(
+    primary: str | None,
+    secondary: str | None,
+    *,
+    max_chars: int = 4000,
+) -> str:
+    """Merge onboard/client OCR text and server OCR text with case-insensitive line deduplication."""
+    lines: list[str] = []
+    seen: set[str] = set()
+    for source in (primary, secondary):
+        if not source:
+            continue
+        cleaned = _OCR_CONTROL_RE.sub("", str(source))
+        for raw_line in cleaned.splitlines():
+            trimmed = raw_line.strip()
+            if not trimmed:
+                continue
+            key = trimmed.casefold()
+            if key not in seen:
+                seen.add(key)
+                lines.append(trimmed)
+    return "\n".join(lines)[:max_chars]
+
+
 def identify_images(
     images: list[tuple[bytes, str]],
     workspace: Workspace,
@@ -2453,6 +2480,7 @@ def identify_images(
     identify_mode: str = "full",
     force_vision_ai: bool = False,
     allow_ai_escalation: bool = True,
+    client_ocr_text: str | None = None,
 ) -> dict[str, Any]:
     """
     Identify item metadata using a local-first cascade:
@@ -2507,17 +2535,19 @@ def identify_images(
     if not barcode_hint:
         barcode_hint = extract_barcode_hint(images) or None
 
-    ocr_text = ""
-    hints: dict[str, Any] = {}
+    server_ocr_text = ""
     try:
         try:
-            ocr_text = extract_text_from_images(images, deadline=deadline)
+            server_ocr_text = extract_text_from_images(images, deadline=deadline)
         except TypeError:
-            ocr_text = extract_text_from_images(images)
-        if ocr_text.strip() or barcode_hint:
-            hints = parse_ocr_numismatic_hints(ocr_text, barcode_hint=barcode_hint)
+            server_ocr_text = extract_text_from_images(images)
     except Exception as exc:
         logger.debug("Pre-vision OCR pass skipped: %s", exc)
+
+    ocr_text = _merge_ocr_texts(client_ocr_text, server_ocr_text)
+    hints: dict[str, Any] = {}
+    if ocr_text.strip() or barcode_hint:
+        hints = parse_ocr_numismatic_hints(ocr_text, barcode_hint=barcode_hint)
 
     barcode_meta: dict[str, Any] = {}
     try:
@@ -3060,7 +3090,7 @@ def identify_images(
 
     # 4. Compact composite Vision AI escalation
     if ocr_text and ocr_text.strip():
-        prompt += f"\nLocal OCR text extracted from the image(s) (verify visually, may be partial):\n{ocr_text.strip()[:600]}\n"
+        prompt += f"\nLocal OCR text extracted from the image(s) (verify visually, may be partial):\n{ocr_text.strip()[:1200]}\n"
     compact_vision_images = _build_vision_composite(vision_images, max_side=1600)
 
     has_byok = bool(
@@ -3299,7 +3329,7 @@ def identify_images(
                 )
                 if deadline - time.monotonic() >= 6.0:
                     try:
-                        ocr_text = extract_text_from_images(ollama_images)
+                        ocr_text = _merge_ocr_texts(ocr_text, extract_text_from_images(ollama_images))
                         if ocr_text.strip():
                             ocr_hints = parse_ocr_numismatic_hints(
                                 ocr_text, barcode_hint=barcode_hint
