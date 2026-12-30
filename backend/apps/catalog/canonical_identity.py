@@ -881,6 +881,36 @@ def canonicalize_collection_item(item: Any) -> bool:
         item.attributes = attrs
         changed = True
 
+    # Hyphenated 6-8+3 digit certs (e.g. 317860-048) are NGC, never PCGS.
+    if (
+        prov.get("grading_service") != "USER"
+        and str(getattr(item, "grading_service", "") or "").upper() == "PCGS"
+        and re.fullmatch(r"\d{6,8}-\d{3}", str(getattr(item, "cert_number", "") or "").strip())
+    ):
+        item.grading_service = "NGC"
+        changed = True
+
+    # CACG is a grading service, not a CAC green/gold sticker on another holder.
+    if (
+        prov.get("cac_sticker") != "USER"
+        and str(getattr(item, "grading_service", "") or "").upper() == "CACG"
+        and str(getattr(item, "cac_sticker", "") or "").upper() not in {"", "NONE"}
+    ):
+        item.cac_sticker = "NONE"
+        changed = True
+
+    # Keep details_reason and surface_problems synchronized.
+    det_reason = str(getattr(item, "details_reason", "") or "NONE").upper()
+    probs = list(getattr(item, "surface_problems", None) or [])
+    if det_reason != "NONE":
+        if not getattr(item, "is_details_grade", False):
+            item.is_details_grade = True
+            changed = True
+        if det_reason not in probs:
+            probs.insert(0, det_reason)
+            item.surface_problems = probs
+            changed = True
+
     if changed:
         from apps.catalog.models import compute_fine_troy_oz
 

@@ -462,6 +462,7 @@ def extract_grade_modifiers(
     slab_designation: str = "",
     *,
     category: str = "COIN",
+    grading_service: str = "",
 ) -> dict[str, Any]:
     """Deterministically extract structured grading modifiers from free text."""
     combined = f"{grade_text or ''} {slab_designation or ''}".strip()
@@ -496,10 +497,19 @@ def extract_grade_modifiers(
             break
 
     cac = "NONE"
-    if re.search(r"\bCAC\s+GOLD\b|\bGOLD\s+BEAN\b", combined, re.I):
-        cac = "GOLD"
-    elif re.search(r"\bCAC(?:\s+GREEN)?\b|\bGREEN\s+BEAN\b", combined, re.I):
-        cac = "GREEN"
+    svc_u = (grading_service or "").strip().upper()
+    is_cacg_grade_text = svc_u == "CACG" or bool(
+        re.search(
+            r"\bCACG\b|\bCAC\s+(?:MS|PF|PR|AU|XF|EF|VF|F|VG|G|AG|FR|PO|GENUINE|DETAILS)\b",
+            combined,
+            re.I,
+        )
+    )
+    if not is_cacg_grade_text:
+        if re.search(r"\bCAC\s+GOLD\b|\bGOLD\s+BEAN\b", combined, re.I):
+            cac = "GOLD"
+        elif re.search(r"\bCAC(?:\s+GREEN)?\b|\bGREEN\s+BEAN\b", combined, re.I):
+            cac = "GREEN"
 
     return {
         "numeric_grade": None if is_details else parse_numeric_grade(grade_text, category=category),
