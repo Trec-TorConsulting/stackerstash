@@ -924,9 +924,11 @@ export interface RegistryTemplate {
   slug: string;
   name: string;
   category: "COIN" | "PAPER" | "CARD";
+  subcategory?: string;
   description: string;
   is_official: boolean;
   slot_count: number;
+  key_date_count?: number;
 }
 
 export interface RegistrySlotItem {

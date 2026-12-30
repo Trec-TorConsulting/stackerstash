@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from .seed_catalog import EXPANDED_TEMPLATES
+
 SlotSpec = tuple[str, dict[str, Any], float, bool]
 TemplateSpec = dict[str, Any]
 
@@ -97,11 +99,11 @@ def _lincoln_slots() -> list[SlotSpec]:
 
 
 # ---------------------------------------------------------------------------
-# American Silver Eagles (1986-2025)
+# American Silver Eagles (1986-2026)
 # ---------------------------------------------------------------------------
 def _ase_slots() -> list[SlotSpec]:
     slots: list[SlotSpec] = []
-    for year in range(1986, 2026):
+    for year in range(1986, 2027):
         base = {"year": year, "denomination": "dollar", "keywords_any": ["silver eagle", "american eagle"]}
         if year == 2021:
             slots.append(("2021 Silver Eagle (Type 1)", {**base, "keywords_any": ["type 1", "heraldic"]}, 1.0, False))
@@ -326,6 +328,7 @@ TEMPLATES: list[TemplateSpec] = [
         "slug": "dansco-7070-us-type-set",
         "name": "Dansco 7070 US Type Set",
         "category": "COIN",
+        "subcategory": "US_TYPE",
         "description": "Classic Dansco 7070 album of United States type coins from cents to dollars.",
         "slots": _DANSCO_7070,
     },
@@ -333,6 +336,7 @@ TEMPLATES: list[TemplateSpec] = [
         "slug": "morgan-dollars",
         "name": "Morgan Dollars",
         "category": "COIN",
+        "subcategory": "US_DOLLARS",
         "description": "Complete Morgan silver dollar date and mint-mark set, 1878-1904 and 1921.",
         "slots": _morgan_slots(),
     },
@@ -340,6 +344,7 @@ TEMPLATES: list[TemplateSpec] = [
         "slug": "lincoln-cents",
         "name": "Lincoln Cents",
         "category": "COIN",
+        "subcategory": "US_CENTS",
         "description": "Lincoln Wheat cent date and mint-mark set, 1909-1958.",
         "slots": _lincoln_slots(),
     },
@@ -347,6 +352,7 @@ TEMPLATES: list[TemplateSpec] = [
         "slug": "lincoln-cents-whitman-1",
         "name": "Lincoln Cents Whitman Folder #1 (1909–1940)",
         "category": "COIN",
+        "subcategory": "US_CENTS",
         "description": "Classic Whitman #1 Lincoln Wheat Cent album folder, 1909-1940.",
         "slots": _lincoln_whitman_slots(1909, 1940),
     },
@@ -354,6 +360,7 @@ TEMPLATES: list[TemplateSpec] = [
         "slug": "lincoln-cents-whitman-2",
         "name": "Lincoln Cents Whitman Folder #2 (1941–1974)",
         "category": "COIN",
+        "subcategory": "US_CENTS",
         "description": "Classic Whitman #2 Lincoln Cent album folder, 1941-1974.",
         "slots": _lincoln_whitman_slots(1941, 1974),
     },
@@ -361,13 +368,15 @@ TEMPLATES: list[TemplateSpec] = [
         "slug": "american-silver-eagles",
         "name": "American Silver Eagles",
         "category": "COIN",
-        "description": "American Silver Eagle bullion coins by year, 1986-2025.",
+        "subcategory": "BULLION",
+        "description": "American Silver Eagle bullion coins by year, 1986-2026.",
         "slots": _ase_slots(),
     },
     {
         "slug": "us-type-notes",
         "name": "US Small-Size Type Notes",
         "category": "PAPER",
+        "subcategory": "CURRENCY",
         "description": "US small-size type notes: Silver Certificates, Legal Tender and Federal Reserve Notes.",
         "slots": _TYPE_NOTES,
     },
@@ -375,7 +384,9 @@ TEMPLATES: list[TemplateSpec] = [
         "slug": "pokemon-base-set",
         "name": "Pokémon Base Set",
         "category": "CARD",
+        "subcategory": "CARDS",
         "description": "All 102 cards of the 1999 Pokémon Base Set.",
         "slots": _pokemon_slots(),
     },
+    *EXPANDED_TEMPLATES,
 ]

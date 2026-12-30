@@ -1,4 +1,61 @@
-import type { CustomSlotInput, RegistrySlotItem } from "./api";
+import type { CustomSlotInput, RegistrySlotItem, RegistryTemplate } from "./api";
+
+export const TEMPLATE_SUBCATEGORY_ORDER = [
+  "US_TYPE",
+  "US_CENTS",
+  "US_NICKELS",
+  "US_DIMES",
+  "US_QUARTERS",
+  "US_HALVES",
+  "US_DOLLARS",
+  "BULLION",
+  "CURRENCY",
+  "WORLD",
+  "CARDS",
+] as const;
+
+export const TEMPLATE_SUBCATEGORY_LABELS: Record<string, string> = {
+  US_TYPE: "U.S. Type Sets",
+  US_CENTS: "U.S. Cents",
+  US_NICKELS: "U.S. Nickels",
+  US_DIMES: "U.S. Dimes",
+  US_QUARTERS: "U.S. Quarters",
+  US_HALVES: "U.S. Half Dollars",
+  US_DOLLARS: "U.S. Dollars",
+  BULLION: "Bullion",
+  CURRENCY: "Currency & Goldbacks",
+  WORLD: "World Coins",
+  CARDS: "Trading Cards",
+};
+
+export function templateSubcategoryKey(t: Pick<RegistryTemplate, "subcategory" | "category">): string {
+  if (t.subcategory && TEMPLATE_SUBCATEGORY_LABELS[t.subcategory]) {
+    return t.subcategory;
+  }
+  if (t.category === "PAPER") return "CURRENCY";
+  if (t.category === "CARD") return "CARDS";
+  return "US_TYPE";
+}
+
+export function groupTemplatesBySubcategory(
+  templates: RegistryTemplate[],
+): Array<{ key: string; label: string; templates: RegistryTemplate[] }> {
+  const buckets = new Map<string, RegistryTemplate[]>();
+  for (const t of templates) {
+    const key = templateSubcategoryKey(t);
+    const list = buckets.get(key) ?? [];
+    list.push(t);
+    buckets.set(key, list);
+  }
+  const ordered: Array<{ key: string; label: string; templates: RegistryTemplate[] }> = [];
+  for (const key of TEMPLATE_SUBCATEGORY_ORDER) {
+    const list = buckets.get(key);
+    if (list && list.length > 0) {
+      ordered.push({ key, label: TEMPLATE_SUBCATEGORY_LABELS[key], templates: list });
+    }
+  }
+  return ordered;
+}
 
 export const GRADING_SERVICES = [
   "NONE",

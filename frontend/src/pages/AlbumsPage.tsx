@@ -15,7 +15,14 @@ import {
   type RegistrySlot,
   type UserWorkspace,
 } from "../lib/api";
-import { CUSTOM_SLOT_HELP, gradeBadgeText, parseCustomSlots } from "../lib/registryView";
+import {
+  CUSTOM_SLOT_HELP,
+  TEMPLATE_SUBCATEGORY_LABELS,
+  gradeBadgeText,
+  groupTemplatesBySubcategory,
+  parseCustomSlots,
+  templateSubcategoryKey,
+} from "../lib/registryView";
 import { useWorkspacePermissions } from "../lib/workspaceContext";
 
 const FIELD =
@@ -34,6 +41,8 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mode, setMode] = useState<"template" | "custom">("template");
   const [templateId, setTemplateId] = useState("");
+  const [templateCategory, setTemplateCategory] = useState("ALL");
+  const [templateSearch, setTemplateSearch] = useState("");
   const [name, setName] = useState("");
   const [customText, setCustomText] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
@@ -44,6 +53,18 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
 
   const albums = albumsQuery.data ?? [];
   const templates = templatesQuery.data ?? [];
+  const templateGroups = groupTemplatesBySubcategory(templates);
+  const searchTerm = templateSearch.trim().toLowerCase();
+  const filteredTemplates = templates.filter((t) => {
+    if (templateCategory !== "ALL" && templateSubcategoryKey(t) !== templateCategory) {
+      return false;
+    }
+    if (!searchTerm) return true;
+    const catLabel = TEMPLATE_SUBCATEGORY_LABELS[templateSubcategoryKey(t)] ?? "";
+    return `${t.name} ${t.description} ${catLabel}`.toLowerCase().includes(searchTerm);
+  });
+  const filteredGroups = groupTemplatesBySubcategory(filteredTemplates);
+  const selectedTemplate = templates.find((t) => t.id === templateId);
 
   useEffect(() => {
     if (albums.length === 0) {
@@ -193,17 +214,68 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
               </button>
             ))}
           </div>
+          {mode === "template" && templateGroups.length > 0 && (
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Template category filter">
+                <button
+                  type="button"
+                  aria-pressed={templateCategory === "ALL"}
+                  onClick={() => setTemplateCategory("ALL")}
+                  className={`px-2.5 py-1 rounded-full text-xs font-medium border ${
+                    templateCategory === "ALL"
+                      ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                      : "border-slate-700 text-slate-400 hover:text-slate-100"
+                  }`}
+                >
+                  All ({templates.length})
+                </button>
+                {templateGroups.map((group) => (
+                  <button
+                    key={group.key}
+                    type="button"
+                    aria-pressed={templateCategory === group.key}
+                    onClick={() => setTemplateCategory(group.key)}
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium border ${
+                      templateCategory === group.key
+                        ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                        : "border-slate-700 text-slate-400 hover:text-slate-100"
+                    }`}
+                  >
+                    {group.label} ({group.templates.length})
+                  </button>
+                ))}
+              </div>
+              <input
+                type="search"
+                aria-label="Search templates"
+                value={templateSearch}
+                onChange={(e) => setTemplateSearch(e.target.value)}
+                placeholder="Search sets (e.g. Morgan, Mercury, Buffalo, Goldback…)"
+                className={FIELD}
+              />
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {mode === "template" && (
-              <label className="text-xs text-slate-400 space-y-1">
+              <label className="text-xs text-slate-400 space-y-1 md:col-span-2">
                 <span>Template</span>
                 <select aria-label="Template" value={templateId} onChange={(e) => setTemplateId(e.target.value)} className={FIELD}>
                   <option value="">Select a template…</option>
-                  {templates.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.name} ({t.slot_count} slots)
-                    </option>
-                  ))}
+                  {templateCategory === "ALL"
+                    ? filteredGroups.map((group) => (
+                        <optgroup key={group.key} label={group.label}>
+                          {group.templates.map((t) => (
+                            <option key={t.id} value={t.id}>
+                              {t.name} ({t.slot_count} slots)
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))
+                    : filteredTemplates.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.name} ({t.slot_count} slots)
+                        </option>
+                      ))}
                 </select>
               </label>
             )}
@@ -212,6 +284,32 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
               <input aria-label="Album name" value={name} onChange={(e) => setName(e.target.value)} className={FIELD} />
             </label>
           </div>
+          {mode === "template" && selectedTemplate && (
+            <div
+              data-testid="selected-template-preview"
+              className="rounded-xl bg-slate-950/70 border border-slate-800 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+            >
+              <div className="space-y-0.5">
+                <div className="font-semibold text-slate-100">{selectedTemplate.name}</div>
+                {selectedTemplate.description && (
+                  <p className="text-slate-400">{selectedTemplate.description}</p>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                  {TEMPLATE_SUBCATEGORY_LABELS[templateSubcategoryKey(selectedTemplate)]}
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  {selectedTemplate.slot_count} slots
+                </span>
+                {(selectedTemplate.key_date_count ?? 0) > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                    {selectedTemplate.key_date_count} key dates
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
           {mode === "custom" && (
             <label className="block text-xs text-slate-400 space-y-1">
               <span>Slots — {CUSTOM_SLOT_HELP}</span>
