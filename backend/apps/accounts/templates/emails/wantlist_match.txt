@@ -1,0 +1,17 @@
+{% extends "emails/base.txt" %}
+{% block content %}WANT-LIST MATCH FOUND
+
+{{ listing_title }} is listed for ${{ match_price }} (your target: ${{ target_price }}).
+
+Search Query: {{ title_query }}
+Listed Price: ${{ match_price }}
+Your Target: ${{ target_price }}
+{% if listing_url %}
+View Listing:
+{{ listing_url }}
+{% endif %}
+Manage your want list:
+{{ wantlist_url }}{% endblock %}
+{% block footer_extra %}Manage want-list alerts: {{ wantlist_url }}
+
+{% endblock %}

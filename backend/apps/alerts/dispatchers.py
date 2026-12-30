@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlparse
 
 from django.conf import settings
 
-from apps.accounts.email import send_email
+from apps.accounts.email import send_email, send_price_alert_email
 from config.safe_http import SSRFBlockedError, create_safe_httpx_client, validate_and_resolve_host
 
 from .models import AlertDeliveryLog, AlertRule, DevicePushToken, PushSubscription
@@ -122,16 +122,23 @@ def dispatch_email(rule: AlertRule, value: Decimal, message: dict[str, str]) -> 
     to = (getattr(rule.user, "email", "") or "").strip()
     if not to:
         return _log(rule, "EMAIL", "SKIPPED", "User has no email address.", value)
-    html = f"<p><strong>{_esc(message['title'])}</strong></p><p>{_esc(message['body'])}</p>"
-    text = f"{message['title']}\n\n{message['body']}"
-    ok = send_email(to=to, subject=message["title"], html=html, text=text)
+    label = METRIC_LABELS.get(rule.metric, rule.metric)
+    verb = OPERATOR_LABELS.get(rule.operator, rule.operator)
+    unit = "" if rule.metric == "GSR" else f" {rule.currency}"
+    ok = send_price_alert_email(
+        to=to,
+        title=message["title"],
+        body=message["body"],
+        metric_label=label,
+        operator_label=verb,
+        observed_value=f"{value.quantize(Decimal('0.01'))}",
+        threshold_value=f"{rule.threshold.normalize():f}",
+        unit=unit,
+        _sender=send_email,
+    )
     if ok:
         return _log(rule, "EMAIL", "SENT", "Email accepted for delivery.", value)
     return _log(rule, "EMAIL", "FAILED", "Email provider rejected or is not configured.", value)
-
-
-def _esc(raw: str) -> str:
-    return raw.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def _webhook_payload(rule: AlertRule, value: Decimal, message: dict[str, str], url: str) -> dict[str, Any]:

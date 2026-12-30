@@ -1,0 +1,9 @@
+{% extends "emails/base.txt" %}
+{% block content %}NEW PRODUCT FEEDBACK
+
+User: {{ user_email }}
+Reply Email: {{ reply_email }}
+Route: {{ route }}
+
+Message:
+{{ message }}{% endblock %}

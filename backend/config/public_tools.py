@@ -13,7 +13,7 @@ from ninja import Router, Schema
 from ninja.errors import HttpError
 
 from apps.accounts.auth import enforce_rate_limit
-from apps.accounts.email import send_email
+from apps.accounts.email import send_email, send_newsletter_confirm_email
 from apps.accounts.models import NewsletterSubscriber
 from apps.accounts.totp import hash_token
 from apps.valuation.models import SpotPriceSnapshot
@@ -118,14 +118,11 @@ def subscribe_newsletter(request, payload: NewsletterSubscribeIn):
     confirm_url = f"{base_url}/newsletter/confirm?token={raw_confirm}"
     unsub_url = f"{base_url}/newsletter/unsubscribe?token={raw_unsub}"
 
-    ok = send_email(
+    ok = send_newsletter_confirm_email(
         to=email,
-        subject="Confirm your Stacker Stash newsletter subscription",
-        text=(
-            "Please confirm your subscription to Stacker Stash updates by opening this link:\n\n"
-            f"{confirm_url}\n\n"
-            f"If you did not request this, you can ignore this email or unsubscribe here: {unsub_url}\n"
-        ),
+        confirm_url=confirm_url,
+        unsubscribe_url=unsub_url,
+        _sender=send_email,
     )
     if not ok:
         raise HttpError(503, "Newsletter confirmation email could not be sent right now.")

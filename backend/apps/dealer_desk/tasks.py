@@ -9,7 +9,7 @@ from django.db import OperationalError
 from django.db.models import Q
 from django.utils import timezone
 
-from apps.accounts.email import send_email
+from apps.accounts.email import send_dealer_alert_digest_email, send_email
 from apps.accounts.models import Workspace, has_dealer_suite
 
 from .models import BuyTicket, CustomerProfile, DealerDeskSettings
@@ -43,13 +43,11 @@ def send_dealer_alert_digests_task() -> dict[str, Any]:
         alerts = dealer_alerts(workspace)
         if not alerts:
             continue
-        lines = "\n".join(f"- {a['message']}" for a in alerts)
-        html_lines = "".join(f"<li>{a['message']}</li>" for a in alerts)
-        ok = send_email(
+        ok = send_dealer_alert_digest_email(
             to=workspace.owner.email,
-            subject=f"Stacker Stash Dealer Desk: {len(alerts)} item(s) need attention",
-            html=f"<p>Dealer Desk alerts for {workspace.name}:</p><ul>{html_lines}</ul>",
-            text=f"Dealer Desk alerts for {workspace.name}:\n{lines}",
+            workspace_name=workspace.name,
+            alerts=alerts,
+            _sender=send_email,
         )
         sent += 1 if ok else 0
     result = {"checked": checked, "sent": sent}

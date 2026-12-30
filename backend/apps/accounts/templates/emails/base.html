@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no">
+  <meta name="color-scheme" content="dark light">
+  <meta name="supported-color-schemes" content="dark light">
+  <title>{% block title %}{{ brand_name }}{% endblock %}</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style type="text/css">
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      height: 100% !important;
+      width: 100% !important;
+      background-color: #020617;
+      color: #cbd5e1;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    table, td {
+      mso-table-lspace: 0pt !important;
+      mso-table-rspace: 0pt !important;
+      border-collapse: collapse !important;
+    }
+    img {
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+    a {
+      color: #fbbf24;
+      text-decoration: underline;
+    }
+    @media only screen and (max-width: 620px) {
+      .email-outer-pad {
+        padding: 16px 10px !important;
+      }
+      .email-card {
+        border-radius: 12px !important;
+      }
+      .email-header-pad {
+        padding: 20px 20px 16px 20px !important;
+      }
+      .email-body-pad {
+        padding: 24px 20px !important;
+      }
+      .email-footer-pad {
+        padding: 20px !important;
+      }
+      .email-heading {
+        font-size: 20px !important;
+        line-height: 26px !important;
+      }
+      .header-brand-cell,
+      .header-badge-cell {
+        display: block !important;
+        width: 100% !important;
+        text-align: left !important;
+      }
+      .header-badge-cell {
+        padding-top: 12px !important;
+      }
+      .meta-label,
+      .meta-value {
+        display: block !important;
+        width: 100% !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+      }
+      .meta-label {
+        padding-top: 10px !important;
+        padding-bottom: 2px !important;
+        border-bottom: none !important;
+      }
+      .meta-value {
+        padding-top: 0 !important;
+        padding-bottom: 10px !important;
+      }
+      .cta-btn-wrap,
+      .cta-btn-cell,
+      .cta-btn {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+      }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#020617;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#cbd5e1;">
+  <!-- Preheader text (hidden in message body, shown in inbox preview) -->
+  <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">
+    {% if preheader %}{{ preheader }}{% else %}{{ brand_name }} — {{ brand_tagline }}{% endif %}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;background-color:#020617;">
+    <tr>
+      <td align="center" class="email-outer-pad" style="padding:36px 16px;">
+        <!--[if mso]>
+        <table role="presentation" align="center" border="0" cellspacing="0" cellpadding="0" width="600">
+        <tr>
+        <td align="center" valign="top" width="600">
+        <![endif]-->
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="email-card" style="max-width:600px;width:100%;background-color:#0f172a;border:1px solid #1e293b;border-radius:14px;overflow:hidden;">
+          <!-- Top Accent Bar -->
+          <tr>
+            <td style="height:4px;line-height:4px;font-size:0;background-color:{{ accent_color }};">&nbsp;</td>
+          </tr>
+
+          <!-- Brand Header -->
+          <tr>
+            <td class="email-header-pad" style="padding:24px 32px 20px 32px;border-bottom:1px solid #1e293b;background-color:#0b1120;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                <tr>
+                  <td class="header-brand-cell" valign="middle" style="text-align:left;">
+                    <a href="{{ app_base_url }}" style="text-decoration:none;display:inline-block;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td valign="middle" style="padding-right:12px;">
+                            <img src="{{ logo_url }}" width="40" height="40" alt="{{ brand_name }}" style="display:block;width:40px;height:40px;border-radius:10px;border:1px solid #334155;">
+                          </td>
+                          <td valign="middle">
+                            <div style="font-size:18px;font-weight:700;line-height:22px;letter-spacing:-0.01em;color:#f1f5f9;">{{ brand_name }}</div>
+                            <div style="font-size:12px;font-weight:400;line-height:16px;color:#94a3b8;">{{ brand_tagline }}</div>
+                          </td>
+                        </tr>
+                      </table>
+                    </a>
+                  </td>
+                  {% if badge_label %}
+                  <td class="header-badge-cell" valign="middle" align="right" style="text-align:right;">
+                    <span style="display:inline-block;padding:4px 10px;font-size:11px;font-weight:700;line-height:14px;letter-spacing:0.05em;text-transform:uppercase;color:{{ badge_color }};background-color:{{ badge_bg }};border:1px solid {{ badge_border }};border-radius:999px;white-space:nowrap;">{{ badge_label }}</span>
+                  </td>
+                  {% endif %}
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Main Body -->
+          <tr>
+            <td class="email-body-pad" style="padding:32px;font-size:15px;line-height:24px;color:#cbd5e1;">
+              {% block content %}{% endblock %}
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="email-footer-pad" style="padding:24px 32px;background-color:#0b1120;border-top:1px solid #1e293b;font-size:12px;line-height:19px;color:#94a3b8;">
+              {% block footer_extra %}{% endblock %}
+              <p style="margin:0 0 10px 0;color:#94a3b8;">
+                This is an automated message from {{ brand_name }}. Please do not reply to this email ({{ reply_to }}).
+              </p>
+              <p style="margin:0 0 10px 0;">
+                <a href="{{ app_base_url }}" style="color:#fbbf24;text-decoration:none;font-weight:600;">Open Vault</a>
+                <span style="color:#475569;padding:0 6px;">&middot;</span>
+                <a href="{{ privacy_url }}" style="color:#94a3b8;text-decoration:underline;">Privacy Policy</a>
+                <span style="color:#475569;padding:0 6px;">&middot;</span>
+                <a href="{{ terms_url }}" style="color:#94a3b8;text-decoration:underline;">Terms of Service</a>
+              </p>
+              <p style="margin:0;color:#64748b;">
+                &copy; {{ current_year }} {{ brand_name }}. All rights reserved.
+              </p>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]>
+        </td>
+        </tr>
+        </table>
+        <![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

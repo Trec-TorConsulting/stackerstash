@@ -437,7 +437,7 @@ def test_emergency_tasks_midpoint_and_task(user_a):
         requested_at=timezone.now() - timedelta(days=2),
     )
     req.refresh_from_db()
-    with patch("django.core.mail.send_mail", side_effect=RuntimeError("smtp down")):
+    with patch("apps.emergency.tasks.send_email", side_effect=RuntimeError("resend down")):
         out = process_emergency_access_requests(now=timezone.now())
     assert out["midpoints"] >= 1
     req.refresh_from_db()

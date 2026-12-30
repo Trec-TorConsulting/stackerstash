@@ -1,0 +1,9 @@
+{% extends "emails/base.txt" %}
+{% block content %}VERIFY YOUR EMAIL ADDRESS
+
+Welcome to {{ brand_name }}. Confirm your email address to activate your vault and receive important account alerts.
+
+Verify your email by opening this link:
+{{ verify_url }}
+
+This link expires in 24 hours. If you did not create a {{ brand_name }} account, you can safely ignore this message.{% endblock %}

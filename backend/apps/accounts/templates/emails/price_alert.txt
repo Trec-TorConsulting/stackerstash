@@ -1,0 +1,14 @@
+{% extends "emails/base.txt" %}
+{% block content %}{{ title }}
+
+{{ body }}
+
+Metric: {{ metric_label }}
+Current Value: {{ observed_value }}{{ unit }}
+Trigger Rule: {{ metric_label }} {{ operator_label }} {{ threshold_value }}{{ unit }}
+
+Manage alerts:
+{{ alerts_url }}{% endblock %}
+{% block footer_extra %}Update or pause alerts: {{ alerts_url }}
+
+{% endblock %}

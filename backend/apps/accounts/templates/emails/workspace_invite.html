@@ -1,0 +1,49 @@
+{% extends "emails/base.html" %}
+{% block title %}You're invited to {{ workspace_name }} on {{ brand_name }}{% endblock %}
+{% block content %}
+  <h1 class="email-heading" style="margin:0 0 12px 0;font-size:22px;font-weight:700;line-height:28px;color:#f1f5f9;">
+    You're invited to collaborate
+  </h1>
+  <p style="margin:0 0 18px 0;color:#cbd5e1;">
+    <strong style="color:#f1f5f9;">{{ invited_by_email }}</strong> has invited you to join a shared vault on <strong style="color:#f1f5f9;">{{ brand_name }}</strong>.
+  </p>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 24px 0;background-color:#1e293b;border:1px solid #334155;border-radius:10px;overflow:hidden;">
+    <tr>
+      <td class="meta-label" style="width:140px;padding:12px 16px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8;border-bottom:1px solid #334155;">Vault</td>
+      <td class="meta-value" style="padding:12px 16px;font-size:14px;font-weight:600;color:#f1f5f9;border-bottom:1px solid #334155;">{{ workspace_name }}</td>
+    </tr>
+    <tr>
+      <td class="meta-label" style="width:140px;padding:12px 16px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8;border-bottom:1px solid #334155;">Invited By</td>
+      <td class="meta-value" style="padding:12px 16px;font-size:14px;color:#cbd5e1;border-bottom:1px solid #334155;word-break:break-all;">{{ invited_by_email }}</td>
+    </tr>
+    <tr>
+      <td class="meta-label" style="width:140px;padding:12px 16px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8;">Access Role</td>
+      <td class="meta-value" style="padding:12px 16px;font-size:14px;color:#fbbf24;font-weight:600;">{{ role_label }}</td>
+    </tr>
+  </table>
+
+  <!-- Primary CTA -->
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="cta-btn-wrap" style="margin:24px 0;">
+    <tr>
+      <td class="cta-btn-cell" align="left">
+        <!--[if mso]>
+        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ invite_url }}" style="height:46px;v-text-anchor:middle;width:210px;" arcsize="17%" stroke="f" fillcolor="#f59e0b">
+          <w:anchorlock/>
+          <center style="color:#0f172a;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">Accept Invitation</center>
+        </v:roundrect>
+        <![endif]-->
+        <!--[if !mso]><!-- -->
+        <a href="{{ invite_url }}" class="cta-btn" style="display:inline-block;padding:13px 28px;background-color:#f59e0b;color:#0f172a;font-size:15px;font-weight:700;line-height:20px;text-decoration:none;border-radius:8px;">
+          Accept Invitation
+        </a>
+        <!--<![endif]-->
+      </td>
+    </tr>
+  </table>
+
+  <p style="margin:20px 0 0 0;font-size:12px;line-height:18px;color:#94a3b8;word-break:break-all;">
+    If the button above does not work, copy and paste this link into your browser:<br>
+    <a href="{{ invite_url }}" style="color:#fbbf24;text-decoration:underline;">{{ invite_url }}</a>
+  </p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "emails/base.txt" %}
+{% block content %}ACTION REQUIRED: EMERGENCY VAULT ACCESS REQUESTED
+
+{{ beneficiary_name }} ({{ beneficiary_email }}) requested emergency access to your vault "{{ workspace_name }}".
+
+Vault: {{ workspace_name }}
+Beneficiary: {{ beneficiary_name }} ({{ beneficiary_email }})
+Waiting Period: {{ waiting_period_days }} day(s)
+Auto-Grant Deadline: {{ expires_display }}
+
+Unless you reject this request before {{ expires_display }}, read-only VIEWER access will be granted automatically.
+
+Review and reject request:
+{{ emergency_url }}{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "emails/base.txt" %}
+{% block content %}YOU'RE INVITED TO COLLABORATE
+
+{{ invited_by_email }} invited you to the vault "{{ workspace_name }}" as {{ role }} on {{ brand_name }}.
+
+Vault: {{ workspace_name }}
+Invited By: {{ invited_by_email }}
+Access Role: {{ role_label }}
+
+Accept the invitation:
+{{ invite_url }}
+
+If you were not expecting this invitation, you can ignore this email.{% endblock %}

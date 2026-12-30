@@ -8,6 +8,11 @@ from datetime import timedelta
 from celery import shared_task
 from django.utils import timezone
 
+from apps.accounts.email import (
+    send_email,
+    send_emergency_access_midpoint_email,
+    send_emergency_access_requested_email,
+)
 from apps.accounts.models import WorkspaceMembership
 
 from .models import EmergencyAccessRequest
@@ -15,25 +20,44 @@ from .models import EmergencyAccessRequest
 logger = logging.getLogger(__name__)
 
 
-def _notify_owner(request: EmergencyAccessRequest, subject: str, body: str) -> None:
-    owner = request.workspace.owner
-    # Prefer Django email if configured; always stamp notified_at for audit.
-    try:
-        from django.conf import settings
-        from django.core.mail import send_mail
+def _stamp_owner_notified(request: EmergencyAccessRequest) -> None:
+    request.owner_notified_at = timezone.now()
+    request.save(update_fields=["owner_notified_at"])
 
+
+def notify_owner_access_requested(request: EmergencyAccessRequest) -> None:
+    owner = request.workspace.owner
+    try:
         if owner.email:
-            send_mail(
-                subject,
-                body,
-                getattr(settings, "DEFAULT_FROM_EMAIL", "noreply@stackerstash.com"),
-                [owner.email],
-                fail_silently=True,
+            send_emergency_access_requested_email(
+                to=owner.email,
+                workspace_name=request.workspace.name,
+                beneficiary_name=request.beneficiary.name,
+                beneficiary_email=request.beneficiary.email,
+                expires_at=request.expires_at,
+                waiting_period_days=request.beneficiary.waiting_period_days,
+                _sender=send_email,
             )
     except Exception:
         logger.exception("Failed to email owner for emergency request %s", request.id)
-    request.owner_notified_at = timezone.now()
-    request.save(update_fields=["owner_notified_at"])
+    _stamp_owner_notified(request)
+
+
+def notify_owner_midpoint_reminder(request: EmergencyAccessRequest) -> None:
+    owner = request.workspace.owner
+    try:
+        if owner.email:
+            send_emergency_access_midpoint_email(
+                to=owner.email,
+                workspace_name=request.workspace.name,
+                beneficiary_name=request.beneficiary.name,
+                beneficiary_email=request.beneficiary.email,
+                expires_at=request.expires_at,
+                _sender=send_email,
+            )
+    except Exception:
+        logger.exception("Failed to email owner midpoint reminder for emergency request %s", request.id)
+    _stamp_owner_notified(request)
 
 
 def process_emergency_access_requests(*, now=None) -> dict[str, int]:
@@ -55,14 +79,7 @@ def process_emergency_access_requests(*, now=None) -> dict[str, int]:
             and now >= midpoint
             and req.midpoint_notified_at is None
         ):
-            _notify_owner(
-                req,
-                "Emergency access request midpoint reminder",
-                (
-                    f"{req.beneficiary.name} ({req.beneficiary.email}) requested vault access. "
-                    f"Unless you reject, VIEWER access auto-grants at {req.expires_at.isoformat()}."
-                ),
-            )
+            notify_owner_midpoint_reminder(req)
             req.status = EmergencyAccessRequest.Status.MIDPOINT_REMINDED
             req.midpoint_notified_at = now
             req.save(update_fields=["status", "midpoint_notified_at"])

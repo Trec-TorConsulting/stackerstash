@@ -164,17 +164,9 @@ def beneficiary_request_access(request, invite_token: str):
         expires_at=now + timedelta(days=ben.waiting_period_days),
         owner_notified_at=now,
     )
-    from .tasks import _notify_owner
+    from .tasks import notify_owner_access_requested
 
-    _notify_owner(
-        req,
-        "Emergency vault access requested",
-        (
-            f"{ben.name} ({ben.email}) requested emergency access. "
-            f"Reject in Settings → Emergency Access before {req.expires_at.isoformat()} "
-            f"or VIEWER access will be granted automatically."
-        ),
-    )
+    notify_owner_access_requested(req)
     return {
         "id": str(req.id),
         "status": req.status,

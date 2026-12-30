@@ -13,7 +13,7 @@ from typing import Any
 import httpx
 from django.utils import timezone
 
-from apps.accounts.email import send_email
+from apps.accounts.email import send_email, send_wantlist_match_email
 from apps.accounts.models import ProviderCredential, resolve_workspace_secret
 from apps.catalog.models import CollectionItem
 
@@ -179,10 +179,15 @@ def _notify_match(want: WantListItem, match: dict[str, Any]) -> None:
     to = (getattr(want.user, "email", "") or "").strip()
     if not to:
         return
-    title = f"Want-list hit: {want.title_query} at ${match['price']}"
-    body = f"{match['title']} is listed for ${match['price']} (your target: ${want.max_price}).\n{match['url']}"
-    esc = body.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    send_email(to=to, subject=title, html=f"<p><strong>{title}</strong></p><p>{esc}</p>", text=f"{title}\n\n{body}")
+    send_wantlist_match_email(
+        to=to,
+        title_query=want.title_query,
+        listing_title=match["title"],
+        match_price=str(match["price"]),
+        target_price=str(want.max_price),
+        listing_url=match["url"],
+        _sender=send_email,
+    )
 
 
 def check_want_list_targets(*, now=None, client: httpx.Client | None = None) -> dict[str, int]:
