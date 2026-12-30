@@ -315,4 +315,113 @@ describe("Admin Billing & Payments tab", () => {
     expect(screen.queryByRole("button", { name: /Reset Stripe Secret Key/i })).not.toBeInTheDocument();
     expect(screen.getByLabelText("Stripe Secret Key")).toBeDisabled();
   });
+
+  it("renders Platform Settings tab with global PaaS readiness, group pills, and search", async () => {
+    vi.spyOn(apiModule.api, "adminOverview").mockResolvedValue({} as never);
+    vi.spyOn(apiModule.api, "adminUsers").mockResolvedValue([]);
+    vi.spyOn(apiModule.api, "adminBillingSettings").mockResolvedValue(
+      makePayload({
+        readiness: {
+          ...makePayload().readiness,
+          email_ready: true,
+          platform_ai_ready: true,
+          grading_apis_ready: ["PCGS", "PSA"],
+          syndication_ready: ["EBAY"],
+          push_ready: true,
+          mfa_enabled: false,
+        },
+        settings: [
+          ...makePayload().settings,
+          {
+            key: "RESEND_API_KEY",
+            label: "Resend API Key",
+            group: "email",
+            input_type: "secret",
+            is_secret: true,
+            description: "Resend transactional email key.",
+            placeholder: "re_...",
+            default_value: "",
+            is_configured: true,
+            source: "database",
+            value: "",
+            masked_hint: "••••1234",
+            updated_at: null,
+            updated_by_email: null,
+          },
+          {
+            key: "MFA_ENABLED",
+            label: "Enable MFA Challenges",
+            group: "auth_security",
+            input_type: "boolean",
+            is_secret: false,
+            description: "Master MFA switch.",
+            placeholder: "true",
+            default_value: "true",
+            is_configured: true,
+            source: "environment",
+            value: "false",
+            masked_hint: "false",
+            updated_at: null,
+            updated_by_email: null,
+          },
+          {
+            key: "DEALER_ID_RETENTION_DAYS",
+            label: "Dealer Seller ID Retention (Days)",
+            group: "dealer_compliance",
+            input_type: "integer",
+            is_secret: false,
+            description: "Days before purging seller IDs.",
+            placeholder: "730",
+            default_value: "730",
+            is_configured: true,
+            source: "environment",
+            value: "730",
+            masked_hint: "730",
+            updated_at: null,
+            updated_by_email: null,
+          },
+        ],
+      })
+    );
+
+    renderAdmin(SUPERUSER);
+    fireEvent.click(screen.getByRole("tab", { name: "Platform Settings" }));
+
+    expect(await screen.findByText("Global PaaS Service Readiness")).toBeInTheDocument();
+    expect(screen.getByText("Email (Resend): Ready")).toBeInTheDocument();
+    expect(screen.getByText("Platform AI Vision: Ready")).toBeInTheDocument();
+    expect(screen.getByText("Grading APIs: PCGS, PSA")).toBeInTheDocument();
+    expect(screen.getByText("Syndication: EBAY")).toBeInTheDocument();
+    expect(screen.getByText("Web Push (VAPID): Ready")).toBeInTheDocument();
+    expect(screen.getByText("MFA Enforcement: Disabled")).toBeInTheDocument();
+
+    // Filter by group pill
+    fireEvent.click(screen.getByRole("button", { name: "Email" }));
+    expect(screen.getByLabelText("Resend API Key")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Enable MFA Challenges")).not.toBeInTheDocument();
+
+    // Reset to All and search
+    fireEvent.click(screen.getByRole("button", { name: "All" }));
+    fireEvent.change(screen.getByLabelText("Filter platform settings"), {
+      target: { value: "RETENTION" },
+    });
+    expect(screen.getByLabelText("Dealer Seller ID Retention (Days)")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Resend API Key")).not.toBeInTheDocument();
+  });
+
+  it("shows Not Configured / None fallbacks on Platform Settings readiness strip", async () => {
+    vi.spyOn(apiModule.api, "adminOverview").mockResolvedValue({} as never);
+    vi.spyOn(apiModule.api, "adminUsers").mockResolvedValue([]);
+    vi.spyOn(apiModule.api, "adminBillingSettings").mockResolvedValue(makePayload());
+
+    renderAdmin(SUPERUSER);
+    fireEvent.click(screen.getByRole("tab", { name: "Platform Settings" }));
+
+    expect(await screen.findByText("Email (Resend): Not Configured")).toBeInTheDocument();
+    expect(screen.getByText("Platform AI Vision: Not Configured")).toBeInTheDocument();
+    expect(screen.getByText("Grading APIs: None")).toBeInTheDocument();
+    expect(screen.getByText("Syndication: None")).toBeInTheDocument();
+    expect(screen.getByText("Web Push (VAPID): Not Configured")).toBeInTheDocument();
+    expect(screen.getByText("MFA Enforcement: Enabled")).toBeInTheDocument();
+  });
 });

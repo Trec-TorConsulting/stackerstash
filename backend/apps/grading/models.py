@@ -14,8 +14,14 @@ class GradingSubmissionBatch(models.Model):
     class Service(models.TextChoices):
         PCGS = "PCGS", "PCGS"
         NGC = "NGC", "NGC"
-        ANACS = "ANACS", "ANACS"
         CACG = "CACG", "CAC Grading"
+        ANACS = "ANACS", "ANACS"
+        PMG = "PMG", "PMG"
+        PCGS_BANKNOTE = "PCGS_BANKNOTE", "PCGS Banknote"
+        PSA = "PSA", "PSA"
+        BGS = "BGS", "BGS"
+        CGC = "CGC", "CGC"
+        SGC = "SGC", "SGC"
         OTHER = "OTHER", "Other"
 
     class Status(models.TextChoices):
@@ -28,7 +34,7 @@ class GradingSubmissionBatch(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     workspace = models.ForeignKey(Workspace, on_delete=models.CASCADE, related_name="grading_batches")
-    service = models.CharField(max_length=12, choices=Service.choices)
+    service = models.CharField(max_length=16, choices=Service.choices)
     submission_number = models.CharField(max_length=64, blank=True, default="")
     tier_name = models.CharField(max_length=80, blank=True, default="")
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.DRAFT)
@@ -55,6 +61,7 @@ class GradingSubmissionLine(models.Model):
         GRADED = "GRADED", "Graded"
         RETURNED = "RETURNED", "Returned"
         REJECTED = "REJECTED", "Rejected"
+        CANCELLED = "CANCELLED", "Cancelled"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     batch = models.ForeignKey(GradingSubmissionBatch, on_delete=models.CASCADE, related_name="lines")

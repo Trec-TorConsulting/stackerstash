@@ -14,6 +14,8 @@ from django.conf import settings
 from django.template.loader import render_to_string
 from django.utils import timezone
 
+from .platform_settings import get_platform_setting
+
 logger = logging.getLogger(__name__)
 
 RESEND_API_URL = "https://api.resend.com/emails"
@@ -32,11 +34,11 @@ _ROLE_LABELS = {
 
 
 def _app_base_url() -> str:
-    return str(getattr(settings, "APP_BASE_URL", "https://stackerstash.com")).rstrip("/")
+    return (get_platform_setting("APP_BASE_URL", "https://stackerstash.com") or "https://stackerstash.com").rstrip("/")
 
 
 def _default_reply_to() -> str:
-    return str(getattr(settings, "EMAIL_REPLY_TO", "") or DEFAULT_REPLY_TO).strip()
+    return (get_platform_setting("EMAIL_REPLY_TO", DEFAULT_REPLY_TO) or DEFAULT_REPLY_TO).strip()
 
 
 def _clean_header_value(value: str, max_len: int = 200) -> str:
@@ -120,8 +122,8 @@ def send_email(
     Transport/API failures are logged and return False so auth flows stay available.
     """
     clean_subject = _clean_header_value(subject, max_len=250)
-    api_key = str(getattr(settings, "RESEND_API_KEY", "") or "").strip()
-    from_addr = str(getattr(settings, "EMAIL_FROM", "") or DEFAULT_FROM_EMAIL).strip()
+    api_key = get_platform_setting("RESEND_API_KEY", "").strip()
+    from_addr = (get_platform_setting("EMAIL_FROM", DEFAULT_FROM_EMAIL) or DEFAULT_FROM_EMAIL).strip()
     effective_reply_to = (
         _clean_header_value(reply_to, max_len=254)
         if reply_to is not None

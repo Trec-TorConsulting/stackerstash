@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, FolderPlus, FolderTree, Pencil, Share2, Trash2 } from "lucide-react";
+import { AlertCircle, FolderPlus, FolderTree, Pencil, Plus, ScanLine, Share2, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { ContainerAssignItemsModal } from "../components/containers/ContainerAssignItemsModal";
 import { ShowcaseManagerModal } from "../components/showcase/ShowcaseManagerModal";
 import { useToast } from "../components/ToastProvider";
 import { api, type ContainerNode, type UserWorkspace } from "../lib/api";
@@ -42,12 +43,14 @@ function ContainerTreeBranch({
   onEdit,
   onDelete,
   onShowcase,
+  onAddItems,
 }: {
   node: ContainerNode;
   canEdit: boolean;
   onEdit: (node: ContainerNode) => void;
   onDelete: (node: ContainerNode) => void;
   onShowcase?: (node: ContainerNode) => void;
+  onAddItems?: (node: ContainerNode) => void;
 }) {
   const { maskMoney, maskLocation } = usePrivacyBlur();
   return (
@@ -82,6 +85,21 @@ function ContainerTreeBranch({
           </Link>
           {canEdit && (
             <>
+              <Link
+                to={`/scan?container_id=${node.id}`}
+                aria-label={`Scan into ${node.name}`}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 text-xs font-medium text-amber-300 transition"
+              >
+                <ScanLine className="h-3.5 w-3.5" /> Scan into box
+              </Link>
+              <button
+                type="button"
+                onClick={() => onAddItems?.(node)}
+                aria-label={`Add items to ${node.name}`}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-amber-500/40 text-xs text-slate-200 transition"
+              >
+                <Plus className="h-3.5 w-3.5" /> Add Items
+              </button>
               {onShowcase && (
                 <button
                   type="button"
@@ -122,6 +140,7 @@ function ContainerTreeBranch({
               onEdit={onEdit}
               onDelete={onDelete}
               onShowcase={onShowcase}
+              onAddItems={onAddItems}
             />
           ))}
         </div>
@@ -146,6 +165,7 @@ export function ContainersPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [editNotes, setEditNotes] = useState("");
   const [pendingDelete, setPendingDelete] = useState<ContainerNode | null>(null);
   const [showcaseNode, setShowcaseNode] = useState<ContainerNode | null>(null);
+  const [assignNode, setAssignNode] = useState<ContainerNode | null>(null);
 
   const {
     data: tree = [],
@@ -428,10 +448,18 @@ export function ContainersPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 onEdit={startEdit}
                 onDelete={(n) => setPendingDelete(n)}
                 onShowcase={(n) => setShowcaseNode(n)}
+                onAddItems={(n) => setAssignNode(n)}
               />
             ))
           )}
         </div>
+      )}
+
+      {canEdit && (
+        <ContainerAssignItemsModal
+          container={assignNode}
+          onClose={() => setAssignNode(null)}
+        />
       )}
 
       {canEdit && (

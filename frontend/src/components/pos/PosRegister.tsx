@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { CloudOff, Printer, RefreshCw, Trash2 } from "lucide-react";
+import { CloudOff, Eye, EyeOff, Pause, Printer, RefreshCw, Search, Trash2 } from "lucide-react";
 import { useToast } from "../ToastProvider";
 import {
   TENDER_METHODS,
@@ -21,7 +21,7 @@ import {
 } from "../../lib/posOffline";
 import { renderReceiptHtml } from "../../lib/posReceipt";
 import { computeSale, ruleForState, type StateTaxRule, type TaxClass } from "../../lib/posTax";
-import { saveBlob } from "../../lib/dealerApi";
+import { saveBlob, type DealerCustomer } from "../../lib/dealerApi";
 import { CameraScanButton } from "./CameraScanButton";
 import { BTN, BTN_SECONDARY, BTN_DANGER, FIELD, Section, errorMessage, newClientTxId, printHtml } from "./posUi";
 
@@ -43,12 +43,26 @@ interface TenderRow {
   amount: string;
 }
 
+interface ParkedSale {
+  id: string;
+  cart: CartLine[];
+  tradeIn: string;
+  resale: boolean;
+  customerId: string;
+  totalCents: number;
+}
+
+type CatalogFilter = "ALL" | "BULLION" | "NUMISMATIC" | "CURRENCY" | "GOLD" | "SILVER";
+
+const CATALOG_PREVIEW_LIMIT = 12;
+
 interface Props {
   workspaceId: string;
   online: boolean;
   settings: PosSettings;
   rules: StateTaxRule[];
   catalog: PosCatalogItem[];
+  customers?: DealerCustomer[];
   session: StaffSession | null;
   onQueueChanged: () => void;
   onCatalogChanged: () => void;
@@ -79,6 +93,7 @@ export function PosRegister({
   settings,
   rules,
   catalog,
+  customers = [],
   session,
   onQueueChanged,
   onCatalogChanged,
@@ -86,11 +101,18 @@ export function PosRegister({
   const toast = useToast();
   const [scan, setScan] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
+  const [parked, setParked] = useState<ParkedSale[]>([]);
   const [tradeIn, setTradeIn] = useState("");
   const [stateCode, setStateCode] = useState(settings.default_state_code);
+  const [customerId, setCustomerId] = useState("");
   const [resale, setResale] = useState(false);
   const [tenders, setTenders] = useState<TenderRow[]>([]);
+  const [cashReceived, setCashReceived] = useState("");
   const [misc, setMisc] = useState({ description: "", price: "", taxClass: "OTHER" as TaxClass });
+  const [catalogSearch, setCatalogSearch] = useState("");
+  const [catalogFilter, setCatalogFilter] = useState<CatalogFilter>("ALL");
+  const [showCostCodes, setShowCostCodes] = useState(false);
+  const [showAllCatalog, setShowAllCatalog] = useState(false);
   const [queue, setQueue] = useState<QueuedSale[]>([]);
   const [overrideReason, setOverrideReason] = useState("");
   const [receipt, setReceipt] = useState<ReceiptSnapshot | null>(null);
@@ -113,6 +135,9 @@ export function PosRegister({
   const cardAmount = tenders
     .filter((t) => t.method === "CARD")
     .reduce((sum, t) => sum + safeCents(t.amount), 0);
+  const cashTenderedCents = tenders
+    .filter((t) => t.method === "CASH")
+    .reduce((sum, t) => sum + safeCents(t.amount), 0);
   const totals = useMemo(
     () =>
       computeSale(taxLines, {
@@ -128,6 +153,26 @@ export function PosRegister({
   const dueCents = totals.subtotalCents - totals.tradeInCents + totals.taxCents;
   const tenderedCents = tenders.reduce((sum, t) => sum + safeCents(t.amount), 0);
   const remaining = dueCents - tenderedCents;
+  const cashReceivedCents = safeCents(cashReceived);
+  const changeDueCents = cashReceivedCents > cashTenderedCents ? cashReceivedCents - cashTenderedCents : 0;
+
+  const selectedCustomer = customers.find((c) => c.id === customerId) ?? null;
+
+  const filteredCatalog = useMemo(() => {
+    const q = catalogSearch.trim().toLowerCase();
+    return catalog.filter((item) => {
+      if (catalogFilter === "BULLION" && item.tax_class !== "BULLION") return false;
+      if (catalogFilter === "NUMISMATIC" && item.tax_class !== "NUMISMATIC") return false;
+      if (catalogFilter === "CURRENCY" && item.tax_class !== "CURRENCY") return false;
+      if (catalogFilter === "GOLD" && item.metal_type !== "GOLD") return false;
+      if (catalogFilter === "SILVER" && item.metal_type !== "SILVER") return false;
+      if (!q) return true;
+      return `${item.title} ${item.sku} ${item.cert_number} ${item.grade} ${item.grading_service}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [catalog, catalogSearch, catalogFilter]);
+  const visibleCatalog = showAllCatalog ? filteredCatalog : filteredCatalog.slice(0, CATALOG_PREVIEW_LIMIT);
 
   function addCatalogItem(item: PosCatalogItem) {
     if (item.hold_until && Date.parse(item.hold_until) > Date.now()) {
@@ -222,6 +267,57 @@ export function PosRegister({
     setMisc({ description: "", price: "", taxClass: misc.taxClass });
   }
 
+  function applyDiscount(pct: number) {
+    setCart(
+      cart.map((l) => ({
+        ...l,
+        unitPrice: centsToString(Math.round((safeCents(l.listPrice) * (100 - pct)) / 100)),
+      }))
+    );
+    toast.info(`Applied ${pct}% discount from list price.`);
+  }
+
+  function parkCurrentSale() {
+    setParked((prev) => [
+      ...prev,
+      { id: nextKey(), cart, tradeIn, resale, customerId, totalCents: totals.totalCents },
+    ]);
+    setCart([]);
+    setTenders([]);
+    setTradeIn("");
+    setResale(false);
+    setCustomerId("");
+    setCashReceived("");
+    toast.info("Sale parked.");
+  }
+
+  function resumeParked(p: ParkedSale) {
+    setCart(p.cart);
+    setTradeIn(p.tradeIn);
+    setResale(p.resale);
+    setCustomerId(p.customerId);
+    setTenders([]);
+    setCashReceived("");
+    setParked((prev) => prev.filter((x) => x.id !== p.id));
+  }
+
+  function selectCustomer(id: string) {
+    setCustomerId(id);
+    const hit = customers.find((c) => c.id === id);
+    if (hit && hit.can_apply_exemption && hit.certificate_count > 0 && !hit.exempt_alert) {
+      setResale(true);
+    } else {
+      setResale(false);
+    }
+  }
+
+  function applyQuickCash(cents: number) {
+    setCashReceived(centsToString(cents));
+    const apply = Math.min(cents, Math.max(remaining, 0));
+    if (apply <= 0) return;
+    setTenders([...tenders, { key: nextKey(), method: "CASH", amount: centsToString(apply) }]);
+  }
+
   function patchLine(key: string, patch: Partial<CartLine>) {
     setCart(cart.map((l) => (l.key === key ? { ...l, ...patch } : l)));
   }
@@ -257,6 +353,7 @@ export function PosRegister({
       const payload: PosSyncTransaction = {
         client_tx_id: clientTxId,
         staff_token: session?.token,
+        ...(customerId ? { customer_id: customerId } : {}),
         state_code: stateCode,
         lines: cart.map((l) => ({
           item_id: l.itemId,
@@ -311,6 +408,8 @@ export function PosRegister({
       setTenders([]);
       setTradeIn("");
       setResale(false);
+      setCustomerId("");
+      setCashReceived("");
       onCatalogChanged();
       await refreshQueue();
       if (online) await syncNow();
@@ -412,7 +511,158 @@ export function PosRegister({
           </form>
         </Section>
 
-        <Section title={`Cart (${cart.length})`}>
+        {catalog.length > 0 && (
+          <Section
+            title={`Inventory (${filteredCatalog.length})`}
+            aside={
+              <button
+                type="button"
+                aria-label="Toggle dealer cost codes"
+                className={BTN_SECONDARY}
+                onClick={() => setShowCostCodes((prev) => !prev)}
+              >
+                {showCostCodes ? <EyeOff className="inline h-3 w-3 mr-1" /> : <Eye className="inline h-3 w-3 mr-1" />}
+                {showCostCodes ? "Hide costs" : "Show costs"}
+              </button>
+            }
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative flex-1 min-w-[12rem]">
+                <Search className="h-3.5 w-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  aria-label="Search POS catalog"
+                  className={`${FIELD} pl-8 !py-1.5 !text-xs`}
+                  placeholder="Search inventory by title, SKU, cert #, grade…"
+                  value={catalogSearch}
+                  onChange={(e) => setCatalogSearch(e.target.value)}
+                />
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {(["ALL", "BULLION", "NUMISMATIC", "CURRENCY", "GOLD", "SILVER"] as CatalogFilter[]).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setCatalogFilter(f)}
+                    className={`px-2 py-1 rounded-full text-[11px] font-medium border ${
+                      catalogFilter === f
+                        ? "bg-amber-500/20 text-amber-200 border-amber-500/40"
+                        : "bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200"
+                    }`}
+                  >
+                    {f === "ALL" ? "All" : f.charAt(0) + f.slice(1).toLowerCase()}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {visibleCatalog.length === 0 ? (
+              <p className="text-xs text-slate-500">No inventory items match this filter.</p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
+                {visibleCatalog.map((item) => {
+                  const inCart = cart.find((l) => l.itemId === item.id)?.quantity ?? 0;
+                  const left = Math.max(0, item.quantity - inCart);
+                  const held = Boolean(item.hold_until && Date.parse(item.hold_until) > Date.now());
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => addCatalogItem(item)}
+                      className="text-left rounded-xl border border-slate-800 bg-slate-950/70 hover:border-amber-500/40 p-2.5 space-y-1 transition-colors"
+                    >
+                      <div className="text-xs font-medium text-slate-100 truncate">
+                        {item.sku ? `${item.sku} — ${item.title}` : item.title}
+                      </div>
+                      <div className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="font-mono text-amber-300">{formatUsd(item.price)}</span>
+                        <span className="text-slate-500">{left} left</span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1 text-[10px]">
+                        {item.grading_service && (
+                          <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                            {item.grading_service} {item.grade}
+                          </span>
+                        )}
+                        {showCostCodes && item.cost_code && (
+                          <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono">
+                            {item.cost_code}
+                          </span>
+                        )}
+                        {held && (
+                          <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300">Hold</span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {filteredCatalog.length > CATALOG_PREVIEW_LIMIT && (
+              <button
+                type="button"
+                className="text-xs font-medium text-amber-300 hover:underline"
+                onClick={() => setShowAllCatalog((prev) => !prev)}
+              >
+                {showAllCatalog ? "Show fewer" : `Show all ${filteredCatalog.length} items`}
+              </button>
+            )}
+          </Section>
+        )}
+
+        {parked.length > 0 && (
+          <Section title={`Parked sales (${parked.length})`}>
+            <ul className="space-y-1.5 text-xs">
+              {parked.map((p) => (
+                <li key={p.id} className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-slate-300">
+                    {p.cart.length} line{p.cart.length === 1 ? "" : "s"} · {formatUsd(centsToString(p.totalCents))}
+                  </span>
+                  <div className="flex gap-1.5">
+                    <button type="button" className={BTN} onClick={() => resumeParked(p)}>
+                      Resume
+                    </button>
+                    <button
+                      type="button"
+                      className={BTN_SECONDARY}
+                      onClick={() => setParked((prev) => prev.filter((x) => x.id !== p.id))}
+                    >
+                      Discard
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
+
+        <Section
+          title={`Cart (${cart.length})`}
+          aside={
+            cart.length > 0 ? (
+              <div className="flex flex-wrap gap-1">
+                <button type="button" className={BTN_SECONDARY} onClick={() => applyDiscount(5)}>
+                  5% off
+                </button>
+                <button type="button" className={BTN_SECONDARY} onClick={() => applyDiscount(10)}>
+                  10% off
+                </button>
+                <button type="button" className={BTN_SECONDARY} onClick={parkCurrentSale}>
+                  <Pause className="inline h-3 w-3 mr-1" /> Park sale
+                </button>
+                <button
+                  type="button"
+                  className={BTN_DANGER}
+                  onClick={() => {
+                    setCart([]);
+                    setTenders([]);
+                  }}
+                >
+                  Clear
+                </button>
+              </div>
+            ) : undefined
+          }
+        >
           {cart.length === 0 ? (
             <p className="text-xs text-slate-500">Scan an item to begin a sale.</p>
           ) : (
@@ -462,12 +712,15 @@ export function PosRegister({
           )}
         </Section>
 
-        <Section title="Recent sales" aside={
-          <button type="button" className={BTN_SECONDARY} disabled={!online || busy} onClick={() => void syncNow()}>
-            <RefreshCw className="inline h-3.5 w-3.5 mr-1" />
-            Sync now{pending ? ` (${pending})` : ""}
-          </button>
-        }>
+        <Section
+          title="Recent sales"
+          aside={
+            <button type="button" className={BTN_SECONDARY} disabled={!online || busy} onClick={() => void syncNow()}>
+              <RefreshCw className="inline h-3.5 w-3.5 mr-1" />
+              Sync now{pending ? ` (${pending})` : ""}
+            </button>
+          }
+        >
           {queue.length === 0 ? (
             <p className="text-xs text-slate-500">No sales on this device yet.</p>
           ) : (
@@ -516,6 +769,39 @@ export function PosRegister({
 
       <aside className="space-y-4" aria-label="Checkout">
         <Section title="Checkout">
+          {customers.length > 0 && (
+            <div className="space-y-1">
+              <label className="text-[11px] text-slate-400 block">
+                Customer
+                <select
+                  aria-label="Checkout customer"
+                  className={FIELD}
+                  value={customerId}
+                  onChange={(e) => selectCustomer(e.target.value)}
+                >
+                  <option value="">Walk-in customer</option>
+                  {customers.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name} ({c.customer_type})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {selectedCustomer && selectedCustomer.exempt_alert && (
+                <p className="text-[11px] text-amber-300">
+                  {selectedCustomer.exempt_alert === "EXEMPT_CERT_EXPIRED"
+                    ? "Resale cert expired — verify before exempting."
+                    : "Resale cert expiring soon."}
+                </p>
+              )}
+              {selectedCustomer &&
+                !selectedCustomer.exempt_alert &&
+                selectedCustomer.can_apply_exemption &&
+                selectedCustomer.certificate_count > 0 && (
+                  <p className="text-[11px] text-emerald-300">Tax-exempt cert valid — exemption applied.</p>
+                )}
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-2">
             <label className="text-[11px] text-slate-400 space-y-1">
               State
@@ -555,6 +841,40 @@ export function PosRegister({
         </Section>
 
         <Section title="Split tender">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap gap-1">
+              <button
+                type="button"
+                className={BTN_SECONDARY}
+                disabled={remaining <= 0}
+                onClick={() => applyQuickCash(remaining)}
+              >
+                Exact
+              </button>
+              {[2000, 5000, 10000].map((c) => (
+                <button key={c} type="button" className={BTN_SECONDARY} onClick={() => applyQuickCash(c)}>
+                  ${c / 100}
+                </button>
+              ))}
+            </div>
+            <label className="text-[11px] text-slate-400 block">
+              Cash received
+              <input
+                aria-label="Cash received"
+                inputMode="decimal"
+                className={FIELD}
+                placeholder="0.00"
+                value={cashReceived}
+                onChange={(e) => setCashReceived(e.target.value)}
+              />
+            </label>
+            {changeDueCents > 0 && (
+              <p className="text-xs font-semibold text-emerald-300">
+                Change due: {formatUsd(centsToString(changeDueCents))}
+              </p>
+            )}
+          </div>
+
           <ul className="space-y-2">
             {tenders.map((t) => (
               <li key={t.key} className="flex gap-2">

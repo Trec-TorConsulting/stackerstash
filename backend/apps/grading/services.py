@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 from apps.catalog.models import CollectionItem
@@ -40,6 +41,10 @@ def complete_returned_line(
 ) -> CollectionItem:
     """Mark line RETURNED, roll fees into cost basis, promote item to SLAB when graded."""
     batch = line.batch
+    if batch.status == GradingSubmissionBatch.Status.CANCELLED:
+        raise ValueError("Cannot record a return on a cancelled batch.")
+    if line.status == GradingSubmissionLine.Status.RETURNED:
+        raise ValueError("Line is already marked returned.")
     allocate_batch_fees(batch)
     line.refresh_from_db()
     line.returned_grade = (returned_grade or "").strip()[:32]
@@ -75,8 +80,42 @@ def complete_returned_line(
 def set_batch_status(batch: GradingSubmissionBatch, status: str) -> GradingSubmissionBatch:
     if status not in GradingSubmissionBatch.Status.values:
         raise ValueError("Invalid batch status.")
+    previous_status = batch.status
+    if status == GradingSubmissionBatch.Status.CANCELLED:
+        if (
+            previous_status == GradingSubmissionBatch.Status.RETURNED
+            or batch.lines.filter(status=GradingSubmissionLine.Status.RETURNED).exists()
+        ):
+            raise ValueError("Cannot cancel a batch after items have returned.")
+        batch.status = status
+        batch.save(update_fields=["status", "updated_at"])
+        batch.lines.exclude(status=GradingSubmissionLine.Status.RETURNED).update(
+            status=GradingSubmissionLine.Status.CANCELLED
+        )
+        return batch
+    if previous_status == GradingSubmissionBatch.Status.CANCELLED and status in (
+        GradingSubmissionBatch.Status.DRAFT,
+        GradingSubmissionBatch.Status.READY,
+    ):
+        batch.lines.filter(status=GradingSubmissionLine.Status.CANCELLED).update(
+            status=GradingSubmissionLine.Status.PENDING
+        )
+    if status in (GradingSubmissionBatch.Status.SHIPPED, GradingSubmissionBatch.Status.AT_SERVICE):
+        batch.lines.filter(status=GradingSubmissionLine.Status.PENDING).update(
+            status=GradingSubmissionLine.Status.SUBMITTED
+        )
+        if status == GradingSubmissionBatch.Status.SHIPPED and batch.shipped_date is None:
+            batch.shipped_date = date.today()
     batch.status = status
-    batch.save(update_fields=["status", "updated_at"])
+    batch.save(update_fields=["status", "shipped_date", "updated_at"])
     if status == GradingSubmissionBatch.Status.RETURNED:
         allocate_batch_fees(batch)
     return batch
+
+
+def delete_batch(batch: GradingSubmissionBatch) -> dict[str, object]:
+    """Delete a submission batch and its lines without touching vault CollectionItems."""
+    had_returned_lines = batch.lines.filter(status=GradingSubmissionLine.Status.RETURNED).exists()
+    batch_id = str(batch.id)
+    batch.delete()
+    return {"deleted": True, "id": batch_id, "had_returned_lines": had_returned_lines}

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, CreditCard, Download, KeyRound, Smartphone, UserCheck, Vault } from "lucide-react";
+import { CheckCircle2, CreditCard, Download, KeyRound, ShieldAlert, Smartphone, UserCheck, Vault } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { PwaInstallModal } from "../components/PwaInstallModal";
@@ -10,14 +10,16 @@ import { ProfileSecuritySection } from "../components/settings/ProfileSecuritySe
 import { PublicShowcaseSection } from "../components/settings/PublicShowcaseSection";
 import { VaultSharingSection } from "../components/settings/VaultSharingSection";
 import { VaultsManagementSection } from "../components/settings/VaultsManagementSection";
+import { EmergencyAccessPage } from "./EmergencyAccessPage";
 import { useToast } from "../components/ToastProvider";
 import { usePwaInstall } from "../hooks/usePwaInstall";
 import { api, getWorkspaceRole, type AuthUser } from "../lib/api";
 
-type SettingsTab = "profile" | "vaults" | "credentials" | "billing";
+type SettingsTab = "profile" | "vaults" | "emergency" | "credentials" | "billing";
 const VALID_TABS: readonly SettingsTab[] = [
   "profile",
   "vaults",
+  "emergency",
   "credentials",
   "billing",
 ];
@@ -243,6 +245,22 @@ export function SettingsPage({
           <Vault className="h-4 w-4" />
           <span>Vaults &amp; Sharing</span>
         </button>
+        <button
+          id="settings-tab-emergency"
+          type="button"
+          role="tab"
+          aria-selected={currentTab === "emergency"}
+          aria-controls="settings-panel"
+          onClick={() => handleSelectTab("emergency")}
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-semibold transition shrink-0 ${
+            currentTab === "emergency"
+              ? "bg-amber-500 text-slate-950 shadow"
+              : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+          }`}
+        >
+          <ShieldAlert className="h-4 w-4" />
+          <span>Emergency &amp; Security</span>
+        </button>
         {isOwner && !isSharedActive && (
           <button
             id="settings-tab-credentials"
@@ -328,6 +346,8 @@ export function SettingsPage({
           <PublicShowcaseSection canEdit={activeRole !== "VIEWER"} />
         </>
       )}
+
+      {currentTab === "emergency" && <EmergencyAccessPage embedded />}
 
       {currentTab === "profile" && (
         <>

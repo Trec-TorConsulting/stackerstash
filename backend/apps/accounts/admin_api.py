@@ -451,6 +451,12 @@ class AdminBillingReadinessOut(Schema):
     enforce_tiers: bool
     app_base_url: str
     webhook_urls: dict[str, str]
+    email_ready: bool = False
+    platform_ai_ready: bool = False
+    grading_apis_ready: list[str] = []
+    syndication_ready: list[str] = []
+    push_ready: bool = False
+    mfa_enabled: bool = True
 
 
 class AdminBillingSettingsOut(Schema):
@@ -523,3 +529,23 @@ def delete_admin_billing_setting(request, setting_key: str):
         request=request,
     )
     return build_admin_billing_settings_payload(can_edit=True)
+
+
+@admin_router.get("/settings/platform", response=AdminBillingSettingsOut)
+def get_admin_platform_settings(request):
+    """Return all global PaaS settings (masked secrets) and live readiness status."""
+    return build_admin_billing_settings_payload(can_edit=bool(request.user.is_superuser))
+
+
+@admin_router.put("/settings/platform/{setting_key}", response=AdminBillingSettingsOut)
+def upsert_admin_platform_setting(
+    request, setting_key: str, payload: PlatformSettingUpsertIn
+):
+    """Save an encrypted global PaaS setting override (superuser only)."""
+    return upsert_admin_billing_setting(request, setting_key, payload)
+
+
+@admin_router.delete("/settings/platform/{setting_key}", response=AdminBillingSettingsOut)
+def delete_admin_platform_setting(request, setting_key: str):
+    """Remove a DB override for a global PaaS setting (superuser only)."""
+    return delete_admin_billing_setting(request, setting_key)

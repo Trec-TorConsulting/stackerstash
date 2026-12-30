@@ -11,12 +11,11 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
 from apps.accounts.models import PlanTier, User, Workspace, get_user_entitlement_status
-from apps.accounts.platform_settings import get_platform_bool
+from apps.accounts.platform_settings import get_platform_bool, get_platform_setting
 
 # Launch contract: Free, Plus, Unlimited, Dealer Pro.
 PLATFORM_VISION_LIMITS: dict[str, int] = {
@@ -57,11 +56,11 @@ class PlatformVisionQuotaExceeded(Exception):
 
 
 def platform_gemini_api_key() -> str:
-    return (getattr(settings, "PLATFORM_GEMINI_API_KEY", "") or "").strip()
+    return get_platform_setting("PLATFORM_GEMINI_API_KEY", "").strip()
 
 
 def platform_gemini_model() -> str:
-    configured = (getattr(settings, "PLATFORM_GEMINI_MODEL", "") or "").strip()
+    configured = get_platform_setting("PLATFORM_GEMINI_MODEL", "").strip()
     if configured:
         return configured
     from apps.vision.services import GEMINI_VISION_MODELS
