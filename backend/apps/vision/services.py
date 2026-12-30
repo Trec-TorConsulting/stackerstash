@@ -40,6 +40,7 @@ logger = logging.getLogger(__name__)
 GEMINI_VISION_MODELS: tuple[str, ...] = (
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
+    "gemini-3.5-flash-lite",
 )
 GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
 # Groq retired llama-3.2-*-vision-preview (Apr 2025) and llama-4-scout (Jul 2026).
