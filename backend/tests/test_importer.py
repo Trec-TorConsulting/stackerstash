@@ -42,7 +42,7 @@ def test_preset_detection_and_normalization_helpers():
     assert parse_decimal_currency("$1,250.50") == Decimal("1250.50")
     assert parse_decimal_currency("N/A", Decimal("0")) == Decimal("0")
     assert normalize_metal_type("90% Silver (.900)") == "SILVER"
-    assert normalize_metal_type("Copper-Nickel Clad") == "NONE"
+    assert normalize_metal_type("Copper-Nickel Clad") == CollectionItem.MetalType.CLAD
     assert normalize_metal_type("Pure Copper .999") == "COPPER"
 
 
@@ -287,7 +287,16 @@ def test_importer_helpers_photo_limits_redirects_and_appraisals(user_a, monkeypa
     assert normalize_metal_type("Pt") == CollectionItem.MetalType.PLATINUM
     assert normalize_metal_type("Pd") == CollectionItem.MetalType.PALLADIUM
     assert normalize_metal_type("Cu") == CollectionItem.MetalType.COPPER
-    assert normalize_metal_type("Aluminium") == CollectionItem.MetalType.NONE
+    assert normalize_metal_type("Copper-Nickel Clad") == CollectionItem.MetalType.CLAD
+    assert normalize_metal_type("Nickel") == CollectionItem.MetalType.NICKEL
+    assert normalize_metal_type("Bronze") == CollectionItem.MetalType.BRONZE
+    assert normalize_metal_type("Brass") == CollectionItem.MetalType.BRASS
+    assert normalize_metal_type("Titanium") == CollectionItem.MetalType.TITANIUM
+    assert normalize_metal_type("Steel") == CollectionItem.MetalType.STEEL
+    assert normalize_metal_type("Zinc") == CollectionItem.MetalType.ZINC
+    assert normalize_metal_type("Aluminium") == CollectionItem.MetalType.ALUMINUM
+    assert normalize_metal_type("Silvered Medal") == CollectionItem.MetalType.NONE
+    assert normalize_metal_type("Unobtainium") == CollectionItem.MetalType.NONE
     assert normalize_weight_unit("grams") == CollectionItem.WeightUnit.G
     assert normalize_weight_unit("kg") == CollectionItem.WeightUnit.KG
     assert normalize_weight_unit("oz_avdp") == CollectionItem.WeightUnit.OZ_AVDP

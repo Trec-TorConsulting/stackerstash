@@ -136,6 +136,14 @@ export function isBanknoteItem(
   return false;
 }
 
+export const BULLION_METALS = new Set([
+  "GOLD",
+  "SILVER",
+  "PLATINUM",
+  "PALLADIUM",
+  "COPPER",
+]);
+
 export function isBullionItem(
   item: {
     category?: string | null;
@@ -146,7 +154,7 @@ export function isBullionItem(
   if (!item) return false;
   if (item.category === "BAR" || item.sort_category === "BAR") return true;
   if (item.category === "ROUND" || item.sort_category === "ROUND") return true;
-  if (item.category === "COIN" && item.metal_type && item.metal_type !== "NONE") return true;
+  if (item.category === "COIN" && item.metal_type && BULLION_METALS.has(item.metal_type)) return true;
   return false;
 }
 
@@ -157,7 +165,7 @@ export function hasPreciousMetal(
     weight_value?: string | number | null;
   } | null | undefined,
 ): boolean {
-  if (!item || !item.metal_type || item.metal_type === "NONE") return false;
+  if (!item || !item.metal_type || !BULLION_METALS.has(item.metal_type)) return false;
   const weight = Number(item.fine_troy_oz ?? item.weight_value ?? 0);
   return weight > 0;
 }
@@ -227,6 +235,14 @@ export const METAL_LABELS: Record<string, string> = {
   PLATINUM: "Platinum (Pt)",
   PALLADIUM: "Palladium (Pd)",
   COPPER: "Copper (Cu)",
+  CLAD: "Copper-Nickel Clad",
+  NICKEL: "Nickel (Ni)",
+  BRONZE: "Bronze",
+  BRASS: "Brass",
+  TITANIUM: "Titanium (Ti)",
+  STEEL: "Steel",
+  ZINC: "Zinc (Zn)",
+  ALUMINUM: "Aluminum (Al)",
 };
 
 export const STATUS_LABELS: Record<string, string> = {
@@ -243,6 +259,14 @@ export const METAL_BADGE_COLORS: Record<string, string> = {
   PLATINUM: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
   PALLADIUM: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
   COPPER: "bg-orange-500/15 text-orange-300 border-orange-500/30",
+  CLAD: "bg-slate-500/15 text-slate-300 border-slate-500/30",
+  NICKEL: "bg-zinc-400/15 text-zinc-300 border-zinc-400/30",
+  BRONZE: "bg-amber-700/20 text-amber-400 border-amber-700/40",
+  BRASS: "bg-yellow-600/15 text-yellow-300 border-yellow-600/30",
+  TITANIUM: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+  STEEL: "bg-slate-400/15 text-slate-300 border-slate-400/30",
+  ZINC: "bg-stone-500/15 text-stone-300 border-stone-500/30",
+  ALUMINUM: "bg-neutral-400/15 text-neutral-300 border-neutral-400/30",
   NONE: "bg-slate-800 text-slate-400 border-slate-700",
 };
 

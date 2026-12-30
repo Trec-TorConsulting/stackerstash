@@ -92,7 +92,7 @@ Return ONLY valid JSON with these exact keys:
   "mint_or_refiner": "",
   "denomination": "",
   "series": "",
-  "metal_type": "NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER",
+  "metal_type": "NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER|CLAD|NICKEL|BRONZE|BRASS|TITANIUM|STEEL|ZINC|ALUMINUM",
   "weight_value": 0,
   "weight_unit": "OZ_T|G|KG|OZ_AVDP",
   "purity": 0.999,
@@ -152,7 +152,7 @@ Strict rules:
 
 OLLAMA_IDENTIFICATION_PROMPT = """Identify this collectible (coin, banknote/Goldback, bullion bar/round, trading/sports card, or graded slab).
 Return ONLY a compact JSON object with applicable keys (omit empty, null, or zero fields):
-{"category":"COIN|PAPER|BAR|ROUND|CARD|SLAB|OTHER","title":"","country":"","year":"","mint_or_refiner":"","denomination":"","series":"","metal_type":"NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER","weight_value":0,"weight_unit":"OZ_T|G|KG|OZ_AVDP","purity":0.999,"grading_service":"NONE|PCGS|NGC|PMG|PCGS_BANKNOTE|CACG|ANACS|ICG|SEGS|PSA|BGS|CGC|SGC|TAG|OTHER","cert_number":"","grade":"","serial_number":"","ai_confidence":0.0}
+{"category":"COIN|PAPER|BAR|ROUND|CARD|SLAB|OTHER","title":"","country":"","year":"","mint_or_refiner":"","denomination":"","series":"","metal_type":"NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER|CLAD|NICKEL|BRONZE|BRASS|TITANIUM|STEEL|ZINC|ALUMINUM","weight_value":0,"weight_unit":"OZ_T|G|KG|OZ_AVDP","purity":0.999,"grading_service":"NONE|PCGS|NGC|PMG|PCGS_BANKNOTE|CACG|ANACS|ICG|SEGS|PSA|BGS|CGC|SGC|TAG|OTHER","cert_number":"","grade":"","serial_number":"","ai_confidence":0.0}
 Optional keys (ONLY include when visibly present): slab_designation, variety, error_type, estimated_grade, card_game, set_name, set_code, card_number, rarity, card_finish, card_edition, language, raw_condition, estimated_value_usd, notes.
 Rules:
 - Read visible inscriptions carefully; never invent years, mints, cert_numbers, or serial_numbers.
@@ -4535,7 +4535,22 @@ def estimate_item_value_with_ai(
 
 
 _PHOTO_SPEC_VALID_CATEGORIES = frozenset({"COIN", "PAPER", "BAR", "ROUND", "CARD", "SLAB", "FLIPPER", "OTHER"})
-_PHOTO_SPEC_VALID_METALS = frozenset({"NONE", "GOLD", "SILVER", "PLATINUM", "PALLADIUM", "COPPER"})
+_PHOTO_SPEC_VALID_METALS = frozenset({
+    "NONE",
+    "GOLD",
+    "SILVER",
+    "PLATINUM",
+    "PALLADIUM",
+    "COPPER",
+    "CLAD",
+    "NICKEL",
+    "BRONZE",
+    "BRASS",
+    "TITANIUM",
+    "STEEL",
+    "ZINC",
+    "ALUMINUM",
+})
 _PHOTO_SPEC_VALID_UNITS = frozenset({"OZ_T", "OZ_AVDP", "G", "KG"})
 _PHOTO_SPEC_VALID_TIERS = frozenset({"BULLION", "SEMI_NUMISMATIC", "KEY_DATE_COLLECTIBLE", "NUMISMATIC"})
 
@@ -4659,7 +4674,7 @@ def inspect_item_weight_and_specs_from_photos(
         "{\n"
         '  "corrected_title": "",\n'
         '  "category": "COIN|PAPER|BAR|ROUND|CARD|SLAB|FLIPPER|OTHER",\n'
-        '  "metal_type": "NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER",\n'
+        '  "metal_type": "NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER|CLAD|NICKEL|BRONZE|BRASS|TITANIUM|STEEL|ZINC|ALUMINUM",\n'
         '  "weight_value": 0.0,\n'
         '  "weight_unit": "OZ_T|OZ_AVDP|G|KG",\n'
         '  "purity": 0.0,\n'

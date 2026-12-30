@@ -16,6 +16,9 @@ AVDP_OZ_GRAMS = Decimal("28.349523125")
 KG_GRAMS = Decimal("1000")
 
 
+BULLION_METALS = frozenset({"GOLD", "SILVER", "PLATINUM", "PALLADIUM", "COPPER"})
+
+
 def compute_fine_troy_oz(
     weight_value: Decimal | float | int | str | None,
     weight_unit: str,
@@ -23,7 +26,7 @@ def compute_fine_troy_oz(
     metal_type: str,
 ) -> Decimal:
     """Normalize any weight unit and purity into fine troy ounces."""
-    if metal_type == "NONE" or weight_value is None:
+    if metal_type not in BULLION_METALS or weight_value is None:
         return Decimal("0.000000")
     dec_weight = weight_value if isinstance(weight_value, Decimal) else Decimal(str(weight_value))
     if dec_weight <= 0:
@@ -168,6 +171,14 @@ class CollectionItem(models.Model):
         PLATINUM = "PLATINUM", "Platinum (Pt)"
         PALLADIUM = "PALLADIUM", "Palladium (Pd)"
         COPPER = "COPPER", "Copper (Cu)"
+        CLAD = "CLAD", "Copper-Nickel Clad"
+        NICKEL = "NICKEL", "Nickel (Ni)"
+        BRONZE = "BRONZE", "Bronze"
+        BRASS = "BRASS", "Brass"
+        TITANIUM = "TITANIUM", "Titanium (Ti)"
+        STEEL = "STEEL", "Steel"
+        ZINC = "ZINC", "Zinc (Zn)"
+        ALUMINUM = "ALUMINUM", "Aluminum (Al)"
 
     class WeightUnit(models.TextChoices):
         OZ_T = "OZ_T", "Troy Ounces (ozt)"
