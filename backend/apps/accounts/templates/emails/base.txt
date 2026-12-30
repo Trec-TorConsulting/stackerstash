@@ -1,0 +1,15 @@
+{% autoescape off %}STACKER STASH
+{{ brand_tagline }}
+============================================================
+
+{% block content %}{% endblock %}
+
+------------------------------------------------------------
+{% block footer_extra %}{% endblock %}This is an automated message from {{ brand_name }}. Please do not reply to this email ({{ reply_to }}).
+
+Open Vault: {{ app_base_url }}
+Privacy Policy: {{ privacy_url }}
+Terms of Service: {{ terms_url }}
+
+(c) {{ current_year }} {{ brand_name }}. All rights reserved.
+{% endautoescape %}

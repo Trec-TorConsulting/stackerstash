@@ -1,0 +1,9 @@
+{% extends "emails/base.txt" %}
+{% block content %}DEALER DESK DAILY DIGEST
+
+Dealer Desk alerts for {{ workspace_name }} ({{ alert_count }} item(s)):
+
+{% for alert in alerts %}- [{{ alert.severity|upper }}] {{ alert.message }}
+{% endfor %}
+Open Dealer Desk:
+{{ dealer_url }}{% endblock %}

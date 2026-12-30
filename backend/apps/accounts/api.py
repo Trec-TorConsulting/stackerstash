@@ -34,6 +34,7 @@ from .auth import (
 )
 from .email import (
     send_password_reset_email,
+    send_product_feedback_email,
     send_verification_email,
     send_workspace_invite_email,
 )
@@ -1922,18 +1923,13 @@ def submit_feedback(request, payload: FeedbackIn):
         message=message,
     )
     if getattr(settings, "RESEND_API_KEY", ""):
-        from .email import send_email
-
         try:
-            send_email(
+            send_product_feedback_email(
                 to=getattr(settings, "SUPPORT_EMAIL", "support@stackerstash.com"),
-                subject=f"[Stacker Stash Feedback] {route or 'App'}",
-                text=(
-                    f"User: {request.user.email}\n"
-                    f"Reply-To: {reply_email or request.user.email}\n"
-                    f"Route: {route or '/'}\n\n"
-                    f"{message}\n"
-                ),
+                user_email=request.user.email,
+                reply_email=reply_email or request.user.email,
+                route=route or "/",
+                message=message,
             )
         except Exception:
             logger.warning("Best-effort feedback email delivery failed for %s", fb.id)

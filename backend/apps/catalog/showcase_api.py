@@ -1,6 +1,5 @@
 """Public / unlisted showcase links: owner CRUD, strict public allowlist serializer, inquiry relay."""
 
-import html
 import re
 import secrets
 from datetime import datetime
@@ -16,7 +15,7 @@ from ninja import Router, Schema, Status
 from ninja.errors import HttpError
 
 from apps.accounts.auth import WorkspaceAuth, enforce_rate_limit, require_editor
-from apps.accounts.email import send_email
+from apps.accounts.email import send_email, send_showcase_inquiry_email
 from apps.accounts.models import PlanLimitExceeded, PlanTier, User, get_user_entitlement_status
 from config.media_signing import build_signed_media_url
 
@@ -627,27 +626,16 @@ def inquire_showcase(request, slug: str, payload: InquiryIn):
         message=message,
     )
 
-    item_line = f"Item: {_one_line(item.title, 200)}\n" if item else ""
     sender_label = name or "A visitor"
-    text = (
-        f'{sender_label} sent an inquiry about your Stacker Stash showcase "{showcase.title}".\n\n'
-        f"{item_line}Reply to: {email}\n\n{message}\n\n"
-        "This message was relayed by Stacker Stash. Your email address was not shared with the sender."
-    )
-    item_html = f"<p><strong>Item:</strong> {html.escape(_one_line(item.title, 200))}</p>" if item else ""
-    html_body = (
-        f"<p><strong>{html.escape(sender_label)}</strong> sent an inquiry about your showcase "
-        f"<strong>{html.escape(showcase.title)}</strong>.</p>"
-        f"{item_html}"
-        f"<p><strong>Reply to:</strong> {html.escape(email)}</p>"
-        f'<blockquote style="white-space:pre-wrap">{html.escape(message)}</blockquote>'
-        "<p>This message was relayed by Stacker Stash. Your email address was not shared with the sender.</p>"
-    )
-    relayed = send_email(
+    relayed = send_showcase_inquiry_email(
         to=showcase.workspace.owner.email,
-        subject=f"Showcase inquiry: {_one_line(showcase.title, 100)}",
-        html=html_body,
-        text=text,
+        showcase_title=showcase.title,
+        showcase_slug=showcase.slug,
+        sender_name=sender_label,
+        sender_email=email,
+        message=message,
+        item_title=_one_line(item.title, 200) if item else "",
+        _sender=send_email,
     )
     if relayed:
         inquiry.relayed = True

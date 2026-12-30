@@ -1,0 +1,42 @@
+{% extends "emails/base.html" %}
+{% block title %}Verify your {{ brand_name }} email{% endblock %}
+{% block content %}
+  <h1 class="email-heading" style="margin:0 0 12px 0;font-size:22px;font-weight:700;line-height:28px;color:#f1f5f9;">
+    Verify your email address
+  </h1>
+  <p style="margin:0 0 16px 0;color:#cbd5e1;">
+    Welcome to <strong style="color:#f1f5f9;">{{ brand_name }}</strong>. Confirm your email address to activate your vault and receive important account alerts.
+  </p>
+
+  <!-- Primary CTA -->
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="cta-btn-wrap" style="margin:24px 0;">
+    <tr>
+      <td class="cta-btn-cell" align="left">
+        <!--[if mso]>
+        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ verify_url }}" style="height:46px;v-text-anchor:middle;width:220px;" arcsize="17%" stroke="f" fillcolor="#f59e0b">
+          <w:anchorlock/>
+          <center style="color:#0f172a;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">Verify Email Address</center>
+        </v:roundrect>
+        <![endif]-->
+        <!--[if !mso]><!-- -->
+        <a href="{{ verify_url }}" class="cta-btn" style="display:inline-block;padding:13px 28px;background-color:#f59e0b;color:#0f172a;font-size:15px;font-weight:700;line-height:20px;text-decoration:none;border-radius:8px;">
+          Verify Email Address
+        </a>
+        <!--<![endif]-->
+      </td>
+    </tr>
+  </table>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:20px 0;background-color:#1e293b;border:1px solid #334155;border-radius:10px;">
+    <tr>
+      <td style="padding:14px 16px;font-size:13px;line-height:20px;color:#cbd5e1;">
+        <strong style="color:#fbbf24;">Expires in 24 hours.</strong> If you did not create a {{ brand_name }} account, you can safely ignore this email.
+      </td>
+    </tr>
+  </table>
+
+  <p style="margin:20px 0 0 0;font-size:12px;line-height:18px;color:#94a3b8;word-break:break-all;">
+    If the button above does not work, copy and paste this link into your browser:<br>
+    <a href="{{ verify_url }}" style="color:#fbbf24;text-decoration:underline;">{{ verify_url }}</a>
+  </p>
+{% endblock %}

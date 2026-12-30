@@ -1,0 +1,52 @@
+{% extends "emails/base.html" %}
+{% block title %}{{ brand_name }} Dealer Desk: {{ alert_count }} item(s) need attention{% endblock %}
+{% block content %}
+  <h1 class="email-heading" style="margin:0 0 12px 0;font-size:22px;font-weight:700;line-height:28px;color:#f1f5f9;">
+    Dealer Desk daily digest
+  </h1>
+  <p style="margin:0 0 20px 0;color:#cbd5e1;">
+    <strong style="color:#f1f5f9;">{{ alert_count }} item(s)</strong> need attention in <strong style="color:#f1f5f9;">{{ workspace_name }}</strong>.
+  </p>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 24px 0;background-color:#1e293b;border:1px solid #334155;border-radius:10px;overflow:hidden;">
+    {% for alert in alerts %}
+    <tr>
+      <td style="padding:13px 16px;{% if not forloop.last %}border-bottom:1px solid #334155;{% endif %}">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+          <tr>
+            <td valign="top" style="width:76px;padding-right:12px;">
+              {% if alert.severity == "high" %}
+              <span style="display:inline-block;padding:2px 8px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#fda4af;background-color:#4c0519;border:1px solid #be123c;border-radius:999px;">High</span>
+              {% else %}
+              <span style="display:inline-block;padding:2px 8px;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#fbbf24;background-color:#451a03;border:1px solid #92400e;border-radius:999px;">Medium</span>
+              {% endif %}
+            </td>
+            <td valign="top" style="font-size:14px;line-height:20px;color:#f1f5f9;">
+              {{ alert.message }}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <!-- Primary CTA -->
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="cta-btn-wrap" style="margin:0;">
+    <tr>
+      <td class="cta-btn-cell" align="left">
+        <!--[if mso]>
+        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ dealer_url }}" style="height:46px;v-text-anchor:middle;width:210px;" arcsize="17%" stroke="f" fillcolor="#f59e0b">
+          <w:anchorlock/>
+          <center style="color:#0f172a;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">Open Dealer Desk</center>
+        </v:roundrect>
+        <![endif]-->
+        <!--[if !mso]><!-- -->
+        <a href="{{ dealer_url }}" class="cta-btn" style="display:inline-block;padding:13px 28px;background-color:#f59e0b;color:#0f172a;font-size:15px;font-weight:700;line-height:20px;text-decoration:none;border-radius:8px;">
+          Open Dealer Desk
+        </a>
+        <!--<![endif]-->
+      </td>
+    </tr>
+  </table>
+{% endblock %}

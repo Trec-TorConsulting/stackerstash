@@ -1,0 +1,13 @@
+{% extends "emails/base.txt" %}
+{% block content %}REMINDER: EMERGENCY ACCESS HALFWAY TO AUTO-GRANT
+
+The waiting period for an emergency access request on "{{ workspace_name }}" is halfway complete.
+
+Vault: {{ workspace_name }}
+Beneficiary: {{ beneficiary_name }} ({{ beneficiary_email }})
+Auto-Grant Deadline: {{ expires_display }}
+
+Unless you reject this request before {{ expires_display }}, read-only VIEWER access will be granted automatically.
+
+Review and reject request:
+{{ emergency_url }}{% endblock %}

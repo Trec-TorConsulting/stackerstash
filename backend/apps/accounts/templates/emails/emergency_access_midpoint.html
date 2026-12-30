@@ -1,0 +1,57 @@
+{% extends "emails/base.html" %}
+{% block title %}Reminder: Emergency vault access request halfway to auto-grant{% endblock %}
+{% block content %}
+  <h1 class="email-heading" style="margin:0 0 12px 0;font-size:22px;font-weight:700;line-height:28px;color:#f1f5f9;">
+    Emergency access midpoint reminder
+  </h1>
+  <p style="margin:0 0 18px 0;color:#cbd5e1;">
+    The waiting period for an active emergency access request on <strong style="color:#f1f5f9;">{{ workspace_name }}</strong> is now halfway complete.
+  </p>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 20px 0;background-color:#1e293b;border:1px solid #334155;border-radius:10px;overflow:hidden;">
+    <tr>
+      <td class="meta-label" style="width:155px;padding:12px 16px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8;border-bottom:1px solid #334155;">Vault</td>
+      <td class="meta-value" style="padding:12px 16px;font-size:14px;font-weight:600;color:#f1f5f9;border-bottom:1px solid #334155;">{{ workspace_name }}</td>
+    </tr>
+    <tr>
+      <td class="meta-label" style="width:155px;padding:12px 16px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8;border-bottom:1px solid #334155;">Beneficiary</td>
+      <td class="meta-value" style="padding:12px 16px;font-size:14px;color:#f1f5f9;border-bottom:1px solid #334155;">{{ beneficiary_name }} ({{ beneficiary_email }})</td>
+    </tr>
+    <tr>
+      <td class="meta-label" style="width:155px;padding:12px 16px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8;">Auto-Grant Deadline</td>
+      <td class="meta-value" style="padding:12px 16px;font-size:14px;font-weight:700;color:#fda4af;">{{ expires_display }}</td>
+    </tr>
+  </table>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 24px 0;background-color:#4c0519;border:1px solid #be123c;border-radius:10px;">
+    <tr>
+      <td style="padding:14px 16px;font-size:13px;line-height:20px;color:#ffe4e6;">
+        <strong>Final notice before auto-grant:</strong> Unless you reject this request before <strong>{{ expires_display }}</strong>, read-only <strong>VIEWER</strong> access will be granted automatically.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Primary CTA -->
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="cta-btn-wrap" style="margin:0;">
+    <tr>
+      <td class="cta-btn-cell" align="left">
+        <!--[if mso]>
+        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ emergency_url }}" style="height:46px;v-text-anchor:middle;width:240px;" arcsize="17%" stroke="f" fillcolor="#f43f5e">
+          <w:anchorlock/>
+          <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">Review &amp; Reject Request</center>
+        </v:roundrect>
+        <![endif]-->
+        <!--[if !mso]><!-- -->
+        <a href="{{ emergency_url }}" class="cta-btn" style="display:inline-block;padding:13px 28px;background-color:#f43f5e;color:#ffffff;font-size:15px;font-weight:700;line-height:20px;text-decoration:none;border-radius:8px;">
+          Review &amp; Reject Request
+        </a>
+        <!--<![endif]-->
+      </td>
+    </tr>
+  </table>
+
+  <p style="margin:20px 0 0 0;font-size:12px;line-height:18px;color:#94a3b8;word-break:break-all;">
+    If the button above does not work, open:<br>
+    <a href="{{ emergency_url }}" style="color:#fda4af;text-decoration:underline;">{{ emergency_url }}</a>
+  </p>
+{% endblock %}

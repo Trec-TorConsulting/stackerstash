@@ -331,6 +331,7 @@ if not DEBUG and not APP_BASE_URL.startswith("https://"):
 # Transactional email (Resend). Empty API key skips sends in DEBUG; production logs errors.
 RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip()
 EMAIL_FROM = os.getenv("EMAIL_FROM", "Stacker Stash <noreply@stackerstash.com>").strip()
+EMAIL_REPLY_TO = os.getenv("EMAIL_REPLY_TO", "DoNotReply@stackerstash.com").strip()
 
 BILLING_ENFORCE_TIERS = os.getenv("BILLING_ENFORCE_TIERS", "true").lower() in {
     "1",
