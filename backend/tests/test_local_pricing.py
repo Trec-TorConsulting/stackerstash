@@ -389,5 +389,89 @@ def test_us_denom_fallbacks_and_common_baseline_buckets():
     pf_res = lookup_local_price(pf_cent)
     assert pf_res is not None
     assert pf_res["canonical_key"] == "coin:us:lincoln_cent:common"
-    assert pf_res["market_value"] >= Decimal("0.25")
+    assert pf_res["market_value"] >= Decimal("10.00")
+
+
+@pytest.mark.django_db
+def test_corpus_code_cleanup_war_nickel_specs_and_tier1_tier2_baselines():
+    from apps.catalog.canonical_identity import canonicalize_identity_candidate
+    from apps.valuation.pricing_sync import run_daily_local_pricing_sync
+
+    cache.clear()
+    run_daily_local_pricing_sync(offline=True)
+
+    # 1. Internal corpus code JEFFERSON_NICKEL-ALL -> clean title
+    cleaned = canonicalize_identity_candidate({"title": "Jefferson_nickel-all", "year": "1938"})
+    assert cleaned["title"] == "1938 Jefferson Nickel"
+    assert cleaned["series"] == "Jefferson Nickel"
+
+    # 2. 1942 Silver War Nickel gets 35% silver 5.0g specs + jefferson_nickel local price
+    war = canonicalize_identity_candidate(
+        {
+            "title": "1942 Silver War Nickel",
+            "year": "1942",
+            "denomination": ".05",
+            "metal_type": "SILVER",
+            "weight_value": 0,
+        }
+    )
+    assert war["metal_type"] == "SILVER"
+    assert war["weight_value"] == 5.0
+    assert war["weight_unit"] == "G"
+    assert war["purity"] == 0.35
+
+    war_item = _make_item(
+        title="1942 Silver War Nickel",
+        year="1942",
+        denomination="5 Cents",
+        series="Jefferson Nickel",
+        metal_type="SILVER",
+        weight_value=Decimal("5.0"),
+        weight_unit="G",
+        purity=Decimal("0.35"),
+        fine_troy_oz=Decimal("0.056264"),
+        melt_value_unit=Decimal("2.39"),
+        grading_service=CollectionItem.GradingService.OTHER,
+        grade="",
+    )
+    war_price = lookup_local_price(war_item, spot_map={"SILVER": Decimal("42.56")})
+    assert war_price is not None
+    assert war_price["canonical_key"] == "coin:us:jefferson_nickel:common"
+    assert war_price["market_value"] >= Decimal("2.39")
+
+    # 3. 1943 Steel Cent (ICG GENUINE) resolves TIER_2 1943 baseline
+    steel_1943 = _make_item(
+        title="1943 Lincoln Wheat Cent (zinc-coated Steel)",
+        year="1943",
+        denomination="1 Cent",
+        series="Lincoln Wheat Cent",
+        variety="zinc-coated Steel",
+        metal_type="NONE",
+        fine_troy_oz=Decimal("0"),
+        melt_value_unit=Decimal("0"),
+        grading_service=CollectionItem.GradingService.ICG,
+        grade="GENUINE",
+    )
+    steel_price = lookup_local_price(steel_1943)
+    assert steel_price is not None
+    assert steel_price["canonical_key"] == "coin:us:lincoln_cent:1943:none"
+    assert steel_price["market_value"] == Decimal("6.00")
+
+    # 4. PCGS MS67 Quarter resolves TIER_1 MS67_68 ($28.00) instead of $0.50 raw
+    q_pcgs = _make_item(
+        title="2006 25 Cents (PCGS MS67)",
+        category=CollectionItem.Category.SLAB,
+        year="2006",
+        denomination="25 Cents",
+        series="",
+        metal_type="NONE",
+        fine_troy_oz=Decimal("0"),
+        melt_value_unit=Decimal("0"),
+        grading_service=CollectionItem.GradingService.PCGS,
+        grade="MS67",
+    )
+    q_price = lookup_local_price(q_pcgs)
+    assert q_price is not None
+    assert q_price["grading_tier"] == "TIER_1"
+    assert q_price["market_value"] == Decimal("28.00")
 

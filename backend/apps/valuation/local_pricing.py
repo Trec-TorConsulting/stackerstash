@@ -86,7 +86,7 @@ _US_COIN_SERIES_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bmercury\b", re.I), "mercury_dime"),
     (re.compile(r"\broosevelt\b|\bemerging\s+liberty\b", re.I), "roosevelt_dime"),
     (re.compile(r"\bbuffalo\b", re.I), "buffalo_nickel"),
-    (re.compile(r"\bjefferson\b|\bwartime\b.*\bnickel\b", re.I), "jefferson_nickel"),
+    (re.compile(r"\bjefferson\b|\bwar(?:time)?\s+nickel\b", re.I), "jefferson_nickel"),
     (re.compile(r"\blincoln\b|\bwheat\s+cent\b|\bshield\s+cent\b|\bmemorial\s+cent\b", re.I), "lincoln_cent"),
     (re.compile(r"\bcapped\s+bust\b.*\bhalf\b", re.I), "capped_bust_half"),
     (re.compile(r"\beisenhower\b|\bsacagawea\b|\bnative\s+american\s+\$?1\b|\bpresidential\s+\$?1\b", re.I), "us_modern_dollar"),
@@ -814,10 +814,13 @@ def _pick_best_entry(
                 if nearest is not None and abs(nearest - idx) <= 1:
                     return by_bucket[COIN_GRADE_LADDER[nearest]], True
 
-        # 4. Baseline fallback for common series entries (covers PR_PF, ANY, GENUINE, MS60+)
-        if key.endswith(":common"):
+        # 4. Baseline fallback for common/1943 series entries (covers PR_PF, ANY, GENUINE, MS60+)
+        if key.endswith(":common") or key.startswith("coin:us:lincoln_cent:1943:"):
             baseline = (
-                tier_qs.filter(finish_or_designation__in=finish_order, grade_bucket__in=["VF", "ANY"])
+                tier_qs.filter(
+                    finish_or_designation__in=finish_order,
+                    grade_bucket__in=["VF", "MS63_64", "ANY", "GENUINE"],
+                )
                 .order_by("source_priority", "-as_of_date")
                 .first()
             )
