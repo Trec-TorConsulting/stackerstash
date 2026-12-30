@@ -606,11 +606,13 @@ describe("Marketing & Specifications Uplift", () => {
 
     const prerender = fs.readFileSync(path.join(FRONTEND_DIR, "scripts/prerender.mjs"), "utf8");
     expect(prerender).toContain('replace("</head>", () =>');
+    expect(prerender).toContain("x-prerender-route");
     expect(prerender).toContain("() => `<div id=\"root\">");
     const prerenderEntry = fs.readFileSync(path.join(FRONTEND_DIR, "src/prerender.tsx"), "utf8");
     expect(prerenderEntry).toContain("VITE_SITE_MODE");
     const mainTsx = fs.readFileSync(path.join(FRONTEND_DIR, "src/main.tsx"), "utf8");
     expect(mainTsx).toContain("hydrateRoot");
+    expect(mainTsx).toContain("x-prerender-route");
   });
 
   it("serves a noindex NotFoundPage for unknown routes and drops /specs from prerender", () => {

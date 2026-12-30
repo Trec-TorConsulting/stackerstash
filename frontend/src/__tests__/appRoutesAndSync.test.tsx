@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../App";
 import * as apiModule from "../lib/api";
@@ -17,7 +17,22 @@ vi.mock("../pages/AdminPortalPage", () => ({ AdminPortalPage: pageMock("AdminPor
 vi.mock("../pages/SpecificationsPage", () => ({ SpecificationsPage: pageMock("Specifications") }));
 vi.mock("../pages/SettingsPage", () => ({ SettingsPage: pageMock("Settings") }));
 vi.mock("../pages/InviteAcceptPage", () => ({ InviteAcceptPage: pageMock("InviteAccept") }));
-vi.mock("../pages/AuthPage", () => ({ AuthPage: pageMock("Auth") }));
+vi.mock("../pages/AlertsPage", () => ({ AlertsPage: pageMock("Alerts") }));
+vi.mock("../pages/DealerDeskPage", () => ({ DealerDeskPage: pageMock("DealerDesk") }));
+vi.mock("../pages/AuthPage", () => ({
+  AuthPage: ({ onAuth }: { onAuth: (u: apiModule.AuthUser) => void }) => {
+    const loc = useLocation();
+    return (
+      <div>
+        <span>page:Auth</span>
+        <span data-testid="auth-search">{loc.search}</span>
+        <button type="button" onClick={() => onAuth(USER)}>
+          Mock Sign In
+        </button>
+      </div>
+    );
+  },
+}));
 vi.mock("../pages/ReportsPage", () => ({ ReportsPage: pageMock("Reports") }));
 
 const USER: apiModule.AuthUser = {
@@ -70,14 +85,67 @@ describe("AppRoutes lazy route table", () => {
   it.each([
     ["/collection", "page:Auth"],
     ["/settings", "page:Auth"],
+    ["/dealer", "page:Auth"],
+    ["/pos", "page:Auth"],
     ["/specs", "page:Specifications"],
     ["/register", "page:Auth"],
     ["/invite/abc", "page:InviteAccept"],
     ["/pricing", "page:Marketing"],
   ])("renders %s for a signed-out visitor", async (path, label) => {
+    vi.spyOn(apiModule.api, "refresh").mockRejectedValue(new Error("no session"));
     mount(path);
     // private paths redirect to /login which renders the mocked auth page
     expect(await screen.findByText(label)).toBeInTheDocument();
+  });
+
+  it.each([
+    ["/alerts", "page:Alerts"],
+    ["/dealer", "page:DealerDesk"],
+  ])("waits for cookie refresh and renders %s directly in a fresh tab", async (path, label) => {
+    apiModule.setAuthToken(null);
+    let resolveRefresh!: (res: { access_token: string; user: apiModule.AuthUser }) => void;
+    vi.spyOn(apiModule.api, "refresh").mockImplementation(
+      () => new Promise((r) => { resolveRefresh = r; }),
+    );
+    mount(path);
+    expect(screen.getByText(/Unlocking vault/i)).toBeInTheDocument();
+    await act(async () => {
+      resolveRefresh({ access_token: "refreshed-tok", user: USER });
+    });
+    expect(await screen.findByText(label)).toBeInTheDocument();
+  });
+
+  it("preserves query string on signed-out /login?next= redirect and navigates there after login", async () => {
+    apiModule.setAuthToken(null);
+    vi.spyOn(apiModule.api, "refresh").mockRejectedValue(new Error("no session"));
+    mount("/alerts?filter=gold");
+    expect(await screen.findByText("page:Auth")).toBeInTheDocument();
+    expect(screen.getByTestId("auth-search")).toHaveTextContent(
+      "?next=%2Falerts%3Ffilter%3Dgold",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Mock Sign In" }));
+    expect(await screen.findByText("page:Alerts")).toBeInTheDocument();
+  });
+
+  it("redirects /login without next to Dashboard when authenticated", async () => {
+    apiModule.setAuthToken("tok");
+    vi.spyOn(apiModule.api, "me").mockResolvedValue(USER);
+    mount("/login");
+    expect(await screen.findByText("page:Dashboard")).toBeInTheDocument();
+  });
+
+  it("ignores a late /refresh response after unmount on a private route", async () => {
+    apiModule.setAuthToken(null);
+    let resolveRefresh!: (res: { access_token: string; user: apiModule.AuthUser }) => void;
+    vi.spyOn(apiModule.api, "refresh").mockImplementation(
+      () => new Promise((r) => { resolveRefresh = r; }),
+    );
+    const view = mount("/alerts");
+    expect(screen.getByText(/Unlocking vault/i)).toBeInTheDocument();
+    view.unmount();
+    await act(async () => {
+      resolveRefresh({ access_token: "late-tok", user: USER });
+    });
   });
 });
 

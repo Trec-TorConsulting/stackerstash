@@ -19,6 +19,8 @@ import {
 } from "./lib/api";
 import { clearOfflineCache, setActiveOfflineUserId } from "./lib/offlineCache";
 import { syncOfflineReferenceBundle } from "./lib/offlineReferenceCascade";
+import { normalizePathname } from "./lib/seo";
+import { getSafeNextPath } from "./lib/urlSafety";
 import { ComingSoonPage } from "./pages/ComingSoonPage";
 import { HelpCenterPage } from "./pages/HelpCenterPage";
 import { MarketingPage } from "./pages/MarketingPage";
@@ -127,11 +129,46 @@ const queryClient = new QueryClient({
   },
 });
 
+export const PRIVATE_ROUTE_PATHS = [
+  "/collection",
+  "/scan",
+  "/containers",
+  "/albums",
+  "/wantlist",
+  "/alerts",
+  "/deals",
+  "/submissions",
+  "/group-grading",
+  "/insurance",
+  "/emergency",
+  "/verification",
+  "/reports",
+  "/tax",
+  "/dealer",
+  "/pos",
+  "/items/*",
+  "/settings",
+  "/admin",
+] as const;
+
+function isPrivateAppPath(pathname: string): boolean {
+  const normalized = normalizePathname(pathname);
+  return PRIVATE_ROUTE_PATHS.some((pattern) => {
+    if (pattern.endsWith("/*")) {
+      const prefix = pattern.slice(0, -2);
+      return normalized === prefix || normalized.startsWith(`${prefix}/`);
+    }
+    return normalized === pattern;
+  });
+}
+
 export function AppRoutes() {
   const navigate = useNavigate();
   const location = useLocation();
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [checking, setChecking] = useState(Boolean(getAuthToken()));
+  const [checking, setChecking] = useState(
+    () => Boolean(getAuthToken()) || isPrivateAppPath(location.pathname),
+  );
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -173,6 +210,9 @@ export function AppRoutes() {
         })
         .catch(() => {
           // No valid refresh cookie; stay signed out.
+        })
+        .finally(() => {
+          if (active) setChecking(false);
         });
     }
     return () => {
@@ -323,9 +363,16 @@ export function AppRoutes() {
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/s/:slug" element={<PublicShowcasePage />} />
-            {["/collection", "/scan", "/containers", "/albums", "/wantlist", "/alerts", "/deals", "/submissions", "/group-grading", "/insurance", "/emergency", "/verification", "/reports", "/tax", "/items/*", "/settings", "/admin"].map((privatePath) => (
-              <Route key={privatePath} path={privatePath} element={<Navigate to="/login" replace />} />
-            ))}
+            {(() => {
+              const loginRedirectTo = `/login?next=${encodeURIComponent(`${location.pathname}${location.search}`)}`;
+              return PRIVATE_ROUTE_PATHS.map((privatePath) => (
+                <Route
+                  key={privatePath}
+                  path={privatePath}
+                  element={<Navigate to={loginRedirectTo} replace />}
+                />
+              ));
+            })()}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
@@ -357,6 +404,15 @@ export function AppRoutes() {
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/s/:slug" element={<PublicShowcasePage />} />
+        <Route
+          path="/login"
+          element={
+            <Navigate
+              to={getSafeNextPath(new URLSearchParams(location.search).get("next")) || "/"}
+              replace
+            />
+          }
+        />
         <Route path="/tv-board" element={<TvBoardPage />} />
         <Route path="/tv-board/:token" element={<TvBoardPage />} />
       <Route
