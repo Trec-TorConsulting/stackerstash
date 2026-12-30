@@ -59,8 +59,8 @@ def _preprocess_image_for_ocr(img_bytes: bytes, max_dimension: int = 1280) -> by
         return None
 
 
-def _preprocess_slab_label_crop(img_bytes: bytes, max_dimension: int = 1280) -> bytes | None:
-    """Crop the top 45% slab-label region and upscale/enhance for a second OCR pass."""
+def _preprocess_slab_label_crop(img_bytes: bytes, max_dimension: int = 1600) -> bytes | None:
+    """Crop the top 45% slab-label region and upscale/enhance for a high-res OCR pass."""
     try:
         img, _ = safe_open_image(img_bytes, draft_max_dimension=2048)
         w, h = img.size
@@ -69,8 +69,8 @@ def _preprocess_slab_label_crop(img_bytes: bytes, max_dimension: int = 1280) -> 
         crop = img.crop((0, 0, w, int(h * 0.45)))
         if max(crop.size) > max_dimension:
             crop.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
-        elif max(crop.size) < 800:
-            scale = min(2.0, 800.0 / max(crop.size))
+        elif max(crop.size) < 960:
+            scale = min(2.0, 960.0 / max(crop.size))
             crop = crop.resize(
                 (max(1, int(crop.width * scale)), max(1, int(crop.height * scale))),
                 Image.Resampling.LANCZOS,
@@ -78,14 +78,74 @@ def _preprocess_slab_label_crop(img_bytes: bytes, max_dimension: int = 1280) -> 
         gray = ImageOps.grayscale(crop)
         enhanced = ImageOps.autocontrast(gray, cutoff=1).convert("RGB")
         out = io.BytesIO()
-        enhanced.save(out, format="JPEG", quality=88)
+        enhanced.save(out, format="JPEG", quality=90)
+        return out.getvalue()
+    except Exception:
+        return None
+
+
+def _preprocess_metal_clahe_for_ocr(img_bytes: bytes, max_dimension: int = 1600) -> bytes | None:
+    """Apply bilateral denoising + CLAHE to lift stamped metallic serials (e.g., Geiger bar backs)."""
+    try:
+        img, _ = safe_open_image(img_bytes, draft_max_dimension=max_dimension)
+        if max(img.size) > max_dimension:
+            img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
+        try:
+            import cv2
+            import numpy as np
+
+            arr = np.array(img.convert("RGB"))
+            gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)
+            denoised = cv2.bilateralFilter(gray, d=9, sigmaColor=75, sigmaSpace=75)
+            clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8))
+            enhanced_gray = clahe.apply(denoised)
+            enhanced_rgb = cv2.cvtColor(enhanced_gray, cv2.COLOR_GRAY2RGB)
+            out_img = Image.fromarray(enhanced_rgb)
+        except Exception:
+            gray_pil = ImageOps.grayscale(img)
+            out_img = ImageOps.equalize(gray_pil).convert("RGB")
+        out = io.BytesIO()
+        out_img.save(out, format="JPEG", quality=90)
+        return out.getvalue()
+    except Exception:
+        return None
+
+
+def _preprocess_bottom_roi_for_ocr(img_bytes: bytes, max_dimension: int = 1600) -> bytes | None:
+    """Crop the bottom 42% ROI and upscale for card numbers, banknote serials, and COA footers."""
+    try:
+        img, _ = safe_open_image(img_bytes, draft_max_dimension=2048)
+        w, h = img.size
+        if h < 240 or w < 100:
+            return None
+        crop = img.crop((0, int(h * 0.58), w, h))
+        if max(crop.size) > max_dimension:
+            crop.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
+        elif max(crop.size) < 960:
+            scale = min(2.0, 960.0 / max(crop.size))
+            crop = crop.resize(
+                (max(1, int(crop.width * scale)), max(1, int(crop.height * scale))),
+                Image.Resampling.LANCZOS,
+            )
+        gray = ImageOps.grayscale(crop)
+        enhanced = ImageOps.autocontrast(gray, cutoff=1).convert("RGB")
+        out = io.BytesIO()
+        enhanced.save(out, format="JPEG", quality=90)
         return out.getvalue()
     except Exception:
         return None
 
 
 _SLAB_CROP_TRIGGER_RE = re.compile(
-    r"\b(?:NGC|PCGS|ANACS|ICG|PMG|PSA|BGS|CGC|SGC|NGCCOIN|FIRST\s*DAY|ULTRA\s*CAMEO|ULTRACAMEO)\b",
+    r"\b(?:NGC|PCGS|ANACS|ICG|PMG|PSA|BGS|CGC|SGC|TAG|CACG|SEGS|NGCCOIN|FIRST\s*DAY|ULTRA\s*CAMEO|ULTRACAMEO|DETAILS)\b",
+    re.I,
+)
+_BULLION_CLAHE_TRIGGER_RE = re.compile(
+    r"\b(?:GEIGER|EDELMETALLE|FEINSILBER|ASSAY|PAMP|VALCAMBI|HERAEUS|FINE\s+SILVER|FINE\s+GOLD|999\.?9?)\b",
+    re.I,
+)
+_BOTTOM_ROI_TRIGGER_RE = re.compile(
+    r"\b(?:CERTIFICATE\s+OF\s+AUTHENTICITY|MINTAGE|EDITION\s+LIMIT|POK[EÉ]MON|TOPPS|PANINI|BOWMAN|UPPER\s+DECK|WIZARDS|FEDERAL\s+RESERVE|SILVER\s+CERTIFICATE|BANKNOTE|PMG)\b",
     re.I,
 )
 _ANY_YEAR_RE = re.compile(r"\b(?:1[7-9]\d{2}|20[0-3]\d)\b")
@@ -144,12 +204,11 @@ def extract_text_from_images(
         if _collect_from_bytes(preprocessed):
             return "\n".join(lines)[:max_chars]
 
-    # Conditional top-45% slab-label pass when slab cues exist but year or hyphenated cert is missing.
+    # High-res top-45% slab-label pass whenever slab cues exist (even if year/cert already found).
     combined = "\n".join(lines)
     if (
         combined
         and _SLAB_CROP_TRIGGER_RE.search(combined)
-        and (not _ANY_YEAR_RE.search(combined) or not _ANY_HYPHEN_CERT_RE.search(combined))
         and (deadline is None or time.monotonic() < deadline)
         and len(lines) < max_lines
         and total_chars < max_chars
@@ -161,6 +220,42 @@ def extract_text_from_images(
             if not cropped:
                 continue
             if _collect_from_bytes(cropped):
+                return "\n".join(lines)[:max_chars]
+
+    # CLAHE + bilateral-filter pass across all faces for stamped metallic serials (e.g. Geiger backs).
+    combined = "\n".join(lines)
+    if (
+        combined
+        and _BULLION_CLAHE_TRIGGER_RE.search(combined)
+        and (deadline is None or time.monotonic() < deadline)
+        and len(lines) < max_lines
+        and total_chars < max_chars
+    ):
+        for img_bytes, _ in images:
+            if deadline is not None and time.monotonic() >= deadline:
+                break
+            clahe_bytes = _preprocess_metal_clahe_for_ocr(img_bytes)
+            if not clahe_bytes:
+                continue
+            if _collect_from_bytes(clahe_bytes):
+                return "\n".join(lines)[:max_chars]
+
+    # Bottom-42% ROI pass for card numbers, banknote serials/blocks, and COA footers.
+    combined = "\n".join(lines)
+    if (
+        combined
+        and _BOTTOM_ROI_TRIGGER_RE.search(combined)
+        and (deadline is None or time.monotonic() < deadline)
+        and len(lines) < max_lines
+        and total_chars < max_chars
+    ):
+        for img_bytes, _ in images:
+            if deadline is not None and time.monotonic() >= deadline:
+                break
+            bottom_bytes = _preprocess_bottom_roi_for_ocr(img_bytes)
+            if not bottom_bytes:
+                continue
+            if _collect_from_bytes(bottom_bytes):
                 return "\n".join(lines)[:max_chars]
 
     return "\n".join(lines)[:max_chars]
@@ -482,6 +577,135 @@ _WORD_DENOM_MAP: list[tuple[re.Pattern[str], str]] = [
 ]
 
 
+_DETAILS_REASON_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bENVIRONMENTAL\s+DAMAGE\b", re.I), "ENVIRONMENTAL_DAMAGE"),
+    (re.compile(r"\bQUESTIONABLE\s+COLOR\b", re.I), "QUESTIONABLE_COLOR"),
+    (re.compile(r"\bALTERED\s+SURFACES?\b", re.I), "ALTERED_SURFACES"),
+    (re.compile(r"\bCLEANED\b", re.I), "CLEANED"),
+    (re.compile(r"\bWHIZZED\b", re.I), "WHIZZED"),
+    (re.compile(r"\bSCRATCHED\b", re.I), "SCRATCHED"),
+    (re.compile(r"\bTOOLED\b", re.I), "TOOLED"),
+    (re.compile(r"\bCORROSION\b|\bCORRODED\b", re.I), "CORROSION"),
+    (re.compile(r"\bHOLED\b", re.I), "HOLED"),
+    (re.compile(r"\bPLUGGED\b", re.I), "PLUGGED"),
+    (re.compile(r"\bBENT\b", re.I), "BENT"),
+    (re.compile(r"\bDAMAGED\b", re.I), "DAMAGED"),
+    (re.compile(r"\bGENUINE\b", re.I), "GENUINE"),
+)
+
+_ERROR_TYPE_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bOFF[-\s]?CENTER\b", re.I), "Off-Center"),
+    (re.compile(r"\bBROADSTRIKE\b|\bBROADSTRUCK\b", re.I), "Broadstrike"),
+    (re.compile(r"\bCLIPPED\s+PLANCHET\b|\bCURVED\s+CLIP\b", re.I), "Clipped Planchet"),
+    (re.compile(r"\bSTRUCK\s+THRU\b|\bSTRUCK\s+THROUGH\b", re.I), "Struck Thru"),
+    (re.compile(r"\bDOUBLED?\s+DIE\b", re.I), "Doubled Die"),
+    (re.compile(r"\bDIE\s+CRACK\b", re.I), "Die Crack"),
+    (re.compile(r"\bCUD\b", re.I), "Cud"),
+    (re.compile(r"\bWRONG\s+PLANCHET\b", re.I), "Wrong Planchet"),
+    (re.compile(r"\bMULE\b", re.I), "Mule"),
+    (re.compile(r"\bLAMINATION\b", re.I), "Lamination"),
+    (re.compile(r"\bMINT\s+ERROR\b", re.I), "Mint Error"),
+)
+
+
+def _extract_grade_and_surface_modifiers(
+    upper: str, grading_service: str, grade: str
+) -> dict[str, Any]:
+    """Extract strike_designation, color_designation, details_reason, surface_problems, variety, error_type."""
+    strike = "NONE"
+    for pat, code in (
+        (re.compile(r"\b(?:UCAM|ULTRA\s*CAMEO|ULTRACAMEO)\b"), "UCAM"),
+        (re.compile(r"\b(?:DCAM|DEEP\s*CAMEO|DEEPCAMEO)\b"), "DCAM"),
+        (re.compile(r"\b(?:CAM|CAMEO)\b"), "CAM"),
+        (re.compile(r"\bDMPL\b"), "DMPL"),
+        (re.compile(r"\bDPL\b"), "DPL"),
+        (re.compile(r"\bFSB\b"), "FSB"),
+        (re.compile(r"\bFBL\b"), "FBL"),
+        (re.compile(r"\bFH\b"), "FH"),
+        (re.compile(r"\bFB\b"), "FB"),
+    ):
+        if pat.search(upper):
+            strike = code
+            break
+    if strike == "NONE" and grading_service != "NONE":
+        if re.search(r"\bPL\b", upper):
+            strike = "PL"
+        elif re.search(r"(?<!-)\bFS\b(?!-?\d)", upper):
+            strike = "FS"
+
+    color = "NONE"
+    if grading_service != "NONE" or re.search(r"\b(?:MS|PR|PF|AU)\s*\d{2}\s*(?:RD|RB|BN)\b", upper):
+        col_m = re.search(r"(?:\b(?:MS|PR|PF|AU|XF|SP)\s*-?\s*\d{2}\s*|\b)(RD|RB|BN)\b", upper)
+        if col_m:
+            color = col_m.group(1)
+
+    surface_problems: list[str] = []
+    for pat, code in _DETAILS_REASON_PATTERNS:
+        if pat.search(upper) and code not in surface_problems:
+            surface_problems.append(code)
+    is_details = bool("DETAILS" in upper or surface_problems)
+    details_reason = surface_problems[0] if surface_problems else ("GENUINE" if "GENUINE" in upper else "NONE")
+
+    variety = ""
+    var_m = re.search(r"\b(VAM[-\s]?\d+[A-Z]?|FS[-\s]?\d+|DDO|DDR|RPM|WAM)\b", upper)
+    if var_m:
+        variety = re.sub(r"\s+", "-", var_m.group(1).upper())
+
+    error_type = ""
+    for pat, label in _ERROR_TYPE_PATTERNS:
+        if pat.search(upper):
+            error_type = label
+            break
+
+    return {
+        "strike_designation": strike,
+        "color_designation": color,
+        "is_details_grade": is_details,
+        "details_reason": details_reason,
+        "surface_problems": surface_problems,
+        "variety": variety,
+        "error_type": error_type,
+    }
+
+
+def _extract_coa_and_mintage(upper: str, *, is_card_context: bool) -> dict[str, Any]:
+    """Extract COA mintage, numbered edition serials (e.g. 142/500), and authenticator hints."""
+    mintage: int | None = None
+    coa_serial = ""
+    has_coa_cue = bool(
+        re.search(
+            r"\b(?:CERTIFICATE\s+OF\s+AUTHENTICITY|\bCOA\b|EDITION\s*(?:LIMIT|SIZE)|LIMITED\s+EDITION|LIMITED\s+TO|MINTAGE|CERTIFIED\s+AUTHENTIC)\b",
+            upper,
+        )
+    )
+    mintage_m = re.search(
+        r"\b(?:MINTAGE|EDITION\s*(?:LIMIT|SIZE)|LIMITED\s*(?:EDITION\s*)?(?:TO|OF)|RUN\s*OF)\s*[:#]?\s*([\d,]{2,9})\b",
+        upper,
+    )
+    if mintage_m:
+        try:
+            val = int(mintage_m.group(1).replace(",", ""))
+            if 2 <= val <= 500_000_000:
+                mintage = val
+        except ValueError:
+            pass
+
+    if has_coa_cue or not is_card_context:
+        ratio_m = re.search(r"(?:#|NO\.?|SERIAL\s*[:#]?\s*)?\b(\d{1,6})\s*/\s*([\d,]{2,7})\b", upper)
+        if ratio_m and (has_coa_cue or re.search(r"\b(?:SERIAL|EDITION|LIMITED|#)\b", upper)):
+            try:
+                num = int(ratio_m.group(1))
+                denom = int(ratio_m.group(2).replace(",", ""))
+                if 1 <= num <= denom and denom >= 10:
+                    coa_serial = f"{num}/{denom}"
+                    if mintage is None:
+                        mintage = denom
+            except ValueError:
+                pass
+
+    return {"mintage": mintage, "coa_serial": coa_serial, "has_coa_cue": has_coa_cue}
+
+
 def parse_ocr_numismatic_hints(
     ocr_text: str, barcode_hint: str | None = None
 ) -> dict[str, Any]:
@@ -659,7 +883,7 @@ def parse_ocr_numismatic_hints(
     serial_number = ""
     has_banknote_serial = False
     if not is_bullion_or_geiger:
-        serial_match = re.search(r"\b([A-Z]{1,2}\s?\d{8}\s?[A-Z\*])\b", upper)
+        serial_match = re.search(r"\b([A-Z]{1,2}\s?\d{8}\s?[A-Z\*★])(?![A-Z0-9*★])", upper)
         if serial_match:
             candidate_sn = re.sub(r"\s+", "", serial_match.group(1))
             if not candidate_sn.startswith(("MS", "PR", "PF", "AU", "VF", "XF")):
@@ -723,14 +947,25 @@ def parse_ocr_numismatic_hints(
 
     mint_mark = ""
     mm_match = (
-        re.search(r"(?<![0-9])(?:18|19|20)\d{2}\s*-\s*([PDSCOW])(?![A-Z0-9])", upper)
+        re.search(r"(?<![0-9])(?:18|19|20)\d{2}\s*[-–—]\s*([PDSCOW])(?![A-Z0-9])", upper)
         or re.search(
-            r"(?<![0-9])(?:18|19|20)\d{2}\s*([PDSCOW])(?=$|[^A-Z0-9]|(?:CLAD|SILVER|GOLD|PROOF|50C|25C|10C|5C|1C|S1\b|AUSTR))",
+            r"(?<![0-9])(?:18|19|20)\d{2}\s*([PDSCOW])(?=$|[^A-Z0-9]|(?:CLAD|SILVER|GOLD|PROOF|50C|25C|10C|5C|1C|S1\b|AUSTR|VDB|RD|RB|BN))",
             upper,
         )
+        or re.search(r"\bMINT\s*MARK\s*[:#]?\s*([PDSCOW])\b", upper)
     )
     if mm_match:
         mint_mark = mm_match.group(1)
+
+    friedberg_number = ""
+    fr_match = re.search(r"\bFR\.?\s*(\d{1,4}[A-Z]?(?:-[A-Z0-9]+)?)\b", upper)
+    if fr_match:
+        friedberg_number = f"Fr. {fr_match.group(1)}"
+
+    pick_number = ""
+    pick_match = re.search(r"\b(?:PICK\s*#?\s*|P-)(\d{1,4}[A-Z]{0,2})\b", upper)
+    if pick_match:
+        pick_number = f"P-{pick_match.group(1)}"
 
     # 6. Denomination
     denomination = ""
@@ -820,13 +1055,37 @@ def parse_ocr_numismatic_hints(
     for kw, label in (
         ("MORGAN", "Morgan Dollar"),
         ("PEACE", "Peace Dollar"),
+        ("WALKING LIBERTY", "Walking Liberty Half Dollar"),
+        ("FRANKLIN", "Franklin Half Dollar"),
+        ("KENNEDY", "Kennedy Half Dollar"),
+        ("STANDING LIBERTY", "Standing Liberty Quarter"),
+        ("WASHINGTON", "Washington Quarter"),
+        ("MERCURY", "Mercury Dime"),
+        ("ROOSEVELT", "Roosevelt Dime"),
+        ("BUFFALO", "Buffalo Nickel"),
+        ("JEFFERSON", "Jefferson Nickel"),
+        ("INDIAN HEAD", "Indian Head Cent"),
+        ("FLYING EAGLE", "Flying Eagle Cent"),
+        ("BARBER", "Barber"),
+        ("SEATED LIBERTY", "Seated Liberty"),
+        ("TRADE DOLLAR", "Trade Dollar"),
+        ("SAINT-GAUDENS", "Saint-Gaudens Double Eagle"),
+        ("EISENHOWER", "Eisenhower Dollar"),
+        ("SACAGAWEA", "Sacagawea Dollar"),
         ("SILVER CERTIFICATE", "Silver Certificate"),
         ("FEDERAL RESERVE", "Federal Reserve Note"),
         ("AMERICAN EAGLE", "American Eagle"),
+        ("AMERICAN SILVER EAGLE", "American Silver Eagle"),
+        ("AMERICAN GOLD EAGLE", "American Gold Eagle"),
         ("GEIGER", "Geiger Edelmetalle"),
         ("KRUGERRAND", "Krugerrand"),
         ("BRITANNIA", "Britannia"),
         ("MAPLE LEAF", "Maple Leaf"),
+        ("LIBERTAD", "Libertad"),
+        ("KOOKABURRA", "Kookaburra"),
+        ("KOALA", "Koala"),
+        ("PANDA", "Panda"),
+        ("SOVEREIGN", "Sovereign"),
         ("LINCOLN", "Lincoln Cent"),
         ("SHIELD CENT", "Lincoln Shield Cent"),
     ):
@@ -937,9 +1196,41 @@ def parse_ocr_numismatic_hints(
             card_game = "Trading Card"
 
     card_number = ""
-    card_num_match = re.search(r"\b(\d{1,3}/\d{1,3})\b", upper)
-    if card_num_match and (card_game or card_stat_match or grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"}):
-        card_number = card_num_match.group(1)
+    set_code = ""
+    card_edition = ""
+    rarity = ""
+    card_ctx = bool(card_game or card_stat_match or grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"})
+    if card_ctx:
+        card_num_match = (
+            re.search(r"\b([A-Z]{2,5}\d{2,4}(?:/[A-Z]{0,4}\d{2,4})?)\b", upper)
+            or re.search(r"\b(\d{1,3}/\d{1,3})\b", upper)
+            or re.search(r"(?:NO\.?|#)\s*(\d{1,4})\b", upper)
+        )
+        if card_num_match:
+            card_number = card_num_match.group(1)
+        set_m = re.search(r"\b(SVI|OBF|PAL|PAF|TEF|TWM|SFA|SCR|SSP|PRE|SWSH|OP\d{2}|LOB|MRD|MRL|PSV)\b", upper)
+        if set_m:
+            set_code = set_m.group(1)
+        for ed_kw, ed_label in (
+            ("1ST EDITION", "1st Edition"),
+            ("SHADOWLESS", "Shadowless"),
+            ("REFRACTOR", "Refractor"),
+            ("PRIZM", "Prizm"),
+            ("ROOKIE", "Rookie"),
+        ):
+            if ed_kw in upper:
+                card_edition = ed_label
+                break
+        for r_kw, r_label in (
+            ("SECRET RARE", "Secret Rare"),
+            ("ILLUSTRATION RARE", "Illustration Rare"),
+            ("ULTRA RARE", "Ultra Rare"),
+            ("ALT ART", "Alt Art"),
+            ("MYTHIC", "Mythic"),
+        ):
+            if r_kw in upper:
+                rarity = r_label
+                break
     coinish_denom = bool(
         re.search(
             r"\b(?:CENT|PENNY|NICKEL|DIME|QUARTER|DOLLAR|HALF\s*DOLLAR|5\s*C(?:ENTS?)?|10\s*C|25\s*C|50\s*C)\b",
@@ -1021,8 +1312,35 @@ def parse_ocr_numismatic_hints(
         or any(tok in upper for tok in ("NUMISMATIC GUARANTY", "CAC", "NGC", "PCGS", "ANACS", "ICG", "PMG"))
         or bool(re.search(r"\bSEGS\b", upper))
     )
+    coa_info = _extract_coa_and_mintage(upper, is_card_context=is_card)
+    if coa_info["coa_serial"] and not serial_number:
+        serial_number = coa_info["coa_serial"]
+        if is_card and card_number == serial_number:
+            card_number = ""
+
+    mod_info = _extract_grade_and_surface_modifiers(upper, grading_service, grade)
+    if mod_info["is_details_grade"] and not grade:
+        det_m = re.search(r"\b((?:UNC|AU|XF|EF|VF|VG|F|G|AG|PR)\s+DETAILS)\b", upper)
+        if det_m:
+            grade = det_m.group(1).title()
+
+    from .stickers import detect_slab_stickers
+
+    slab_stickers, cac_sticker = detect_slab_stickers(
+        text, grading_service=grading_service, category=category
+    )
+
     has_usable_hints = bool(
-        title or cert_number or serial_number or year or denomination or grading_service != "NONE" or metal_type != "NONE" or is_card
+        title
+        or cert_number
+        or serial_number
+        or year
+        or denomination
+        or grading_service != "NONE"
+        or metal_type != "NONE"
+        or is_card
+        or coa_info["mintage"]
+        or slab_stickers
     )
 
     return {
@@ -1042,14 +1360,28 @@ def parse_ocr_numismatic_hints(
         "cert_number": cert_number,
         "grade": grade,
         "slab_designation": slab_designation,
+        "strike_designation": mod_info["strike_designation"],
+        "color_designation": mod_info["color_designation"],
+        "is_details_grade": mod_info["is_details_grade"],
+        "details_reason": mod_info["details_reason"],
+        "surface_problems": mod_info["surface_problems"],
+        "cac_sticker": cac_sticker,
+        "slab_stickers": slab_stickers,
         "estimated_grade": shorthand.get("estimated_grade", ""),
-        "variety": shorthand.get("variety", ""),
+        "variety": mod_info["variety"] or shorthand.get("variety", ""),
+        "error_type": mod_info["error_type"],
+        "mintage": coa_info["mintage"],
+        "friedberg_number": friedberg_number,
+        "pick_number": pick_number,
         "holder_type": holder_type,
         "holder_material": holder_material,
         "pvc_risk": pvc_risk,
         "serial_number": serial_number,
         "card_game": card_game,
         "card_number": card_number,
+        "set_code": set_code,
+        "card_edition": card_edition,
+        "rarity": rarity,
         "estimated_value_usd": 0,
         "ai_confidence": 0.45 if has_usable_hints else 0.0,
         "notes": f"Extracted via local OCR: {text[:240]}" if text else "",

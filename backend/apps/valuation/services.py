@@ -1186,6 +1186,53 @@ def _narrative_quotes(
     ]
 
 
+def build_comp_search_query(item: CollectionItem) -> str:
+    """Build a marketplace comp search query enriched with stickers, variety, error, and Details qualifiers."""
+    attrs = item.attributes if isinstance(item.attributes, dict) else {}
+    is_card = item.category == CollectionItem.Category.CARD
+    if is_card:
+        q_parts = [
+            item.title,
+            str(attrs.get("set_name") or ""),
+            str(attrs.get("card_number") or ""),
+            str(attrs.get("card_finish") or ""),
+            item.grading_service if item.grading_service != CollectionItem.GradingService.NONE else "",
+            item.grade,
+        ]
+    else:
+        q_parts = [
+            str(item.year) if item.year else "",
+            item.mint_mark or "",
+            item.title or "",
+            item.grade or "",
+        ]
+        if item.variety and item.variety.lower() not in (item.title or "").lower():
+            q_parts.append(item.variety)
+        if item.error_type and item.error_type.lower() not in (item.title or "").lower():
+            q_parts.append(item.error_type)
+        if item.is_details_grade:
+            grade_l = (item.grade or "").lower()
+            if "details" not in grade_l:
+                q_parts.append("Details")
+            if item.details_reason and item.details_reason not in {"NONE", "GENUINE"}:
+                reason_label = item.details_reason.replace("_", " ").title()
+                if reason_label.lower() not in grade_l:
+                    q_parts.append(reason_label)
+
+    # Append high/moderate-impact secondary slab sticker qualifiers
+    from apps.catalog.reference_data.slab_stickers import normalize_slab_stickers
+
+    stickers, _ = normalize_slab_stickers(
+        getattr(item, "slab_stickers", None),
+        cac_sticker=getattr(item, "cac_sticker", None),
+    )
+    for st in stickers:
+        if st.get("market_impact") in {"HIGH", "MODERATE"} and st.get("comp_qualifier"):
+            q_parts.append(str(st["comp_qualifier"]))
+
+    return " ".join(p for p in q_parts if p).strip()
+
+
 def appraise_item(
     item: CollectionItem, workspace: Workspace, job: AppraisalJob | None = None
 ) -> CollectionItem:
@@ -1360,18 +1407,7 @@ def appraise_item(
         )
 
     def _run_comps():
-        if is_card:
-            q_parts = [
-                item.title,
-                str(attrs.get("set_name") or ""),
-                str(attrs.get("card_number") or ""),
-                str(attrs.get("card_finish") or ""),
-                item.grading_service if item.grading_service != CollectionItem.GradingService.NONE else "",
-                item.grade,
-            ]
-        else:
-            q_parts = [str(item.year) if item.year else "", item.mint_mark or "", item.title or "", item.grade or ""]
-        q = " ".join(p for p in q_parts if p).strip()
+        q = build_comp_search_query(item)
         if not q:
             return None
 

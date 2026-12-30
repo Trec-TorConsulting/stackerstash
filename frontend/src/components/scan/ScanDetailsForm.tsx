@@ -45,6 +45,15 @@ export type ScanItemFormState = {
   details_reason?: string;
   surface_problems?: string[];
   cac_sticker?: string;
+  slab_stickers?: Array<{
+    service: string;
+    tier?: string;
+    source?: string;
+    confidence?: number;
+    name?: string;
+    market_impact?: string;
+    comp_qualifier?: string;
+  }>;
   eye_appeal_tier?: string;
   slab_generation?: string;
   ai_confidence: number | null;
@@ -788,6 +797,7 @@ export function ScanDetailsForm({
               strike_designation: form.strike_designation,
               color_designation: form.color_designation,
               cac_sticker: form.cac_sticker,
+              slab_stickers: form.slab_stickers,
               eye_appeal_tier: form.eye_appeal_tier,
               slab_generation: form.slab_generation,
               is_details_grade: form.is_details_grade,

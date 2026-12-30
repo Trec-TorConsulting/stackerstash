@@ -7,10 +7,21 @@ import {
   getEligibleDesignations,
 } from "../../data/photogradePlates";
 
+export interface SlabStickerBadge {
+  service: string;
+  tier?: string;
+  source?: string;
+  confidence?: number;
+  name?: string;
+  market_impact?: string;
+  comp_qualifier?: string;
+}
+
 export interface GradingModifiersValue {
   strike_designation?: string;
   color_designation?: string;
   cac_sticker?: string;
+  slab_stickers?: SlabStickerBadge[];
   eye_appeal_tier?: string;
   slab_generation?: string;
   is_details_grade?: boolean;
@@ -160,6 +171,20 @@ export function GradingModifiersPanel({
               </option>
             ))}
           </select>
+          {Array.isArray(value.slab_stickers) && value.slab_stickers.length > 0 && (
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {value.slab_stickers.map((st, idx) => (
+                <span
+                  key={`${st.service}-${st.tier || idx}`}
+                  className="inline-flex items-center gap-1 rounded bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] text-emerald-200"
+                  title={st.name || st.service}
+                >
+                  {st.comp_qualifier || st.service}
+                  {st.market_impact ? ` · ${st.market_impact}` : ""}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         <div>
