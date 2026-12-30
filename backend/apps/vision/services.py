@@ -4265,10 +4265,9 @@ def estimate_item_value_with_ai(
         parts: list[dict[str, Any]] = [{"text": user_text}]
         for mime, b64 in encoded_photos:
             parts.append({"inlineData": {"mimeType": mime, "data": b64}})
-        model_name = platform_gemini_model()
-        url = (
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model_name}:generateContent"
+        primary_model = platform_gemini_model()
+        platform_models = (primary_model,) + tuple(
+            m for m in GEMINI_VISION_MODELS if m != primary_model
         )
         owner = workspace.owner
         reserved = False
@@ -4279,24 +4278,34 @@ def estimate_item_value_with_ai(
         try:
             if deadline - time.monotonic() < 4.0:
                 raise RuntimeError("Platform Gemini appraisal budget exhausted")
-            grounding_modes = (True, False) if grounding_enabled else (False,)
-            val, normalized, _quota_hit, last_exc = _run_gemini_modes(
-                url=url,
-                api_key=platform_key,
-                parts=parts,
-                system_text=system_text,
-                grounding_modes=grounding_modes,
-                model_label=model_name,
-            )
-            if val is not None:
-                normalized["ai_provider"] = "PLATFORM_GEMINI"
-                logger.info(
-                    "platform_gemini appraisal user_id=%s workspace_id=%s grounding=%s",
-                    owner.id,
-                    workspace.id,
-                    normalized.get("grounding_status"),
+            last_exc: Exception | None = None
+            for idx, model_name in enumerate(platform_models):
+                if deadline - time.monotonic() < 4.0:
+                    break
+                url = (
+                    "https://generativelanguage.googleapis.com/v1beta/models/"
+                    f"{model_name}:generateContent"
                 )
-                return val, normalized
+                grounding_modes = (True, False) if (grounding_enabled and idx == 0) else (False,)
+                val, normalized, _quota_hit, model_exc = _run_gemini_modes(
+                    url=url,
+                    api_key=platform_key,
+                    parts=parts,
+                    system_text=system_text,
+                    grounding_modes=grounding_modes,
+                    model_label=model_name,
+                )
+                if val is not None:
+                    normalized["ai_provider"] = "PLATFORM_GEMINI"
+                    logger.info(
+                        "platform_gemini appraisal user_id=%s workspace_id=%s grounding=%s",
+                        owner.id,
+                        workspace.id,
+                        normalized.get("grounding_status"),
+                    )
+                    return val, normalized
+                if model_exc is not None:
+                    last_exc = model_exc
             if last_exc is not None:
                 raise last_exc
             raise RuntimeError("Platform Gemini appraisal returned no usable value")

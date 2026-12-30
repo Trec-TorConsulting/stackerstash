@@ -506,3 +506,71 @@ def test_estimate_item_value_with_ai_uses_platform_ollama_when_no_byok_or_gemini
     assert val_fail is None
     assert payload_fail == {}
     assert services._is_platform_ollama_in_cooldown() is True
+
+
+@pytest.mark.django_db
+@respx.mock
+def test_estimate_item_value_with_ai_falls_back_from_grounding_429_to_ungrounded_and_lite(
+    user_a, settings
+):
+    from decimal import Decimal
+
+    from apps.catalog.models import CollectionItem
+
+    settings.PLATFORM_GEMINI_API_KEY = "plat-test-key"
+    settings.PLATFORM_GEMINI_MODEL = "gemini-2.5-flash"
+    settings.GEMINI_SEARCH_GROUNDING_ENABLED = True
+    settings.BILLING_ENFORCE_TIERS = False
+    _, ws, _ = user_a
+
+    item = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.SLAB,
+        title="Namco Arcade",
+        year="2000",
+        grading_service=CollectionItem.GradingService.NGC,
+        grade="GENUINE",
+    )
+
+    # First call (grounding=True on flash) returns 429; cascades to gemini-2.5-flash-lite (ungrounded) -> 200.
+    flash_route = respx.post(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    ).mock(
+        return_value=httpx.Response(429, json={"error": {"message": "Search grounding quota exceeded"}})
+    )
+    lite_route = respx.post(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent"
+    ).mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {
+                                    "text": json.dumps(
+                                        {
+                                            "low_usd": 4.0,
+                                            "mid_usd": 7.5,
+                                            "high_usd": 12.0,
+                                            "normalized_title": "Namco Arcade Token",
+                                            "valuation_drivers": ["Exonumia arcade token"],
+                                            "collectibility_tier": "NUMISMATIC",
+                                            "hold_outlook": "Collectible token",
+                                        }
+                                    )
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+        )
+    )
+
+    val, payload = services.estimate_item_value_with_ai(item, ws, include_photos=False)
+    assert val == Decimal("7.50")
+    assert payload["ai_provider"] == "PLATFORM_GEMINI"
+    assert flash_route.call_count == 1
+    assert lite_route.call_count == 1
