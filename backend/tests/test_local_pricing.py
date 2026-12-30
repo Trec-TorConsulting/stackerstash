@@ -551,3 +551,50 @@ def test_lessons_learned_canonical_identity_and_inb_barcode_rules():
     assert bc["grading_service"] == "OTHER"
     assert bc["barcode_format"] == "THIRD_TIER_BARCODE"
 
+
+def test_grade_and_surface_modifier_lessons_learned():
+    from apps.catalog.canonical_identity import canonicalize_collection_item
+    from apps.catalog.models import CollectionItem
+    from apps.catalog.reference_data.grading import extract_grade_modifiers
+
+    # CACG slab label "CAC MS65" must NOT set cac_sticker="GREEN"
+    cacg_mods = extract_grade_modifiers("CAC MS65", grading_service="CACG")
+    assert cacg_mods["cac_sticker"] == "NONE"
+    assert cacg_mods["numeric_grade"] == 65
+
+    # Genuine CAC sticker on PCGS/NGC still sets cac_sticker="GREEN"
+    sticker_mods = extract_grade_modifiers("MS65 CAC", grading_service="PCGS")
+    assert sticker_mods["cac_sticker"] == "GREEN"
+
+    # Hyphenated NGC cert wrongly tagged PCGS -> corrected to NGC
+    it = CollectionItem(
+        title="1948-S Washington Quarter",
+        country="United States",
+        year="1948",
+        mint_mark="S",
+        denomination="25C",
+        grading_service="PCGS",
+        cert_number="317860-048",
+        grade="MS65",
+    )
+    canonicalize_collection_item(it)
+    assert it.grading_service == "NGC"
+
+    # CACG cac_sticker cleared & GENUINE surface_problems synced
+    cacg_item = CollectionItem(
+        title="2006-D North Dakota Satin Finish Washington Quarter",
+        country="United States",
+        year="2006",
+        mint_mark="D",
+        denomination="25C",
+        grading_service="CACG",
+        grade="MS65",
+        cac_sticker="GREEN",
+        is_details_grade=True,
+        details_reason="GENUINE",
+        surface_problems=[],
+    )
+    canonicalize_collection_item(cacg_item)
+    assert cacg_item.cac_sticker == "NONE"
+    assert cacg_item.surface_problems == ["GENUINE"]
+
