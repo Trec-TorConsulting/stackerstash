@@ -151,13 +151,14 @@ Strict rules:
 """
 
 OLLAMA_IDENTIFICATION_PROMPT = """Identify this collectible (coin, banknote/Goldback, bullion bar/round, trading/sports card, or graded slab).
-Return ONLY a compact JSON object (omit empty/zero fields) with applicable keys:
-{"category":"COIN|PAPER|BAR|ROUND|CARD|SLAB|OTHER","title":"","country":"","year":"","mint_or_refiner":"","denomination":"","series":"","metal_type":"NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER","weight_value":0,"weight_unit":"OZ_T|G|KG|OZ_AVDP","purity":0.999,"grading_service":"NONE|PCGS|NGC|PMG|PCGS_BANKNOTE|CACG|ANACS|ICG|SEGS|PSA|BGS|CGC|SGC|TAG|OTHER","cert_number":"","grade":"","slab_designation":"","variety":"","error_type":"","estimated_grade":"","serial_number":"","card_game":"","set_name":"","set_code":"","card_number":"","rarity":"","card_finish":"","card_edition":"","language":"","raw_condition":"","estimated_value_usd":0,"ai_confidence":0.0,"notes":"","authenticity":{"is_physical_item":true,"is_pic_of_pic":false,"is_synthetic_or_edited":false,"front_back_consistent":true,"warnings":[]}}
+Return ONLY a compact JSON object with applicable keys (omit empty, null, or zero fields):
+{"category":"COIN|PAPER|BAR|ROUND|CARD|SLAB|OTHER","title":"","country":"","year":"","mint_or_refiner":"","denomination":"","series":"","metal_type":"NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER","weight_value":0,"weight_unit":"OZ_T|G|KG|OZ_AVDP","purity":0.999,"grading_service":"NONE|PCGS|NGC|PMG|PCGS_BANKNOTE|CACG|ANACS|ICG|SEGS|PSA|BGS|CGC|SGC|TAG|OTHER","cert_number":"","grade":"","serial_number":"","ai_confidence":0.0}
+Optional keys (ONLY include when visibly present): slab_designation, variety, error_type, estimated_grade, card_game, set_name, set_code, card_number, rarity, card_finish, card_edition, language, raw_condition, estimated_value_usd, notes.
 Rules:
 - Read visible inscriptions carefully; never invent years, mints, cert_numbers, or serial_numbers.
 - Only set grading_service to a major grader if that name/logo is visibly legible; for PCGS spec/cert labels put only digits after the slash in cert_number; for NGC/PMG slabs use ONLY the hyphenated front-label cert (e.g. 8166626-027), never the 8-digit back-hologram number under the QR code; preserve Details/Genuine grades.
 - Transcribe visible serial numbers (banknotes, Geiger/bullion bars, COAs, numbered cards) into serial_number.
-- Keep stamped fractional/metric/AVDP weights accurate; Goldbacks are PAPER GOLD 0.9999 OZ_T (corpus supplies exact weight).
+- Keep stamped fractional/metric/AVDP weights accurate; Goldbacks are PAPER GOLD 0.9999 OZ_T.
 - Circulating coins in 2x2 flips keep category=COIN (not bullion). Paper trading cards keep metal_type=NONE.
 """
 
@@ -1167,7 +1168,7 @@ def _post_ollama_chat(
         "stream": False,
         "think": False,
         "format": "json",
-        "options": {"temperature": 0.1, "num_predict": 512},
+        "options": {"temperature": 0.1, "num_predict": 320},
         "messages": messages,
     }
     allowed_hosts = {
@@ -1608,7 +1609,7 @@ def _attempt_ocr_fallback(
     precomputed_quality: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     """Run local OCR, optional text-only LLM structuring, and deterministic catalog enrichment."""
-    if deadline is not None and deadline - time.monotonic() < 12.0:
+    if precomputed_ocr_text is None and deadline is not None and deadline - time.monotonic() < 12.0:
         return None
     ocr_text = precomputed_ocr_text if precomputed_ocr_text is not None else extract_text_from_images(vision_images)
     if not ocr_text.strip():
@@ -1654,8 +1655,11 @@ def _attempt_ocr_fallback(
         return min(cap, max(2.0, llm_deadline - time.monotonic()))
 
     # Try text-only LLM structuring (zero image tokens)
+    effective_skip_text_llm = skip_text_llm or (
+        deadline is not None and deadline - time.monotonic() < 5.0
+    )
     text_attempts: list[tuple[str, str, Any]] = []
-    if not skip_text_llm:
+    if not effective_skip_text_llm:
         if groq_key and not _is_provider_in_cooldown("groq", workspace):
             text_attempts.append(
                 (
@@ -1833,8 +1837,23 @@ def _build_vision_composite(
     Combine 2..4 prepared images into a single 1x2 or 2x2 grid composite JPEG
     (<= max_side px) to cut Vision AI image token usage while preserving all photos.
     """
-    if len(images) <= 1:
+    if not images:
         return images
+    if len(images) == 1:
+        try:
+            from apps.catalog.image_io import safe_open_image, strip_image_metadata
+
+            im, _ = safe_open_image(images[0][0], draft_max_dimension=max_side)
+            if max(im.size) <= max_side:
+                return images
+            im = im.convert("RGB")
+            im.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+            clean = strip_image_metadata(im)
+            out = io.BytesIO()
+            clean.save(out, format="JPEG", quality=88, optimize=True)
+            return [(out.getvalue(), "image/jpeg")]
+        except Exception:
+            return images
     try:
         from apps.catalog.image_io import safe_open_image, strip_image_metadata
 
@@ -2657,7 +2676,7 @@ def identify_images(
     from apps.vision.confidence_gate import evaluate_confidence_gate, is_ocr_text_confident
 
     started_at = time.monotonic()
-    deadline = started_at + 35.0
+    deadline = started_at + 42.0
     ocr_ms = 0
     vision_started_at: float | None = None
 
@@ -2714,7 +2733,8 @@ def identify_images(
 
     # 2. Local RapidOCR + barcode/QR + Cert cache + Static reference catalog
     ocr_started_at = time.monotonic()
-    ocr_deadline = min(deadline, ocr_started_at + 4.5)
+    ocr_budget = 2.5 if (client_ocr_text or "").strip() else 4.5
+    ocr_deadline = min(deadline, ocr_started_at + ocr_budget)
     server_ocr_text = ""
     try:
         try:
@@ -3647,6 +3667,43 @@ def identify_images(
                 logger.warning("Ollama vision failed: %s", err_msg)
                 provider_errors.append(f"Ollama: {err_msg}")
 
+    def _build_local_catalog_fallback() -> dict[str, Any]:
+        local_cand = _normalize_candidate(best_local_candidate or {}, barcode_hint, ocr_text=ocr_text)
+        for meta_key in ("specs", "variety_candidates", "spot_checks", "static_ref_key"):
+            if best_local_candidate and meta_key in best_local_candidate and meta_key not in local_cand:
+                local_cand[meta_key] = best_local_candidate[meta_key]
+        local_job = IdentificationJob.objects.create(
+            workspace=workspace,
+            status=IdentificationJob.Status.SUCCEEDED,
+            provider_used="OCR_CATALOG",
+            parsed_candidate=local_cand,
+            raw_response={
+                "ocr_text": ocr_text,
+                "static_ref_key": (best_local_candidate or {}).get("static_ref_key"),
+            },
+        )
+        v_status, v_warnings = _invoke_image_verification(
+            images, local_cand, intake_mode, precomputed_quality=precomputed_quality
+        )
+        warn_msg = _sanitize_identify_user_warning(
+            "Vision AI unavailable; pre-filled using local catalog fallback (OCR_CATALOG).",
+            provider_errors,
+        )
+        return _log_identify_timing(
+            {
+                "job_id": str(local_job.id),
+                "provider_used": "OCR_CATALOG",
+                "candidate": local_cand,
+                "warning": warn_msg,
+                "provider_errors": list(provider_errors),
+                "verification_status": v_status,
+                "verification_warnings": v_warnings,
+                "quota_deferred": any(_is_quota_error(e) for e in provider_errors),
+            },
+            provider_errors,
+        )
+
+    has_precomputed_ocr = bool(ocr_text.strip() and hints.get("has_usable_hints"))
     if not force_vision_ai and ocr_catalog_fallback is not None:
         ocr_catalog_fallback["provider_errors"] = list(provider_errors)
         ocr_catalog_fallback["quota_deferred"] = bool(
@@ -3657,7 +3714,9 @@ def identify_images(
             provider_errors,
         )
         return _log_identify_timing(ocr_catalog_fallback, provider_errors)
-    elif not force_vision_ai and not ocr_text_attempted and deadline - time.monotonic() >= 12.0:
+    elif not force_vision_ai and not ocr_text_attempted and (
+        has_precomputed_ocr or deadline - time.monotonic() >= 12.0
+    ):
         ocr_result = _attempt_ocr_fallback(
             workspace=workspace,
             images=images,
@@ -3677,11 +3736,40 @@ def identify_images(
             precomputed_hints=hints if hints.get("has_usable_hints") else None,
             openai_key=openai_key,
             anthropic_key=anthropic_key,
-            skip_text_llm=ocr_text_llm_tried,
+            skip_text_llm=ocr_text_llm_tried or (deadline - time.monotonic() < 8.0),
             precomputed_candidates=grounded_candidates,
             precomputed_quality=precomputed_quality,
         )
         if ocr_result is not None:
+            if (
+                best_local_candidate is not None
+                and ocr_result.get("provider_used") == "OCR_CATALOG"
+            ):
+                merged_cand = dict(ocr_result.get("candidate") or {})
+                for key in (
+                    "title",
+                    "series",
+                    "country",
+                    "denomination",
+                    "metal_type",
+                    "weight_value",
+                    "weight_unit",
+                    "purity",
+                    "specs",
+                    "variety_candidates",
+                    "spot_checks",
+                    "static_ref_key",
+                ):
+                    cur = merged_cand.get(key)
+                    local_val = best_local_candidate.get(key)
+                    is_empty = (
+                        cur in (None, "", [], {})
+                        or (key == "metal_type" and str(cur).upper() == "NONE")
+                        or (key == "weight_value" and str(cur) in {"0", "0.0", "0.00"})
+                    )
+                    if is_empty and local_val not in (None, "", [], {}):
+                        merged_cand[key] = local_val
+                ocr_result["candidate"] = merged_cand
             if ocr_result.get("provider_used") == "OCR_TEXT" and not _ocr_text_candidate_is_grounded(
                 ocr_text, hints, ocr_result.get("candidate")
             ):
@@ -3703,6 +3791,10 @@ def identify_images(
                 ).strip()
                 provider_errors.append("OCR_TEXT: cleared ungrounded bullion/medal claims")
             return _log_identify_timing(ocr_result, provider_errors)
+        if best_local_candidate is not None:
+            return _build_local_catalog_fallback()
+    elif not force_vision_ai and best_local_candidate is not None:
+        return _build_local_catalog_fallback()
     else:
         provider_errors.append("OCR fallback skipped: request deadline near Gunicorn timeout")
 
