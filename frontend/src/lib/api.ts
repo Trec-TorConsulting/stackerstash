@@ -482,6 +482,15 @@ export interface CollectionItem {
   details_reason?: string;
   surface_problems?: string[];
   cac_sticker?: string;
+  slab_stickers?: Array<{
+    service: string;
+    tier?: string;
+    source?: string;
+    confidence?: number;
+    name?: string;
+    market_impact?: string;
+    comp_qualifier?: string;
+  }>;
   eye_appeal_tier?: string;
   slab_generation?: string;
   slab_designation?: string;
@@ -1276,6 +1285,15 @@ export interface VisionCandidate {
   details_reason?: string;
   surface_problems?: string[];
   cac_sticker?: string;
+  slab_stickers?: Array<{
+    service: string;
+    tier?: string;
+    source?: string;
+    confidence?: number;
+    name?: string;
+    market_impact?: string;
+    comp_qualifier?: string;
+  }>;
   eye_appeal_tier?: string;
   slab_generation?: string;
   slab_designation?: string;

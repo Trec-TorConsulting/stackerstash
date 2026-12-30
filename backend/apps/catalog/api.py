@@ -159,6 +159,7 @@ class ItemIn(Schema):
     details_reason: str = CollectionItem.DetailsReason.NONE
     surface_problems: list[str] = []
     cac_sticker: str = CollectionItem.CacSticker.NONE
+    slab_stickers: list[dict[str, Any]] = []
     eye_appeal_tier: str = CollectionItem.EyeAppealTier.UNRATED
     slab_generation: str = ""
     estimated_grade: str = ""
@@ -269,6 +270,7 @@ class ItemPatch(Schema):
     details_reason: str | None = None
     surface_problems: list[str] | None = None
     cac_sticker: str | None = None
+    slab_stickers: list[dict[str, Any]] | None = None
     eye_appeal_tier: str | None = None
     slab_generation: str | None = None
     estimated_grade: str | None = None
@@ -390,6 +392,7 @@ class ItemOut(Schema):
     details_reason: str = CollectionItem.DetailsReason.NONE
     surface_problems: list[str] = []
     cac_sticker: str = CollectionItem.CacSticker.NONE
+    slab_stickers: list[dict[str, Any]] = []
     eye_appeal_tier: str = CollectionItem.EyeAppealTier.UNRATED
     slab_generation: str = ""
     estimated_grade: str
@@ -756,6 +759,7 @@ def _item_to_out(
         details_reason=item.details_reason,
         surface_problems=list(item.surface_problems or []),
         cac_sticker=item.cac_sticker,
+        slab_stickers=list(getattr(item, "slab_stickers", None) or []),
         eye_appeal_tier=item.eye_appeal_tier,
         slab_generation=item.slab_generation,
         estimated_grade=item.estimated_grade,
@@ -1576,6 +1580,7 @@ _EDITABLE_ITEM_FIELDS = {
     "details_reason",
     "surface_problems",
     "cac_sticker",
+    "slab_stickers",
     "eye_appeal_tier",
     "slab_generation",
     "estimated_grade",
@@ -1762,6 +1767,19 @@ def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
             if code not in cleaned_problems:
                 cleaned_problems.append(code)
         data["surface_problems"] = cleaned_problems
+    if "slab_stickers" in data or "cac_sticker" in data:
+        from apps.catalog.reference_data.slab_stickers import normalize_slab_stickers
+
+        norm_stickers, sync_cac = normalize_slab_stickers(
+            data.get("slab_stickers"),
+            cac_sticker=data.get("cac_sticker"),
+        )
+        if "slab_stickers" in data and data["slab_stickers"] is not None:
+            data["slab_stickers"] = norm_stickers
+        if sync_cac != "NONE" and not data.get("cac_sticker"):
+            data["cac_sticker"] = sync_cac
+        elif data.get("cac_sticker") in {"GREEN", "GOLD"} and "slab_stickers" not in data:
+            data["slab_stickers"] = norm_stickers
     for field in ATTRIBUTION_CODE_FIELDS:
         if field in data and data[field] is not None:
             try:
@@ -1858,6 +1876,7 @@ def create_item(request, payload: ItemIn):
         details_reason=data.get("details_reason") or CollectionItem.DetailsReason.NONE,
         surface_problems=list(data.get("surface_problems") or []),
         cac_sticker=data.get("cac_sticker") or CollectionItem.CacSticker.NONE,
+        slab_stickers=list(data.get("slab_stickers") or []),
         eye_appeal_tier=data.get("eye_appeal_tier") or CollectionItem.EyeAppealTier.UNRATED,
         slab_generation=(payload.slab_generation or "").strip().upper(),
         estimated_grade=payload.estimated_grade.strip(),

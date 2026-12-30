@@ -452,6 +452,7 @@ class CollectionItem(models.Model):
         choices=CacSticker.choices,
         default=CacSticker.NONE,
     )
+    slab_stickers = models.JSONField(default=list, blank=True)
     eye_appeal_tier = models.CharField(
         max_length=12,
         choices=EyeAppealTier.choices,

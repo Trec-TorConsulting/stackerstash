@@ -390,6 +390,15 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     details_reason: "NONE",
     surface_problems: [] as string[],
     cac_sticker: "NONE",
+    slab_stickers: [] as Array<{
+      service: string;
+      tier?: string;
+      source?: string;
+      confidence?: number;
+      name?: string;
+      market_impact?: string;
+      comp_qualifier?: string;
+    }>,
     eye_appeal_tier: "UNRATED",
     slab_generation: "",
     ai_confidence: null as number | null,
@@ -930,6 +939,26 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         cert_number: c.cert_number || f.cert_number,
         grade: c.grade || f.grade,
         slab_designation: c.slab_designation || f.slab_designation,
+        strike_designation:
+          c.strike_designation && c.strike_designation !== "NONE"
+            ? c.strike_designation
+            : f.strike_designation,
+        color_designation:
+          c.color_designation && c.color_designation !== "NONE"
+            ? c.color_designation
+            : f.color_designation,
+        is_details_grade: Boolean(c.is_details_grade || f.is_details_grade),
+        details_reason:
+          c.details_reason && c.details_reason !== "NONE" ? c.details_reason : f.details_reason,
+        surface_problems:
+          Array.isArray(c.surface_problems) && c.surface_problems.length > 0
+            ? c.surface_problems
+            : f.surface_problems,
+        cac_sticker: c.cac_sticker && c.cac_sticker !== "NONE" ? c.cac_sticker : f.cac_sticker,
+        slab_stickers:
+          Array.isArray(c.slab_stickers) && c.slab_stickers.length > 0
+            ? c.slab_stickers
+            : f.slab_stickers,
         estimated_grade: c.estimated_grade || f.estimated_grade,
         ai_confidence: c.ai_confidence ?? null,
         serial_number: c.serial_number || f.serial_number,

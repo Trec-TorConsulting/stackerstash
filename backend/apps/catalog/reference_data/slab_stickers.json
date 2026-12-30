@@ -1,0 +1,141 @@
+{
+  "version": "1.0.0",
+  "stickers": [
+    {
+      "service": "CAC",
+      "name": "Certified Acceptance Corporation (CAC)",
+      "tiers": ["GREEN", "GOLD"],
+      "asset_classes": ["COIN", "SLAB"],
+      "eligible_graders": ["PCGS", "NGC"],
+      "market_impact": "HIGH",
+      "comp_qualifiers": {
+        "GREEN": "CAC",
+        "GOLD": "CAC Gold"
+      },
+      "ocr_tokens": ["CAC", "CAC VERIFIED", "GREEN BEAN", "GOLD BEAN"],
+      "summary": "Independent secondary verification by John Albanese's CAC. Green Bean denotes solid/high-end quality for the assigned grade; Gold Bean denotes choice quality worthy of the next numerical grade up.",
+      "value_guidance": "Commanding market premium and dedicated Greysheet bid/ask liquidity."
+    },
+    {
+      "service": "CMQ",
+      "name": "Collectible Market Qualified (CMQ)",
+      "tiers": ["STANDARD", "CMQ_X"],
+      "asset_classes": ["COIN", "SLAB"],
+      "eligible_graders": ["PCGS", "NGC", "CACG"],
+      "market_impact": "HIGH",
+      "comp_qualifiers": {
+        "STANDARD": "CMQ",
+        "CMQ_X": "CMQ-X"
+      },
+      "ocr_tokens": ["CMQ", "CMQ-X", "CMQX", "COLLECTIBLE MARKET QUALIFIED"],
+      "summary": "Secondary eye-appeal and quality endorsement backed by Stack's Bowers and David Hall. CMQ-X denotes exceptional top-tier eye appeal.",
+      "value_guidance": "Strong auction premium and sight-unseen buyer confidence for high-grade and rare coins."
+    },
+    {
+      "service": "EAGLE_EYE",
+      "name": "Eagle Eye Photo Seal (EEPS)",
+      "tiers": ["STANDARD"],
+      "asset_classes": ["COIN", "SLAB"],
+      "eligible_graders": ["PCGS", "NGC", "ANACS", "CACG"],
+      "market_impact": "HIGH",
+      "comp_qualifiers": {
+        "STANDARD": "Eagle Eye"
+      },
+      "ocr_tokens": ["EAGLE EYE", "PHOTO SEAL", "RICK SNOW", "EEPS"],
+      "summary": "Specialist seal by Rick Snow for Flying Eagle and Indian Head Cents exhibiting superior strike, surfaces, and eye appeal.",
+      "value_guidance": "Significant specialist premium for Flying Eagle and Indian Head Cents, especially when paired with CAC."
+    },
+    {
+      "service": "QA_CHECK",
+      "name": "QA Check (Quality Assurance)",
+      "tiers": ["STANDARD", "GOLD"],
+      "asset_classes": ["COIN", "SLAB"],
+      "eligible_graders": ["PCGS", "NGC"],
+      "market_impact": "MODERATE",
+      "comp_qualifiers": {
+        "STANDARD": "QA",
+        "GOLD": "QA Gold"
+      },
+      "ocr_tokens": ["QA CHECK", "QACHECK", "QA GOLD", "JAMES SEGO"],
+      "summary": "Founded by James Sego for modern (post-1940) coins, verifying freedom from distracting spots, haze, or milk spots. Gold QA denotes pristine or deeply toned examples.",
+      "value_guidance": "Respected premium among modern coin and Proof/Mint State specialists."
+    },
+    {
+      "service": "MAC",
+      "name": "Modern Approved Coin (MAC)",
+      "tiers": ["STANDARD", "SPOTLESS"],
+      "asset_classes": ["COIN", "SLAB"],
+      "eligible_graders": ["PCGS", "NGC"],
+      "market_impact": "LOW",
+      "comp_qualifiers": {
+        "STANDARD": "MAC",
+        "SPOTLESS": "MAC"
+      },
+      "ocr_tokens": ["MAC APPROVED", "MODERN APPROVED COIN", "MAC SPOTLESS"],
+      "summary": "Secondary modern-coin sticker targeting post-1960 issues for strike and spot-free surfaces.",
+      "value_guidance": "Niche/mixed mainstream acceptance; treated as informational rather than a universal price multiplier."
+    },
+    {
+      "service": "MBA",
+      "name": "Mike Baker Authenticated (MBA)",
+      "tiers": ["SILVER_DIAMOND", "GOLD_DIAMOND", "BLACK_DIAMOND"],
+      "asset_classes": ["CARD"],
+      "eligible_graders": ["PSA", "BGS", "SGC", "CGC"],
+      "market_impact": "MODERATE",
+      "comp_qualifiers": {
+        "SILVER_DIAMOND": "MBA",
+        "GOLD_DIAMOND": "MBA Gold",
+        "BLACK_DIAMOND": "MBA Black"
+      },
+      "ocr_tokens": ["MIKE BAKER", "MBA", "BLACK DIAMOND", "GOLD DIAMOND", "SILVER DIAMOND"],
+      "summary": "Secondary eye-appeal certification for graded trading cards using Silver, Gold, and Black Diamond tiers to denote high-end specimens for the grade.",
+      "value_guidance": "Moderate premium on vintage and high-end sports/TCG cards."
+    },
+    {
+      "service": "FANATICS_EYE_APPEAL",
+      "name": "PWCC / Fanatics Collect Eye Appeal",
+      "tiers": ["TOP_5", "TOP_15", "TOP_30", "EXCEPTIONAL", "ABOVE_AVG"],
+      "asset_classes": ["CARD"],
+      "eligible_graders": ["PSA", "BGS", "SGC", "CGC"],
+      "market_impact": "MODERATE",
+      "comp_qualifiers": {
+        "TOP_5": "PWCC-E",
+        "TOP_15": "PWCC-A",
+        "TOP_30": "PWCC-S",
+        "EXCEPTIONAL": "Fanatics Eye Appeal",
+        "ABOVE_AVG": "Fanatics Eye Appeal"
+      },
+      "ocr_tokens": ["PWCC", "FANATICS COLLECT", "EYE APPEAL", "TOP 5%", "TOP 15%", "TOP 30%"],
+      "summary": "Marketplace eye-appeal designation (formerly PWCC E/A/S stickers, now Fanatics Collect) highlighting superior visual presentation within a technical grade.",
+      "value_guidance": "Helpful for sight-unseen card comps and auction liquidity."
+    },
+    {
+      "service": "FANATICS_AUTHENTIC",
+      "name": "Fanatics Authentic / FanSecure",
+      "tiers": ["HOLOGRAM"],
+      "asset_classes": ["CARD"],
+      "eligible_graders": ["PSA", "BGS", "SGC", "CGC", "NONE"],
+      "market_impact": "MODERATE",
+      "comp_qualifiers": {
+        "HOLOGRAM": "Fanatics Authentic"
+      },
+      "ocr_tokens": ["FANATICS AUTHENTIC", "FANSECURE"],
+      "summary": "Tamper-evident hologram and QR/serial verification for witnessed autographs and memorabilia.",
+      "value_guidance": "Establishes autograph provenance and chain of custody."
+    },
+    {
+      "service": "GOLDIN",
+      "name": "Goldin Authenticated / Vault Seal",
+      "tiers": ["VAULT_SEAL"],
+      "asset_classes": ["CARD", "SLAB"],
+      "eligible_graders": ["PSA", "BGS", "SGC", "CGC", "PCGS", "NGC"],
+      "market_impact": "LOW",
+      "comp_qualifiers": {
+        "VAULT_SEAL": "Goldin"
+      },
+      "ocr_tokens": ["GOLDIN", "GOLDIN AUCTIONS"],
+      "summary": "Auction house inspection or vault tracking seal from Goldin.",
+      "value_guidance": "Documents auction/vault provenance."
+    }
+  ]
+}

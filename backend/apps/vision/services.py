@@ -479,6 +479,13 @@ def _normalize_candidate(
         "cert_number": safe_cert,
         "grade": raw.get("grade") or "",
         "slab_designation": raw.get("slab_designation") or "",
+        "strike_designation": raw.get("strike_designation") or "NONE",
+        "color_designation": raw.get("color_designation") or "NONE",
+        "is_details_grade": bool(raw.get("is_details_grade") or False),
+        "details_reason": raw.get("details_reason") or "NONE",
+        "surface_problems": list(raw.get("surface_problems") or []),
+        "cac_sticker": raw.get("cac_sticker") or "NONE",
+        "slab_stickers": list(raw.get("slab_stickers") or []),
         "estimated_grade": raw.get("estimated_grade") or "",
         "serial_number": raw.get("serial_number") or "",
         "card_game": card_game,
@@ -1811,19 +1818,34 @@ def _merge_ocr_hints_into_parsed(
         "country",
         "series",
         "mint_or_refiner",
+        "mint_mark",
         "cert_number",
         "grade",
+        "slab_designation",
+        "variety",
+        "error_type",
+        "friedberg_number",
+        "pick_number",
+        "card_number",
+        "set_code",
+        "card_edition",
+        "rarity",
     ):
         if not str(merged.get(field) or "").strip() and str(ocr_hints.get(field) or "").strip():
             merged[field] = ocr_hints[field]
-    if (not merged.get("grading_service") or merged.get("grading_service") == "NONE") and (
-        ocr_hints.get("grading_service") and ocr_hints.get("grading_service") != "NONE"
-    ):
-        merged["grading_service"] = ocr_hints["grading_service"]
-    if (not merged.get("metal_type") or merged.get("metal_type") == "NONE") and (
-        ocr_hints.get("metal_type") and ocr_hints.get("metal_type") != "NONE"
-    ):
-        merged["metal_type"] = ocr_hints["metal_type"]
+    for enum_field in ("grading_service", "metal_type", "strike_designation", "color_designation", "details_reason", "cac_sticker"):
+        if (not merged.get(enum_field) or merged.get(enum_field) == "NONE") and (
+            ocr_hints.get(enum_field) and ocr_hints.get(enum_field) != "NONE"
+        ):
+            merged[enum_field] = ocr_hints[enum_field]
+    if not merged.get("is_details_grade") and ocr_hints.get("is_details_grade"):
+        merged["is_details_grade"] = True
+    if not merged.get("surface_problems") and ocr_hints.get("surface_problems"):
+        merged["surface_problems"] = list(ocr_hints["surface_problems"])
+    if not merged.get("slab_stickers") and ocr_hints.get("slab_stickers"):
+        merged["slab_stickers"] = list(ocr_hints["slab_stickers"])
+    if not merged.get("mintage") and ocr_hints.get("mintage"):
+        merged["mintage"] = ocr_hints["mintage"]
     if not merged.get("weight_value") and ocr_hints.get("weight_value"):
         merged["weight_value"] = ocr_hints["weight_value"]
         if not merged.get("weight_unit") and ocr_hints.get("weight_unit"):
@@ -2768,6 +2790,19 @@ def identify_images(
     hints: dict[str, Any] = {}
     if ocr_text.strip() or barcode_hint:
         hints = parse_ocr_numismatic_hints(ocr_text, barcode_hint=barcode_hint)
+        if images and (hints.get("looks_like_slab") or hints.get("category") == "SLAB"):
+            from .stickers import detect_slab_stickers
+
+            img_stickers, img_cac = detect_slab_stickers(
+                ocr_text,
+                images=images,
+                grading_service=str(hints.get("grading_service") or ""),
+                category=str(hints.get("category") or ""),
+            )
+            if img_stickers:
+                hints["slab_stickers"] = img_stickers
+                if img_cac != "NONE" and hints.get("cac_sticker") in (None, "", "NONE"):
+                    hints["cac_sticker"] = img_cac
 
     if barcode_hint and not barcode_meta.get("grading_service"):
         try:
