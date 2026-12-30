@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gc
 import uuid
 from typing import Any
 
@@ -166,6 +167,12 @@ class Command(BaseCommand):
             help="Filter by CollectionItem UUID.",
         )
         parser.add_argument(
+            "--offset",
+            type=int,
+            default=0,
+            help="Zero-based offset into the item queryset for batched runs.",
+        )
+        parser.add_argument(
             "--limit",
             type=int,
             default=None,
@@ -176,6 +183,7 @@ class Command(BaseCommand):
         dry_run: bool = bool(options["dry_run"])
         workspace_filter: str | None = options["workspace"]
         item_id: str | None = options["item_id"]
+        offset: int = max(0, int(options.get("offset") or 0))
         limit: int | None = options["limit"]
 
         qs = CollectionItem.objects.prefetch_related("photos").order_by("created_at", "id")
@@ -188,7 +196,9 @@ class Command(BaseCommand):
         if item_id:
             qs = qs.filter(id=item_id)
         if limit is not None and limit > 0:
-            qs = qs[:limit]
+            qs = qs[offset : offset + limit]
+        elif offset > 0:
+            qs = qs[offset:]
 
         counts = {
             "inspected": 0,
@@ -213,6 +223,9 @@ class Command(BaseCommand):
             except Exception as exc:
                 counts["errors"] += 1
                 self.stderr.write(f"[ERROR] {item.id} ({item.title}): {exc}")
+            finally:
+                if counts["inspected"] % 10 == 0:
+                    gc.collect()
 
         self.stdout.write(
             f"Done ({'dry-run' if dry_run else 'live'}): "
