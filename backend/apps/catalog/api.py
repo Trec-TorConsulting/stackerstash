@@ -1712,9 +1712,13 @@ def _apply_grading_modifier_rules(
 def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
     from apps.catalog.attribution import ATTRIBUTION_CODE_FIELDS, normalize_attribution_code
 
-    # Coerce Vision/"none" weight units before the choice gate (paper/novelty scans).
+    # Coerce Vision/"none" weight units and metal aliases before the choice gate.
     if "weight_unit" in data and data["weight_unit"] is not None:
         data["weight_unit"] = normalize_weight_unit(str(data["weight_unit"]))
+    if "metal_type" in data and data["metal_type"] is not None:
+        from apps.catalog.importer import normalize_metal_type
+
+        data["metal_type"] = normalize_metal_type(str(data["metal_type"]))
     choice_map = {
         "category": set(CollectionItem.Category.values),
         "status": set(CollectionItem.Status.values),
@@ -2115,8 +2119,12 @@ def bulk_update_items(request, payload: BulkUpdateIn):
         raise HttpError(400, f"Invalid category: {payload.category}")
     if payload.status is not None and payload.status not in dict(CollectionItem.Status.choices):
         raise HttpError(400, f"Invalid status: {payload.status}")
-    if payload.metal_type is not None and payload.metal_type not in dict(CollectionItem.MetalType.choices):
-        raise HttpError(400, f"Invalid metal_type: {payload.metal_type}")
+    if payload.metal_type is not None:
+        from apps.catalog.importer import normalize_metal_type
+
+        payload.metal_type = normalize_metal_type(str(payload.metal_type))
+        if payload.metal_type not in dict(CollectionItem.MetalType.choices):
+            raise HttpError(400, f"Invalid metal_type: {payload.metal_type}")
     if payload.grading_service is not None and payload.grading_service not in dict(
         CollectionItem.GradingService.choices
     ):

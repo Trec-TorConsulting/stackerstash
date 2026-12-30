@@ -262,9 +262,12 @@ def normalize_metal_type(raw: str | None) -> str:
     val = raw.strip().lower()
     if not val:
         return CollectionItem.MetalType.NONE
-    # Clad / copper-nickel / bronze alloys are non-bullion collectibles
-    if any(tok in val for tok in ("copper-nickel", "cupronickel", "clad", "nickel", "brass", "bronze", "zinc", "steel")):
+    if val.upper() in CollectionItem.MetalType.values:
+        return val.upper()
+    if any(tok in val for tok in ("plated", "silvered", "ruthenium", "goldback", "silverback")):
         return CollectionItem.MetalType.NONE
+    if any(tok in val for tok in ("copper-nickel", "copper nickel", "cupronickel", "cuni", "clad")):
+        return CollectionItem.MetalType.CLAD
     if "gold" in val or val == "au":
         return CollectionItem.MetalType.GOLD
     if "silver" in val or val == "ag" or "sterling" in val:
@@ -275,6 +278,20 @@ def normalize_metal_type(raw: str | None) -> str:
         return CollectionItem.MetalType.PALLADIUM
     if "copper" in val or val == "cu":
         return CollectionItem.MetalType.COPPER
+    if "nickel" in val or val == "ni":
+        return CollectionItem.MetalType.NICKEL
+    if "bronze" in val:
+        return CollectionItem.MetalType.BRONZE
+    if "brass" in val:
+        return CollectionItem.MetalType.BRASS
+    if "titanium" in val or val == "ti":
+        return CollectionItem.MetalType.TITANIUM
+    if "steel" in val:
+        return CollectionItem.MetalType.STEEL
+    if "zinc" in val or val == "zn":
+        return CollectionItem.MetalType.ZINC
+    if "aluminum" in val or "aluminium" in val or val == "al":
+        return CollectionItem.MetalType.ALUMINUM
     return CollectionItem.MetalType.NONE
 
 

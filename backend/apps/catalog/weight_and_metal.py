@@ -83,7 +83,8 @@ _CIRCULATING_BASE_COIN_RE = re.compile(
     re.I,
 )
 _PLATED_RE = re.compile(
-    r"\b(?:\d{1,2}\s*K(?:T|ARAT)?\s+)?GOLD[-\s]?PLATED\b|\bPLATED\b|\bGOLD\s+PLATE\b|\bCOLORIZED\s+PLATED\b",
+    r"\b(?:\d{1,2}\s*K(?:T|ARAT)?\s+)?GOLD[-\s]?PLATED\b|\bPLATED\b|\bGOLD\s+PLATE\b|"
+    r"\bCOLORIZED\s+PLATED\b|\bSILVERED\b|\bBLACK\s+RUTHENIUM\b|\bRUTHENIUM[-\s]?PLATED\b",
     re.I,
 )
 _MULTI_LOT_OR_FV_RE = re.compile(
@@ -211,6 +212,8 @@ def parse_stamped_metal(text: str, *, strict_bullion: bool = False) -> str | Non
             return "GOLD"
         return None
 
+    if re.search(r"\b(?:COPPER[-\s]?NICKEL|CUPRONICKEL|CLAD)\b", cleaned):
+        return "CLAD"
     for pat, metal in _METAL_PATTERNS:
         if pat.search(cleaned):
             return metal
