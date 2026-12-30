@@ -1867,13 +1867,22 @@ def appraise_item(
             ]
         )
 
+        def _json_safe(obj: Any) -> Any:
+            if isinstance(obj, Decimal):
+                return str(obj)
+            if isinstance(obj, dict):
+                return {k: _json_safe(v) for k, v in obj.items()}
+            if isinstance(obj, (list, tuple)):
+                return [_json_safe(v) for v in obj]
+            return obj
+
         ValuationHistory.objects.create(
             item=item,
             melt_value_unit=item.melt_value_unit,
             market_value_unit=item.market_value_unit,
             source=final_source,
             is_estimate=is_estimate,
-            raw_payload={
+            raw_payload=_json_safe({
                 "sources": sources_payload,
                 "low_usd": str(low_val) if low_val is not None else None,
                 "high_usd": str(high_val) if high_val is not None else None,
@@ -1886,7 +1895,7 @@ def appraise_item(
                 "title_updated": title_change,
                 "errors": errors,
                 "ai_status": ai_status,
-            },
+            }),
         )
     elif ai_raw.get("gemini_quota_hit") or ai_raw.get("ai_provider") == "GEMINI":
         item.save(
