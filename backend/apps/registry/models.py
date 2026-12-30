@@ -18,10 +18,24 @@ class RegistryTemplate(models.Model):
         PAPER = "PAPER", "Paper Currency"
         CARD = "CARD", "Trading Cards"
 
+    class Subcategory(models.TextChoices):
+        US_TYPE = "US_TYPE", "U.S. Type Sets"
+        US_CENTS = "US_CENTS", "U.S. Cents & Copper"
+        US_NICKELS = "US_NICKELS", "U.S. Nickels"
+        US_DIMES = "US_DIMES", "U.S. Dimes"
+        US_QUARTERS = "US_QUARTERS", "U.S. Quarters"
+        US_HALVES = "US_HALVES", "U.S. Half Dollars"
+        US_DOLLARS = "US_DOLLARS", "U.S. Dollars"
+        BULLION = "BULLION", "Sovereign Bullion"
+        CURRENCY = "CURRENCY", "Paper Currency & Goldbacks"
+        WORLD = "WORLD", "World Coins"
+        CARDS = "CARDS", "Trading Cards"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     slug = models.SlugField(max_length=80, unique=True)
     name = models.CharField(max_length=160)
     category = models.CharField(max_length=16, choices=Category.choices, default=Category.COIN)
+    subcategory = models.CharField(max_length=32, choices=Subcategory.choices, blank=True, default="")
     description = models.CharField(max_length=500, blank=True, default="")
     is_official = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)

@@ -6,11 +6,34 @@ Supports competitively scored registry albums and want-lists that match incoming
 ## Requirements
 
 ### Requirement: Canonical and custom album/registry set completion
-The system SHALL provide seeded album/registry templates (`Dansco 7070`, `Morgan Dollars`, `Lincoln Cents`, `American Silver Eagles`, `US Type Notes`, `Pokémon Base Set`) plus a Custom Set Builder, rendering a visual grid of Owned vs. Missing slots with Completion % and Average Grade.
+The system SHALL provide an expanded catalog of **59 official seeded album/registry templates** organized across 11 subcategories (`US_TYPE`, `US_CENTS`, `US_NICKELS`, `US_DIMES`, `US_QUARTERS`, `US_HALVES`, `US_DOLLARS`, `BULLION`, `CURRENCY`, `WORLD`, `CARDS`) plus a Custom Set Builder, rendering a visual grid of Owned vs. Missing slots with Completion % and Average Grade.
+
+The official catalog SHALL cover:
+- **U.S. Type Sets (`US_TYPE`)**: `Dansco 7070 US Type Set` (76 slots), `Dansco 7070 Gold Type Page (1849–1933)`, and `Constitutional 90% Silver Type Set`.
+- **U.S. Cents & Copper (`US_CENTS`)**: Early U.S. Copper & Minor Type Set, Flying Eagle & Indian Head Cents (1856–1909), Lincoln Wheat Cents (1909–1958), Whitman Folders #1 (1909–1940) & #2 (1941–1974), Lincoln Memorial & 2009 Bicentennial Cents (1959–2009), and Lincoln Union Shield Cents (2010–2026).
+- **U.S. Nickels (`US_NICKELS`)**: Shield Nickels, Liberty Head (V) Nickels, Buffalo Nickels (1913–1938), Jefferson Wartime Silver Nickels (1942–1945), Jefferson Nickels Classic (1938–1964), and Jefferson Nickels Modern (1965–2026).
+- **U.S. Dimes (`US_DIMES`)**: Barber Dimes, Mercury Dimes (1916–1945), Roosevelt Dimes 90% Silver (1946–1964), and Roosevelt Dimes Clad (1965–2026).
+- **U.S. Quarters (`US_QUARTERS`)**: Barber Quarters, Standing Liberty Quarters (1916–1930), Washington Quarters 90% Silver (1932–1964), Washington Quarters Clad (1965–1998), 50 State & Territories Quarters, America the Beautiful National Parks Quarters (incl. 2019-W/2020-W), and American Women & 2026 Semiquincentennial Quarters.
+- **U.S. Half Dollars (`US_HALVES`)**: Barber Half Dollars, Walking Liberty Half Dollars Complete (1916–1947) & Short Set (1941–1947), Franklin Half Dollars (1948–1963), Kennedy Half Dollars Silver Era (1964–1970) & Complete (1964–2026), and Classic U.S. Commemorative Half Dollars (50-coin type set).
+- **U.S. Dollars (`US_DOLLARS`)**: Trade Dollars (1873–1878), Morgan Dollars Complete (96 slots) & Carson City (CC) Set (13 slots), Peace Dollars (1921–1935), Eisenhower Dollars (1971–1978), Susan B. Anthony & Sacagawea / Native American Dollars (1979–2026), and Presidential Dollars.
+- **Sovereign Bullion (`BULLION`)**: American Silver Eagles (1986–2026), American Gold Eagles (1986–2026), Canadian Silver Maple Leafs (1988–2026), Mexican Silver Libertads (1982–2026), Royal Mint Queen's Beasts, and Perth Mint Lunar Zodiac.
+- **Paper Currency & Goldbacks (`CURRENCY`)**: US Small-Size Type Notes, Federal Reserve 12-District Set, Small-Size Silver Certificates & WWII Emergency Notes, Legal Tender Red Seal Type Set, Large-Size Horseblanket Type Notes, and Goldbacks Complete State & Denomination Set.
+- **World Coins (`WORLD`)**: World LMU & Sovereign Gold Type Set and Canadian 1967 Centennial Wildlife Set.
+- **Trading Cards (`CARDS`)**: Pokémon Base Set (102 cards), Pokémon Jungle Holos, Magic: The Gathering Power Nine, and Baseball Hall of Fame Rookie Cards.
+
+`GET /api/v1/registry/templates` SHALL return `subcategory` and `key_date_count` alongside `slot_count`, and SHALL automatically seed missing official templates whenever any slug in `TEMPLATES` is absent or lacks a `subcategory`.
 
 #### Scenario: Viewing a Dansco 7070 Type Set album grid
 - **WHEN** a user creates a `Dansco 7070` album and runs auto-match against their vault
 - **THEN** the visual grid displays owned slots with item thumbnails and grade badges, grays out missing slots, and computes Completion % and Average Grade
+
+#### Scenario: Browsing templates by denomination or asset category
+- **WHEN** a user opens Albums & Registry on the web app
+- **THEN** they can filter official templates by subcategory chip, search templates by keyword, pick from `<optgroup>`-grouped options when viewing All, and preview the selected template's description, slot count, and key-date count
+
+#### Scenario: Auto-matching specialized denominations and Goldbacks
+- **WHEN** a user runs auto-match on a vault containing Half Cents, Twenty-Cent pieces, Pre-1933 gold (`$2.50`, `$3`, `$5`, `$10`, `$20`), or Goldbacks (`1/2` through `100`)
+- **THEN** `denomination_key()` normalizes each denomination cleanly (`half_cent`, `twenty_cent`, `gold_2_50`, `gold_3`, `gold_5`, `gold_10`, `gold_20`, `<denom>_goldback`) so items fill their exact matching slots
 
 ### Requirement: Cross-slab unified registry scoring
 The system SHALL compute a unified set score across `PCGS`, `NGC`, `CACG`, `ANACS`, `PMG`, `PSA`, `BGS`, `CGC`, and `RAW` items within the same album without excluding competing grading services.

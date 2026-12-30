@@ -85,26 +85,102 @@ def _morgan_album(user, ws):
 
 @pytest.mark.django_db
 def test_seed_command_is_idempotent_and_creates_flagship_templates(capsys):
+    from apps.registry.seed_data import TEMPLATES
+
     call_command("seed_registry_templates")
     first_slots = RegistrySlot.objects.count()
-    assert RegistryTemplate.objects.count() == 8
+    expected_count = len(TEMPLATES)
+    assert expected_count == 59
+    assert RegistryTemplate.objects.count() == expected_count
     slugs = set(RegistryTemplate.objects.values_list("slug", flat=True))
-    assert slugs == {
+    for required_slug in (
         "dansco-7070-us-type-set",
+        "dansco-7070-gold-page",
         "morgan-dollars",
         "lincoln-cents",
         "lincoln-cents-whitman-1",
         "lincoln-cents-whitman-2",
+        "indian-head-cents",
+        "buffalo-nickels",
+        "mercury-dimes",
+        "standing-liberty-quarters",
+        "walking-liberty-halves",
+        "peace-dollars",
         "american-silver-eagles",
+        "american-gold-eagles",
         "us-type-notes",
+        "us-frn-12-districts",
+        "goldbacks-complete-states",
+        "canadian-1967-centennial",
         "pokemon-base-set",
+        "mtg-power-nine",
+    ):
+        assert required_slug in slugs
+    subcategories = set(RegistryTemplate.objects.values_list("subcategory", flat=True))
+    assert subcategories == {
+        "US_TYPE",
+        "US_CENTS",
+        "US_NICKELS",
+        "US_DIMES",
+        "US_QUARTERS",
+        "US_HALVES",
+        "US_DOLLARS",
+        "BULLION",
+        "CURRENCY",
+        "WORLD",
+        "CARDS",
     }
     assert RegistryTemplate.objects.get(slug="morgan-dollars").slots.count() == 96
     assert RegistryTemplate.objects.get(slug="pokemon-base-set").slots.count() == 102
+    assert RegistryTemplate.objects.get(slug="american-silver-eagles").slots.count() == 42
 
     call_command("seed_registry_templates")
     assert RegistrySlot.objects.count() == first_slots
-    assert RegistryTemplate.objects.count() == 8
+    assert RegistryTemplate.objects.count() == expected_count
+
+
+@pytest.mark.django_db
+def test_templates_api_auto_syncs_missing_and_returns_subcategory_and_key_counts(api_client, user_a):
+    _, ws, tok = user_a
+    # Seed a single stale template without subcategory to mimic an older prod DB.
+    RegistryTemplate.objects.create(
+        slug="dansco-7070-us-type-set",
+        name="Old Dansco",
+        category="COIN",
+        subcategory="",
+        is_official=True,
+    )
+    resp = api_client.get("/api/v1/registry/templates", **_h(tok, ws.id))
+    assert resp.status_code == 200
+    rows = resp.json()
+    assert len(rows) == 59
+    by_slug = {r["slug"]: r for r in rows}
+    assert by_slug["morgan-dollars"]["subcategory"] == "US_DOLLARS"
+    assert by_slug["morgan-dollars"]["key_date_count"] > 0
+    assert by_slug["dansco-7070-us-type-set"]["slot_count"] == 76
+
+    detail = api_client.get(
+        f"/api/v1/registry/templates/{by_slug['dansco-7070-gold-page']['id']}",
+        **_h(tok, ws.id),
+    )
+    assert detail.status_code == 200
+    assert detail.json()["subcategory"] == "US_TYPE"
+    assert detail.json()["key_date_count"] > 0
+
+
+def test_denomination_key_supports_specialized_coins_gold_and_goldbacks():
+    assert engine.denomination_key("Half Cent", "COIN") == "half_cent"
+    assert engine.denomination_key("1/2 Cent", "COIN") == "half_cent"
+    assert engine.denomination_key("Twenty Cent Piece", "COIN") == "twenty_cent"
+    assert engine.denomination_key("20 Cent", "COIN") == "twenty_cent"
+    assert engine.denomination_key("$20 Saint-Gaudens Double Eagle", "COIN") == "gold_20"
+    assert engine.denomination_key("$10 Liberty Eagle", "COIN") == "gold_10"
+    assert engine.denomination_key("$5 Indian Half Eagle", "COIN") == "gold_5"
+    assert engine.denomination_key("$3 Indian Princess", "COIN") == "gold_3"
+    assert engine.denomination_key("$2.50 Quarter Eagle", "COIN") == "gold_2_50"
+    assert engine.denomination_key("1/2 Goldback", "PAPER") == "1/2_goldback"
+    assert engine.denomination_key("25 Goldback", "PAPER") == "25_goldback"
+    assert engine.denomination_key("100 Goldbacks", "PAPER") == "100_goldback"
 
 
 @pytest.mark.django_db

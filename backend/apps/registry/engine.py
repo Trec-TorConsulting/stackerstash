@@ -106,6 +106,9 @@ def denomination_key(text: str, family: str) -> str:
     if not t.strip():
         return ""
     if family == "PAPER":
+        m_gb = re.search(r"(\d+(?:/\d+)?)\s*goldbacks?\b", t)
+        if m_gb:
+            return f"{m_gb.group(1)}_goldback"
         m = re.search(r"\$\s*(\d+)", t) or re.search(r"(\d+)\s*(?:dollar|usd)", t)
         if m:
             return f"${int(m.group(1))}"
@@ -114,6 +117,20 @@ def denomination_key(text: str, family: str) -> str:
             if re.search(rf"\b{word}\b", t):
                 return key
         return ""
+    if re.search(r"half[\s-]*cent|\b1/2\s*c(?:ent)?\b", t):
+        return "half_cent"
+    if re.search(r"twenty[\s-]*cents?|\b20\s*c(?:ents?)?\b", t):
+        return "twenty_cent"
+    if re.search(r"double\s*eagle|\$\s*20\b|\b20\s*dollars?\b", t):
+        return "gold_20"
+    if re.search(r"\$\s*10\b|\b10\s*dollars?\b", t):
+        return "gold_10"
+    if re.search(r"half\s*eagle|\$\s*5\b|\b5\s*dollars?\b", t):
+        return "gold_5"
+    if re.search(r"\$\s*3\b|\b3\s*dollars?\b", t):
+        return "gold_3"
+    if re.search(r"quarter\s*eagle|\$\s*2\.50\b|\b2\.50\s*dollars?\b", t):
+        return "gold_2_50"
     if re.search(r"half\s*dollar|\b50\s*c(?:ents?)?\b", t):
         return "half_dollar"
     if re.search(r"half\s*dime", t):

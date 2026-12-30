@@ -50,9 +50,11 @@ class TemplateOut(Schema):
     slug: str
     name: str
     category: str
+    subcategory: str = ""
     description: str
     is_official: bool
     slot_count: int
+    key_date_count: int = 0
 
 
 class SlotDefOut(Schema):
@@ -262,19 +264,32 @@ class TradeExportOut(Schema):
 
 
 def _ensure_templates() -> None:
-    if not RegistryTemplate.objects.exists():
+    from .seed_data import TEMPLATES
+
+    expected = {spec["slug"] for spec in TEMPLATES}
+    existing = set(RegistryTemplate.objects.values_list("slug", flat=True))
+    needs_subcategory = RegistryTemplate.objects.filter(is_official=True, subcategory="").exists()
+    if not expected.issubset(existing) or needs_subcategory:
         seed_registry_templates()
 
 
-def _template_out(t: RegistryTemplate, slot_count: int | None = None) -> TemplateOut:
+def _template_out(
+    t: RegistryTemplate,
+    slot_count: int | None = None,
+    key_date_count: int | None = None,
+) -> TemplateOut:
     return TemplateOut(
         id=t.id,
         slug=t.slug,
         name=t.name,
         category=t.category,
+        subcategory=t.subcategory,
         description=t.description,
         is_official=t.is_official,
         slot_count=slot_count if slot_count is not None else t.slots.count(),
+        key_date_count=(
+            key_date_count if key_date_count is not None else t.slots.filter(is_key_date=True).count()
+        ),
     )
 
 
@@ -361,17 +376,21 @@ def _item_summary(item: CollectionItem) -> dict[str, Any]:
 
 @registry_router.get("/templates", response=list[TemplateOut])
 def list_templates(request):
-    from django.db.models import Count
+    from django.db.models import Count, Q
 
     _ensure_templates()
-    qs = RegistryTemplate.objects.annotate(slot_count=Count("slots"))
-    return [_template_out(t, t.slot_count) for t in qs]
+    qs = RegistryTemplate.objects.annotate(
+        slot_count=Count("slots"),
+        key_date_count=Count("slots", filter=Q(slots__is_key_date=True)),
+    )
+    return [_template_out(t, t.slot_count, t.key_date_count) for t in qs]
 
 
 @registry_router.get("/templates/{template_id}", response=TemplateDetailOut)
 def get_template(request, template_id: UUID):
     _ensure_templates()
     t = get_object_or_404(RegistryTemplate, id=template_id)
+    slot_rows = list(t.slots.all())
     slots = [
         SlotDefOut(
             position=s.position,
@@ -381,9 +400,10 @@ def get_template(request, template_id: UUID):
             slot_tier=s.slot_tier,
             match_criteria=s.match_criteria_json or {},
         )
-        for s in t.slots.all()
+        for s in slot_rows
     ]
-    return TemplateDetailOut(**_template_out(t).dict(), slots=slots)
+    key_count = sum(1 for s in slot_rows if s.is_key_date)
+    return TemplateDetailOut(**_template_out(t, len(slot_rows), key_count).dict(), slots=slots)
 
 
 @registry_router.get("/sets/", response=list[AlbumOut])

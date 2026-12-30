@@ -5,7 +5,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "../components/ToastProvider";
 import * as apiModule from "../lib/api";
 import { ApiError } from "../lib/api";
-import { downloadTextFile, formatSigned, gradeBadgeText, parseCustomSlots } from "../lib/registryView";
+import {
+  downloadTextFile,
+  formatSigned,
+  gradeBadgeText,
+  groupTemplatesBySubcategory,
+  parseCustomSlots,
+  templateSubcategoryKey,
+} from "../lib/registryView";
 import { AlbumsPage } from "../pages/AlbumsPage";
 import { WantListPage } from "../pages/WantListPage";
 
@@ -101,9 +108,38 @@ const template: apiModule.RegistryTemplate = {
   slug: "morgan-dollars",
   name: "Morgan Dollars",
   category: "COIN",
-  description: "",
+  subcategory: "US_DOLLARS",
+  description: "Complete Morgan silver dollar date and mint-mark set.",
   is_official: true,
   slot_count: 96,
+  key_date_count: 15,
+};
+const templatePaper: apiModule.RegistryTemplate = {
+  id: "t2",
+  slug: "us-type-notes",
+  name: "US Small-Size Type Notes",
+  category: "PAPER",
+  description: "Silver certs and FRNs.",
+  is_official: true,
+  slot_count: 20,
+};
+const templateCard: apiModule.RegistryTemplate = {
+  id: "t3",
+  slug: "pokemon-base-set",
+  name: "Pokémon Base Set",
+  category: "CARD",
+  description: "",
+  is_official: true,
+  slot_count: 102,
+};
+const templateFallbackCoin: apiModule.RegistryTemplate = {
+  id: "t4",
+  slug: "legacy-type",
+  name: "Legacy Type Set",
+  category: "COIN",
+  description: "",
+  is_official: true,
+  slot_count: 10,
 };
 
 function whatIfResult(overrides: Partial<apiModule.WhatIfResult> = {}): apiModule.WhatIfResult {
@@ -318,6 +354,52 @@ describe("AlbumsPage", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "From template" }));
     expect(screen.getByLabelText("Template")).toBeInTheDocument();
+  });
+
+  it("filters templates by subcategory chip, searches, groups options, and previews selected template", async () => {
+    vi.spyOn(apiModule.api, "listAlbums").mockResolvedValue([]);
+    vi.spyOn(apiModule.api, "listRegistryTemplates").mockResolvedValue([
+      template,
+      templatePaper,
+      templateCard,
+      templateFallbackCoin,
+    ]);
+    expect(templateSubcategoryKey(templatePaper)).toBe("CURRENCY");
+    expect(templateSubcategoryKey(templateCard)).toBe("CARDS");
+    expect(templateSubcategoryKey(templateFallbackCoin)).toBe("US_TYPE");
+    expect(
+      groupTemplatesBySubcategory([template, templatePaper, templateCard]).map((g) => g.key),
+    ).toEqual(["US_DOLLARS", "CURRENCY", "CARDS"]);
+
+    renderPage(<AlbumsPage activeWorkspace={OWNER} />);
+    expect(await screen.findByRole("button", { name: "All (4)" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    const select = screen.getByLabelText("Template");
+    expect(select.querySelectorAll("optgroup").length).toBe(4);
+
+    // Selecting a template displays its preview card with description and key dates
+    fireEvent.change(select, { target: { value: "t1" } });
+    const preview = await screen.findByTestId("selected-template-preview");
+    expect(within(preview).getByText(/Complete Morgan silver dollar/)).toBeInTheDocument();
+    expect(within(preview).getByText("15 key dates")).toBeInTheDocument();
+
+    // Filter to Currency subcategory -> switches to flat options (no optgroup)
+    fireEvent.click(screen.getByRole("button", { name: "Currency & Goldbacks (1)" }));
+    expect(select.querySelectorAll("optgroup").length).toBe(0);
+    expect(screen.getByRole("option", { name: "US Small-Size Type Notes (20 slots)" })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Morgan Dollars (96 slots)" })).not.toBeInTheDocument();
+
+    // Reset to All and search
+    fireEvent.click(screen.getByRole("button", { name: "All (4)" }));
+    fireEvent.change(screen.getByLabelText("Search templates"), { target: { value: "morgan" } });
+    expect(screen.getByRole("option", { name: "Morgan Dollars (96 slots)" })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Pokémon Base Set (102 slots)" })).not.toBeInTheDocument();
+
+    // Clearing search restores all groups
+    fireEvent.change(screen.getByLabelText("Search templates"), { target: { value: "" } });
+    expect(select.querySelectorAll("optgroup").length).toBe(4);
   });
 
   it("auto-matches, adds missing slots to the want-list, switches albums and deletes", async () => {

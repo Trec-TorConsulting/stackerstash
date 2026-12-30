@@ -23,6 +23,7 @@ def seed_registry_templates() -> dict[str, Any]:
             defaults={
                 "name": spec["name"],
                 "category": spec["category"],
+                "subcategory": spec.get("subcategory", ""),
                 "description": spec["description"],
                 "is_official": True,
             },
@@ -30,6 +31,8 @@ def seed_registry_templates() -> dict[str, Any]:
         stats["templates_created" if created else "templates_updated"] += 1
         existing = {s.position: s for s in template.slots.all()}
         seen: set[int] = set()
+        to_create: list[RegistrySlot] = []
+        to_update: list[RegistrySlot] = []
         for position, (label, criteria, weight, is_key) in enumerate(spec["slots"], start=1):
             seen.add(position)
             slot = existing.get(position)
@@ -37,31 +40,39 @@ def seed_registry_templates() -> dict[str, Any]:
             slot_tier = str(criteria.get("slot_tier") or ("KEY_DATE" if is_key else "COMMON")).upper()
             eff_is_key = is_key or slot_tier in {"KEY_DATE", "SEMI_KEY"}
             if slot is None:
-                RegistrySlot.objects.create(
-                    template=template,
-                    position=position,
-                    label=label,
-                    match_criteria_json=criteria,
-                    weight=weight_dec,
-                    is_key_date=eff_is_key,
-                    slot_tier=slot_tier,
+                to_create.append(
+                    RegistrySlot(
+                        template=template,
+                        position=position,
+                        label=label[:200],
+                        match_criteria_json=criteria,
+                        weight=weight_dec,
+                        is_key_date=eff_is_key,
+                        slot_tier=slot_tier,
+                    )
                 )
-                stats["slots_created"] += 1
                 continue
             if (
-                slot.label != label
+                slot.label != label[:200]
                 or slot.match_criteria_json != criteria
                 or slot.weight != weight_dec
                 or slot.is_key_date != eff_is_key
                 or slot.slot_tier != slot_tier
             ):
-                slot.label = label
+                slot.label = label[:200]
                 slot.match_criteria_json = criteria
                 slot.weight = weight_dec
                 slot.is_key_date = eff_is_key
                 slot.slot_tier = slot_tier
-                slot.save()
-                stats["slots_updated"] += 1
+                to_update.append(slot)
+        if to_create:
+            RegistrySlot.objects.bulk_create(to_create)
+            stats["slots_created"] += len(to_create)
+        if to_update:
+            RegistrySlot.objects.bulk_update(
+                to_update, ["label", "match_criteria_json", "weight", "is_key_date", "slot_tier"]
+            )
+            stats["slots_updated"] += len(to_update)
         stale = [pos for pos in existing if pos not in seen]
         if stale:
             template.slots.filter(position__in=stale).delete()
