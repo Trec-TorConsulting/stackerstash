@@ -475,3 +475,79 @@ def test_corpus_code_cleanup_war_nickel_specs_and_tier1_tier2_baselines():
     assert q_price["grading_tier"] == "TIER_1"
     assert q_price["market_value"] == Decimal("28.00")
 
+
+def test_lessons_learned_canonical_identity_and_inb_barcode_rules():
+    from apps.catalog.canonical_identity import canonicalize_identity_candidate
+    from apps.vision.barcode_parser import parse_slab_barcode
+
+    # 1. 1887-S $10 Liberty Head Gold Eagle (not Morgan Dollar / Copper)
+    eagle = canonicalize_identity_candidate(
+        {
+            "title": "1887-S Morgan Dollar",
+            "year": "1887",
+            "mint_mark": "S",
+            "denomination": "$10",
+            "metal_type": "COPPER",
+            "grading_service": "PCGS",
+            "grade": "MS62+",
+            "cert_number": "40673311",
+        }
+    )
+    assert eagle["title"] == "1887-S $10 Liberty Head Gold Eagle"
+    assert eagle["metal_type"] == "GOLD"
+    assert eagle["purity"] == 0.900
+    assert eagle["weight_value"] == 16.718
+
+    # 2. 1776-2026 Mayflower Compact 25C resolves year 2026 and clad specs
+    mayflower = canonicalize_identity_candidate(
+        {
+            "title": "Mayflower Compact",
+            "year": "1776",
+            "denomination": "25C",
+            "notes": "1776-2026 P 25C Mayflower Compact",
+            "metal_type": "SILVER",
+            "grading_service": "NGC",
+            "grade": "GEM UNCIRCULATED",
+        }
+    )
+    assert mayflower["year"] == "2026"
+    assert mayflower["metal_type"] == "NONE"
+    assert mayflower["weight_value"] == 5.67
+
+    # 3. 1963-D 25C gets Washington Quarter title and 90% silver specs
+    q1963 = canonicalize_identity_candidate(
+        {
+            "title": "1963-D",
+            "year": "1963",
+            "mint_mark": "D",
+            "denomination": "25C",
+            "grading_service": "PCGS",
+            "grade": "MS64",
+        }
+    )
+    assert q1963["title"] == "1963-D Washington Quarter"
+    assert q1963["series"] == "Washington Quarter"
+    assert q1963["metal_type"] == "SILVER"
+    assert q1963["weight_value"] == 6.25
+
+    # 4. Empty parens, doubled Oz Oz, ND grade, ALL mint_mark, and ICG tagline cleanup
+    cleaned = canonicalize_identity_candidate(
+        {
+            "title": "0.001 Oz Oz Gold (NGC )",
+            "year": "1938",
+            "mint_mark": "ALL",
+            "grade": "ND",
+            "series": "Genuine Numismatic Expedition",
+        }
+    )
+    assert cleaned["title"] == "0.001 oz Gold"
+    assert cleaned["mint_mark"] == ""
+    assert cleaned["grade"] == ""
+    assert cleaned["series"] == ""
+
+    # 5. 10-digit 221... INB barcodes never classify as PCGS
+    bc = parse_slab_barcode("2216150194")
+    assert bc is not None
+    assert bc["grading_service"] == "OTHER"
+    assert bc["barcode_format"] == "THIRD_TIER_BARCODE"
+

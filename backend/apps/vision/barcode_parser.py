@@ -200,6 +200,18 @@ def parse_slab_barcode(raw_code: str, context_hint: str = "") -> dict[str, Any] 
     num_match = _NUMERIC_AMBIG_RE.search(clean)
     if num_match:
         cert = num_match.group(1)
+        hint_u = (context_hint or "").upper()
+        if (len(cert) == 10 and cert.startswith("221")) or re.search(
+            r"\b(?:INB|INTERNATIONAL\s+NUMISMATIC\s+BUREAU|SGS|STAR\s+GRADING|NNC|PCI)\b",
+            hint_u,
+        ):
+            return {
+                "grading_service": "OTHER",
+                "cert_number": cert,
+                "barcode_format": "THIRD_TIER_BARCODE",
+                "candidate_services": ["OTHER"],
+                "verification_url": "",
+            }
         resolved = _disambiguate(NUMERIC_AMBIGUOUS_CANDIDATES, context_hint)
         return {
             "grading_service": resolved,
