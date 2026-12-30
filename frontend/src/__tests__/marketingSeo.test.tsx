@@ -665,5 +665,9 @@ describe("Marketing & Specifications Uplift", () => {
     expect(ogBlock.slice(0, ogBlock.indexOf("}"))).toContain(
       'Cross-Origin-Resource-Policy "cross-origin"',
     );
+    const iconBlock = nginxConf.slice(nginxConf.indexOf("location = /icon-192.png"));
+    expect(iconBlock.slice(0, iconBlock.indexOf("}"))).toContain(
+      'Cross-Origin-Resource-Policy "cross-origin"',
+    );
   });
 });
