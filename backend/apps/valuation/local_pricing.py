@@ -296,12 +296,33 @@ def _is_post_1964_clad_us_coin(title: str, year: str, mint_mark: str, metal: str
         return False
     if mint_mark.upper() == "S" and "proof" in lower:
         return False
-    if yr >= 1965 and any(tok in lower for tok in ("quarter", "dime", "nickel", "cent", "penny")):
+    if yr >= 1965 and re.search(r"\b(?:quarter|25c|25\s*cents?|dime|10c|10\s*cents?|nickel|5c|5\s*cents?|cent|1c|1\s*cent|penny)\b", lower):
         return True
-    if yr >= 1971 and "half dollar" in lower:
+    if yr >= 1971 and re.search(r"\b(?:half\s+dollar|50c|50\s*cents?|dollar|\$1)\b", lower) and metal in {"NONE", "CLAD", "COPPER", "NICKEL", ""}:
         return True
-    _ = metal
     return False
+
+
+_SERIES_DENOM_MAP: dict[str, str] = {
+    "morgan_dollar": "dollar",
+    "peace_dollar": "dollar",
+    "us_modern_dollar": "dollar",
+    "standing_liberty_quarter": "quarter",
+    "barber_quarter": "quarter",
+    "washington_quarter": "quarter",
+    "washington_silver_quarter": "quarter",
+    "washington_silver_proof_quarter": "quarter",
+    "barber_half": "half_dollar",
+    "walking_liberty_half": "half_dollar",
+    "franklin_half": "half_dollar",
+    "kennedy_half": "half_dollar",
+    "capped_bust_half": "half_dollar",
+    "mercury_dime": "dime",
+    "roosevelt_dime": "dime",
+    "buffalo_nickel": "nickel",
+    "jefferson_nickel": "nickel",
+    "lincoln_cent": "cent",
+}
 
 
 def build_canonical_pricing_keys(item: Any) -> dict[str, Any]:
@@ -436,7 +457,10 @@ def build_canonical_pricing_keys(item: Any) -> dict[str, Any]:
 
     # 5. Sovereign bullion coins
     _metal_codes = {"GOLD": "au", "SILVER": "ag", "PLATINUM": "pt", "PALLADIUM": "pd", "COPPER": "cu"}
+    denom_slug_hint = _detect_us_denom_slug(title, denom)
     for pat, fixed_metal, prod_slug in _SOVEREIGN_BULLION_PATTERNS:
+        if prod_slug == "ase" and denom_slug_hint in {"cent", "nickel", "dime", "quarter", "half_dollar"}:
+            continue
         if pat.search(lower):
             eff_m_raw = (fixed_metal or metal or "SILVER").upper()
             if eff_m_raw == "NONE":
@@ -558,12 +582,19 @@ def build_canonical_pricing_keys(item: Any) -> dict[str, Any]:
             re.I,
         )
     )
+    explicit_denom_slug = _detect_us_denom_slug("", denom)
+    denom_slug = _detect_us_denom_slug(title, denom)
     for pat, series_slug in _US_COIN_SERIES_PATTERNS:
         if pat.search(lower):
+            if (
+                explicit_denom_slug != "coin"
+                and series_slug in _SERIES_DENOM_MAP
+                and _SERIES_DENOM_MAP[series_slug] != explicit_denom_slug
+            ):
+                continue
             if series_slug == "washington_quarter" and ("silver" in lower or (year.isdigit() and int(year) <= 1964)):
                 series_slug = "washington_silver_quarter" if (year.isdigit() and int(year) <= 1964) else "washington_silver_proof_quarter"
-            elif not is_key_or_variety and _is_post_1964_clad_us_coin(title, year, mint_mark, metal):
-                denom_slug = _detect_us_denom_slug(title, denom)
+            elif not is_key_or_variety and _is_post_1964_clad_us_coin(f"{title} {denom}", year, mint_mark, metal):
                 return {
                     "asset_class": LocalPriceEntry.AssetClass.COIN,
                     "primary_key": f"coin:us:circulating_clad:{denom_slug}",
@@ -574,12 +605,59 @@ def build_canonical_pricing_keys(item: Any) -> dict[str, Any]:
                 }
             exact_key = f"coin:us:{series_slug}:{year}:{mint_mark}"
             fallbacks = [] if is_key_or_variety else [f"coin:us:{series_slug}:common"]
-            if not is_key_or_variety and year.isdigit() and int(year) >= 1965 and series_slug in {"washington_quarter", "roosevelt_dime", "jefferson_nickel", "lincoln_cent"}:
-                fallbacks.append(f"coin:us:circulating_clad:{_detect_us_denom_slug(title, denom)}")
+            if not is_key_or_variety and year.isdigit() and int(year) >= 1965 and series_slug in {"washington_quarter", "roosevelt_dime", "jefferson_nickel", "lincoln_cent", "us_modern_dollar", "kennedy_half"}:
+                fallbacks.append(f"coin:us:circulating_clad:{denom_slug}")
             return {
                 "asset_class": LocalPriceEntry.AssetClass.COIN,
                 "primary_key": exact_key,
                 "fallback_keys": fallbacks,
+                "grading_tier": grading_tier,
+                "grade_bucket": grade_bucket,
+                "finish_or_designation": finish_desig,
+            }
+
+    country_lower = country.lower()
+    grading_svc = str(getattr(item, "grading_service", "") or "NONE").upper()
+    is_us_coin = (
+        country_lower in {"", "us", "usa", "united states", "united states of america"}
+        or (
+            grading_svc in {"PCGS", "NGC", "CACG", "ANACS", "ICG", "SEGS"}
+            and not re.search(r"\b(?:pence|penny\s+black|euro|peso|yuan|yen|franc|mark|pound|shilling|krona|florin|rupee|canada|mexico|britain|uk|australia)\b", lower)
+        )
+    )
+    if is_us_coin and denom_slug in {"cent", "nickel", "dime", "quarter", "half_dollar", "dollar"}:
+        if denom_slug == "quarter" and year.isdigit() and int(year) <= 1964:
+            return {
+                "asset_class": LocalPriceEntry.AssetClass.COIN,
+                "primary_key": f"coin:us:washington_silver_quarter:{year}:{mint_mark}",
+                "fallback_keys": ["coin:us:washington_silver_quarter:common"],
+                "grading_tier": grading_tier,
+                "grade_bucket": grade_bucket,
+                "finish_or_designation": finish_desig,
+            }
+        if denom_slug == "half_dollar" and year.isdigit() and int(year) <= 1964:
+            return {
+                "asset_class": LocalPriceEntry.AssetClass.COIN,
+                "primary_key": f"coin:us:walking_liberty_half:{year}:{mint_mark}",
+                "fallback_keys": ["coin:us:walking_liberty_half:common"],
+                "grading_tier": grading_tier,
+                "grade_bucket": grade_bucket,
+                "finish_or_designation": finish_desig,
+            }
+        if not is_key_or_variety and _is_post_1964_clad_us_coin(f"{title} {denom}", year, mint_mark, metal):
+            return {
+                "asset_class": LocalPriceEntry.AssetClass.COIN,
+                "primary_key": f"coin:us:circulating_clad:{denom_slug}",
+                "fallback_keys": [],
+                "grading_tier": grading_tier,
+                "grade_bucket": grade_bucket,
+                "finish_or_designation": "",
+            }
+        if denom_slug == "dollar" and year.isdigit() and int(year) >= 1971:
+            return {
+                "asset_class": LocalPriceEntry.AssetClass.COIN,
+                "primary_key": f"coin:us:us_modern_dollar:{year}:{mint_mark}",
+                "fallback_keys": ["coin:us:us_modern_dollar:common", "coin:us:circulating_clad:dollar"],
                 "grading_tier": grading_tier,
                 "grade_bucket": grade_bucket,
                 "finish_or_designation": finish_desig,
@@ -735,6 +813,16 @@ def _pick_best_entry(
                 nearest = lower_idx if lower_idx is not None else upper_idx
                 if nearest is not None and abs(nearest - idx) <= 1:
                     return by_bucket[COIN_GRADE_LADDER[nearest]], True
+
+        # 4. Baseline fallback for common series entries (covers PR_PF, ANY, GENUINE, MS60+)
+        if key.endswith(":common"):
+            baseline = (
+                tier_qs.filter(finish_or_designation__in=finish_order, grade_bucket__in=["VF", "ANY"])
+                .order_by("source_priority", "-as_of_date")
+                .first()
+            )
+            if baseline:
+                return baseline, True
 
     return None, False
 

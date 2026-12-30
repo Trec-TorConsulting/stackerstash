@@ -4085,6 +4085,7 @@ def estimate_item_value_with_ai(
     include_photos: bool = True,
 ) -> tuple[Decimal | None, dict[str, Any]]:
     """Multimodal AI appraisal using item photos (when present), optional search grounding, and raw grade estimation."""
+    from apps.accounts.platform_settings import get_platform_setting
     from apps.accounts.platform_vision import (
         PlatformVisionQuotaExceeded,
         platform_gemini_api_key,
@@ -4104,7 +4105,14 @@ def estimate_item_value_with_ai(
         gemini_key or openai_key or anthropic_key or groq_key or openrouter_key or ollama_url
     )
     platform_key = platform_gemini_api_key() if not has_byok else ""
-    if not has_byok and not platform_key:
+    platform_ollama_url = (
+        get_platform_setting("PLATFORM_OLLAMA_URL", "").strip() if not has_byok else ""
+    )
+    platform_ollama_model = (
+        get_platform_setting("PLATFORM_OLLAMA_VISION_MODEL", "qwen3-vl:4b").strip()
+        or "qwen3-vl:4b"
+    )
+    if not has_byok and not platform_key and not platform_ollama_url:
         return None, {}
 
     encoded_photos = (
@@ -4301,6 +4309,34 @@ def estimate_item_value_with_ai(
                 "Platform Gemini AI appraisal failed: %s",
                 _sanitize_error_message(str(exc)),
             )
+            if not platform_ollama_url:
+                return None, {}
+
+    if platform_ollama_url and not _is_platform_ollama_in_cooldown() and deadline - time.monotonic() >= 5.0:
+        try:
+            msg: dict[str, Any] = {"role": "user", "content": prompt}
+            if encoded_photos:
+                msg["images"] = [b64 for _, b64 in encoded_photos]
+            max_ollama_timeout = _get_platform_float("PLATFORM_OLLAMA_TIMEOUT_SECONDS", 25.0)
+            parsed, _ = _post_ollama_chat(
+                platform_ollama_url,
+                platform_ollama_model,
+                [msg],
+                timeout=min(max_ollama_timeout, deadline - time.monotonic()),
+            )
+            val, normalized = _normalize_ai_appraisal(
+                parsed, photo_inspected, is_raw_gradeable=is_raw_gradeable
+            )
+            if val is not None:
+                normalized["ai_provider"] = "PLATFORM_OLLAMA"
+                return val, normalized
+        except Exception as exc:
+            _mark_platform_ollama_cooldown()
+            logger.warning(
+                "Platform Ollama AI appraisal failed: %s",
+                _sanitize_error_message(str(exc)),
+            )
+        if not has_byok:
             return None, {}
 
     if gemini_key:
