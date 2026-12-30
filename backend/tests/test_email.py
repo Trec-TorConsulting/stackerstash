@@ -33,10 +33,10 @@ def _assert_branded_html_and_plain_text(payload: dict) -> None:
     assert "<!DOCTYPE html>" in html
     assert "Stacker Stash" in html
     assert "/icon-192.png" in html
-    assert "DoNotReply@stackerstash.com" in html
+    assert "noreply@stackerstash.com" in html
     assert "@media" in html
     assert "STACKER STASH" in text
-    assert "DoNotReply@stackerstash.com" in text
+    assert "noreply@stackerstash.com" in text
     # Plain-text fallback must not contain HTML markup or escaped HTML entities.
     assert "<table" not in text
     assert "<p>" not in text
@@ -67,7 +67,7 @@ def test_send_email_posts_to_resend_with_default_reply_to(settings):
         body = json.loads(route.calls.last.request.content.decode())
         assert body["from"] == "Stacker Stash <noreply@stackerstash.com>"
         assert body["to"] == ["a@example.com"]
-        assert body["reply_to"] == "DoNotReply@stackerstash.com"
+        assert body["reply_to"] == "noreply@stackerstash.com"
         assert body["subject"] == "Hello"
         assert body["html"] == "<b>Hi</b>"
         assert body["text"] == "Hi"

@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 RESEND_API_URL = "https://api.resend.com/emails"
 DEFAULT_FROM_EMAIL = "Stacker Stash <noreply@stackerstash.com>"
-DEFAULT_REPLY_TO = "DoNotReply@stackerstash.com"
+DEFAULT_REPLY_TO = "noreply@stackerstash.com"
 
 _HEADER_CTRL_RE = re.compile(r"[\r\n\t]+")
 _MULTI_BLANK_RE = re.compile(r"\n{3,}")
