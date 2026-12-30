@@ -684,6 +684,39 @@ def _is_retryable_quota_error(exc: Exception) -> bool:
     return "HTTP 429:" in msg or "HTTP 503:" in msg or "429 Too Many Requests" in msg
 
 
+def _is_retryable_gemini_fallback_error(exc: Exception) -> bool:
+    """Return True when Gemini should cascade to its fallback model."""
+    if _is_retryable_quota_error(exc):
+        return True
+    if isinstance(exc, httpx.TimeoutException):
+        return True
+    cause = getattr(exc, "__cause__", None)
+    if isinstance(cause, httpx.TimeoutException):
+        return True
+    msg = str(exc)
+    return "HTTP 502:" in msg or "HTTP 504:" in msg
+
+
+def _get_platform_float(key: str, default: float) -> float:
+    from apps.accounts.platform_settings import get_platform_setting
+
+    raw = get_platform_setting(key, str(default)).strip()
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def _get_platform_int(key: str, default: int) -> int:
+    from apps.accounts.platform_settings import get_platform_setting
+
+    raw = get_platform_setting(key, str(default)).strip()
+    try:
+        return int(float(raw))
+    except ValueError:
+        return default
+
+
 _ALLOWED_IMAGE_MIMES = {
     "image/jpeg",
     "image/png",
@@ -819,22 +852,48 @@ def _call_gemini_vision(
     timeout: float = 45.0,
     models: tuple[str, ...] = GEMINI_VISION_MODELS,
 ) -> dict[str, Any]:
-    """Call Gemini Vision, cascading through fallback models on HTTP 429/503 quota errors."""
+    """Call Gemini Vision, cascading through fallback models on quota/5xx/timeout errors."""
     if not models:
         raise RuntimeError("No Gemini vision models configured")
+    call_deadline = time.monotonic() + max(1.0, float(timeout))
+    last_exc: Exception | None = None
     for idx, model_name in enumerate(models):
+        remaining_call = call_deadline - time.monotonic()
+        if idx > 0 and remaining_call < 3.0:
+            break
+        is_last = idx >= len(models) - 1
+        model_timeout = (
+            max(3.0, remaining_call)
+            if is_last or len(models) == 1
+            else min(15.0, max(3.0, remaining_call))
+        )
         try:
-            return _call_gemini_vision_model(images, api_key, prompt, model_name, timeout=timeout)
+            return _call_gemini_vision_model(images, api_key, prompt, model_name, timeout=model_timeout)
         except Exception as exc:
-            if _is_retryable_quota_error(exc) and idx < len(models) - 1:
+            last_exc = exc
+            if _is_retryable_gemini_fallback_error(exc) and not is_last:
                 logger.warning(
-                    "Gemini model %s hit quota/rate-limit, cascading to next model: %s",
+                    "Gemini model %s failed (%s), cascading to next model",
                     model_name,
                     _sanitize_error_message(str(exc)),
                 )
                 continue
             raise
+    if last_exc is not None:
+        raise last_exc
     raise RuntimeError("No Gemini vision models configured")  # pragma: no cover
+
+
+def _extract_openai_compat_text(raw_content: Any) -> str:
+    if isinstance(raw_content, list):
+        parts: list[str] = []
+        for item in raw_content:
+            if isinstance(item, str):
+                parts.append(item)
+            elif isinstance(item, dict) and item.get("type") in (None, "text", "output_text"):
+                parts.append(str(item.get("text") or ""))
+        return "".join(parts)
+    return str(raw_content or "")
 
 
 def _call_openai_compat_chat(
@@ -871,10 +930,10 @@ def _call_openai_compat_chat(
             )
     else:
         content = user_text
+    model_lower = (model_name or "").lower()
     messages: list[dict[str, Any]] = []
     if system_text:
         system_content: Any = system_text
-        model_lower = (model_name or "").lower()
         if "openrouter.ai" in endpoint and ("anthropic" in model_lower or "claude" in model_lower):
             system_content = [
                 {"type": "text", "text": system_text, "cache_control": {"type": "ephemeral"}}
@@ -889,10 +948,33 @@ def _call_openai_compat_chat(
         "max_tokens": OPENAI_COMPAT_MAX_TOKENS,
         "response_format": {"type": "json_object"},
     }
+    if "api.groq.com" in endpoint:
+        if model_lower.startswith("qwen/"):
+            payload["reasoning_effort"] = "none"
+        elif model_lower.startswith("openai/gpt-oss"):
+            payload["reasoning_effort"] = "low"
+    elif "openrouter.ai" in endpoint:
+        payload["reasoning"] = {"effort": "none"}
     with httpx.Client(timeout=timeout) as client:
         resp = client.post(endpoint, headers=headers, json=payload)
-        if resp.status_code == 400 and "response_format" in resp.text:
-            payload.pop("response_format", None)
+        for _ in range(2):
+            if resp.status_code != 400:
+                break
+            body_lower = resp.text.lower()
+            removed = False
+            if "response_format" in payload and "response_format" in body_lower:
+                payload.pop("response_format", None)
+                removed = True
+            if "reasoning_effort" in payload and (
+                "reasoning_effort" in body_lower or "reasoning" in body_lower
+            ):
+                payload.pop("reasoning_effort", None)
+                removed = True
+            if "reasoning" in payload and "reasoning" in body_lower:
+                payload.pop("reasoning", None)
+                removed = True
+            if not removed:
+                break
             resp = client.post(endpoint, headers=headers, json=payload)
         try:
             resp.raise_for_status()
@@ -903,10 +985,11 @@ def _call_openai_compat_chat(
     from apps.vision.prompt_prefix import log_prompt_cache_usage
 
     log_prompt_cache_usage(model_name, data.get("usage") if isinstance(data, dict) else None)
-    text = (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
-    if not str(text).strip():
+    raw_content = (data.get("choices") or [{}])[0].get("message", {}).get("content")
+    text = _extract_openai_compat_text(raw_content)
+    if not text.strip():
         raise ValueError("Provider returned empty completion text")
-    return {"parsed": _extract_json_block(str(text)), "raw": data}
+    return {"parsed": _extract_json_block(text), "raw": data}
 
 
 def _call_anthropic_messages(
@@ -1140,12 +1223,21 @@ def _run_image_verification(
     images: list[tuple[bytes, str]],
     parsed: dict[str, Any] | None,
     intake_mode: str,
+    *,
+    precomputed_quality: list[dict[str, Any]] | None = None,
 ) -> tuple[str, list[str]]:
     from apps.catalog.image_processing import analyze_image_quality_and_forensics
 
+    use_precomputed = (
+        precomputed_quality is not None and len(precomputed_quality) == len(images)
+    )
     warnings: list[str] = []
     for idx, (img_bytes, _) in enumerate(images):
-        res = analyze_image_quality_and_forensics(img_bytes, mode=intake_mode)
+        res = (
+            precomputed_quality[idx]
+            if use_precomputed and precomputed_quality is not None
+            else analyze_image_quality_and_forensics(img_bytes, mode=intake_mode)
+        )
         for w in res["warnings"]:
             prefix = f"Photo {idx + 1}: " if len(images) > 1 else ""
             warnings.append(f"{prefix}{w}")
@@ -1465,6 +1557,30 @@ def _cached_ocr_text_hit_is_safe(provider_used: str | None, candidate: dict[str,
     return True
 
 
+_DEFAULT_EXTRACT_BARCODE_HINT = extract_barcode_hint
+_DEFAULT_EXTRACT_BARCODE_PAYLOADS = extract_barcode_payloads
+_DEFAULT_RUN_IMAGE_VERIFICATION = _run_image_verification
+
+
+def _invoke_image_verification(
+    images: list[tuple[bytes, str]],
+    parsed: dict[str, Any] | None,
+    intake_mode: str,
+    precomputed_quality: list[dict[str, Any]] | None = None,
+) -> tuple[str, list[str]]:
+    if (
+        precomputed_quality is not None
+        and _run_image_verification is _DEFAULT_RUN_IMAGE_VERIFICATION
+    ):
+        return _run_image_verification(
+            images,
+            parsed,
+            intake_mode,
+            precomputed_quality=precomputed_quality,
+        )
+    return _run_image_verification(images, parsed, intake_mode)
+
+
 def _attempt_ocr_fallback(
     *,
     workspace: Workspace,
@@ -1487,6 +1603,9 @@ def _attempt_ocr_fallback(
     anthropic_key: str = "",
     require_text_llm: bool = False,
     skip_text_llm: bool = False,
+    precomputed_candidates: list[dict[str, Any]] | None = None,
+    text_llm_budget_seconds: float | None = None,
+    precomputed_quality: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     """Run local OCR, optional text-only LLM structuring, and deterministic catalog enrichment."""
     if deadline is not None and deadline - time.monotonic() < 12.0:
@@ -1500,7 +1619,11 @@ def _attempt_ocr_fallback(
 
     from apps.vision.grounding import format_candidates_context, retrieve_corpus_candidates
 
-    ocr_candidates = retrieve_corpus_candidates(ocr_text=ocr_text, hints=hints)
+    ocr_candidates = (
+        precomputed_candidates
+        if precomputed_candidates is not None
+        else retrieve_corpus_candidates(ocr_text=ocr_text, hints=hints)
+    )
     ocr_cand_block = format_candidates_context(ocr_candidates)
     ocr_prompt = (
         f"{IDENTIFICATION_PROMPT}\n"
@@ -1514,18 +1637,30 @@ def _attempt_ocr_fallback(
     parsed_res: dict[str, Any] | None = None
     provider_used = "OCR_CATALOG"
 
+    if text_llm_budget_seconds is not None:
+        now_mono = time.monotonic()
+        llm_deadline = (
+            min(deadline, now_mono + max(1.0, text_llm_budget_seconds))
+            if deadline is not None
+            else now_mono + max(1.0, text_llm_budget_seconds)
+        )
+    else:
+        llm_deadline = deadline
+
     def _text_timeout() -> float:
-        if deadline is None:
+        if llm_deadline is None:
             return 10.0
-        return min(10.0, max(2.0, deadline - time.monotonic()))
+        cap = 5.0 if text_llm_budget_seconds is not None else 10.0
+        return min(cap, max(2.0, llm_deadline - time.monotonic()))
 
     # Try text-only LLM structuring (zero image tokens)
-    text_attempts: list[tuple[str, Any]] = []
+    text_attempts: list[tuple[str, str, Any]] = []
     if not skip_text_llm:
-        if groq_key:
+        if groq_key and not _is_provider_in_cooldown("groq", workspace):
             text_attempts.append(
                 (
                     "Groq-Text",
+                    "groq",
                     lambda: _call_openai_compat_chat(
                         GROQ_CHAT_URL,
                         groq_key,
@@ -1536,10 +1671,11 @@ def _attempt_ocr_fallback(
                     ),
                 )
             )
-        if openrouter_key:
+        if openrouter_key and not _is_provider_in_cooldown("openrouter", workspace):
             text_attempts.append(
                 (
                     "OpenRouter-Text",
+                    "openrouter",
                     lambda: _call_openai_compat_chat(
                         OPENROUTER_CHAT_URL,
                         openrouter_key,
@@ -1558,15 +1694,17 @@ def _attempt_ocr_fallback(
             text_attempts.append(
                 (
                     "Gemini-Text",
+                    "gemini",
                     lambda: _call_gemini_vision_model(
                         [], gemini_key, ocr_prompt, "gemini-2.5-flash-lite", timeout=_text_timeout()
                     ),
                 )
             )
-        if openai_key:
+        if openai_key and not _is_provider_in_cooldown("openai", workspace):
             text_attempts.append(
                 (
                     "OpenAI-Text",
+                    "openai",
                     lambda: _call_openai_compat_chat(
                         OPENAI_CHAT_URL,
                         openai_key,
@@ -1577,10 +1715,11 @@ def _attempt_ocr_fallback(
                     ),
                 )
             )
-        if anthropic_key:
+        if anthropic_key and not _is_provider_in_cooldown("claude", workspace):
             text_attempts.append(
                 (
                     "Claude-Text",
+                    "claude",
                     lambda: _call_anthropic_messages(
                         anthropic_key,
                         ANTHROPIC_TEXT_MODEL,
@@ -1591,11 +1730,13 @@ def _attempt_ocr_fallback(
                 )
             )
         if ollama_url and not skip_ollama_text:
+            ollama_ocr_prompt = _build_ollama_prompt(ocr_prompt)
             text_attempts.append(
                 (
                     "Ollama-Text",
+                    "ollama",
                     lambda: _call_ollama_vision(
-                        [], ollama_url, ollama_model, ocr_prompt, timeout=_text_timeout()
+                        [], ollama_url, ollama_model, ollama_ocr_prompt, timeout=_text_timeout()
                     ),
                 )
             )
@@ -1603,15 +1744,22 @@ def _attempt_ocr_fallback(
     if require_text_llm and not text_attempts:
         return None
 
-    for label, fn in text_attempts:
-        if deadline is not None and deadline - time.monotonic() < 5.0:
+    min_remaining = 1.5 if text_llm_budget_seconds is not None else 5.0
+    for label, cooldown_provider, fn in text_attempts:
+        if llm_deadline is not None and llm_deadline - time.monotonic() < min_remaining:
             break
         try:
             parsed_res = fn()
             provider_used = "OCR_TEXT"
             break
         except Exception as exc:
-            logger.debug("OCR text-only LLM (%s) failed: %s", label, _sanitize_error_message(str(exc)))
+            sanitized = _sanitize_error_message(str(exc))
+            if _is_quota_error(sanitized):
+                if cooldown_provider == "gemini":
+                    _mark_gemini_cooldown(workspace)
+                elif cooldown_provider in {"groq", "openrouter", "openai", "claude"}:
+                    _mark_provider_cooldown(cooldown_provider, workspace)
+            logger.debug("OCR text-only LLM (%s) failed: %s", label, sanitized)
 
     if require_text_llm and parsed_res is None:
         return None
@@ -1627,8 +1775,8 @@ def _attempt_ocr_fallback(
         parsed_candidate=candidate,
         raw_response=(parsed_res.get("raw") if parsed_res else {"ocr_text": ocr_text}) or {},
     )
-    verification_status, verification_warnings = _run_image_verification(
-        images, raw_parsed, intake_mode
+    verification_status, verification_warnings = _invoke_image_verification(
+        images, raw_parsed, intake_mode, precomputed_quality=precomputed_quality
     )
     warning = _sanitize_identify_user_warning(
         f"Vision AI unavailable; pre-filled using local OCR fallback ({provider_used}).",
@@ -1850,6 +1998,7 @@ def _record_vision_success(
     gate_decision: str | None = None,
     local_confidence: float | None = None,
     escalation_reasons: list[str] | None = None,
+    precomputed_quality: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     effective_ocr = ocr_text or str((res.get("raw") or {}).get("ocr_text") or "")
     candidate = _normalize_candidate(res["parsed"], barcode_hint, ocr_text=effective_ocr)
@@ -1892,8 +2041,8 @@ def _record_vision_success(
         parsed_candidate=candidate,
         raw_response=res.get("raw") or {},
     )
-    verification_status, verification_warnings = _run_image_verification(
-        images, res["parsed"], intake_mode
+    verification_status, verification_warnings = _invoke_image_verification(
+        images, res["parsed"], intake_mode, precomputed_quality=precomputed_quality
     )
     cand_metal = str(candidate.get("metal_type") or "").upper()
     cand_cat = str(candidate.get("category") or "").upper()
@@ -2183,7 +2332,7 @@ def _is_platform_ollama_in_cooldown() -> bool:
 
 
 def _mark_platform_ollama_cooldown() -> None:
-    ttl = max(1, int(getattr(settings, "PLATFORM_OLLAMA_COOLDOWN_SECONDS", 60)))
+    ttl = max(1, _get_platform_int("PLATFORM_OLLAMA_COOLDOWN_SECONDS", 60))
     try:
         cache.set(_PLATFORM_OLLAMA_COOLDOWN_KEY, 1, timeout=ttl)
     except Exception as exc:
@@ -2203,11 +2352,14 @@ def _identify_with_platform_ollama(
     ocr_text: str = "",
     ocr_hints: dict[str, Any] | None = None,
     stage_a_checked: set[tuple[str, str]] | None = None,
+    vision_images: list[tuple[bytes, str]] | None = None,
+    precomputed_quality: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     """Unmetered server-side self-hosted Ollama VLM tier (Stage 2C) before Platform Gemini."""
+    from apps.accounts.platform_settings import get_platform_setting
     from apps.accounts.platform_vision import platform_gemini_api_key
 
-    platform_url = str(getattr(settings, "PLATFORM_OLLAMA_URL", "") or "").strip()
+    platform_url = get_platform_setting("PLATFORM_OLLAMA_URL", "").strip()
     if not platform_url:
         return None
     if _is_platform_ollama_in_cooldown():
@@ -2223,21 +2375,24 @@ def _identify_with_platform_ollama(
         provider_errors.append("Platform Ollama: Skipped (request time budget exhausted)")
         return None
 
-    max_timeout = float(getattr(settings, "PLATFORM_OLLAMA_TIMEOUT_SECONDS", 18.0))
+    max_timeout = _get_platform_float("PLATFORM_OLLAMA_TIMEOUT_SECONDS", 18.0)
     timeout = (
         min(max_timeout, remaining - 8.0)
         if has_cloud_fallback
         else min(max_timeout, max(5.0, remaining - 2.0))
     )
     model_name = (
-        str(getattr(settings, "PLATFORM_OLLAMA_VISION_MODEL", "qwen2.5vl:7b") or "").strip()
+        get_platform_setting("PLATFORM_OLLAMA_VISION_MODEL", "qwen2.5vl:7b").strip()
         or "qwen2.5vl:7b"
     )
-    min_conf = float(getattr(settings, "PLATFORM_OLLAMA_MIN_CONFIDENCE", 0.70))
+    min_conf = _get_platform_float("PLATFORM_OLLAMA_MIN_CONFIDENCE", 0.70)
     try:
-        ollama_images = _build_vision_composite(
-            _prepare_images_for_vision(images, max_dimension=768), max_side=768
+        source_images = (
+            vision_images
+            if vision_images is not None
+            else _prepare_images_for_vision(images, max_dimension=768)
         )
+        ollama_images = _build_vision_composite(source_images, max_side=768)
         res = _call_ollama_vision(
             ollama_images,
             platform_url,
@@ -2279,6 +2434,7 @@ def _identify_with_platform_ollama(
             ocr_text=ocr_text,
             deadline=deadline,
             stage_a_checked=stage_a_checked,
+            precomputed_quality=precomputed_quality,
         )
     except Exception as exc:
         _mark_platform_ollama_cooldown()
@@ -2301,6 +2457,7 @@ def _identify_with_platform_gemini(
     cache_result: bool = True,
     ocr_text: str = "",
     stage_a_checked: set[tuple[str, str]] | None = None,
+    precomputed_quality: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     """Metered server-key Gemini when the vault has no vision BYOK credential."""
     from apps.accounts.platform_vision import (
@@ -2326,12 +2483,16 @@ def _identify_with_platform_gemini(
     except PlatformVisionQuotaExceeded:
         raise
     try:
+        primary_model = platform_gemini_model()
+        gemini_models = (primary_model,) + tuple(
+            m for m in GEMINI_VISION_MODELS if m != primary_model
+        )
         res = _call_gemini_vision(
             compact_vision_images,
             api_key,
             prompt,
             timeout=min(25.0, max(5.0, remaining)),
-            models=(platform_gemini_model(),),
+            models=gemini_models,
         )
         # Do not log api_key. Provider name only.
         logger.info(
@@ -2350,6 +2511,7 @@ def _identify_with_platform_gemini(
             ocr_text=ocr_text,
             deadline=deadline,
             stage_a_checked=stage_a_checked,
+            precomputed_quality=precomputed_quality,
         )
     except Exception as exc:
         if reserved:
@@ -2494,7 +2656,28 @@ def identify_images(
     from apps.vision.cache import lookup_cert_cache, lookup_image_cache
     from apps.vision.confidence_gate import evaluate_confidence_gate, is_ocr_text_confident
 
-    deadline = time.monotonic() + 35.0
+    started_at = time.monotonic()
+    deadline = started_at + 35.0
+    ocr_ms = 0
+    vision_started_at: float | None = None
+
+    def _log_identify_timing(result_obj: dict[str, Any], errors: list[str] | None = None) -> dict[str, Any]:
+        now = time.monotonic()
+        total_ms = int((now - started_at) * 1000)
+        vision_ms = int((now - vision_started_at) * 1000) if vision_started_at is not None else 0
+        provider = str(result_obj.get("provider_used") or "")
+        err_list = errors if errors is not None else (result_obj.get("provider_errors") or [])
+        log_fn = logger.warning if provider in {"MANUAL", "OCR_CATALOG"} else logger.info
+        log_fn(
+            "vision.identify provider=%s total_ms=%d ocr_ms=%d vision_ms=%d errors=%s",
+            provider,
+            total_ms,
+            ocr_ms,
+            vision_ms,
+            [_sanitize_error_message(str(e))[:120] for e in err_list[:6]],
+        )
+        return result_obj
+
     last_gate: dict[str, Any] | None = (
         {
             "gate_decision": "ESCALATED_VISION",
@@ -2529,31 +2712,41 @@ def identify_images(
             (cached_hit.get("parsed_candidate") or {}).get("title"),
         )
 
-    vision_images = _prepare_images_for_vision(images)
-
-    # 2. Local barcode/QR + RapidOCR + Cert cache + Static reference catalog
-    if not barcode_hint:
-        barcode_hint = extract_barcode_hint(images) or None
-
+    # 2. Local RapidOCR + barcode/QR + Cert cache + Static reference catalog
+    ocr_started_at = time.monotonic()
+    ocr_deadline = min(deadline, ocr_started_at + 4.5)
     server_ocr_text = ""
     try:
         try:
-            server_ocr_text = extract_text_from_images(images, deadline=deadline)
+            server_ocr_text = extract_text_from_images(images, deadline=ocr_deadline)
         except TypeError:
             server_ocr_text = extract_text_from_images(images)
     except Exception as exc:
         logger.debug("Pre-vision OCR pass skipped: %s", exc)
+    ocr_ms = int((time.monotonic() - ocr_started_at) * 1000)
 
     ocr_text = _merge_ocr_texts(client_ocr_text, server_ocr_text)
+
+    barcode_meta: dict[str, Any] = {}
+    if extract_barcode_hint is not _DEFAULT_EXTRACT_BARCODE_HINT:
+        if not barcode_hint:
+            barcode_hint = extract_barcode_hint(images) or None
+        if extract_barcode_payloads is not _DEFAULT_EXTRACT_BARCODE_PAYLOADS:
+            try:
+                barcode_meta = extract_barcode_payloads(images, context_hint=ocr_text) or {}
+            except Exception as exc:
+                logger.debug("Structured barcode decode skipped: %s", exc)
+    else:
+        try:
+            barcode_meta = extract_barcode_payloads(images, context_hint=ocr_text) or {}
+        except Exception as exc:
+            logger.debug("Structured barcode decode skipped: %s", exc)
+        if not barcode_hint and barcode_meta.get("cert_number"):
+            barcode_hint = str(barcode_meta["cert_number"])
+
     hints: dict[str, Any] = {}
     if ocr_text.strip() or barcode_hint:
         hints = parse_ocr_numismatic_hints(ocr_text, barcode_hint=barcode_hint)
-
-    barcode_meta: dict[str, Any] = {}
-    try:
-        barcode_meta = extract_barcode_payloads(images, context_hint=ocr_text) or {}
-    except Exception as exc:
-        logger.debug("Structured barcode decode skipped: %s", exc)
 
     if barcode_hint and not barcode_meta.get("grading_service"):
         try:
@@ -2797,6 +2990,9 @@ def identify_images(
     except Exception as exc:
         logger.debug("Collection learning lookup skipped: %s", exc)
 
+    # Lazily prepare images for Vision/embeddings only after local/cert/catalog short-circuits.
+    vision_images = _prepare_images_for_vision(images) if identify_mode != "fast_local" else []
+
     # Stage 2B: CPU ONNX visual embedding narrowing / short-circuit (0 LLM cost, tenant-safe)
     visual_hints: list[str] = []
     if identify_mode != "fast_local":
@@ -2897,16 +3093,23 @@ def identify_images(
     # to Vision AI (which causes hallucinated coin identities on blurry capsules).
     any_severely_blurry = False
     all_severely_blurry = False
+    precomputed_quality: list[dict[str, Any]] | None = None
     if images:
         from apps.catalog.image_processing import analyze_image_quality_and_forensics
 
         blur_flags: list[bool] = []
+        collected_quality: list[dict[str, Any]] = []
+        quality_complete = True
         for raw_img, _ in images:
             try:
                 q_res = analyze_image_quality_and_forensics(raw_img, mode=intake_mode)
+                collected_quality.append(q_res)
                 blur_flags.append(bool((q_res.get("metrics") or {}).get("is_severely_blurry")))
             except Exception:
+                quality_complete = False
                 blur_flags.append(False)
+        if quality_complete and len(collected_quality) == len(images):
+            precomputed_quality = collected_quality
         any_severely_blurry = any(blur_flags)
         all_severely_blurry = bool(blur_flags) and all(blur_flags)
 
@@ -2921,19 +3124,23 @@ def identify_images(
             parsed_candidate=fallback_candidate,
             error_message="Images failed interior focus/blur check prior to Vision AI",
         )
-        v_status, v_warnings = _run_image_verification(images, None, intake_mode)
-        return {
-            "job_id": str(job.id),
-            "provider_used": "MANUAL",
-            "candidate": fallback_candidate,
-            "warning": (
-                "Photos are too blurry to read coin details reliably. "
-                "Move the camera slightly farther back (or let focus lock) and retake."
-            ),
-            "verification_status": v_status,
-            "verification_warnings": v_warnings,
-            "quota_deferred": False,
-        }
+        v_status, v_warnings = _invoke_image_verification(
+            images, None, intake_mode, precomputed_quality=precomputed_quality
+        )
+        return _log_identify_timing(
+            {
+                "job_id": str(job.id),
+                "provider_used": "MANUAL",
+                "candidate": fallback_candidate,
+                "warning": (
+                    "Photos are too blurry to read coin details reliably. "
+                    "Move the camera slightly farther back (or let focus lock) and retake."
+                ),
+                "verification_status": v_status,
+                "verification_warnings": v_warnings,
+                "quota_deferred": False,
+            }
+        )
 
     prompt = IDENTIFICATION_PROMPT
     if barcode_hint:
@@ -2982,11 +3189,13 @@ def identify_images(
     ocr_text_llm_tried = False
     ocr_catalog_fallback: dict[str, Any] | None = None
 
+    has_cloud_byok = bool(gemini_key or openai_key or anthropic_key or groq_key or openrouter_key)
+
     # 3. Text-only LLM tier when OCR extracted rich text (avoids sending image tokens)
     if (
         not force_vision_ai
         and allow_ai_escalation
-        and (deadline - time.monotonic()) > 2.0
+        and (deadline - time.monotonic()) > 14.0
         and len(ocr_text.strip()) >= 25
         and hints.get("has_usable_hints")
     ):
@@ -3003,7 +3212,7 @@ def identify_images(
             ollama_url=ollama_url,
             ollama_model=ollama_model,
             provider_errors=provider_errors,
-            skip_ollama_text=False,
+            skip_ollama_text=has_cloud_byok,
             skip_gemini=_is_gemini_in_cooldown(workspace),
             deadline=deadline,
             precomputed_ocr_text=ocr_text,
@@ -3011,6 +3220,9 @@ def identify_images(
             openai_key=openai_key,
             anthropic_key=anthropic_key,
             require_text_llm=True,
+            precomputed_candidates=grounded_candidates,
+            text_llm_budget_seconds=7.0,
+            precomputed_quality=precomputed_quality,
         )
         if ocr_text_res is not None and ocr_text_res.get("provider_used") == "OCR_CATALOG":
             ocr_catalog_fallback = ocr_text_res
@@ -3050,7 +3262,7 @@ def identify_images(
                     except Exception as exc:
                         logger.debug("Skipped OCR text image cache store: %s", exc)
                     ocr_text_res["warning"] = "Identified via OCR + text-only LLM (zero image tokens)."
-                    return ocr_text_res
+                    return _log_identify_timing(ocr_text_res, provider_errors)
                 else:
                     provider_errors.append(
                         "OCR_TEXT: rejected ungrounded candidate; escalating to Vision"
@@ -3089,6 +3301,7 @@ def identify_images(
         }
 
     # 4. Compact composite Vision AI escalation
+    vision_started_at = time.monotonic()
     if ocr_text and ocr_text.strip():
         prompt += f"\nLocal OCR text extracted from the image(s) (verify visually, may be partial):\n{ocr_text.strip()[:1200]}\n"
     compact_vision_images = _build_vision_composite(vision_images, max_side=1600)
@@ -3110,9 +3323,11 @@ def identify_images(
             ocr_text=ocr_text,
             ocr_hints=hints,
             stage_a_checked=stage_a_checked,
+            vision_images=vision_images,
+            precomputed_quality=precomputed_quality,
         )
         if platform_ollama_hit is not None:
-            return platform_ollama_hit
+            return _log_identify_timing(platform_ollama_hit, provider_errors)
         # Stage 2A: metered cloud Platform Gemini strictly as last-resort platform VLM
         platform_hit = _identify_with_platform_gemini(
             workspace=workspace,
@@ -3126,9 +3341,10 @@ def identify_images(
             cache_result=not any_severely_blurry,
             ocr_text=ocr_text,
             stage_a_checked=stage_a_checked,
+            precomputed_quality=precomputed_quality,
         )
         if platform_hit is not None:
-            return platform_hit
+            return _log_identify_timing(platform_hit, provider_errors)
 
     if gemini_key:
         if _is_gemini_in_cooldown(workspace):
@@ -3143,17 +3359,21 @@ def identify_images(
                     prompt,
                     timeout=min(25.0, max(5.0, remaining)),
                 )
-                return _record_vision_success(
-                    workspace,
-                    "GEMINI",
-                    res,
-                    images,
-                    barcode_hint,
-                    intake_mode,
-                    cache_result=not any_severely_blurry,
-                    ocr_text=ocr_text,
-                    deadline=deadline,
-                    stage_a_checked=stage_a_checked,
+                return _log_identify_timing(
+                    _record_vision_success(
+                        workspace,
+                        "GEMINI",
+                        res,
+                        images,
+                        barcode_hint,
+                        intake_mode,
+                        cache_result=not any_severely_blurry,
+                        ocr_text=ocr_text,
+                        deadline=deadline,
+                        stage_a_checked=stage_a_checked,
+                        precomputed_quality=precomputed_quality,
+                    ),
+                    provider_errors,
                 )
             except Exception as exc:
                 err_msg = _sanitize_error_message(str(exc))
@@ -3164,13 +3384,18 @@ def identify_images(
                 provider_errors.append(f"Gemini: {err_msg}")
 
     if openai_key:
-        remaining = deadline - time.monotonic()
         if _is_provider_in_cooldown("openai", workspace):
             provider_errors.append("OpenAI: Skipped (429 quota cooldown active)")
-        elif remaining >= 5.0:
-            openai_models = (OPENAI_VISION_MODEL,) + tuple(m for m in OPENAI_VISION_MODELS if m != OPENAI_VISION_MODEL)
+        elif deadline - time.monotonic() >= 3.0:
+            openai_models = (OPENAI_VISION_MODEL,) + tuple(
+                m for m in OPENAI_VISION_MODELS if m != OPENAI_VISION_MODEL
+            )
             err_msg = ""
-            for o_model in openai_models:
+            for idx, o_model in enumerate(openai_models):
+                remaining = deadline - time.monotonic()
+                if remaining < 3.0:
+                    break
+                is_last = idx >= len(openai_models) - 1
                 try:
                     res = _call_openai_compat_chat(
                         OPENAI_CHAT_URL,
@@ -3178,19 +3403,23 @@ def identify_images(
                         o_model,
                         prompt,
                         images=compact_vision_images,
-                        timeout=min(25.0, remaining),
+                        timeout=min(22.0 if is_last else 15.0, remaining),
                     )
-                    return _record_vision_success(
-                        workspace,
-                        "OPENAI",
-                        res,
-                        images,
-                        barcode_hint,
-                        intake_mode,
-                        cache_result=not any_severely_blurry,
-                        ocr_text=ocr_text,
-                        deadline=deadline,
-                        stage_a_checked=stage_a_checked,
+                    return _log_identify_timing(
+                        _record_vision_success(
+                            workspace,
+                            "OPENAI",
+                            res,
+                            images,
+                            barcode_hint,
+                            intake_mode,
+                            cache_result=not any_severely_blurry,
+                            ocr_text=ocr_text,
+                            deadline=deadline,
+                            stage_a_checked=stage_a_checked,
+                            precomputed_quality=precomputed_quality,
+                        ),
+                        provider_errors,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
@@ -3198,35 +3427,45 @@ def identify_images(
                     if _is_quota_error(err_msg):
                         _mark_provider_cooldown("openai", workspace)
                         break
-            provider_errors.append(f"OpenAI: {err_msg}")
+            if err_msg:
+                provider_errors.append(f"OpenAI: {err_msg}")
 
     if anthropic_key:
-        remaining = deadline - time.monotonic()
         if _is_provider_in_cooldown("claude", workspace):
             provider_errors.append("Claude: Skipped (429 quota cooldown active)")
-        elif remaining >= 5.0:
-            claude_models = (ANTHROPIC_VISION_MODEL,) + tuple(m for m in ANTHROPIC_VISION_MODELS if m != ANTHROPIC_VISION_MODEL)
+        elif deadline - time.monotonic() >= 3.0:
+            claude_models = (ANTHROPIC_VISION_MODEL,) + tuple(
+                m for m in ANTHROPIC_VISION_MODELS if m != ANTHROPIC_VISION_MODEL
+            )
             err_msg = ""
-            for c_model in claude_models:
+            for idx, c_model in enumerate(claude_models):
+                remaining = deadline - time.monotonic()
+                if remaining < 3.0:
+                    break
+                is_last = idx >= len(claude_models) - 1
                 try:
                     res = _call_anthropic_messages(
                         anthropic_key,
                         c_model,
                         prompt,
                         images=compact_vision_images,
-                        timeout=min(25.0, remaining),
+                        timeout=min(22.0 if is_last else 15.0, remaining),
                     )
-                    return _record_vision_success(
-                        workspace,
-                        "CLAUDE",
-                        res,
-                        images,
-                        barcode_hint,
-                        intake_mode,
-                        cache_result=not any_severely_blurry,
-                        ocr_text=ocr_text,
-                        deadline=deadline,
-                        stage_a_checked=stage_a_checked,
+                    return _log_identify_timing(
+                        _record_vision_success(
+                            workspace,
+                            "CLAUDE",
+                            res,
+                            images,
+                            barcode_hint,
+                            intake_mode,
+                            cache_result=not any_severely_blurry,
+                            ocr_text=ocr_text,
+                            deadline=deadline,
+                            stage_a_checked=stage_a_checked,
+                            precomputed_quality=precomputed_quality,
+                        ),
+                        provider_errors,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
@@ -3234,17 +3473,24 @@ def identify_images(
                     if _is_quota_error(err_msg):
                         _mark_provider_cooldown("claude", workspace)
                         break
-            provider_errors.append(f"Claude: {err_msg}")
+            if err_msg:
+                provider_errors.append(f"Claude: {err_msg}")
 
     if groq_key:
-        remaining = deadline - time.monotonic()
-        if remaining >= 5.0:
+        if _is_provider_in_cooldown("groq", workspace):
+            provider_errors.append("Groq: Skipped (429 quota cooldown active)")
+        elif deadline - time.monotonic() >= 3.0:
             groq_models = (
                 (GROQ_VISION_MODEL,) + tuple(m for m in GROQ_VISION_MODELS if m != GROQ_VISION_MODEL)
                 if GROQ_VISION_MODEL in GROQ_VISION_MODELS
                 else (GROQ_VISION_MODEL,) + GROQ_VISION_MODELS
             )
-            for g_model in groq_models:
+            err_msg = ""
+            for idx, g_model in enumerate(groq_models):
+                remaining = deadline - time.monotonic()
+                if remaining < 3.0:
+                    break
+                is_last = idx >= len(groq_models) - 1
                 try:
                     res = _call_openai_compat_chat(
                         GROQ_CHAT_URL,
@@ -3252,35 +3498,55 @@ def identify_images(
                         g_model,
                         prompt,
                         images=compact_vision_images,
-                        timeout=min(25.0, remaining),
+                        timeout=min(22.0 if is_last else 15.0, remaining),
                     )
-                    return _record_vision_success(
-                        workspace,
-                        "GROQ",
-                        res,
-                        images,
-                        barcode_hint,
-                        intake_mode,
-                        cache_result=not any_severely_blurry,
-                        ocr_text=ocr_text,
-                        deadline=deadline,
-                        stage_a_checked=stage_a_checked,
+                    return _log_identify_timing(
+                        _record_vision_success(
+                            workspace,
+                            "GROQ",
+                            res,
+                            images,
+                            barcode_hint,
+                            intake_mode,
+                            cache_result=not any_severely_blurry,
+                            ocr_text=ocr_text,
+                            deadline=deadline,
+                            stage_a_checked=stage_a_checked,
+                            precomputed_quality=precomputed_quality,
+                        ),
+                        provider_errors,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
                     logger.warning("Groq vision model %s failed: %s", g_model, err_msg)
-                    if g_model == groq_models[-1]:
-                        provider_errors.append(f"Groq: {err_msg}")
+                    if _is_quota_error(err_msg):
+                        _mark_provider_cooldown("groq", workspace)
+                        break
+            if err_msg:
+                provider_errors.append(f"Groq: {err_msg}")
 
     if openrouter_key:
-        remaining = deadline - time.monotonic()
-        if remaining >= 5.0:
+        if _is_provider_in_cooldown("openrouter", workspace):
+            provider_errors.append("OpenRouter: Skipped (429 quota cooldown active)")
+        elif deadline - time.monotonic() >= 3.0:
             openrouter_models = (
-                (OPENROUTER_VISION_MODEL,) + tuple(m for m in OPENROUTER_VISION_MODELS if m != OPENROUTER_VISION_MODEL)
+                (OPENROUTER_VISION_MODEL,)
+                + tuple(m for m in OPENROUTER_VISION_MODELS if m != OPENROUTER_VISION_MODEL)
                 if OPENROUTER_VISION_MODEL in OPENROUTER_VISION_MODELS
                 else (OPENROUTER_VISION_MODEL,) + OPENROUTER_VISION_MODELS
             )
-            for o_model in openrouter_models:
+            err_msg = ""
+            attempted_models = 0
+            quota_failures = 0
+            for idx, o_model in enumerate(openrouter_models):
+                if _is_provider_in_cooldown(f"openrouter:{o_model}", workspace):
+                    quota_failures += 1
+                    continue
+                remaining = deadline - time.monotonic()
+                if remaining < 3.0:
+                    break
+                is_last = idx >= len(openrouter_models) - 1
+                attempted_models += 1
                 try:
                     res = _call_openai_compat_chat(
                         OPENROUTER_CHAT_URL,
@@ -3289,25 +3555,39 @@ def identify_images(
                         prompt,
                         images=compact_vision_images,
                         extra_headers={"HTTP-Referer": "https://stackerstash.com", "X-Title": "Stacker Stash"},
-                        timeout=min(25.0, remaining),
+                        timeout=min(22.0 if is_last else 15.0, remaining),
                     )
-                    return _record_vision_success(
-                        workspace,
-                        "OPENROUTER",
-                        res,
-                        images,
-                        barcode_hint,
-                        intake_mode,
-                        cache_result=not any_severely_blurry,
-                        ocr_text=ocr_text,
-                        deadline=deadline,
-                        stage_a_checked=stage_a_checked,
+                    return _log_identify_timing(
+                        _record_vision_success(
+                            workspace,
+                            "OPENROUTER",
+                            res,
+                            images,
+                            barcode_hint,
+                            intake_mode,
+                            cache_result=not any_severely_blurry,
+                            ocr_text=ocr_text,
+                            deadline=deadline,
+                            stage_a_checked=stage_a_checked,
+                            precomputed_quality=precomputed_quality,
+                        ),
+                        provider_errors,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
                     logger.warning("OpenRouter vision model %s failed: %s", o_model, err_msg)
-                    if o_model == openrouter_models[-1]:
-                        provider_errors.append(f"OpenRouter: {err_msg}")
+                    if _is_quota_error(err_msg):
+                        quota_failures += 1
+                        _mark_provider_cooldown(f"openrouter:{o_model}", workspace)
+                        continue
+            if openrouter_models and quota_failures >= len(openrouter_models):
+                _mark_provider_cooldown("openrouter", workspace)
+                if not err_msg:
+                    err_msg = "Skipped (429 quota cooldown active)"
+            if err_msg or attempted_models == 0:
+                provider_errors.append(
+                    f"OpenRouter: {err_msg or 'Skipped (all models in cooldown or time budget exhausted)'}"
+                )
 
     if ollama_url:
         remaining = deadline - time.monotonic()
@@ -3317,9 +3597,7 @@ def identify_images(
             provider_errors.append("Ollama: Skipped (request time budget exhausted)")
         else:
             try:
-                ollama_images = _build_vision_composite(
-                    _prepare_images_for_vision(images, max_dimension=768), max_side=768
-                )
+                ollama_images = _build_vision_composite(vision_images, max_side=768)
                 res = _call_ollama_vision(
                     ollama_images,
                     ollama_url,
@@ -3345,19 +3623,23 @@ def identify_images(
                     if gemini_quota_hit
                     else None
                 )
-                return _record_vision_success(
-                    workspace,
-                    "OLLAMA",
-                    res,
-                    images,
-                    barcode_hint,
-                    intake_mode,
-                    warning=warn,
-                    quota_deferred=gemini_quota_hit,
-                    cache_result=not any_severely_blurry,
-                    ocr_text=ocr_text,
-                    deadline=deadline,
-                    stage_a_checked=stage_a_checked,
+                return _log_identify_timing(
+                    _record_vision_success(
+                        workspace,
+                        "OLLAMA",
+                        res,
+                        images,
+                        barcode_hint,
+                        intake_mode,
+                        warning=warn,
+                        quota_deferred=gemini_quota_hit,
+                        cache_result=not any_severely_blurry,
+                        ocr_text=ocr_text,
+                        deadline=deadline,
+                        stage_a_checked=stage_a_checked,
+                        precomputed_quality=precomputed_quality,
+                    ),
+                    provider_errors,
                 )
             except Exception as exc:
                 ollama_failed = True
@@ -3374,7 +3656,7 @@ def identify_images(
             "Vision AI unavailable; pre-filled using local OCR fallback (OCR_CATALOG).",
             provider_errors,
         )
-        return ocr_catalog_fallback
+        return _log_identify_timing(ocr_catalog_fallback, provider_errors)
     elif not force_vision_ai and not ocr_text_attempted and deadline - time.monotonic() >= 12.0:
         ocr_result = _attempt_ocr_fallback(
             workspace=workspace,
@@ -3396,6 +3678,8 @@ def identify_images(
             openai_key=openai_key,
             anthropic_key=anthropic_key,
             skip_text_llm=ocr_text_llm_tried,
+            precomputed_candidates=grounded_candidates,
+            precomputed_quality=precomputed_quality,
         )
         if ocr_result is not None:
             if ocr_result.get("provider_used") == "OCR_TEXT" and not _ocr_text_candidate_is_grounded(
@@ -3418,7 +3702,7 @@ def identify_images(
                     + " Ungrounded text-only bullion/medal claims were cleared; verify manually."
                 ).strip()
                 provider_errors.append("OCR_TEXT: cleared ungrounded bullion/medal claims")
-            return ocr_result
+            return _log_identify_timing(ocr_result, provider_errors)
     else:
         provider_errors.append("OCR fallback skipped: request deadline near Gunicorn timeout")
 
@@ -3431,23 +3715,26 @@ def identify_images(
         parsed_candidate=fallback_candidate,
         error_message=combined_error,
     )
-    verification_status, verification_warnings = _run_image_verification(
-        images, None, intake_mode
+    verification_status, verification_warnings = _invoke_image_verification(
+        images, None, intake_mode, precomputed_quality=precomputed_quality
     )
     warning_msg = _sanitize_identify_user_warning(
         "No AI vision provider succeeded. Complete item details manually or configure Gemini/OpenAI/Claude/Groq/OpenRouter/Ollama in Settings.",
         provider_errors or ([combined_error] if combined_error else None),
     )
-    return {
-        "job_id": str(job.id),
-        "provider_used": "MANUAL",
-        "candidate": fallback_candidate,
-        "warning": warning_msg,
-        "provider_errors": provider_errors,
-        "verification_status": verification_status,
-        "verification_warnings": verification_warnings,
-        "quota_deferred": gemini_quota_hit,
-    }
+    return _log_identify_timing(
+        {
+            "job_id": str(job.id),
+            "provider_used": "MANUAL",
+            "candidate": fallback_candidate,
+            "warning": warning_msg,
+            "provider_errors": provider_errors,
+            "verification_status": verification_status,
+            "verification_warnings": verification_warnings,
+            "quota_deferred": gemini_quota_hit,
+        },
+        provider_errors,
+    )
 
 
 def _collect_item_photo_b64(

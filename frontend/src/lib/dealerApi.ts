@@ -145,6 +145,32 @@ export interface DealerAlert {
   days: number;
 }
 
+export interface ResaleCertificate {
+  id: string;
+  customer_id: string;
+  state_code: string;
+  cert_number: string;
+  expires_at: string | null;
+  has_document: boolean;
+  alert: string | null;
+  created_at: string;
+}
+
+export interface CustomerHistoryRow {
+  kind: string;
+  id: string;
+  label: string;
+  amount: string | null;
+  status: string;
+  at: string;
+}
+
+export interface DealerCustomerDetail extends DealerCustomer {
+  certificates: ResaleCertificate[];
+  history: CustomerHistoryRow[];
+  want_list_count: number;
+}
+
 export interface DealerSettings {
   payout_pcts: Record<string, string>;
   default_payout_pcts: Record<string, string>;
@@ -168,10 +194,22 @@ const post = <T>(path: string, body?: unknown) =>
 /** Dealer Pro endpoints (`/api/v1/dealer/*`). Seller ID photos are never exposed via this client. */
 export const dealerApi = {
   getSettings: () => apiFetch<DealerSettings>("/dealer/settings"),
+  updateSettings: (payload: {
+    payout_pcts?: Record<string, string>;
+    default_hold_days?: number;
+    id_retention_days?: number;
+  }) => apiFetch<DealerSettings>("/dealer/settings", { method: "PUT", body: JSON.stringify(payload) }),
   calculate: (payload: { lines: BuyLineInput[]; trade_in_offset?: string }) =>
     post<BuyDeskCalculation>("/dealer/buy-desk/calculate", payload),
   listBuyTickets: () => apiFetch<BuyTicket[]>("/dealer/buy-tickets"),
   createBuyTicket: (payload: BuyTicketInput) => post<BuyTicket>("/dealer/buy-tickets", payload),
+  parseBarcode: (barcode_raw: string) =>
+    post<Record<string, string>>("/dealer/buy-tickets/parse-barcode", { barcode_raw }),
+  releaseHold: (itemId: string, reason: string) =>
+    post<{ item_id: string; hold_until: null }>(
+      `/dealer/items/${encodePathSegment(itemId)}/release-hold`,
+      { reason },
+    ),
 
   listConsignments: (status?: string) =>
     apiFetch<Consignment[]>(`/dealer/consignments${qs({ status })}`),
@@ -181,6 +219,7 @@ export const dealerApi = {
     commission_pct?: string;
     flat_fee?: string;
     reserve_price?: string;
+    notes?: string;
   }) => post<Consignment>("/dealer/consignments", payload),
   sellConsignment: (id: string, payload: { sale_price: string; hold_override_reason?: string }) =>
     post<Consignment>(`/dealer/consignments/${encodePathSegment(id)}/sell`, payload),
@@ -188,7 +227,7 @@ export const dealerApi = {
     post<Consignment>(`/dealer/consignments/${encodePathSegment(id)}/return`),
   settleConsignments: (payload: { consignment_ids: string[]; payment_method?: string; reference?: string }) =>
     post<Consignment[]>("/dealer/consignments/settle", payload),
-  consignorStatement: (params: { customer_id: string; format: "csv" | "pdf" }) =>
+  consignorStatement: (params: { customer_id: string; format: "csv" | "pdf"; include_settled?: string }) =>
     apiFetchBlob(`/dealer/consignments/statement${qs(params)}`),
 
   listMemos: (overdue?: boolean) =>
@@ -201,6 +240,8 @@ export const dealerApi = {
     post<MemoRecord>(`/dealer/memos/${encodePathSegment(id)}/invoice`, payload),
 
   listCustomers: (q?: string) => apiFetch<DealerCustomer[]>(`/dealer/customers${qs({ q })}`),
+  getCustomer: (id: string) =>
+    apiFetch<DealerCustomerDetail>(`/dealer/customers/${encodePathSegment(id)}`),
   createCustomer: (payload: {
     name: string;
     phone?: string;
@@ -208,8 +249,26 @@ export const dealerApi = {
     customer_type?: string;
     notes?: string;
   }) => post<DealerCustomer>("/dealer/customers", payload),
+  updateCustomer: (
+    id: string,
+    payload: { name?: string; phone?: string; email?: string; customer_type?: string; notes?: string },
+  ) =>
+    apiFetch<DealerCustomer>(`/dealer/customers/${encodePathSegment(id)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
   deleteCustomer: (id: string) =>
     apiFetch<void>(`/dealer/customers/${encodePathSegment(id)}`, { method: "DELETE" }),
+  createCertificate: (
+    customerId: string,
+    payload: { state_code: string; cert_number: string; expires_at?: string | null },
+  ) =>
+    post<ResaleCertificate>(
+      `/dealer/customers/${encodePathSegment(customerId)}/certificates`,
+      payload,
+    ),
+  deleteCertificate: (certId: string) =>
+    apiFetch<void>(`/dealer/certificates/${encodePathSegment(certId)}`, { method: "DELETE" }),
 
   listWantLists: () => apiFetch<DealerWant[]>("/dealer/want-lists"),
   createWantList: (payload: {
@@ -218,8 +277,18 @@ export const dealerApi = {
     max_price?: string;
     notes?: string;
   }) => post<DealerWant>("/dealer/want-lists", payload),
+  updateWantList: (
+    id: string,
+    payload: { is_active?: boolean; max_price?: string | null; notes?: string },
+  ) =>
+    apiFetch<DealerWant>(`/dealer/want-lists/${encodePathSegment(id)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
   deleteWantList: (id: string) =>
     apiFetch<void>(`/dealer/want-lists/${encodePathSegment(id)}`, { method: "DELETE" }),
+  reserveWantList: (wantId: string, itemId: string) =>
+    post<DealerWant>(`/dealer/want-lists/${encodePathSegment(wantId)}/reserve`, { item_id: itemId }),
   scanWantListMatches: () => apiFetch<WantListMatch[]>("/dealer/want-lists/matches"),
 
   listAlerts: () => apiFetch<DealerAlert[]>("/dealer/alerts"),

@@ -107,7 +107,11 @@ describe("gradingApi", () => {
   it("covers batch lifecycle and blob packing list", async () => {
     await gradingApi.listBatches();
     await gradingApi.createBatch({ service: "PCGS" });
-    await gradingApi.setStatus("b1", "SHIPPED");
+    await gradingApi.setStatus("b1", "SHIPPED", { shipped_date: "2026-12-01" });
+    await gradingApi.updateBatch("b1", { notes: "updated" });
+    await gradingApi.deleteBatch("b1");
+    await gradingApi.addLine("b1", { item_id: "i2", declared_value: "100", grading_fee: "20" });
+    await gradingApi.removeLine("b1", "ln/1");
     await gradingApi.returnLine("b1", "ln/1", {
       returned_grade: "MS65",
       returned_cert_number: "123",

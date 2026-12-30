@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LabelStudio } from "../components/pos/LabelStudio";
 import { PosRegister } from "../components/pos/PosRegister";
+import { PosSalesShift } from "../components/pos/PosSalesShift";
 import {
   AuditLogPanel,
   PosSettingsForm,
@@ -14,6 +15,7 @@ import { StaffGate } from "../components/pos/StaffGate";
 import { BTN, BTN_SECONDARY, useOnline } from "../components/pos/posUi";
 import { useToast } from "../components/ToastProvider";
 import { ApiError, getActiveWorkspaceId, type PlanSummary } from "../lib/api";
+import { dealerApi, type DealerCustomer } from "../lib/dealerApi";
 import { posApi, type PosCatalogItem, type PosSettings, type PosStaff } from "../lib/posApi";
 import {
   cachePosCatalog,
@@ -29,9 +31,10 @@ import {
 } from "../lib/posOffline";
 import type { StateTaxRule } from "../lib/posTax";
 
-type TabKey = "register" | "labels" | "setup";
+type TabKey = "register" | "sales" | "labels" | "setup";
 const TABS: Array<[TabKey, string]> = [
   ["register", "Register"],
+  ["sales", "Sales & Shift"],
   ["labels", "Label Studio"],
   ["setup", "Setup"],
 ];
@@ -74,6 +77,7 @@ export function PosPage({ plan }: { plan?: PlanSummary | null }) {
   const [rules, setRules] = useState<StateTaxRule[]>([]);
   const [staff, setStaff] = useState<PosStaff[]>([]);
   const [catalog, setCatalog] = useState<PosCatalogItem[]>([]);
+  const [customers, setCustomers] = useState<DealerCustomer[]>([]);
   const [session, setSession] = useState<StaffSession | null>(null);
   const [cachedSession, setCachedSession] = useState<StaffSession | null>(null);
   const [ownerBypass, setOwnerBypass] = useState(false);
@@ -89,16 +93,18 @@ export function PosPage({ plan }: { plan?: PlanSummary | null }) {
 
   const load = useCallback(async () => {
     try {
-      const [s, r, st, c] = await Promise.all([
+      const [s, r, st, c, cust] = await Promise.all([
         posApi.getSettings(),
         posApi.listTaxRules(),
         posApi.listStaff(),
         posApi.catalog(),
+        dealerApi.listCustomers().catch(() => [] as DealerCustomer[]),
       ]);
       setSettings(s);
       setRules(r);
       setStaff(st);
       setCatalog(c);
+      setCustomers(cust);
       setUsingCache(false);
       await cachePosConfig(workspaceId, { settings: s, rules: r, staff: st });
       await cachePosCatalog(workspaceId, c);
@@ -174,6 +180,12 @@ export function PosPage({ plan }: { plan?: PlanSummary | null }) {
         <h1 className="text-lg font-semibold text-slate-100 flex items-center gap-2">
           <ShoppingCart className="h-5 w-5 text-amber-400" /> Point of Sale
         </h1>
+        {settings.shop_name && (
+          <span className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+            {settings.shop_name}
+          </span>
+        )}
+        <span className="text-xs text-slate-500">{catalog.length} items</span>
         {(!online || usingCache) && (
           <span className="inline-flex items-center gap-1 text-xs text-amber-300">
             <CloudOff className="h-3.5 w-3.5" /> {online ? "Using cached data" : "Offline"}
@@ -229,11 +241,13 @@ export function PosPage({ plan }: { plan?: PlanSummary | null }) {
               settings={settings}
               rules={rules}
               catalog={catalog}
+              customers={customers}
               session={session}
               onQueueChanged={() => void refreshPending()}
               onCatalogChanged={() => void reloadCatalog()}
             />
           )}
+          {tab === "sales" && <PosSalesShift online={online} />}
           {tab === "labels" && <LabelStudio online={online} settings={settings} catalog={catalog} />}
           {tab === "setup" && (
             <div className="space-y-4">

@@ -27,9 +27,9 @@ The official catalog SHALL cover:
 - **WHEN** a user creates a `Dansco 7070` album and runs auto-match against their vault
 - **THEN** the visual grid displays owned slots with item thumbnails and grade badges, grays out missing slots, and computes Completion % and Average Grade
 
-#### Scenario: Browsing templates by denomination or asset category
+#### Scenario: Browsing templates by high-level type section and denomination
 - **WHEN** a user opens Albums & Registry on the web app
-- **THEN** they can filter official templates by subcategory chip, search templates by keyword, pick from `<optgroup>`-grouped options when viewing All, and preview the selected template's description, slot count, and key-date count
+- **THEN** they can filter official templates by high-level type section (`U.S. Coins`, `Sovereign Bullion`, `U.S. Paper & Goldbacks`, `World Coins`, `Trading Cards`), drill down by denomination when `U.S. Coins` is active, search templates by keyword, pick from `<optgroup>`-sectioned options, and preview the selected template's description, slot count, and key-date count
 
 #### Scenario: Auto-matching specialized denominations and Goldbacks
 - **WHEN** a user runs auto-match on a vault containing Half Cents, Twenty-Cent pieces, Pre-1933 gold (`$2.50`, `$3`, `$5`, `$10`, `$20`), or Goldbacks (`1/2` through `100`)

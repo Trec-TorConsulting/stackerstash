@@ -496,7 +496,7 @@ def test_vision_services_comprehensive_branches(monkeypatch):
     with patch("apps.vision.cache.lookup_image_cache", return_value=None), patch(
         "apps.vision.services.extract_text_from_images", return_value=""
     ), patch(
-        "apps.vision.services.time.monotonic", side_effect=[0.0, 38.0, 38.0, 38.0, 38.0, 38.0, 38.0]
+        "apps.vision.services.time.monotonic", side_effect=[0.0] + [38.0] * 12
     ), patch("apps.vision.services._is_gemini_in_cooldown", return_value=True):
         exp_res = services.identify_images([(prepped[0][0], "image/jpeg")], ws)
         assert exp_res["provider_used"] == "MANUAL"

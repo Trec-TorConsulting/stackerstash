@@ -19,6 +19,7 @@ import { notifyWantListMatches } from "../lib/dealerApi";
 import { PhotoCropRotateView } from "../components/PhotoCropRotateView";
 import { GuidedCameraModal } from "../components/GuidedCameraModal";
 import { Modal } from "../components/Modal";
+import { ScanDestinationContainerBar } from "../components/scan/ScanDestinationContainerBar";
 import { ScanPhotoSlots, type StagedPhoto } from "../components/scan/ScanPhotoSlots";
 import { ScanDetailsForm, type ScanItemFormState } from "../components/scan/ScanDetailsForm";
 import { normalizeExperienceMode, type ExperienceMode } from "../lib/experienceMode";
@@ -443,6 +444,16 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   // Pre-fill from the Junk Silver calculator ("X × Face" intake preset) passed via router state.
   const junkSilverPreset = (location.state as { junkSilverPreset?: JunkSilverIntakePreset } | null)
     ?.junkSilverPreset;
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const paramContainerId = params.get("container_id")?.trim() || "";
+    if (paramContainerId) {
+      setForm((prev) =>
+        prev.container_id === paramContainerId ? prev : { ...prev, container_id: paramContainerId }
+      );
+    }
+  }, [location.search]);
   const [duplicateMatch, setDuplicateMatch] = useState<{
     id: string;
     title: string;
@@ -1192,8 +1203,19 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       uploadedPhotoKeysRef.current.clear();
       qc.invalidateQueries({ queryKey: ["items"] });
       qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
+      qc.invalidateQueries({ queryKey: ["containers"] });
       if (scanNext) {
-        toast.success("Item saved to vault — ready for next scan.");
+        const matchedContainer = form.container_id
+          ? flatContainers.find((c) => c.id === form.container_id)
+          : undefined;
+        const containerLabel = matchedContainer
+          ? matchedContainer.label.replace(/^(—\s*)+/, "")
+          : "";
+        toast.success(
+          containerLabel
+            ? `Item saved to "${containerLabel}" — ready for next scan.`
+            : "Item saved to vault — ready for next scan."
+        );
         resetScanFormForNext();
         setGuidedModalOpen(true);
       } else {
@@ -1336,7 +1358,12 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       await clearScanDraft(activeWorkspaceId);
       qc.invalidateQueries({ queryKey: ["items"] });
       qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
-      navigate("/collection");
+      qc.invalidateQueries({ queryKey: ["containers"] });
+      navigate(
+        form.container_id
+          ? `/collection?container_id=${encodeURIComponent(form.container_id)}`
+          : "/collection"
+      );
     } catch (err) {
       setPlanLimitError(isPlanLimitError(err));
       setError(err instanceof Error ? err.message : "Batch catalog failed");
@@ -1439,6 +1466,13 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
           </span>
         )}
       </div>
+
+      <ScanDestinationContainerBar
+        containerId={form.container_id}
+        flatContainers={flatContainers}
+        onChange={(nextId) => setForm((prev) => ({ ...prev, container_id: nextId }))}
+        activeWorkspaceId={activeWorkspaceId}
+      />
 
       {/* Step 1: Camera & Photo Intake */}
       <div

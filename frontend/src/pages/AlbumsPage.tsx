@@ -17,10 +17,13 @@ import {
 } from "../lib/api";
 import {
   CUSTOM_SLOT_HELP,
+  TEMPLATE_SECTION_LABELS,
   TEMPLATE_SUBCATEGORY_LABELS,
   gradeBadgeText,
+  groupTemplatesBySection,
   groupTemplatesBySubcategory,
   parseCustomSlots,
+  templateSectionKey,
   templateSubcategoryKey,
 } from "../lib/registryView";
 import { useWorkspacePermissions } from "../lib/workspaceContext";
@@ -41,7 +44,8 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mode, setMode] = useState<"template" | "custom">("template");
   const [templateId, setTemplateId] = useState("");
-  const [templateCategory, setTemplateCategory] = useState("ALL");
+  const [templateSection, setTemplateSection] = useState("ALL");
+  const [templateSubcategory, setTemplateSubcategory] = useState("ALL");
   const [templateSearch, setTemplateSearch] = useState("");
   const [name, setName] = useState("");
   const [customText, setCustomText] = useState("");
@@ -53,17 +57,36 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
 
   const albums = albumsQuery.data ?? [];
   const templates = templatesQuery.data ?? [];
-  const templateGroups = groupTemplatesBySubcategory(templates);
+  const sectionGroups = groupTemplatesBySection(templates);
+  const activeSectionTemplates =
+    templateSection === "ALL"
+      ? templates
+      : templates.filter((t) => templateSectionKey(t) === templateSection);
+  const activeSubGroups =
+    templateSection === "ALL" ? [] : groupTemplatesBySubcategory(activeSectionTemplates);
+  const showSubFilter = activeSubGroups.length > 1;
   const searchTerm = templateSearch.trim().toLowerCase();
-  const filteredTemplates = templates.filter((t) => {
-    if (templateCategory !== "ALL" && templateSubcategoryKey(t) !== templateCategory) {
+  const filteredTemplates = activeSectionTemplates.filter((t) => {
+    if (
+      showSubFilter &&
+      templateSubcategory !== "ALL" &&
+      templateSubcategoryKey(t) !== templateSubcategory
+    ) {
       return false;
     }
     if (!searchTerm) return true;
+    const secLabel = TEMPLATE_SECTION_LABELS[templateSectionKey(t)] ?? "";
     const catLabel = TEMPLATE_SUBCATEGORY_LABELS[templateSubcategoryKey(t)] ?? "";
-    return `${t.name} ${t.description} ${catLabel}`.toLowerCase().includes(searchTerm);
+    return `${t.name} ${t.description} ${secLabel} ${catLabel}`.toLowerCase().includes(searchTerm);
   });
-  const filteredGroups = groupTemplatesBySubcategory(filteredTemplates);
+  const filteredSectionGroups = groupTemplatesBySection(filteredTemplates);
+  const filteredSubGroups = groupTemplatesBySubcategory(filteredTemplates);
+  const dropdownGroups =
+    templateSection === "ALL"
+      ? filteredSectionGroups
+      : templateSubcategory === "ALL" && filteredSubGroups.length > 1
+        ? filteredSubGroups
+        : null;
   const selectedTemplate = templates.find((t) => t.id === templateId);
 
   useEffect(() => {
@@ -214,37 +237,74 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
               </button>
             ))}
           </div>
-          {mode === "template" && templateGroups.length > 0 && (
+          {mode === "template" && sectionGroups.length > 0 && (
             <div className="space-y-2.5">
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Template category filter">
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Template section filter">
                 <button
                   type="button"
-                  aria-pressed={templateCategory === "ALL"}
-                  onClick={() => setTemplateCategory("ALL")}
-                  className={`px-2.5 py-1 rounded-full text-xs font-medium border ${
-                    templateCategory === "ALL"
+                  aria-pressed={templateSection === "ALL"}
+                  onClick={() => {
+                    setTemplateSection("ALL");
+                    setTemplateSubcategory("ALL");
+                  }}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border ${
+                    templateSection === "ALL"
                       ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
-                      : "border-slate-700 text-slate-400 hover:text-slate-100"
+                      : "border-slate-700 text-slate-300 hover:text-slate-100"
                   }`}
                 >
                   All ({templates.length})
                 </button>
-                {templateGroups.map((group) => (
+                {sectionGroups.map((group) => (
                   <button
                     key={group.key}
                     type="button"
-                    aria-pressed={templateCategory === group.key}
-                    onClick={() => setTemplateCategory(group.key)}
-                    className={`px-2.5 py-1 rounded-full text-xs font-medium border ${
-                      templateCategory === group.key
+                    aria-pressed={templateSection === group.key}
+                    onClick={() => {
+                      setTemplateSection(group.key);
+                      setTemplateSubcategory("ALL");
+                    }}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border ${
+                      templateSection === group.key
                         ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
-                        : "border-slate-700 text-slate-400 hover:text-slate-100"
+                        : "border-slate-700 text-slate-300 hover:text-slate-100"
                     }`}
                   >
                     {group.label} ({group.templates.length})
                   </button>
                 ))}
               </div>
+              {showSubFilter && (
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Template denomination filter">
+                  <button
+                    type="button"
+                    aria-pressed={templateSubcategory === "ALL"}
+                    onClick={() => setTemplateSubcategory("ALL")}
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium border ${
+                      templateSubcategory === "ALL"
+                        ? "bg-slate-800 text-amber-300 border-amber-500/30"
+                        : "border-slate-800 text-slate-400 hover:text-slate-100"
+                    }`}
+                  >
+                    All {TEMPLATE_SECTION_LABELS[templateSection]}
+                  </button>
+                  {activeSubGroups.map((sub) => (
+                    <button
+                      key={sub.key}
+                      type="button"
+                      aria-pressed={templateSubcategory === sub.key}
+                      onClick={() => setTemplateSubcategory(sub.key)}
+                      className={`px-2.5 py-1 rounded-full text-xs font-medium border ${
+                        templateSubcategory === sub.key
+                          ? "bg-slate-800 text-amber-300 border-amber-500/30"
+                          : "border-slate-800 text-slate-400 hover:text-slate-100"
+                      }`}
+                    >
+                      {sub.label} ({sub.templates.length})
+                    </button>
+                  ))}
+                </div>
+              )}
               <input
                 type="search"
                 aria-label="Search templates"
@@ -261,8 +321,8 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
                 <span>Template</span>
                 <select aria-label="Template" value={templateId} onChange={(e) => setTemplateId(e.target.value)} className={FIELD}>
                   <option value="">Select a template…</option>
-                  {templateCategory === "ALL"
-                    ? filteredGroups.map((group) => (
+                  {dropdownGroups
+                    ? dropdownGroups.map((group) => (
                         <optgroup key={group.key} label={group.label}>
                           {group.templates.map((t) => (
                             <option key={t.id} value={t.id}>
@@ -297,7 +357,11 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                  {TEMPLATE_SUBCATEGORY_LABELS[templateSubcategoryKey(selectedTemplate)]}
+                  {(() => {
+                    const secLabel = TEMPLATE_SECTION_LABELS[templateSectionKey(selectedTemplate)];
+                    const subLabel = TEMPLATE_SUBCATEGORY_LABELS[templateSubcategoryKey(selectedTemplate)];
+                    return secLabel === subLabel ? secLabel : `${secLabel} · ${subLabel}`;
+                  })()}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
                   {selectedTemplate.slot_count} slots

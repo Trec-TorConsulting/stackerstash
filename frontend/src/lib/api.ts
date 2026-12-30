@@ -368,6 +368,12 @@ export interface AdminBillingReadiness {
     google_rtdn: string;
     [key: string]: string;
   };
+  email_ready?: boolean;
+  platform_ai_ready?: boolean;
+  grading_apis_ready?: string[];
+  syndication_ready?: string[];
+  push_ready?: boolean;
+  mfa_enabled?: boolean;
 }
 
 export interface AdminBillingSettingsResponse {
@@ -689,6 +695,8 @@ export interface VaultReports {
     metal_type: string;
     liquidation_vs_cost: string;
     retail_vs_cost: string;
+    liquidation_vs_avg_cost?: string | null;
+    retail_vs_avg_cost?: string | null;
     rank_score: string;
   }>;
   metal_allocation: Array<{ metal_type: string; fine_troy_oz: string; melt_value: string }>;

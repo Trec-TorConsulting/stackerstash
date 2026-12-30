@@ -9,8 +9,10 @@ import {
   downloadTextFile,
   formatSigned,
   gradeBadgeText,
+  groupTemplatesBySection,
   groupTemplatesBySubcategory,
   parseCustomSlots,
+  templateSectionKey,
   templateSubcategoryKey,
 } from "../lib/registryView";
 import { AlbumsPage } from "../pages/AlbumsPage";
@@ -356,7 +358,7 @@ describe("AlbumsPage", () => {
     expect(screen.getByLabelText("Template")).toBeInTheDocument();
   });
 
-  it("filters templates by subcategory chip, searches, groups options, and previews selected template", async () => {
+  it("filters templates by high-level section, denomination drill-down, search, and previews selected template", async () => {
     vi.spyOn(apiModule.api, "listAlbums").mockResolvedValue([]);
     vi.spyOn(apiModule.api, "listRegistryTemplates").mockResolvedValue([
       template,
@@ -367,9 +369,15 @@ describe("AlbumsPage", () => {
     expect(templateSubcategoryKey(templatePaper)).toBe("CURRENCY");
     expect(templateSubcategoryKey(templateCard)).toBe("CARDS");
     expect(templateSubcategoryKey(templateFallbackCoin)).toBe("US_TYPE");
+    expect(templateSectionKey(template)).toBe("US_COINS");
+    expect(templateSectionKey(templatePaper)).toBe("US_PAPER");
+    expect(templateSectionKey(templateCard)).toBe("CARDS");
     expect(
       groupTemplatesBySubcategory([template, templatePaper, templateCard]).map((g) => g.key),
     ).toEqual(["US_DOLLARS", "CURRENCY", "CARDS"]);
+    expect(
+      groupTemplatesBySection([template, templatePaper, templateCard, templateFallbackCoin]).map((g) => g.label),
+    ).toEqual(["U.S. Coins", "U.S. Paper & Goldbacks", "Trading Cards"]);
 
     renderPage(<AlbumsPage activeWorkspace={OWNER} />);
     expect(await screen.findByRole("button", { name: "All (4)" })).toHaveAttribute(
@@ -377,19 +385,36 @@ describe("AlbumsPage", () => {
       "true",
     );
     const select = screen.getByLabelText("Template");
-    expect(select.querySelectorAll("optgroup").length).toBe(4);
+    // Top-level sections appear as <optgroup> headers on "All"
+    const topGroupLabels = Array.from(select.querySelectorAll("optgroup")).map((g) => g.label);
+    expect(topGroupLabels).toEqual(["U.S. Coins", "U.S. Paper & Goldbacks", "Trading Cards"]);
 
-    // Selecting a template displays its preview card with description and key dates
+    // Selecting a template displays its preview card with section · denomination and key dates
     fireEvent.change(select, { target: { value: "t1" } });
     const preview = await screen.findByTestId("selected-template-preview");
     expect(within(preview).getByText(/Complete Morgan silver dollar/)).toBeInTheDocument();
+    expect(within(preview).getByText("U.S. Coins · U.S. Dollars")).toBeInTheDocument();
     expect(within(preview).getByText("15 key dates")).toBeInTheDocument();
 
-    // Filter to Currency subcategory -> switches to flat options (no optgroup)
-    fireEvent.click(screen.getByRole("button", { name: "Currency & Goldbacks (1)" }));
+    // Selecting "U.S. Coins" shows denomination sub-filters and denomination <optgroup>s
+    fireEvent.click(screen.getByRole("button", { name: "U.S. Coins (2)" }));
+    expect(screen.getByRole("button", { name: "All U.S. Coins" })).toBeInTheDocument();
+    expect(Array.from(select.querySelectorAll("optgroup")).map((g) => g.label)).toEqual([
+      "U.S. Type Sets",
+      "U.S. Dollars",
+    ]);
+
+    // Drilling down to a single denomination shows flat options (no optgroup)
+    fireEvent.click(screen.getByRole("button", { name: "U.S. Dollars (1)" }));
+    expect(select.querySelectorAll("optgroup").length).toBe(0);
+    expect(screen.getByRole("option", { name: "Morgan Dollars (96 slots)" })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Legacy Type Set (10 slots)" })).not.toBeInTheDocument();
+
+    // Single-subcategory section ("U.S. Paper & Goldbacks") hides denomination sub-filter and renders flat options
+    fireEvent.click(screen.getByRole("button", { name: "U.S. Paper & Goldbacks (1)" }));
+    expect(screen.queryByRole("group", { name: "Template denomination filter" })).not.toBeInTheDocument();
     expect(select.querySelectorAll("optgroup").length).toBe(0);
     expect(screen.getByRole("option", { name: "US Small-Size Type Notes (20 slots)" })).toBeInTheDocument();
-    expect(screen.queryByRole("option", { name: "Morgan Dollars (96 slots)" })).not.toBeInTheDocument();
 
     // Reset to All and search
     fireEvent.click(screen.getByRole("button", { name: "All (4)" }));
@@ -397,9 +422,13 @@ describe("AlbumsPage", () => {
     expect(screen.getByRole("option", { name: "Morgan Dollars (96 slots)" })).toBeInTheDocument();
     expect(screen.queryByRole("option", { name: "Pokémon Base Set (102 slots)" })).not.toBeInTheDocument();
 
-    // Clearing search restores all groups
+    // Clearing search restores all high-level section groups
     fireEvent.change(screen.getByLabelText("Search templates"), { target: { value: "" } });
-    expect(select.querySelectorAll("optgroup").length).toBe(4);
+    expect(Array.from(select.querySelectorAll("optgroup")).map((g) => g.label)).toEqual([
+      "U.S. Coins",
+      "U.S. Paper & Goldbacks",
+      "Trading Cards",
+    ]);
   });
 
   it("auto-matches, adds missing slots to the want-list, switches albums and deletes", async () => {

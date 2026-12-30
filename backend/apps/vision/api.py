@@ -217,7 +217,8 @@ def identify_item_from_photos(
         record_vision_outcome("error")
         raise
     result = attach_api_first_identify_metadata(result, request.workspace)
-    outcome = "identified" if result.get("provider") else "fallback"
+    provider_used = str(result.get("provider_used") or "").upper()
+    outcome = "identified" if provider_used and provider_used != "MANUAL" else "fallback"
     record_vision_outcome(outcome)
     return result
 

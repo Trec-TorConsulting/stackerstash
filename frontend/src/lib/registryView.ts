@@ -37,6 +37,40 @@ export function templateSubcategoryKey(t: Pick<RegistryTemplate, "subcategory" |
   return "US_TYPE";
 }
 
+export const TEMPLATE_SECTION_ORDER = [
+  "US_COINS",
+  "BULLION",
+  "US_PAPER",
+  "WORLD",
+  "CARDS",
+] as const;
+
+export const TEMPLATE_SECTION_LABELS: Record<string, string> = {
+  US_COINS: "U.S. Coins",
+  BULLION: "Sovereign Bullion",
+  US_PAPER: "U.S. Paper & Goldbacks",
+  WORLD: "World Coins",
+  CARDS: "Trading Cards",
+};
+
+const SUBCATEGORY_TO_SECTION: Record<string, string> = {
+  US_TYPE: "US_COINS",
+  US_CENTS: "US_COINS",
+  US_NICKELS: "US_COINS",
+  US_DIMES: "US_COINS",
+  US_QUARTERS: "US_COINS",
+  US_HALVES: "US_COINS",
+  US_DOLLARS: "US_COINS",
+  BULLION: "BULLION",
+  CURRENCY: "US_PAPER",
+  WORLD: "WORLD",
+  CARDS: "CARDS",
+};
+
+export function templateSectionKey(t: Pick<RegistryTemplate, "subcategory" | "category">): string {
+  return SUBCATEGORY_TO_SECTION[templateSubcategoryKey(t)] ?? "US_COINS";
+}
+
 export function groupTemplatesBySubcategory(
   templates: RegistryTemplate[],
 ): Array<{ key: string; label: string; templates: RegistryTemplate[] }> {
@@ -52,6 +86,28 @@ export function groupTemplatesBySubcategory(
     const list = buckets.get(key);
     if (list && list.length > 0) {
       ordered.push({ key, label: TEMPLATE_SUBCATEGORY_LABELS[key], templates: list });
+    }
+  }
+  return ordered;
+}
+
+export function groupTemplatesBySection(
+  templates: RegistryTemplate[],
+): Array<{ key: string; label: string; templates: RegistryTemplate[] }> {
+  const buckets = new Map<string, RegistryTemplate[]>();
+  for (const group of groupTemplatesBySubcategory(templates)) {
+    for (const t of group.templates) {
+      const key = templateSectionKey(t);
+      const list = buckets.get(key) ?? [];
+      list.push(t);
+      buckets.set(key, list);
+    }
+  }
+  const ordered: Array<{ key: string; label: string; templates: RegistryTemplate[] }> = [];
+  for (const key of TEMPLATE_SECTION_ORDER) {
+    const list = buckets.get(key);
+    if (list && list.length > 0) {
+      ordered.push({ key, label: TEMPLATE_SECTION_LABELS[key], templates: list });
     }
   }
   return ordered;

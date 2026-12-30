@@ -31,7 +31,7 @@ interface AdminPortalPageProps {
 export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
   const qc = useQueryClient();
   const toast = useToast();
-  const [tab, setTab] = useState<"users" | "workspaces" | "billing">("users");
+  const [tab, setTab] = useState<"users" | "workspaces" | "billing" | "platform">("users");
   const [userSearch, setUserSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive" | "admins">("all");
   const [workspaceSearch, setWorkspaceSearch] = useState("");
@@ -159,7 +159,7 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
             Users, Accounts &amp; Platform Health
           </h1>
           <p className="text-sm text-slate-400 mt-0.5">
-            Monitor collector workspaces, manage user access, and track platform-wide vault metrics.
+            Monitor collector workspaces, manage user access, and configure global PaaS settings.
           </p>
         </div>
         <a
@@ -372,6 +372,21 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
           }`}
         >
           Billing &amp; Payments
+        </button>
+        <button
+          id="admin-tab-platform"
+          type="button"
+          role="tab"
+          aria-selected={tab === "platform"}
+          aria-controls="admin-panel"
+          onClick={() => setTab("platform")}
+          className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+            tab === "platform"
+              ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+              : "text-slate-400 hover:text-slate-200 hover:bg-slate-900"
+          }`}
+        >
+          Platform Settings
         </button>
       </div>
 
@@ -711,6 +726,9 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
 
       {/* Billing & Payments Tab */}
       {tab === "billing" && <AdminBillingSettingsSection />}
+
+      {/* Global PaaS Settings Tab */}
+      {tab === "platform" && <AdminBillingSettingsSection mode="platform" />}
       </div>
     </div>
   );

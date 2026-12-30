@@ -161,6 +161,395 @@ SETTING_SPECS: tuple[SettingSpec, ...] = (
         placeholder="com.stackerstash.mobile",
         default_value="com.stackerstash.mobile",
     ),
+    # Transactional Email (Resend)
+    SettingSpec(
+        key="RESEND_API_KEY",
+        label="Resend API Key",
+        group="email",
+        input_type="secret",
+        is_secret=True,
+        description="API key (re_...) used for sending transactional verification, reset, invite, and alert emails.",
+        placeholder="re_...",
+    ),
+    SettingSpec(
+        key="EMAIL_FROM",
+        label="From Email Header",
+        group="email",
+        input_type="text",
+        is_secret=False,
+        description="Verified sender identity shown on outbound emails.",
+        placeholder="Stacker Stash <noreply@stackerstash.com>",
+        default_value="Stacker Stash <noreply@stackerstash.com>",
+    ),
+    SettingSpec(
+        key="EMAIL_REPLY_TO",
+        label="Reply-To Email Address",
+        group="email",
+        input_type="text",
+        is_secret=False,
+        description="Default Reply-To address applied to outbound transactional emails.",
+        placeholder="noreply@stackerstash.com",
+        default_value="noreply@stackerstash.com",
+    ),
+    # Platform AI Vision & Pricing Sync
+    SettingSpec(
+        key="PLATFORM_GEMINI_API_KEY",
+        label="Platform Gemini API Key",
+        group="ai_vision",
+        input_type="secret",
+        is_secret=True,
+        description="Server-only Gemini API key for metered scans on vaults without BYOK vision keys.",
+        placeholder="AIza...",
+    ),
+    SettingSpec(
+        key="PLATFORM_GEMINI_MODEL",
+        label="Platform Gemini Model",
+        group="ai_vision",
+        input_type="text",
+        is_secret=False,
+        description="Optional Gemini model override for platform vision requests.",
+        placeholder="gemini-2.5-flash",
+    ),
+    SettingSpec(
+        key="GEMINI_SEARCH_GROUNDING_ENABLED",
+        label="Gemini Search Grounding",
+        group="ai_vision",
+        input_type="boolean",
+        is_secret=False,
+        description="Enable grounded web search fallback during daily local pricing sync.",
+        placeholder="true",
+        default_value="true",
+    ),
+    SettingSpec(
+        key="PLATFORM_OLLAMA_URL",
+        label="Platform Ollama VLM URL",
+        group="ai_vision",
+        input_type="url",
+        is_secret=False,
+        description="Optional self-hosted Ollama endpoint tried before metered Platform Gemini.",
+        placeholder="https://ollama.example.com",
+    ),
+    SettingSpec(
+        key="PLATFORM_OLLAMA_VISION_MODEL",
+        label="Platform Ollama Vision Model",
+        group="ai_vision",
+        input_type="text",
+        is_secret=False,
+        description="Vision model tag hosted on the Platform Ollama server.",
+        placeholder="qwen2.5vl:7b",
+        default_value="qwen2.5vl:7b",
+    ),
+    SettingSpec(
+        key="PLATFORM_OLLAMA_TIMEOUT_SECONDS",
+        label="Platform Ollama Timeout (s)",
+        group="ai_vision",
+        input_type="number",
+        is_secret=False,
+        description="Request timeout in seconds for Platform Ollama vision calls.",
+        placeholder="18.0",
+        default_value="18.0",
+    ),
+    SettingSpec(
+        key="PLATFORM_OLLAMA_MIN_CONFIDENCE",
+        label="Platform Ollama Min Confidence",
+        group="ai_vision",
+        input_type="number",
+        is_secret=False,
+        description="Confidence threshold (0.0 to 1.0) required to accept an Ollama result without fallback.",
+        placeholder="0.70",
+        default_value="0.70",
+    ),
+    SettingSpec(
+        key="NUMISTA_SYNC_API_KEY",
+        label="Numista Sync API Key",
+        group="ai_vision",
+        input_type="secret",
+        is_secret=True,
+        description="API key used by the daily local pricing sync worker to query Numista.",
+        placeholder="Numista API key",
+    ),
+    SettingSpec(
+        key="LOCAL_PRICING_NUMISTA_DAILY_BUDGET",
+        label="Numista Daily Sync Budget",
+        group="ai_vision",
+        input_type="integer",
+        is_secret=False,
+        description="Maximum Numista API calls allowed per day during local pricing sync.",
+        placeholder="50",
+        default_value="50",
+    ),
+    SettingSpec(
+        key="LOCAL_PRICING_GROUNDED_DAILY_CAP",
+        label="Grounded Search Daily Cap",
+        group="ai_vision",
+        input_type="integer",
+        is_secret=False,
+        description="Maximum grounded Gemini searches allowed per day during local pricing sync.",
+        placeholder="20",
+        default_value="20",
+    ),
+    # Grading & Cert Verification APIs
+    SettingSpec(
+        key="PLATFORM_PCGS_API_TOKEN",
+        label="Platform PCGS API Token",
+        group="grading_certs",
+        input_type="secret",
+        is_secret=True,
+        description="Server-level PCGS Public API token for cert verification and population lookups.",
+        placeholder="PCGS bearer token",
+    ),
+    SettingSpec(
+        key="PLATFORM_PSA_API_TOKEN",
+        label="Platform PSA API Token",
+        group="grading_certs",
+        input_type="secret",
+        is_secret=True,
+        description="Server-level PSA Public API token for trading card cert verification.",
+        placeholder="PSA bearer token",
+    ),
+    SettingSpec(
+        key="PLATFORM_NGC_API_TOKEN",
+        label="Platform NGC API Token",
+        group="grading_certs",
+        input_type="secret",
+        is_secret=True,
+        description="Server-level NGC API token for coin cert verification.",
+        placeholder="NGC API token",
+    ),
+    # Marketplace Syndication (eBay & Shopify)
+    SettingSpec(
+        key="EBAY_OAUTH_ENV",
+        label="eBay OAuth Environment",
+        group="syndication",
+        input_type="text",
+        is_secret=False,
+        description="Target eBay environment: production or sandbox.",
+        placeholder="production",
+        default_value="production",
+    ),
+    SettingSpec(
+        key="EBAY_OAUTH_CLIENT_ID",
+        label="eBay OAuth Client ID",
+        group="syndication",
+        input_type="text",
+        is_secret=False,
+        description="Platform-level eBay OAuth App ID (vaults can override with BYOK).",
+        placeholder="eBay App ID",
+    ),
+    SettingSpec(
+        key="EBAY_OAUTH_CLIENT_SECRET",
+        label="eBay OAuth Client Secret",
+        group="syndication",
+        input_type="secret",
+        is_secret=True,
+        description="Platform-level eBay OAuth Cert ID secret.",
+        placeholder="eBay Client Secret",
+    ),
+    SettingSpec(
+        key="EBAY_OAUTH_RU_NAME",
+        label="eBay OAuth RuName",
+        group="syndication",
+        input_type="text",
+        is_secret=False,
+        description="eBay Redirect URL name (RuName) registered for OAuth callbacks.",
+        placeholder="eBay RuName",
+    ),
+    SettingSpec(
+        key="SHOPIFY_APP_CLIENT_ID",
+        label="Shopify App Client ID",
+        group="syndication",
+        input_type="text",
+        is_secret=False,
+        description="Shopify Partner App Client ID for dealer storefront syndication.",
+        placeholder="Shopify Client ID",
+    ),
+    SettingSpec(
+        key="SHOPIFY_APP_CLIENT_SECRET",
+        label="Shopify App Client Secret",
+        group="syndication",
+        input_type="secret",
+        is_secret=True,
+        description="Shopify Partner App Client Secret.",
+        placeholder="Shopify Client Secret",
+    ),
+    SettingSpec(
+        key="SHOPIFY_API_VERSION",
+        label="Shopify API Version",
+        group="syndication",
+        input_type="text",
+        is_secret=False,
+        description="Shopify Admin API version string.",
+        placeholder="2025-01",
+        default_value="2025-01",
+    ),
+    SettingSpec(
+        key="SHOPIFY_OAUTH_SCOPES",
+        label="Shopify OAuth Scopes",
+        group="syndication",
+        input_type="text",
+        is_secret=False,
+        description="Comma-separated Shopify OAuth permission scopes.",
+        placeholder="read_products,write_products,read_inventory,write_inventory",
+        default_value="read_products,write_products,read_inventory,write_inventory",
+    ),
+    # Web Push Alerts (VAPID)
+    SettingSpec(
+        key="VAPID_PUBLIC_KEY",
+        label="VAPID Public Key",
+        group="push_notifications",
+        input_type="text",
+        is_secret=False,
+        description="Public Web Push application server key served to browsers.",
+        placeholder="Base64url VAPID public key",
+    ),
+    SettingSpec(
+        key="VAPID_PRIVATE_KEY",
+        label="VAPID Private Key",
+        group="push_notifications",
+        input_type="secret",
+        is_secret=True,
+        description="Private Web Push signing key used to send browser notifications.",
+        placeholder="VAPID private key",
+    ),
+    SettingSpec(
+        key="VAPID_CLAIM_EMAIL",
+        label="VAPID Claim Email",
+        group="push_notifications",
+        input_type="text",
+        is_secret=False,
+        description="Contact mailto: URI included in Web Push VAPID JWT claims.",
+        placeholder="mailto:noreply@stackerstash.com",
+        default_value="mailto:noreply@stackerstash.com",
+    ),
+    # Auth, OAuth, MFA & Passkeys
+    SettingSpec(
+        key="MFA_ENABLED",
+        label="Enable MFA Challenges",
+        group="auth_security",
+        input_type="boolean",
+        is_secret=False,
+        description="Master switch for TOTP/passkey MFA challenges across the platform.",
+        placeholder="true",
+        default_value="true",
+    ),
+    SettingSpec(
+        key="ADMIN_REQUIRE_MFA",
+        label="Require MFA for Admins",
+        group="auth_security",
+        input_type="boolean",
+        is_secret=False,
+        description="Require staff/superusers to verify MFA when MFA is enabled.",
+        placeholder="true",
+        default_value="true",
+    ),
+    SettingSpec(
+        key="GOOGLE_OAUTH_CLIENT_IDS",
+        label="Google OAuth Client IDs",
+        group="auth_security",
+        input_type="text",
+        is_secret=False,
+        description="Comma-separated Google OAuth Client IDs accepted for Sign in with Google.",
+        placeholder="client-id.apps.googleusercontent.com",
+    ),
+    SettingSpec(
+        key="APPLE_OAUTH_CLIENT_IDS",
+        label="Apple OAuth Client IDs",
+        group="auth_security",
+        input_type="text",
+        is_secret=False,
+        description="Comma-separated Apple Service/Bundle IDs accepted for Sign in with Apple.",
+        placeholder="com.stackerstash.web,com.stackerstash.mobile",
+    ),
+    SettingSpec(
+        key="WEBAUTHN_RP_ID",
+        label="WebAuthn RP ID",
+        group="auth_security",
+        input_type="text",
+        is_secret=False,
+        description="Relying Party domain identifier for passkeys.",
+        placeholder="stackerstash.com",
+        default_value="stackerstash.com",
+    ),
+    SettingSpec(
+        key="WEBAUTHN_RP_NAME",
+        label="WebAuthn RP Name",
+        group="auth_security",
+        input_type="text",
+        is_secret=False,
+        description="Human-readable Relying Party name shown in passkey prompts.",
+        placeholder="Stacker Stash",
+        default_value="Stacker Stash",
+    ),
+    SettingSpec(
+        key="WEBAUTHN_ORIGINS",
+        label="WebAuthn Allowed Origins",
+        group="auth_security",
+        input_type="text",
+        is_secret=False,
+        description="Comma-separated HTTPS origins allowed for passkey ceremonies.",
+        placeholder="https://stackerstash.com,https://www.stackerstash.com",
+    ),
+    SettingSpec(
+        key="STEP_UP_TTL_SECONDS",
+        label="Step-Up Auth TTL (s)",
+        group="auth_security",
+        input_type="integer",
+        is_secret=False,
+        description="Seconds a step-up MFA verification stays valid for sensitive actions.",
+        placeholder="300",
+        default_value="300",
+    ),
+    SettingSpec(
+        key="JWT_ACCESS_TTL_SECONDS",
+        label="JWT Access Token TTL (s)",
+        group="auth_security",
+        input_type="integer",
+        is_secret=False,
+        description="Access token lifetime in seconds.",
+        placeholder="900",
+        default_value="900",
+    ),
+    SettingSpec(
+        key="JWT_REFRESH_TTL_SECONDS",
+        label="JWT Refresh Token TTL (s)",
+        group="auth_security",
+        input_type="integer",
+        is_secret=False,
+        description="Refresh session lifetime in seconds (default 30 days = 2592000).",
+        placeholder="2592000",
+        default_value="2592000",
+    ),
+    # Dealer Desk Global Defaults
+    SettingSpec(
+        key="DEALER_ID_RETENTION_DAYS",
+        label="Dealer Seller ID Retention (Days)",
+        group="dealer_compliance",
+        input_type="integer",
+        is_secret=False,
+        description="Default days seller ID photos/signatures remain stored after police hold ends before purge.",
+        placeholder="730",
+        default_value="730",
+    ),
+    SettingSpec(
+        key="DEALER_MAX_HOLD_DAYS",
+        label="Dealer Max Police Hold (Days)",
+        group="dealer_compliance",
+        input_type="integer",
+        is_secret=False,
+        description="Upper limit in days allowed for Buy Desk police hold periods.",
+        placeholder="365",
+        default_value="365",
+    ),
+    SettingSpec(
+        key="DEALER_CERT_EXPIRY_WARNING_DAYS",
+        label="Resale Cert Expiry Warning (Days)",
+        group="dealer_compliance",
+        input_type="integer",
+        is_secret=False,
+        description="Days before expiration to surface EXEMPT_CERT_EXPIRING alerts.",
+        placeholder="30",
+        default_value="30",
+    ),
 )
 
 SETTING_SPECS_BY_KEY: dict[str, SettingSpec] = {spec.key: spec for spec in SETTING_SPECS}
@@ -192,6 +581,8 @@ def _env_setting_raw(key: str, default: str = "") -> str:
     val = getattr(settings, key, default)
     if isinstance(val, bool):
         return "true" if val else "false"
+    if isinstance(val, (list, tuple)):
+        return ", ".join(str(item).strip() for item in val if str(item).strip())
     return str(val or default).strip()
 
 
@@ -275,13 +666,51 @@ def validate_platform_setting_value(key: str, raw_value: str) -> str:
             raise ValueError("GOOGLE_PLAY_SERVICE_ACCOUNT_JSON must be a non-empty JSON object.")
         return value
 
-    if key == "BILLING_ENFORCE_TIERS":
+    if key == "RESEND_API_KEY":
+        if not value.startswith("re_"):
+            raise ValueError("RESEND_API_KEY must start with re_.")
+        return value
+
+    if key == "EBAY_OAUTH_ENV":
+        lowered = value.lower()
+        if lowered not in {"production", "sandbox"}:
+            raise ValueError("EBAY_OAUTH_ENV must be production or sandbox.")
+        return lowered
+
+    if spec.input_type == "boolean":
         lowered = value.lower()
         if lowered in _BOOL_TRUE:
             return "true"
         if lowered in _BOOL_FALSE:
             return "false"
-        raise ValueError("BILLING_ENFORCE_TIERS must be true or false.")
+        raise ValueError(f"{key} must be true or false.")
+
+    if spec.input_type == "integer":
+        try:
+            int_val = int(value)
+        except ValueError as exc:
+            raise ValueError(f"{key} must be a whole number.") from exc
+        if int_val < 0 or int_val > 31_536_000:
+            raise ValueError(f"{key} must be between 0 and 31536000.")
+        return str(int_val)
+
+    if spec.input_type == "number":
+        try:
+            num_val = float(value)
+        except ValueError as exc:
+            raise ValueError(f"{key} must be a number.") from exc
+        if key == "PLATFORM_OLLAMA_MIN_CONFIDENCE":
+            if not 0.0 <= num_val <= 1.0:
+                raise ValueError(f"{key} must be between 0.0 and 1.0.")
+        elif num_val <= 0:
+            raise ValueError(f"{key} must be greater than 0.")
+        return str(num_val)
+
+    if key == "PLATFORM_OLLAMA_URL":
+        parsed = urlparse(value)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.query or parsed.fragment:
+            raise ValueError("PLATFORM_OLLAMA_URL must be a clean http:// or https:// origin URL.")
+        return value.rstrip("/")
 
     if key == "APP_BASE_URL":
         parsed = urlparse(value)
@@ -318,8 +747,9 @@ def build_admin_billing_settings_payload(*, can_edit: bool) -> dict[str, Any]:
     for spec in SETTING_SPECS:
         row = rows_by_key.get(spec.key)
         env_raw = _env_setting_raw(spec.key, "")
+        env_obj = getattr(settings, spec.key, None) if hasattr(settings, spec.key) else None
         env_has_explicit = hasattr(settings, spec.key) and (
-            isinstance(getattr(settings, spec.key), bool) or bool(env_raw)
+            isinstance(env_obj, (bool, int, float)) or bool(env_raw)
         )
 
         source = "unset"
@@ -398,6 +828,24 @@ def build_admin_billing_settings_payload(*, can_edit: bool) -> dict[str, Any]:
     enforce_raw = effective.get("BILLING_ENFORCE_TIERS", "true").lower()
     enforce_tiers = enforce_raw in _BOOL_TRUE
 
+    grading_apis_ready = [
+        name
+        for name, key in (
+            ("PCGS", "PLATFORM_PCGS_API_TOKEN"),
+            ("PSA", "PLATFORM_PSA_API_TOKEN"),
+            ("NGC", "PLATFORM_NGC_API_TOKEN"),
+        )
+        if effective.get(key)
+    ]
+    syndication_ready = [
+        name
+        for name, id_key, sec_key in (
+            ("EBAY", "EBAY_OAUTH_CLIENT_ID", "EBAY_OAUTH_CLIENT_SECRET"),
+            ("SHOPIFY", "SHOPIFY_APP_CLIENT_ID", "SHOPIFY_APP_CLIENT_SECRET"),
+        )
+        if effective.get(id_key) and effective.get(sec_key)
+    ]
+
     readiness = {
         "stripe_live_mode": stripe_live_mode,
         "stripe_monthly_tiers_ready": stripe_monthly_tiers_ready,
@@ -413,6 +861,12 @@ def build_admin_billing_settings_payload(*, can_edit: bool) -> dict[str, Any]:
             "apple_asn": f"{app_base_url}/api/v1/billing/iap/apple-notifications",
             "google_rtdn": f"{app_base_url}/api/v1/billing/iap/google-rtdn",
         },
+        "email_ready": bool(effective.get("RESEND_API_KEY")),
+        "platform_ai_ready": bool(effective.get("PLATFORM_GEMINI_API_KEY") or effective.get("PLATFORM_OLLAMA_URL")),
+        "grading_apis_ready": grading_apis_ready,
+        "syndication_ready": syndication_ready,
+        "push_ready": bool(effective.get("VAPID_PUBLIC_KEY") and effective.get("VAPID_PRIVATE_KEY")),
+        "mfa_enabled": effective.get("MFA_ENABLED", "true").lower() in _BOOL_TRUE,
     }
 
     return {

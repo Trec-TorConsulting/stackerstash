@@ -996,3 +996,111 @@ def test_platform_settings_edge_cases_and_key_rotation(settings):
     out = StringIO()
     call_command("rotate_provider_credentials", stdout=out)
     assert "Rotated 3" in out.getvalue()
+
+
+@pytest.mark.django_db
+def test_global_paas_platform_settings_routes_validation_and_runtime(client):
+    from django.test import override_settings
+
+    from apps.accounts.email import _default_reply_to
+    from apps.accounts.platform_settings import validate_platform_setting_value
+    from apps.accounts.platform_vision import platform_gemini_api_key, platform_gemini_model
+
+    su = User.objects.create_superuser(email="paas-su@example.com", password="password123")
+    create_default_workspace_for_user(su)
+    token = issue_access_token(su)
+    headers = {"HTTP_AUTHORIZATION": f"Bearer {token}"}
+
+    # Validations for newly added global PaaS setting types
+    assert validate_platform_setting_value("RESEND_API_KEY", "re_live_123456") == "re_live_123456"
+    with pytest.raises(ValueError, match="re_"):
+        validate_platform_setting_value("RESEND_API_KEY", "bad_key")
+
+    assert validate_platform_setting_value("EBAY_OAUTH_ENV", "SANDBOX") == "sandbox"
+    with pytest.raises(ValueError, match="production or sandbox"):
+        validate_platform_setting_value("EBAY_OAUTH_ENV", "staging")
+
+    assert validate_platform_setting_value("MFA_ENABLED", "false") == "false"
+    with pytest.raises(ValueError, match="true or false"):
+        validate_platform_setting_value("MFA_ENABLED", "nope")
+
+    assert validate_platform_setting_value("DEALER_ID_RETENTION_DAYS", "365") == "365"
+    with pytest.raises(ValueError, match="whole number"):
+        validate_platform_setting_value("DEALER_ID_RETENTION_DAYS", "abc")
+    with pytest.raises(ValueError, match="0 and 31536000"):
+        validate_platform_setting_value("DEALER_ID_RETENTION_DAYS", "-5")
+
+    assert validate_platform_setting_value("PLATFORM_OLLAMA_MIN_CONFIDENCE", "0.85") == "0.85"
+    with pytest.raises(ValueError, match="must be a number"):
+        validate_platform_setting_value("PLATFORM_OLLAMA_MIN_CONFIDENCE", "high")
+    with pytest.raises(ValueError, match="0.0 and 1.0"):
+        validate_platform_setting_value("PLATFORM_OLLAMA_MIN_CONFIDENCE", "1.5")
+
+    assert validate_platform_setting_value("PLATFORM_OLLAMA_TIMEOUT_SECONDS", "25") == "25.0"
+    with pytest.raises(ValueError, match="greater than 0"):
+        validate_platform_setting_value("PLATFORM_OLLAMA_TIMEOUT_SECONDS", "0")
+
+    assert validate_platform_setting_value("PLATFORM_OLLAMA_URL", "https://ollama.example.com/") == "https://ollama.example.com"
+    with pytest.raises(ValueError, match="clean http:// or https://"):
+        validate_platform_setting_value("PLATFORM_OLLAMA_URL", "ftp://bad.example.com")
+
+    # Alias routes GET/PUT/DELETE /api/v1/admin/settings/platform + live runtime pickup
+    resp_get = client.get("/api/v1/admin/settings/platform", **headers)
+    assert resp_get.status_code == 200
+    keys = {item["key"] for item in resp_get.json()["settings"]}
+    assert {
+        "RESEND_API_KEY",
+        "PLATFORM_GEMINI_API_KEY",
+        "PLATFORM_PCGS_API_TOKEN",
+        "EBAY_OAUTH_CLIENT_ID",
+        "VAPID_PUBLIC_KEY",
+        "MFA_ENABLED",
+        "GOOGLE_OAUTH_CLIENT_IDS",
+        "DEALER_ID_RETENTION_DAYS",
+    }.issubset(keys)
+
+    put_resend = client.put(
+        "/api/v1/admin/settings/platform/RESEND_API_KEY",
+        data=json.dumps({"value": "re_test_999999"}),
+        content_type="application/json",
+        **headers,
+    )
+    assert put_resend.status_code == 200
+    assert put_resend.json()["readiness"]["email_ready"] is True
+
+    put_reply = client.put(
+        "/api/v1/admin/settings/platform/EMAIL_REPLY_TO",
+        data=json.dumps({"value": "support@stackerstash.com"}),
+        content_type="application/json",
+        **headers,
+    )
+    assert put_reply.status_code == 200
+    assert _default_reply_to() == "support@stackerstash.com"
+
+    put_gemini = client.put(
+        "/api/v1/admin/settings/platform/PLATFORM_GEMINI_API_KEY",
+        data=json.dumps({"value": "AIzaSyTestKey123456"}),
+        content_type="application/json",
+        **headers,
+    )
+    assert put_gemini.status_code == 200
+    assert put_gemini.json()["readiness"]["platform_ai_ready"] is True
+    assert platform_gemini_api_key() == "AIzaSyTestKey123456"
+
+    put_model = client.put(
+        "/api/v1/admin/settings/platform/PLATFORM_GEMINI_MODEL",
+        data=json.dumps({"value": "gemini-2.5-pro"}),
+        content_type="application/json",
+        **headers,
+    )
+    assert put_model.status_code == 200
+    assert platform_gemini_model() == "gemini-2.5-pro"
+
+    with override_settings(GOOGLE_OAUTH_CLIENT_IDS=["g1.apps.googleusercontent.com", "g2.apps.googleusercontent.com"]):
+        listed = client.get("/api/v1/admin/settings/platform", **headers).json()["settings"]
+        g_item = next(i for i in listed if i["key"] == "GOOGLE_OAUTH_CLIENT_IDS")
+        assert g_item["value"] == "g1.apps.googleusercontent.com, g2.apps.googleusercontent.com"
+
+    del_resp = client.delete("/api/v1/admin/settings/platform/RESEND_API_KEY", **headers)
+    assert del_resp.status_code == 200
+    assert del_resp.json()["readiness"]["email_ready"] is False

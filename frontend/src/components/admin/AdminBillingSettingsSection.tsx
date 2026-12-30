@@ -1,16 +1,22 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertCircle,
+  Bell,
+  Briefcase,
   CheckCircle2,
   Copy,
   CreditCard,
   Lock,
+  Mail,
   RefreshCw,
   RotateCcw,
   Save,
+  Search,
   ShieldCheck,
   Smartphone,
   SlidersHorizontal,
+  Sparkles,
+  Store,
 } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "../ToastProvider";
@@ -20,7 +26,7 @@ import {
   type PlatformSettingItem,
 } from "../../lib/api";
 
-const GROUP_META: {
+const BILLING_GROUP_META: {
   id: string;
   title: string;
   subtitle: string;
@@ -50,6 +56,68 @@ const GROUP_META: {
     subtitle: "Play Billing service account credentials and Android package name.",
     icon: ShieldCheck,
   },
+];
+
+const PLATFORM_GROUP_META: {
+  id: string;
+  pill: string;
+  title: string;
+  subtitle: string;
+  icon: typeof CreditCard;
+}[] = [
+  {
+    id: "email",
+    pill: "Email",
+    title: "Transactional Email (Resend)",
+    subtitle: "Resend API key, verified sender address, and Reply-To address for all outbound emails.",
+    icon: Mail,
+  },
+  {
+    id: "ai_vision",
+    pill: "AI & Pricing",
+    title: "Platform AI Vision & Pricing Sync",
+    subtitle: "Server-side Gemini/Ollama vision keys, confidence thresholds, and daily pricing sync budgets.",
+    icon: Sparkles,
+  },
+  {
+    id: "grading_certs",
+    pill: "Grading APIs",
+    title: "Grading & Cert Verification APIs",
+    subtitle: "Platform-level PCGS, PSA, and NGC API tokens for cert checks and population lookups.",
+    icon: ShieldCheck,
+  },
+  {
+    id: "syndication",
+    pill: "Syndication",
+    title: "Marketplace Syndication (eBay & Shopify)",
+    subtitle: "Platform OAuth credentials, environment selection, and API scopes.",
+    icon: Store,
+  },
+  {
+    id: "push_notifications",
+    pill: "Web Push",
+    title: "Web Push Alerts (VAPID)",
+    subtitle: "VAPID public/private keys and claim email for browser spot/GSR alerts.",
+    icon: Bell,
+  },
+  {
+    id: "auth_security",
+    pill: "Auth & Security",
+    title: "Auth, OAuth, MFA & Passkeys",
+    subtitle: "Platform MFA enforcement, Google/Apple OAuth client IDs, WebAuthn origins, and token TTLs.",
+    icon: Lock,
+  },
+  {
+    id: "dealer_compliance",
+    pill: "Dealer Defaults",
+    title: "Dealer Desk Global Defaults",
+    subtitle: "Global seller ID retention, maximum police hold days, and resale certificate alert windows.",
+    icon: Briefcase,
+  },
+  ...BILLING_GROUP_META.map((g) => ({
+    ...g,
+    pill: g.id === "general" ? "General" : g.id === "stripe" ? "Stripe" : g.id === "apple_iap" ? "Apple IAP" : "Google Play",
+  })),
 ];
 
 const SOURCE_BADGE_STYLES: Record<string, { label: string; className: string }> = {
@@ -208,11 +276,17 @@ function SettingRow({
   );
 }
 
-export function AdminBillingSettingsSection() {
+export function AdminBillingSettingsSection({
+  mode = "billing",
+}: {
+  mode?: "billing" | "platform";
+}) {
   const qc = useQueryClient();
   const toast = useToast();
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [activeAction, setActiveAction] = useState<"save" | "reset" | null>(null);
+  const [groupFilter, setGroupFilter] = useState<string>("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const settingsQuery = useQuery({
     queryKey: ["admin-billing-settings"],
@@ -313,8 +387,85 @@ export function AdminBillingSettingsSection() {
     { key: "google_rtdn", label: "Google RTDN Pub/Sub", url: readiness.webhook_urls.google_rtdn },
   ];
 
+  const activeGroups = mode === "platform" ? PLATFORM_GROUP_META : BILLING_GROUP_META;
+  const searchNeedle = searchQuery.trim().toLowerCase();
+  const matchesSearch = (item: PlatformSettingItem) =>
+    !searchNeedle ||
+    `${item.key} ${item.label} ${item.description}`.toLowerCase().includes(searchNeedle);
+
+  const gradingReady = readiness.grading_apis_ready ?? [];
+  const syndicationReady = readiness.syndication_ready ?? [];
+
   return (
     <div className="space-y-5">
+      {mode === "platform" && (
+        <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-4 space-y-3">
+          <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Global PaaS Service Readiness
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-medium ${statusPillClass(Boolean(readiness.email_ready))}`}>
+              Email (Resend): {readiness.email_ready ? "Ready" : "Not Configured"}
+            </span>
+            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-medium ${statusPillClass(Boolean(readiness.platform_ai_ready))}`}>
+              Platform AI Vision: {readiness.platform_ai_ready ? "Ready" : "Not Configured"}
+            </span>
+            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-medium ${statusPillClass(gradingReady.length > 0)}`}>
+              Grading APIs: {gradingReady.length > 0 ? gradingReady.join(", ") : "None"}
+            </span>
+            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-medium ${statusPillClass(syndicationReady.length > 0)}`}>
+              Syndication: {syndicationReady.length > 0 ? syndicationReady.join(", ") : "None"}
+            </span>
+            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-medium ${statusPillClass(Boolean(readiness.push_ready))}`}>
+              Web Push (VAPID): {readiness.push_ready ? "Ready" : "Not Configured"}
+            </span>
+            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-medium ${statusPillClass(readiness.mfa_enabled ?? true)}`}>
+              MFA Enforcement: {(readiness.mfa_enabled ?? true) ? "Enabled" : "Disabled"}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <div className="relative flex-1 min-w-[14rem]">
+              <Search className="h-3.5 w-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                aria-label="Filter platform settings"
+                placeholder="Search any global setting key or label…"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full rounded-xl bg-slate-950 border border-slate-800 pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500/50"
+              />
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setGroupFilter("ALL")}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-medium border ${
+                  groupFilter === "ALL"
+                    ? "bg-amber-500/20 text-amber-200 border-amber-500/40"
+                    : "bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200"
+                }`}
+              >
+                All
+              </button>
+              {PLATFORM_GROUP_META.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setGroupFilter(g.id)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium border ${
+                    groupFilter === g.id
+                      ? "bg-amber-500/20 text-amber-200 border-amber-500/40"
+                      : "bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200"
+                  }`}
+                >
+                  {g.pill}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Live Readiness Strip */}
       <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -441,8 +592,12 @@ export function AdminBillingSettingsSection() {
       )}
 
       {/* Grouped Setting Cards */}
-      {GROUP_META.map((group) => {
-        const groupItems = settings.filter((s) => s.group === group.id);
+      {activeGroups
+        .filter((group) => mode !== "platform" || groupFilter === "ALL" || groupFilter === group.id)
+        .map((group) => {
+        const groupItems = settings.filter(
+          (s) => s.group === group.id && (mode !== "platform" || matchesSearch(s))
+        );
         if (groupItems.length === 0) return null;
         const Icon = group.icon;
         return (

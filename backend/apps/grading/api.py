@@ -17,7 +17,7 @@ from apps.catalog.models import CollectionItem
 
 from .banknote import classify_banknote_serial
 from .models import GradingSubmissionBatch, GradingSubmissionLine
-from .services import complete_returned_line, set_batch_status
+from .services import allocate_batch_fees, complete_returned_line, delete_batch, set_batch_status
 
 grading_router = Router(tags=["Grading"], auth=WorkspaceAuth())
 
@@ -77,6 +77,18 @@ class BatchIn(Schema):
     handling_fee: Decimal = Decimal("0")
     notes: str = ""
     lines: list[LineIn]
+
+
+class BatchPatchIn(Schema):
+    service: str | None = None
+    submission_number: str | None = None
+    tier_name: str | None = None
+    shipped_date: date | None = None
+    expected_return_date: date | None = None
+    shipping_fee: Decimal | None = None
+    insurance_fee: Decimal | None = None
+    handling_fee: Decimal | None = None
+    notes: str | None = None
 
 
 class LineOut(Schema):
@@ -247,6 +259,11 @@ def create_batch(request, payload: BatchIn):
         raise HttpError(400, "Unknown grading service.")
     if not payload.lines:
         raise HttpError(400, "Add at least one item line.")
+    seen_items: set[UUID] = set()
+    for line in payload.lines:
+        if line.item_id in seen_items:
+            raise HttpError(400, "Duplicate item in submission batch.")
+        seen_items.add(line.item_id)
     batch = GradingSubmissionBatch.objects.create(
         workspace=request.workspace,
         service=payload.service,
@@ -268,6 +285,7 @@ def create_batch(request, payload: BatchIn):
             variety_fee=line.variety_fee,
             crossover_fee=line.crossover_fee,
         )
+    allocate_batch_fees(batch)
     return 201, _batch_out(batch)
 
 
@@ -279,6 +297,79 @@ def get_batch(request, batch_id: UUID):
         id=batch_id,
         workspace=request.workspace,
     )
+    return _batch_out(batch)
+
+
+@grading_router.patch("/batches/{batch_id}", response=BatchOut)
+def update_batch(request, batch_id: UUID, payload: BatchPatchIn):
+    require_editor(request)
+    batch = get_object_or_404(GradingSubmissionBatch, id=batch_id, workspace=request.workspace)
+    if batch.status in (GradingSubmissionBatch.Status.RETURNED, GradingSubmissionBatch.Status.CANCELLED):
+        raise HttpError(400, "Cannot edit a returned or cancelled batch.")
+    if payload.service is not None:
+        if payload.service not in GradingSubmissionBatch.Service.values:
+            raise HttpError(400, "Unknown grading service.")
+        batch.service = payload.service
+    if payload.submission_number is not None:
+        batch.submission_number = payload.submission_number[:64]
+    if payload.tier_name is not None:
+        batch.tier_name = payload.tier_name[:80]
+    if payload.shipped_date is not None:
+        batch.shipped_date = payload.shipped_date
+    if payload.expected_return_date is not None:
+        batch.expected_return_date = payload.expected_return_date
+    if payload.shipping_fee is not None:
+        batch.shipping_fee = payload.shipping_fee
+    if payload.insurance_fee is not None:
+        batch.insurance_fee = payload.insurance_fee
+    if payload.handling_fee is not None:
+        batch.handling_fee = payload.handling_fee
+    if payload.notes is not None:
+        batch.notes = payload.notes[:2000]
+    batch.save()
+    allocate_batch_fees(batch)
+    return _batch_out(batch)
+
+
+@grading_router.delete("/batches/{batch_id}")
+def remove_batch(request, batch_id: UUID):
+    require_editor(request)
+    batch = get_object_or_404(GradingSubmissionBatch, id=batch_id, workspace=request.workspace)
+    return delete_batch(batch)
+
+
+@grading_router.post("/batches/{batch_id}/lines", response={201: BatchOut})
+def add_line(request, batch_id: UUID, payload: LineIn):
+    require_editor(request)
+    batch = get_object_or_404(GradingSubmissionBatch, id=batch_id, workspace=request.workspace)
+    if batch.status not in (GradingSubmissionBatch.Status.DRAFT, GradingSubmissionBatch.Status.READY):
+        raise HttpError(400, "Lines can only be added while batch is Draft or Ready.")
+    if batch.lines.filter(item_id=payload.item_id).exists():
+        raise HttpError(400, "Item is already in this submission batch.")
+    item = get_object_or_404(CollectionItem, id=payload.item_id, workspace=request.workspace)
+    GradingSubmissionLine.objects.create(
+        batch=batch,
+        item=item,
+        declared_value=payload.declared_value,
+        grading_fee=payload.grading_fee,
+        variety_fee=payload.variety_fee,
+        crossover_fee=payload.crossover_fee,
+    )
+    allocate_batch_fees(batch)
+    return 201, _batch_out(batch)
+
+
+@grading_router.delete("/batches/{batch_id}/lines/{line_id}", response=BatchOut)
+def remove_line(request, batch_id: UUID, line_id: UUID):
+    require_editor(request)
+    batch = get_object_or_404(GradingSubmissionBatch, id=batch_id, workspace=request.workspace)
+    if batch.status in (GradingSubmissionBatch.Status.RETURNED, GradingSubmissionBatch.Status.CANCELLED):
+        raise HttpError(400, "Cannot remove lines from a returned or cancelled batch.")
+    line = get_object_or_404(GradingSubmissionLine, id=line_id, batch=batch)
+    if line.status == GradingSubmissionLine.Status.RETURNED:
+        raise HttpError(400, "Cannot remove a line that has already returned.")
+    line.delete()
+    allocate_batch_fees(batch)
     return _batch_out(batch)
 
 
@@ -303,7 +394,14 @@ def return_line(request, batch_id: UUID, line_id: UUID, payload: ReturnIn):
     require_editor(request)
     batch = get_object_or_404(GradingSubmissionBatch, id=batch_id, workspace=request.workspace)
     line = get_object_or_404(GradingSubmissionLine, id=line_id, batch=batch)
-    complete_returned_line(line, returned_grade=payload.returned_grade, returned_cert_number=payload.returned_cert_number)
+    try:
+        complete_returned_line(
+            line,
+            returned_grade=payload.returned_grade,
+            returned_cert_number=payload.returned_cert_number,
+        )
+    except ValueError as exc:
+        raise HttpError(400, str(exc)) from exc
     if not batch.lines.exclude(status=GradingSubmissionLine.Status.RETURNED).exists():
         batch.status = GradingSubmissionBatch.Status.RETURNED
         batch.save(update_fields=["status", "updated_at"])
