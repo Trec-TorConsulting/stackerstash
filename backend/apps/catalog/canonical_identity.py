@@ -78,7 +78,7 @@ def normalize_grade_code(grade: str | None) -> str:
       - Preserves numeric card grades like '10' or '9.5'.
     """
     raw = re.sub(r"\s+", " ", str(grade or "").strip())
-    if not raw:
+    if not raw or raw.upper() == "ND":
         return ""
     m = _COIN_PAPER_GRADE_RE.match(raw)
     if not m:
@@ -153,15 +153,21 @@ def _format_year_mint(year: str, mint_mark: str) -> str:
 def _extract_mint_mark(year: str, mint_mark: str, title: str = "") -> tuple[str, str]:
     yr = str(year or "").strip()
     mm = str(mint_mark or "").strip().upper()
-    ym = re.match(r"^(1[7-9]\d{2}|20[0-3]\d)-([A-Z]{1,2})$", yr, re.I)
+    if mm in {"ALL", "ND", "NONE", "N/A"}:
+        mm = ""
+    if re.search(r"\b1776\s*[-–—/]\s*2026\b", f"{yr} {title}"):
+        yr = "2026"
+    ym = re.match(r"^(1[7-9]\d{2}|20[0-3]\d)-([A-Z]{1,3})$", yr, re.I)
     if ym:
         yr = ym.group(1)
-        if not mm:
+        if not mm and ym.group(2).upper() not in {"ALL", "ND"}:
             mm = ym.group(2).upper()
     if not mm and title:
         tm = re.search(r"\b(1[7-9]\d{2}|20[0-3]\d)-([PDWSOC]{1,2})\b", title, re.I)
         if tm:
             mm = tm.group(2).upper()
+    if mm in {"ALL", "ND", "NONE", "N/A"}:
+        mm = ""
     return yr, mm
 
 
@@ -435,7 +441,9 @@ def canonicalize_identity_candidate(
         str(cand.get("title") or ""),
     )
     cand["year"] = year_norm
-    if mint_norm and not str(cand.get("mint_mark") or "").strip():
+    if str(cand.get("mint_mark") or "").strip().upper() in {"ALL", "ND", "NONE", "N/A"}:
+        cand["mint_mark"] = mint_norm
+    elif mint_norm and not str(cand.get("mint_mark") or "").strip():
         cand["mint_mark"] = mint_norm
 
     # 4. Detect privy marks, mint errors & varieties from text + OCR
@@ -482,6 +490,25 @@ def canonicalize_identity_candidate(
     denom_s = str(cand.get("denomination") or "")
     metal_s = str(cand.get("metal_type") or "NONE").upper()
 
+    # Clean empty slab parens e.g. "(NGC )", doubled "Oz Oz", and ICG marketing taglines
+    if title_s:
+        cleaned_t = re.sub(r"\(\s*(?:PCGS|NGC|ICG|ANACS|CACG|PMG|PSA)\s*\)", "", title_s, flags=re.I)
+        cleaned_t = re.sub(r"\bOz\s+Oz\b", "oz", cleaned_t, flags=re.I)
+        cleaned_t = re.sub(r"\s{2,}", " ", cleaned_t).strip()
+        if cleaned_t and cleaned_t != title_s:
+            cand["title"] = cleaned_t
+            title_s = cleaned_t
+
+    if series_s.strip().lower() in {"genuine numismatic expedition", "numismatic expedition"}:
+        cand["series"] = ""
+        series_s = ""
+
+    if year_norm == "1966" and denom_s.strip().lower() in {"5c", "5 cents", "nickel"} and series_s.strip().lower() == "silver":
+        cand["series"] = "Jefferson Nickel"
+        cand["metal_type"] = "NONE"
+        series_s = "Jefferson Nickel"
+        metal_s = "NONE"
+
     if re.fullmatch(r"[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+(?:-ALL)?", title_s.strip(), re.I):
         clean_base = re.sub(r"(?:-ALL|_ALL)$", "", title_s.strip(), flags=re.I).replace("_", " ").strip().title()
         cand["title"] = build_canonical_title_for_family(
@@ -523,6 +550,95 @@ def canonicalize_identity_candidate(
         cand["gross_weight_grams"] = 5.0
         cand["diameter_mm"] = 21.21
         cand["composition"] = "56% Copper, 35% Silver, 9% Manganese"
+
+    # Pre-1934 US $10 Gold Eagle (prevent Morgan Dollar / copper mis-classification)
+    country_u = str(cand.get("country") or "").strip().upper()
+    is_us_coin_ctx = (
+        country_u in {"", "US", "USA", "UNITED STATES", "UNITED STATES OF AMERICA"}
+        or safe_srv in {"PCGS", "NGC", "CACG", "ANACS", "ICG", "SEGS"}
+    )
+    if (
+        is_us_coin_ctx
+        and year_norm.isdigit()
+        and 1838 <= int(year_norm) <= 1933
+        and denom_s.strip().upper() in {"$10", "10 DOLLARS", "TEN DOLLARS"}
+    ):
+        yr_int = int(year_norm)
+        eagle_series = "Liberty Head Eagle ($10 Gold)" if yr_int <= 1907 else "Indian Head Eagle ($10 Gold)"
+        short_name = "$10 Liberty Head Gold Eagle" if yr_int <= 1907 else "$10 Indian Head Gold Eagle"
+        cand["country"] = "United States"
+        cand["mint_or_refiner"] = "U.S. Mint"
+        cand["denomination"] = "$10"
+        cand["series"] = eagle_series
+        cand["metal_type"] = "GOLD"
+        cand["weight_value"] = 16.718
+        cand["weight_unit"] = "G"
+        cand["purity"] = 0.900
+        cand["gross_weight_grams"] = 16.718
+        cand["diameter_mm"] = 27.0
+        cand["composition"] = "90% Gold, 10% Copper"
+        cand["title"] = build_canonical_title_for_family(
+            year=year_norm,
+            mint_mark=str(cand.get("mint_mark") or ""),
+            title_series=short_name,
+            variants=variants,
+        )
+        return cand
+
+    # 1776-2026 Semiquincentennial clad 25C (e.g. Mayflower Compact)
+    if (
+        is_us_coin_ctx
+        and (year_norm == "2026" or (year_norm == "1776" and re.search(r"\b1776\s*[-–—/]\s*2026\b", full_coin_blob)))
+        and denom_s.strip().upper() in {"25C", "25 CENTS", "QUARTER", "QUARTER DOLLAR"}
+        and ("mayflower" in full_coin_blob.lower() or "1776" in full_coin_blob)
+    ):
+        cand["year"] = "2026"
+        year_norm = "2026"
+        cand["country"] = "United States"
+        cand["mint_or_refiner"] = "U.S. Mint"
+        cand["denomination"] = "25 Cents"
+        cand["metal_type"] = "NONE"
+        cand["purity"] = 0.0
+        cand["weight_value"] = 5.67
+        cand["weight_unit"] = "G"
+        cand["gross_weight_grams"] = 5.67
+        cand["diameter_mm"] = 24.26
+        cand["composition"] = "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)"
+
+    # Pre-1965 90% Silver US dimes/quarters/halves missing weight specs
+    if (
+        is_us_coin_ctx
+        and year_norm.isdigit()
+        and 1873 <= int(year_norm) <= 1964
+        and denom_s.strip().upper() in {"10C", "10 CENTS", "DIME", "25C", "25 CENTS", "QUARTER", "50C", "50 CENTS", "HALF DOLLAR"}
+        and (not cand.get("weight_value") or float(cand.get("weight_value") or 0) <= 0)
+    ):
+        d_u = denom_s.strip().upper()
+        yr_int = int(year_norm)
+        cand["country"] = "United States"
+        cand["mint_or_refiner"] = "U.S. Mint"
+        cand["metal_type"] = "SILVER"
+        cand["purity"] = 0.900
+        cand["weight_unit"] = "G"
+        cand["composition"] = "90% Silver, 10% Copper"
+        if d_u in {"10C", "10 CENTS", "DIME"}:
+            cand["weight_value"] = 2.5
+            cand["gross_weight_grams"] = 2.5
+        elif d_u in {"25C", "25 CENTS", "QUARTER"}:
+            cand["weight_value"] = 6.25
+            cand["gross_weight_grams"] = 6.25
+            if not series_s and yr_int >= 1932:
+                cand["series"] = "Washington Quarter"
+                if re.fullmatch(r"\d{4}(?:-[A-Z]{1,2})?", title_s.strip()):
+                    cand["title"] = build_canonical_title_for_family(
+                        year=year_norm,
+                        mint_mark=str(cand.get("mint_mark") or ""),
+                        title_series="Washington Quarter",
+                        variants=variants,
+                    )
+        else:
+            cand["weight_value"] = 12.5
+            cand["gross_weight_grams"] = 12.5
 
     if _is_2026_semiquincentennial_half(full_coin_blob, year_norm, denom_s):
         cand["category"] = "SLAB" if safe_srv != "NONE" else "COIN"
@@ -713,8 +829,8 @@ def canonicalize_collection_item(item: Any) -> bool:
             setattr(item, field, target)
             changed = True
 
-    if prov.get("grade") != "USER" and norm.get("grade") and item.grade != norm["grade"]:
-        item.grade = norm["grade"]
+    if prov.get("grade") != "USER" and (norm.get("grade") or str(item.grade or "").strip().upper() == "ND") and item.grade != norm.get("grade", ""):
+        item.grade = norm.get("grade", "")
         changed = True
     if (
         prov.get("grading_service") != "USER"
@@ -725,6 +841,13 @@ def canonicalize_collection_item(item: Any) -> bool:
         changed = True
     if prov.get("cert_number") != "USER" and norm.get("cert_number") != (item.cert_number or ""):
         item.cert_number = norm.get("cert_number") or ""
+        changed = True
+
+    if prov.get("mint_mark") != "USER" and str(item.mint_mark or "").strip().upper() in {"ALL", "ND"} and not norm.get("mint_mark"):
+        item.mint_mark = ""
+        changed = True
+    if prov.get("series") != "USER" and str(item.series or "").strip().lower() in {"genuine numismatic expedition", "numismatic expedition"} and not norm.get("series"):
+        item.series = ""
         changed = True
 
     for f in ("series", "denomination", "country", "mint_or_refiner", "year", "mint_mark", "variety", "error_type", "composition", "edge_type"):
