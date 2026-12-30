@@ -310,12 +310,12 @@ SETTING_SPECS: tuple[SettingSpec, ...] = (
     ),
     SettingSpec(
         key="PLATFORM_NGC_API_TOKEN",
-        label="Platform NGC API Token",
+        label="Platform NGC API Token (Optional)",
         group="grading_certs",
         input_type="secret",
         is_secret=True,
-        description="Server-level NGC API token for coin cert verification.",
-        placeholder="NGC API token",
+        description="Optional — private NGC partner API only (NGC has no public self-serve API; slabs still link to ngccoin.com/certlookup/).",
+        placeholder="Optional private NGC API token",
     ),
     # Marketplace Syndication (eBay & Shopify)
     SettingSpec(
