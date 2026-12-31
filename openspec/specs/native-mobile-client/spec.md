@@ -486,3 +486,10 @@ The iOS client SHALL request native App Store review prompts only after sufficie
 #### Scenario: Unused camera dependency removed and entitlements synchronized
 - **WHEN** inspecting `mobile/package.json`, `mobile/app.json`, and `mobile/plugins/withStackersIosCapabilities.js`
 - **THEN** `expo-camera` is absent, `Info.plist` usage descriptions are always synchronized, and the four paid-team-only entitlements (associated domains, Sign in with Apple, NFC NDEF, and App Group) are emitted when `STACKERS_PAID_APPLE_ENTITLEMENTS=1` so Personal Apple Development Team local builds remain signable
+
+### Requirement: Enterprise-grade anchored viewfinder and consolidated bottom assist
+The iOS `CaptureScreen` viewfinder SHALL anchor its corner-bracket target frame in the center with a dimmed outer scrim, render a 3-state lock readiness indicator (Searching, Aligning with progress bar, Locked green), animate any smoothed subject overlay with presence and shape hysteresis, debounce non-terminal guidance text, and keep the bottom zoom controls stationary without vertical layout shifts from tilt/level or cert badges.
+
+#### Scenario: User knows when the item is in the right spot
+- **WHEN** the user places an item inside the anchored center corner brackets on iOS
+- **THEN** the viewfinder transitions from Searching (neutral) to Aligning (amber with visible lock progress bar) and then Locked (green + haptic) with a single steady guidance pill
