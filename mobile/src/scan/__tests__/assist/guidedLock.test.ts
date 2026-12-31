@@ -293,4 +293,20 @@ describe('guidedLock', () => {
     state = advanceGuidedLock(state, lockReadySample('coin', { luma: 0.30, sharpness: 0.7 }), 'coin');
     expect(state.suggestTorch).toBe(false);
   });
+
+  it('smooths smoothedPreviewBox via EMA across consecutive frames', () => {
+    let state = createInitialGuidedLockState();
+    const first = lockReadySample('coin', {
+      previewBox: { x: 0.2, y: 0.2, width: 0.5, height: 0.5 },
+    });
+    state = advanceGuidedLock(state, first, 'coin');
+    expect(state.smoothedPreviewBox).toEqual({ x: 0.2, y: 0.2, width: 0.5, height: 0.5 });
+
+    const jumped = lockReadySample('coin', {
+      previewBox: { x: 0.3, y: 0.2, width: 0.5, height: 0.5 },
+    });
+    state = advanceGuidedLock(state, jumped, 'coin');
+    // EMA alpha=0.28 moves x from 0.2 to 0.228 instead of jumping directly to 0.3
+    expect(state.smoothedPreviewBox?.x).toBeCloseTo(0.228, 3);
+  });
 });

@@ -13,6 +13,7 @@ import {
   type ScannedObjectType,
 } from 'react-native-vision-camera';
 import { analyzeDownsampledLuma, yuvToRgba } from '../assist/liveFrameAnalysis';
+import type { SubjectBox as MetricsSubjectBox } from '../assist/cameraMetrics';
 import { publishLiveFrame } from '../assist/liveFrameBridge';
 import { orientAnalysisGrid } from './orientAnalysisGrid';
 
@@ -103,6 +104,7 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
     flashModeRef.current = flashMode;
     const layout = useRef({ width: 1, height: 1 });
     const prevLuma = useRef<Float32Array | null>(null);
+    const prevSubjectBox = useRef<MetricsSubjectBox | null>(null);
     const lastDeliver = useRef(0);
     const lastBarcodeRef = useRef<{ value: string; at: number }>({ value: '', at: 0 });
     const onCodeScannedRef = useRef(onCodeScanned);
@@ -140,6 +142,13 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
       void photoOutput.prepareSettings([{ flashMode }]).catch(() => undefined);
     }, [photoOutput, flashMode]);
 
+    useEffect(() => {
+      if (!active) {
+        prevLuma.current = null;
+        prevSubjectBox.current = null;
+      }
+    }, [active]);
+
     const deliverLuma = useCallback(
       (
         values: number[],
@@ -155,8 +164,17 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
           uValues && vValues && uValues.length === values.length && vValues.length === values.length
             ? yuvToRgba(values, uValues, vValues)
             : null;
-        const analyzed = analyzeDownsampledLuma(values, width, height, prevLuma.current, now, rgba);
+        const analyzed = analyzeDownsampledLuma(
+          values,
+          width,
+          height,
+          prevLuma.current,
+          now,
+          rgba,
+          prevSubjectBox.current,
+        );
         prevLuma.current = analyzed.luma;
+        prevSubjectBox.current = analyzed.subjectBox;
         publishLiveFrame(analyzed.sample, analyzed.shape, analyzed.overlay, width / Math.max(1, height));
       },
       [],

@@ -1,4 +1,4 @@
-import { computeSharpnessScore, evaluateFrameMetrics } from './cameraMetrics';
+import { computeSharpnessScore, evaluateFrameMetrics, type SubjectBox as MetricsSubjectBox } from './cameraMetrics';
 import { emptyGuidedSample } from './guidedAnalyzer';
 import { getActiveEdgeSegmenter } from './segmenter';
 import {
@@ -13,6 +13,7 @@ export type AnalyzedLiveFrame = {
   luma: Float32Array;
   shape: ScanShapeMode;
   overlay: SubjectBox | null;
+  subjectBox: MetricsSubjectBox | null;
 };
 
 /**
@@ -113,10 +114,20 @@ export function analyzeDownsampledLuma(
   prevLuma: Float32Array | null,
   timestampMs = Date.now(),
   rgbaData: Uint8ClampedArray | null = null,
+  prevSubjectBox: MetricsSubjectBox | null = null,
 ): AnalyzedLiveFrame {
   const luma = values instanceof Float32Array ? values : Float32Array.from(values);
   const frameAspect = width / Math.max(1, height);
-  const metrics = evaluateFrameMetrics(luma, prevLuma, width, height, 1, rgbaData, null, frameAspect);
+  const metrics = evaluateFrameMetrics(
+    luma,
+    prevLuma,
+    width,
+    height,
+    1,
+    rgbaData,
+    prevSubjectBox,
+    frameAspect,
+  );
   const edgeBox = getActiveEdgeSegmenter()?.detect({ luma, width, height, rgbaData }, frameAspect) ?? null;
   const resolvedBox = edgeBox ?? metrics.subjectBox;
   const hasResolvedSubject = resolvedBox !== null;
@@ -139,6 +150,7 @@ export function analyzeDownsampledLuma(
       luma,
       shape: 'coin',
       overlay: null,
+      subjectBox: null,
     };
   }
 
@@ -205,5 +217,6 @@ export function analyzeDownsampledLuma(
     luma,
     shape,
     overlay: imageBox,
+    subjectBox: metrics.subjectBox,
   };
 }

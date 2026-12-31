@@ -116,6 +116,7 @@ export type GuidedLockState = {
   suggestTorch: boolean;
   dimStreak?: number;
   smoothedBox: SubjectBox | null;
+  smoothedPreviewBox: SubjectBox | null;
 };
 
 export function createInitialGuidedLockState(): GuidedLockState {
@@ -137,6 +138,7 @@ export function createInitialGuidedLockState(): GuidedLockState {
     suggestTorch: false,
     dimStreak: 0,
     smoothedBox: null,
+    smoothedPreviewBox: null,
   };
 }
 
@@ -386,6 +388,10 @@ export function advanceGuidedLock(
     dimStreak = 0;
   }
   const smoothedBox = sample.box ? emaBox(state.smoothedBox, sample.box) : null;
+  const previewSource = sample.previewBox ?? sample.box;
+  const smoothedPreviewBox = previewSource
+    ? emaBox(state.smoothedPreviewBox, previewSource, 0.28)
+    : null;
 
   // Hard reset: empty frame or large motion (steadiness fail with prior presence)
   if (!gates.presence) {
@@ -394,6 +400,7 @@ export function advanceGuidedLock(
       guidance: 'Center the item in the frame',
       suggestTorch: false,
       smoothedBox: null,
+      smoothedPreviewBox: null,
     };
   }
 
@@ -420,6 +427,7 @@ export function advanceGuidedLock(
         gates,
         previousBox: sample.box,
         smoothedBox,
+        smoothedPreviewBox,
         suggestTorch,
         dimStreak,
         guidance: guidanceFor(gates, sample, false, 0, suggestTorch, config),
@@ -440,6 +448,7 @@ export function advanceGuidedLock(
     softFailStreak: ready ? 0 : softFailStreak,
     previousBox: sample.box,
     smoothedBox,
+    smoothedPreviewBox,
     suggestTorch,
     dimStreak,
     guidance: guidanceFor(gates, sample, lockReady, progress, suggestTorch, config),

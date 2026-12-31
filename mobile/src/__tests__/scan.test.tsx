@@ -1404,5 +1404,38 @@ describe('Scan Section Tests', () => {
         expect(screen.getByTestId('photo-library-picker-btn')).toBeTruthy();
       });
     });
+
+    it('keeps anchored brackets, shows lock-progress-bar, and holds overlay on single-frame dropout', async () => {
+      render(
+        <NavigationContainer>
+          <CaptureScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('camera-guide-brackets')).toBeTruthy();
+      });
+
+      // Turn off auto-snap so we can inspect aligning/locked UI without navigating away
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('toggle-autosnap-btn'));
+      });
+
+      const sample = lockReadySample('coin');
+      await act(async () => {
+        publishLiveFrame(sample, 'coin', sample.box);
+        publishLiveFrame(sample, 'coin', sample.box);
+      });
+
+      expect(screen.getByTestId('subject-overlay')).toBeTruthy();
+      expect(screen.getByTestId('lock-progress-bar')).toBeTruthy();
+
+      // Single-frame dropout (null box) must not immediately flash subject-overlay off
+      await act(async () => {
+        publishLiveFrame({ ...sample, box: null, previewBox: null }, 'coin', null);
+      });
+      expect(screen.getByTestId('subject-overlay')).toBeTruthy();
+      expect(screen.getByTestId('camera-guide-brackets')).toBeTruthy();
+    });
   });
 });
