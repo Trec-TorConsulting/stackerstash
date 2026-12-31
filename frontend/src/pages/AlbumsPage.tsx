@@ -66,19 +66,21 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
     templateSection === "ALL" ? [] : groupTemplatesBySubcategory(activeSectionTemplates);
   const showSubFilter = activeSubGroups.length > 1;
   const searchTerm = templateSearch.trim().toLowerCase();
-  const filteredTemplates = activeSectionTemplates.filter((t) => {
-    if (
-      showSubFilter &&
-      templateSubcategory !== "ALL" &&
-      templateSubcategoryKey(t) !== templateSubcategory
-    ) {
-      return false;
-    }
-    if (!searchTerm) return true;
-    const secLabel = TEMPLATE_SECTION_LABELS[templateSectionKey(t)] ?? "";
-    const catLabel = TEMPLATE_SUBCATEGORY_LABELS[templateSubcategoryKey(t)] ?? "";
-    return `${t.name} ${t.description} ${secLabel} ${catLabel}`.toLowerCase().includes(searchTerm);
-  });
+  const filteredTemplates = activeSectionTemplates
+    .filter((t) => {
+      if (
+        showSubFilter &&
+        templateSubcategory !== "ALL" &&
+        templateSubcategoryKey(t) !== templateSubcategory
+      ) {
+        return false;
+      }
+      if (!searchTerm) return true;
+      const secLabel = TEMPLATE_SECTION_LABELS[templateSectionKey(t)] ?? "";
+      const catLabel = TEMPLATE_SUBCATEGORY_LABELS[templateSubcategoryKey(t)] ?? "";
+      return `${t.name} ${t.description} ${secLabel} ${catLabel}`.toLowerCase().includes(searchTerm);
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
   const filteredSectionGroups = groupTemplatesBySection(filteredTemplates);
   const filteredSubGroups = groupTemplatesBySubcategory(filteredTemplates);
   const dropdownGroups =

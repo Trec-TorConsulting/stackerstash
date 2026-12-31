@@ -85,6 +85,7 @@ export function groupTemplatesBySubcategory(
   for (const key of TEMPLATE_SUBCATEGORY_ORDER) {
     const list = buckets.get(key);
     if (list && list.length > 0) {
+      list.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
       ordered.push({ key, label: TEMPLATE_SUBCATEGORY_LABELS[key], templates: list });
     }
   }
@@ -107,6 +108,7 @@ export function groupTemplatesBySection(
   for (const key of TEMPLATE_SECTION_ORDER) {
     const list = buckets.get(key);
     if (list && list.length > 0) {
+      list.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
       ordered.push({ key, label: TEMPLATE_SECTION_LABELS[key], templates: list });
     }
   }

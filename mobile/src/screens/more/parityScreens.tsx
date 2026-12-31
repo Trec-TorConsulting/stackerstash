@@ -36,7 +36,15 @@ function AlbumCreateForm({
     let active = true;
     parityApi.listRegistryTemplates?.()
       .then((rows) => {
-        if (active && Array.isArray(rows)) setTemplates(rows);
+        if (active && Array.isArray(rows)) {
+          setTemplates(
+            [...rows].sort((a, b) =>
+              String(a?.name || '').localeCompare(String(b?.name || ''), undefined, {
+                sensitivity: 'base',
+              }),
+            ),
+          );
+        }
       })
       .catch(() => {});
     return () => {

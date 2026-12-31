@@ -383,7 +383,8 @@ def list_templates(request):
         slot_count=Count("slots"),
         key_date_count=Count("slots", filter=Q(slots__is_key_date=True)),
     )
-    return [_template_out(t, t.slot_count, t.key_date_count) for t in qs]
+    ordered = sorted(qs, key=lambda t: (t.name or "").strip().lower())
+    return [_template_out(t, t.slot_count, t.key_date_count) for t in ordered]
 
 
 @registry_router.get("/templates/{template_id}", response=TemplateDetailOut)
