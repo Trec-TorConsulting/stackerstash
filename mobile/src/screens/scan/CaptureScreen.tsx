@@ -70,6 +70,12 @@ type CaptureScreenProps = {
 
 /** Time to turn the item over before the back photo can arm. */
 const REVERSE_ARM_MS = 4000;
+/** Front lock config tuned for portrait iPhone 4:3 crop where a framed item is ~4–8% of full 4:3 area. */
+const FRONT_LOCK_CONFIG: GuidedLockConfig = {
+  ...DEFAULT_GUIDED_LOCK_CONFIG,
+  fillMin: 0.04,
+  sharpnessMin: 0.26,
+};
 /** Back needs a bit longer than the front so a flipping hand does not auto-snap. */
 const REVERSE_LOCK_CONFIG: GuidedLockConfig = {
   ...DEFAULT_GUIDED_LOCK_CONFIG,
@@ -77,7 +83,8 @@ const REVERSE_LOCK_CONFIG: GuidedLockConfig = {
   softFailTolerance: 6,
   maxCenterDelta: 0.18,
   minIoU: 0.28,
-  sharpnessMin: 0.28,
+  sharpnessMin: 0.26,
+  fillMin: 0.04,
 };
 /**
  * Locked AF on a steady front shot is quick. Cap it anyway so a hunting lens
@@ -385,7 +392,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         frameAspectRef.current = aspect;
         setFrameAspect(aspect);
       }
-      const lockConfig = stepRef.current === 'reverse' ? REVERSE_LOCK_CONFIG : DEFAULT_GUIDED_LOCK_CONFIG;
+      const lockConfig = stepRef.current === 'reverse' ? REVERSE_LOCK_CONFIG : FRONT_LOCK_CONFIG;
       const next = advanceGuidedLock(lockRef.current, sample, lockShape, lockConfig);
       const holdReady = next.completed && !autoSnapRef.current;
       lockRef.current = holdReady
@@ -796,7 +803,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
 
   // Anchored target reticle in the center; smoothed subject-overlay confirms
   // detection inside the viewfinder without teleporting the corner brackets.
-  const searchGuideSize = SCREEN_WIDTH * 0.72;
+  const searchGuideSize = SCREEN_WIDTH * 0.78;
   const mappedOverlay = overlay
     ? mapFrameBoxToView(overlay, SCREEN_WIDTH, SCREEN_HEIGHT, frameAspect)
     : null;
@@ -1290,11 +1297,11 @@ const styles = StyleSheet.create({
   scrimBand: {
     flex: 1,
     width: '100%',
-    backgroundColor: 'rgba(0, 0, 0, 0.28)',
+    backgroundColor: 'rgba(0, 0, 0, 0.18)',
   },
   scrimSide: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.28)',
+    backgroundColor: 'rgba(0, 0, 0, 0.18)',
   },
   levelBadgeTop: {
     position: 'absolute',
