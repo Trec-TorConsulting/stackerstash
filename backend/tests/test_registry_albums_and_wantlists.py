@@ -353,6 +353,26 @@ def test_album_crud_grid_and_auto_match(api_client, user_a):
 
 
 @pytest.mark.django_db
+def test_template_suggestions_from_vault(api_client, user_a):
+    _, ws, token = user_a
+    _coin(ws, "1881-S Morgan Dollar", 1881, "S", "PCGS", "MS65")
+    _coin(ws, "1889 Morgan Dollar", 1889, "P", "PCGS", "MS63")
+    resp = api_client.get("/api/v1/registry/templates/suggestions", **_h(token, ws.id))
+    assert resp.status_code == 200
+    suggestions = resp.json()
+    morgan = next((s for s in suggestions if s["slug"] == "morgan-dollars"), None)
+    assert morgan is not None
+    assert morgan["matched_count"] == 2
+    assert morgan["slot_count"] == 96
+
+    # Starting the album removes it from suggestions
+    created = _post(api_client, "/api/v1/registry/sets/", token, {"template_id": morgan["template_id"]})
+    assert created.status_code == 201
+    after = api_client.get("/api/v1/registry/templates/suggestions", **_h(token, ws.id)).json()
+    assert not any(s["slug"] == "morgan-dollars" for s in after)
+
+
+@pytest.mark.django_db
 def test_custom_set_builder(api_client, user_a):
     user, ws, token = user_a
     _coin(ws, "2019 Silver Eagle", 2019, "", "NGC", "MS70", denomination="$1")

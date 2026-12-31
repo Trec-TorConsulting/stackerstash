@@ -638,3 +638,93 @@ def simulate_what_if(album: UserAlbumSet, candidate: dict[str, Any]) -> dict[str
         "net_cost_delta": str(net_cost),
         "persisted": False,
     }
+
+
+def suggest_templates_for_workspace(workspace: Any, *, limit: int = 6) -> list[dict[str, Any]]:
+    """
+    Evaluate active vault items against unstarted official RegistryTemplates and
+    return top matching album suggestions sorted by matched slot count.
+    """
+    from apps.registry.models import RegistryTemplate, UserAlbumSet
+
+    items = list(
+        CollectionItem.objects.filter(
+            workspace=workspace,
+            is_sample=False,
+            quantity__gt=0,
+        ).exclude(status__in=["SOLD", "DISPOSED"])
+    )
+    if not items:
+        return []
+
+    by_family: dict[str, list[CollectionItem]] = {}
+    for item in items:
+        fam = item_family(item)
+        if fam != "OTHER":
+            by_family.setdefault(fam, []).append(item)
+
+    started_template_ids = set(
+        UserAlbumSet.objects.filter(workspace=workspace, template__isnull=False).values_list(
+            "template_id", flat=True
+        )
+    )
+    templates = (
+        RegistryTemplate.objects.exclude(id__in=started_template_ids)
+        .prefetch_related("slots")
+    )
+
+    suggestions: list[dict[str, Any]] = []
+    for tpl in templates:
+        slots = list(tpl.slots.all())
+        slot_count = len(slots)
+        if slot_count == 0:
+            continue
+        pool = by_family.get(tpl.category, items)
+        if not pool:
+            continue
+
+        used_item_ids: set[Any] = set()
+        matched_titles: list[str] = []
+        matched_count = 0
+        for slot in slots:
+            crit = dict(slot.match_criteria_json or {})
+            if tpl.category and "category" not in crit:
+                crit["category"] = tpl.category
+            best_item: CollectionItem | None = None
+            best_spec = 0
+            for item in pool:
+                if item.id in used_item_ids:
+                    continue
+                spec = slot_matches(crit, item)
+                if spec is not None and spec > best_spec:
+                    best_spec = spec
+                    best_item = item
+            if best_item is not None:
+                used_item_ids.add(best_item.id)
+                matched_count += 1
+                if len(matched_titles) < 3:
+                    matched_titles.append(best_item.title)
+
+        min_required = 1 if slot_count <= 5 else 2
+        if matched_count < min_required:
+            continue
+        completion_pct = round((matched_count / slot_count) * 100.0, 1)
+        suggestions.append(
+            {
+                "template_id": str(tpl.id),
+                "slug": tpl.slug,
+                "name": tpl.name,
+                "category": tpl.category,
+                "subcategory": tpl.subcategory,
+                "description": tpl.description,
+                "matched_count": matched_count,
+                "slot_count": slot_count,
+                "completion_pct": completion_pct,
+                "sample_titles": matched_titles,
+            }
+        )
+
+    suggestions.sort(
+        key=lambda s: (-s["matched_count"], -s["completion_pct"], s["name"].lower())
+    )
+    return suggestions[:limit]
