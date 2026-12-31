@@ -1969,9 +1969,16 @@ def create_item(request, payload: ItemIn):
         attrs["variety_candidates"] = payload.variety_candidates
         item.attributes = attrs
     _apply_card_fields(item, payload.dict())
+    from apps.catalog.canonical_identity import canonicalize_collection_item
     from apps.catalog.silverback import apply_published_silverback_weight
 
     apply_published_silverback_weight(item)
+    if payload.intake_source in {
+        CollectionItem.IntakeSource.CAMERA,
+        CollectionItem.IntakeSource.UPLOAD,
+        CollectionItem.IntakeSource.CSV,
+    }:
+        canonicalize_collection_item(item)
 
     # Hydrate empty factual fields from local static reference + candidate specs
     from apps.catalog.hydration import (

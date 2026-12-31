@@ -262,3 +262,174 @@ def test_user_warning_hides_cascade_telemetry():
     assert "OCR fallback skipped" not in msg
     assert "429" not in msg
     assert "verify" in msg.lower() or "trouble" in msg.lower()
+
+
+def test_25c_silver_proof_state_quarter_not_mislabeled_as_ase():
+    cand = _normalize_candidate(
+        {
+            "category": "SLAB",
+            "title": "1999-S American Silver Eagle",
+            "series": "American Silver Eagle",
+            "year": "1999",
+            "mint_mark": "S",
+            "denomination": "$1",
+            "grading_service": "PCGS",
+            "cert_number": "54158729",
+            "grade": "PR69 DCAM",
+            "metal_type": "SILVER",
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "purity": 0.999,
+            "notes": "1999-S, Silver, 25C, PCGS PR69DCAM",
+        },
+        ocr_text="1999-S 25C\nPCGS PR69DCAM\nPennsylvania\nSilver\n913000.69/54158729",
+    )
+    assert cand["title"] == "1999-S Pennsylvania State Quarter"
+    assert cand["series"] == "50 State Quarters"
+    assert cand["denomination"] == "25 Cents"
+    assert cand["metal_type"] == "SILVER"
+    assert float(cand["purity"]) == 0.9
+    assert float(cand["weight_value"]) == 6.25
+    assert cand["weight_unit"] == "G"
+
+
+def test_25c_silver_proof_without_state_ocr_corrects_ase_to_washington_quarter():
+    cand = _normalize_candidate(
+        {
+            "category": "SLAB",
+            "title": "1999-S American Silver Eagle",
+            "series": "American Silver Eagle",
+            "year": "1999",
+            "mint_mark": "S",
+            "denomination": "$1",
+            "grading_service": "PCGS",
+            "cert_number": "54158729",
+            "grade": "PR69 DCAM",
+            "metal_type": "SILVER",
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "purity": 0.999,
+            "notes": "Series: American Silver Eagle\nGrade: PR69 DCAM\n1999-S, Silver, 25C, PCGS PR69DCAM",
+        }
+    )
+    assert cand["title"] == "1999-S Washington Quarter"
+    assert cand["series"] == "Washington Quarter"
+    assert cand["denomination"] == "25 Cents"
+    assert cand["metal_type"] == "SILVER"
+    assert float(cand["purity"]) == 0.9
+    assert float(cand["weight_value"]) == 6.25
+    assert cand["weight_unit"] == "G"
+
+
+def test_2020_s_silver_proof_quarter_not_ase_uses_999_silver():
+    cand = _normalize_candidate(
+        {
+            "category": "SLAB",
+            "title": "2020-S American Silver Eagle",
+            "series": "American Silver Eagle",
+            "year": "2020",
+            "mint_mark": "S",
+            "denomination": "$1",
+            "grading_service": "PCGS",
+            "grade": "PR70 DCAM",
+            "metal_type": "SILVER",
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "purity": 0.999,
+            "notes": "2020-S, Silver, 25C, PCGS PR70DCAM",
+        }
+    )
+    assert cand["series"] == "Washington Quarter"
+    assert cand["denomination"] == "25 Cents"
+    assert cand["metal_type"] == "SILVER"
+    assert float(cand["purity"]) == 0.999
+    assert float(cand["weight_value"]) == 6.343
+    assert cand["weight_unit"] == "G"
+
+
+def test_vault_audit_ase_corrupted_weights_and_us_circulating_unit_errors():
+    # 1. ASE with 0.01 ozt and wrong series
+    ase1 = _normalize_candidate(
+        {
+            "category": "SLAB",
+            "title": "2005 American Silver Eagle",
+            "series": "American Gold Eagle",
+            "year": "2005",
+            "metal_type": "SILVER",
+            "weight_value": 0.01,
+            "weight_unit": "OZ_T",
+            "purity": 0.999,
+        }
+    )
+    assert ase1["series"] == "American Silver Eagle"
+    assert float(ase1["weight_value"]) == 1.0
+    assert ase1["weight_unit"] == "OZ_T"
+    assert float(ase1["purity"]) == 0.999
+
+    # 2. ASE with 1 oz AVDP
+    ase2 = _normalize_candidate(
+        {
+            "category": "SLAB",
+            "title": "2026 American Silver Eagle",
+            "series": "American Silver Eagle",
+            "year": "2026",
+            "metal_type": "SILVER",
+            "weight_value": 1.0,
+            "weight_unit": "OZ_AVDP",
+            "purity": 0.999,
+        }
+    )
+    assert ase2["weight_unit"] == "OZ_T"
+    assert float(ase2["weight_value"]) == 1.0
+
+    # 3. 1946 Roosevelt Dime with 5 oz -> 2.5 g 90% silver
+    dime = _normalize_candidate(
+        {
+            "category": "COIN",
+            "title": "1946 Roosevelt Dime",
+            "series": "Roosevelt Dime",
+            "year": "1946",
+            "denomination": "10 Cents",
+            "metal_type": "SILVER",
+            "weight_value": 5.0,
+            "weight_unit": "OZ_T",
+        }
+    )
+    assert float(dime["weight_value"]) == 2.5
+    assert dime["weight_unit"] == "G"
+    assert float(dime["purity"]) == 0.9
+
+    # 4. 1983-S Washington Quarter with 2.5 oz -> 5.67 g clad
+    qtr = _normalize_candidate(
+        {
+            "category": "SLAB",
+            "title": "1983-S Washington Quarter",
+            "series": "Washington Quarter",
+            "year": "1983",
+            "mint_mark": "S",
+            "denomination": "25 Cents",
+            "weight_value": 2.5,
+            "weight_unit": "OZ_T",
+        }
+    )
+    assert float(qtr["weight_value"]) == 5.67
+    assert qtr["weight_unit"] == "G"
+    assert qtr["metal_type"] == "NONE"
+
+    # 5. 1976 Eisenhower Dollar with 22.68 g and 0.999 purity -> clad NONE
+    ike = _normalize_candidate(
+        {
+            "category": "COIN",
+            "title": "1976 Eisenhower Dollar",
+            "series": "Eisenhower Dollar",
+            "year": "1976",
+            "denomination": "$1",
+            "metal_type": "SILVER",
+            "weight_value": 22.68,
+            "weight_unit": "G",
+            "purity": 0.999,
+        }
+    )
+    assert ike["metal_type"] == "NONE"
+    assert float(ike["purity"]) == 0.0
+    assert float(ike["weight_value"]) == 22.68

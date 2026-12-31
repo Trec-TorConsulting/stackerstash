@@ -164,3 +164,35 @@ Canonical identity normalization SHALL NOT classify a coin as American Silver Ea
 #### Scenario: Pre-1986 year on American Silver Eagle
 - **WHEN** a 1983 coin is passed to canonicalization as an American Silver Eagle
 - **THEN** the impossible `American Silver Eagle` series is cleared and 1 oz `.999` ASE standardization is not applied
+
+### Requirement: Sovereign bullion series reject fractional U.S. denominations
+Canonical identity normalization SHALL NOT classify a coin as American Silver Eagle, American Gold Eagle, or American Gold Buffalo when fractional U.S. coin cues (`25C`, `10C`, `50C`, `5C`, `1C`, `Quarter`, `Dime`, `Half Dollar`, `Nickel`, `Cent`) appear in denomination, notes, or OCR text. When a `25C` quarter (including a 1999–2008 State Quarter Silver Proof) is misclassified as an American Silver Eagle, canonicalization SHALL re-route it to `50 State Quarters` (when a state name is present for 1999–2008) or `Washington Quarter` with `25 Cents` denomination and accurate silver (`6.25 g` at `0.900` for 1992–2018 or pre-1965; `6.343 g` at `0.999` for 2019+) or clad (`5.67 g`) specs.
+
+#### Scenario: 1999-S 25C Silver Proof mislabeled as American Silver Eagle
+- **WHEN** a `1999-S` PCGS slab with `25C`, `Silver`, and `Pennsylvania` cues is passed as `American Silver Eagle`
+- **THEN** it is re-routed to `1999-S Pennsylvania State Quarter` (`50 State Quarters`, `25 Cents`, `6.25 g`, `0.900` silver)
+
+### Requirement: Sovereign bullion 1 oz weight and unit standardization
+When an item or candidate is unambiguously a 1 oz sovereign bullion coin (such as American Silver Eagle, American Gold Eagle, or American Gold Buffalo) and lacks fractional/multi-oz qualifiers, canonicalization SHALL normalize corrupted weights/units (such as `0.01 ozt`, `1 oz AVDP`, or `36 g`) to `1.0 OZ_T` with the canonical series and fineness (`0.999` silver for ASE).
+
+#### Scenario: ASE with avoirdupois or corrupted weight
+- **WHEN** an American Silver Eagle has `1 OZ_AVDP` or `0.01 OZ_T` or `36 G`
+- **THEN** canonicalization normalizes it to `1.0 OZ_T` at `0.999` silver
+
+### Requirement: U.S. circulating and silver proof coin weight and metal canonicalization
+Canonicalization and repair SHALL enforce standard mint weights in grams (`G`) and accurate metal/purity for U.S. circulating coins (Dimes, Nickels, Quarters, Half Dollars, Eisenhower Dollars, Indian Head/Lincoln Cents) so that `oz`/`ozt` unit errors, `0.999` over-purities on clad/40% Eisenhower dollars, and missing silver specs on 1965–1970 40% halves or 1992+ Silver Proof quarters are corrected.
+
+#### Scenario: Clad quarter or nickel with ounce unit error
+- **WHEN** a `1983-S Washington Quarter` has `2.5 OZ_T` or a `1980-S Jefferson Nickel` has `2.5 OZ_T`
+- **THEN** weight is normalized to `5.67 G` (quarter) or `5.00 G` (nickel) with `NONE` metal and `0` purity
+
+#### Scenario: Eisenhower Dollar clad vs 40% silver
+- **WHEN** a `1976 Eisenhower Dollar` has `22.68 g` weight marked as `0.999` silver
+- **THEN** it is corrected to clad (`NONE` metal, `0` purity, `22.68 G`), never `0.999` fine silver
+
+### Requirement: PCGS composite cert parsing across server and clients
+Across backend, web frontend, and iOS offline/scan pipelines, PCGS composite strings of the form `<spec>.<grade>/<cert>` SHALL extract only the post-slash certification digits (`<cert>`) as `cert_number` and SHALL NOT treat the pre-slash PCGS coin/spec number as the certification number.
+
+#### Scenario: PCGS composite barcode or OCR
+- **WHEN** a PCGS slab yields `855030.69/47336502` or `913000.69/54158729`
+- **THEN** `cert_number` is `47336502` or `54158729` respectively

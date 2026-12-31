@@ -40,6 +40,34 @@ _ASE_RE = re.compile(
     r"\b(?:AMERICAN\s+SILVER\s+EAGLE|SILVER\s+EAGLE)\b|\bASE\b",
     re.I,
 )
+_FRACTIONAL_QUARTER_RE = re.compile(
+    r"\b(?:25\s*C|25\s*CENTS?|QUARTER\s+DOLLAR|STATE\s+QUARTER|WASHINGTON\s+QUARTER|"
+    r"STANDING\s+LIBERTY\s+QUARTER|ATB\s+QUARTER|AMERICA\s+THE\s+BEAUTIFUL)\b",
+    re.I,
+)
+_FRACTIONAL_US_DENOM_RE = re.compile(
+    r"\b(?:50\s*C|50\s*CENTS?|HALF\s+DOLLAR|25\s*C|25\s*CENTS?|QUARTER\s+DOLLAR|"
+    r"STATE\s+QUARTER|WASHINGTON\s+QUARTER|10\s*C|10\s*CENTS?|ONE\s+DIME|"
+    r"ROOSEVELT\s+DIME|MERCURY\s+DIME|5\s*C|5\s*CENTS?|FIVE\s+CENTS?|"
+    r"JEFFERSON\s+NICKEL|BUFFALO\s+NICKEL|1\s*C|1\s*CENT|ONE\s+CENT|LINCOLN\s+CENT)\b",
+    re.I,
+)
+_US_STATE_NAMES = (
+    "Delaware", "Pennsylvania", "New Jersey", "Georgia", "Connecticut",
+    "Massachusetts", "Maryland", "South Carolina", "New Hampshire", "Virginia",
+    "New York", "North Carolina", "Rhode Island", "Vermont", "Kentucky",
+    "Tennessee", "Ohio", "Louisiana", "Indiana", "Mississippi",
+    "Illinois", "Alabama", "Maine", "Missouri", "Arkansas",
+    "Michigan", "Florida", "Texas", "Iowa", "Wisconsin",
+    "California", "Minnesota", "Oregon", "Kansas", "West Virginia",
+    "Nevada", "Nebraska", "Colorado", "North Dakota", "South Dakota",
+    "Montana", "Washington", "Idaho", "Wyoming", "Utah",
+    "Oklahoma", "New Mexico", "Arizona", "Alaska", "Hawaii",
+)
+_US_STATE_RE = re.compile(
+    r"\b(" + "|".join(re.escape(s) for s in _US_STATE_NAMES) + r")\b",
+    re.I,
+)
 _AGE_RE = re.compile(
     r"\b(?:AMERICAN\s+GOLD\s+EAGLE|GOLD\s+EAGLE)\b",
     re.I,
@@ -186,6 +214,22 @@ def _is_standard_1oz_weight(weight_value: Any, weight_unit: str) -> bool:
     return False
 
 
+def _is_corrupted_1oz_bullion_weight(weight_value: Any, weight_unit: str) -> bool:
+    """Detect common mis-scans on 1 oz sovereign bullion (e.g. 0.01 ozt, 1 oz AVDP, 36 g)."""
+    try:
+        wt = float(weight_value or 0)
+    except (TypeError, ValueError):
+        return True
+    unit = str(weight_unit or "OZ_T").upper()
+    if unit == "OZ_AVDP" and 0.9 <= wt <= 1.1:
+        return True
+    if unit in {"OZ_T", "OZT", "OZ"} and 0 < wt <= 0.05:
+        return True
+    if unit == "G" and 25.0 <= wt <= 40.0:
+        return True
+    return False
+
+
 def _variant_labels(
     *,
     blob: str,
@@ -226,7 +270,11 @@ def _canonical_bullion_family(
     year: str = "",
 ) -> dict[str, Any] | None:
     blob = " ".join(p for p in (title, series, notes) if p)
-    if _MULTI_COIN_OR_CUSTOM_RE.search(title) or _FRACTIONAL_OR_MULTI_OZ_RE.search(blob):
+    if (
+        _MULTI_COIN_OR_CUSTOM_RE.search(title)
+        or _FRACTIONAL_OR_MULTI_OZ_RE.search(blob)
+        or _FRACTIONAL_US_DENOM_RE.search(f"{blob} {denomination}")
+    ):
         return None
     yr_int = int(year) if str(year or "").strip().isdigit() else None
 
@@ -607,13 +655,26 @@ def canonicalize_identity_candidate(
         cand["diameter_mm"] = 24.26
         cand["composition"] = "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)"
 
-    # Pre-1965 90% Silver US dimes/quarters/halves missing weight specs
+    # Pre-1965 90% Silver US dimes/quarters/halves (fix missing or erroneous oz/gram weights)
     if (
         is_us_coin_ctx
         and year_norm.isdigit()
         and 1873 <= int(year_norm) <= 1964
         and denom_s.strip().upper() in {"10C", "10 CENTS", "DIME", "25C", "25 CENTS", "QUARTER", "50C", "50 CENTS", "HALF DOLLAR"}
-        and (not cand.get("weight_value") or float(cand.get("weight_value") or 0) <= 0)
+        and (
+            not cand.get("weight_value")
+            or float(cand.get("weight_value") or 0) <= 0
+            or str(cand.get("weight_unit") or "").upper() in {"OZ_T", "OZT", "OZ", "OZ_AVDP"}
+            or float(cand.get("purity") or 0) <= 0
+            or (
+                denom_s.strip().upper() in {"25C", "25 CENTS", "QUARTER"}
+                and abs(float(cand.get("weight_value") or 0) - 6.25) > 0.25
+            )
+            or (
+                denom_s.strip().upper() in {"10C", "10 CENTS", "DIME"}
+                and abs(float(cand.get("weight_value") or 0) - 2.5) > 0.2
+            )
+        )
     ):
         d_u = denom_s.strip().upper()
         yr_int = int(year_norm)
@@ -641,6 +702,139 @@ def canonicalize_identity_candidate(
         else:
             cand["weight_value"] = 12.5
             cand["gross_weight_grams"] = 12.5
+
+    # Modern US circulating coins with oz/ozt unit errors, missing specs, or Eisenhower 0.999 silver errors
+    if is_us_coin_ctx:
+        d_u = denom_s.strip().upper()
+        yr_int = int(year_norm) if year_norm.isdigit() else None
+        wt_unit_u = str(cand.get("weight_unit") or "").upper()
+        wt_val_f = float(cand.get("weight_value") or 0)
+        has_oz_unit_err = wt_unit_u in {"OZ_T", "OZT", "OZ", "OZ_AVDP"} and wt_val_f > 0
+        is_silver_proof = bool(
+            re.search(r"\bSILVER\b", f"{title_s} {notes_s} {ocr_text}", re.I)
+            and not re.search(r"\bCLAD\b", f"{title_s} {notes_s}", re.I)
+        )
+
+        # 1965-1970 40% Silver Kennedy Half Dollar
+        if (
+            d_u in {"50C", "50 CENTS", "HALF DOLLAR"}
+            and yr_int is not None
+            and 1965 <= yr_int <= 1970
+        ):
+            cand["country"] = "United States"
+            cand["mint_or_refiner"] = "U.S. Mint"
+            cand["metal_type"] = "SILVER"
+            cand["purity"] = 0.400
+            cand["weight_value"] = 11.5
+            cand["weight_unit"] = "G"
+            cand["gross_weight_grams"] = 11.5
+            cand["composition"] = "40% Silver, 60% Copper"
+        # 1971+ Clad Half Dollar (when not silver proof and weight is oz/missing/off)
+        elif (
+            d_u in {"50C", "50 CENTS", "HALF DOLLAR"}
+            and yr_int is not None
+            and yr_int >= 1971
+            and not is_silver_proof
+            and (has_oz_unit_err or wt_val_f <= 0 or wt_val_f > 13.0)
+        ):
+            cand["country"] = "United States"
+            cand["mint_or_refiner"] = "U.S. Mint"
+            cand["metal_type"] = "NONE"
+            cand["purity"] = 0.0
+            cand["weight_value"] = 11.34
+            cand["weight_unit"] = "G"
+            cand["gross_weight_grams"] = 11.34
+            cand["composition"] = "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)"
+        # 1992+ Silver Proof Quarter
+        elif (
+            d_u in {"25C", "25 CENTS", "QUARTER"}
+            and yr_int is not None
+            and yr_int >= 1992
+            and is_silver_proof
+            and (has_oz_unit_err or wt_val_f <= 0 or float(cand.get("purity") or 0) <= 0)
+        ):
+            cand["country"] = "United States"
+            cand["mint_or_refiner"] = "U.S. Mint"
+            cand["metal_type"] = "SILVER"
+            cand["weight_unit"] = "G"
+            if yr_int >= 2019:
+                cand["purity"] = 0.999
+                cand["weight_value"] = 6.343
+                cand["gross_weight_grams"] = 6.343
+                cand["composition"] = "99.9% Silver"
+            else:
+                cand["purity"] = 0.900
+                cand["weight_value"] = 6.25
+                cand["gross_weight_grams"] = 6.25
+                cand["composition"] = "90% Silver, 10% Copper"
+        # 1965+ Clad Quarter with oz unit error
+        elif (
+            d_u in {"25C", "25 CENTS", "QUARTER"}
+            and yr_int is not None
+            and yr_int >= 1965
+            and not is_silver_proof
+            and (has_oz_unit_err or wt_val_f <= 0)
+        ):
+            cand["country"] = "United States"
+            cand["mint_or_refiner"] = "U.S. Mint"
+            cand["metal_type"] = "NONE"
+            cand["purity"] = 0.0
+            cand["weight_value"] = 5.67
+            cand["weight_unit"] = "G"
+            cand["gross_weight_grams"] = 5.67
+            cand["composition"] = "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)"
+        # Non-war US Nickels (5.00 g clad)
+        elif (
+            d_u in {"5C", "5 CENTS", "NICKEL", "FIVE CENTS"}
+            and not (yr_int is not None and 1942 <= yr_int <= 1945 and is_silver_proof)
+            and (has_oz_unit_err or wt_val_f <= 0)
+        ):
+            cand["country"] = "United States"
+            cand["mint_or_refiner"] = "U.S. Mint"
+            cand["metal_type"] = "NONE"
+            cand["purity"] = 0.0
+            cand["weight_value"] = 5.0
+            cand["weight_unit"] = "G"
+            cand["gross_weight_grams"] = 5.0
+        # 1971-1978 Eisenhower Dollar: clad (22.68g) or 40% silver S-mint (24.59g), never 0.999
+        elif "eisenhower" in f"{title_s} {series_s}".lower() and (
+            float(cand.get("purity") or 0) > 0.5
+            or wt_val_f <= 0
+            or wt_val_f < 10.0
+            or has_oz_unit_err
+        ):
+            cand["country"] = "United States"
+            cand["mint_or_refiner"] = "U.S. Mint"
+            cand["denomination"] = "$1"
+            if is_silver_proof and str(cand.get("mint_mark") or "").upper() == "S":
+                cand["metal_type"] = "SILVER"
+                cand["purity"] = 0.400
+                cand["weight_value"] = 24.59
+                cand["weight_unit"] = "G"
+                cand["gross_weight_grams"] = 24.59
+                cand["composition"] = "40% Silver, 60% Copper"
+            else:
+                cand["metal_type"] = "NONE"
+                cand["purity"] = 0.0
+                cand["weight_value"] = 22.68
+                cand["weight_unit"] = "G"
+                cand["gross_weight_grams"] = 22.68
+                cand["composition"] = "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)"
+        # Indian Head / pre-1982 copper cent with oz unit error
+        elif (
+            ("indian head" in f"{title_s} {series_s}".lower() or d_u in {"1C", "1 CENT", "CENT"})
+            and (yr_int is None or yr_int < 1982)
+            and yr_int != 1943
+            and has_oz_unit_err
+        ):
+            cand["country"] = "United States"
+            cand["mint_or_refiner"] = "U.S. Mint"
+            cand["denomination"] = "1 Cent"
+            cand["metal_type"] = "NONE"
+            cand["purity"] = 0.0
+            cand["weight_value"] = 3.11
+            cand["weight_unit"] = "G"
+            cand["gross_weight_grams"] = 3.11
 
     if _is_2026_semiquincentennial_half(full_coin_blob, year_norm, denom_s):
         cand["category"] = "SLAB" if safe_srv != "NONE" else "COIN"
@@ -727,6 +921,95 @@ def canonicalize_identity_candidate(
             cand["title"] = cleaned_ase or year_norm
             title_s = cand["title"]
 
+    # Guard fractional US coins (e.g. 25C Quarter) mislabeled as American Silver Eagle.
+    if _ASE_RE.search(f"{title_s} {series_s}") and _FRACTIONAL_US_DENOM_RE.search(
+        f"{denom_s} {notes_s} {ocr_text}"
+    ):
+        evidence_blob = f"{notes_s} {ocr_text}"
+        yr_int = int(year_norm) if year_norm.isdigit() else None
+        if _FRACTIONAL_QUARTER_RE.search(f"{denom_s} {evidence_blob}"):
+            cand["country"] = "United States"
+            cand["mint_or_refiner"] = "U.S. Mint"
+            cand["denomination"] = "25 Cents"
+            matched_state = ""
+            if yr_int is not None and 1999 <= yr_int <= 2008:
+                sm = _US_STATE_RE.search(evidence_blob)
+                if sm and not (
+                    sm.group(1).lower() == "washington" and yr_int != 2007
+                ):
+                    matched_state = next(
+                        (s for s in _US_STATE_NAMES if s.lower() == sm.group(1).lower()),
+                        "",
+                    )
+            if matched_state:
+                cand["series"] = "50 State Quarters"
+                title_series = f"{matched_state} State Quarter"
+            else:
+                cand["series"] = "Washington Quarter"
+                title_series = "Washington Quarter"
+
+            is_silver_cue = bool(
+                re.search(r"\bSILVER\b", f"{evidence_blob} {cand.get('grade') or ''}", re.I)
+            )
+            if yr_int is not None and yr_int <= 1964:
+                cand["metal_type"] = "SILVER"
+                cand["purity"] = 0.900
+                cand["weight_value"] = 6.25
+                cand["weight_unit"] = "G"
+                cand["gross_weight_grams"] = 6.25
+                cand["composition"] = "90% Silver, 10% Copper"
+            elif yr_int == 1976 and is_silver_cue:
+                cand["metal_type"] = "SILVER"
+                cand["purity"] = 0.400
+                cand["weight_value"] = 5.75
+                cand["weight_unit"] = "G"
+                cand["gross_weight_grams"] = 5.75
+                cand["composition"] = "40% Silver, 60% Copper"
+            elif yr_int is not None and yr_int >= 2019 and is_silver_cue:
+                cand["metal_type"] = "SILVER"
+                cand["purity"] = 0.999
+                cand["weight_value"] = 6.343
+                cand["weight_unit"] = "G"
+                cand["gross_weight_grams"] = 6.343
+                cand["composition"] = "99.9% Silver"
+            elif yr_int is not None and 1992 <= yr_int <= 2018 and is_silver_cue:
+                cand["metal_type"] = "SILVER"
+                cand["purity"] = 0.900
+                cand["weight_value"] = 6.25
+                cand["weight_unit"] = "G"
+                cand["gross_weight_grams"] = 6.25
+                cand["composition"] = "90% Silver, 10% Copper"
+            else:
+                cand["metal_type"] = "NONE"
+                cand["purity"] = 0.0
+                cand["weight_value"] = 5.67
+                cand["weight_unit"] = "G"
+                cand["gross_weight_grams"] = 5.67
+                cand["composition"] = "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)"
+            cand["diameter_mm"] = 24.26
+            cand["edge_type"] = "Reeded"
+            cand["title"] = build_canonical_title_for_family(
+                year=year_norm,
+                mint_mark=str(cand.get("mint_mark") or ""),
+                title_series=title_series,
+                variants=variants,
+            )
+            return cand
+
+        if _ASE_RE.search(series_s):
+            cand["series"] = ""
+            series_s = ""
+        if _ASE_RE.search(title_s):
+            cleaned_ase = _ASE_RE.sub("", title_s).strip(" -–—")
+            cand["title"] = cleaned_ase or year_norm
+            title_s = cand["title"]
+        if str(cand.get("weight_unit") or "").upper() == "OZ_T" and _is_standard_1oz_weight(
+            cand.get("weight_value"), "OZ_T"
+        ):
+            cand["weight_value"] = 0.0
+            cand["weight_unit"] = "G"
+            cand["purity"] = 0.0
+
     # 6. Standardize 1 oz sovereign bullion families (e.g. 2026 American Silver Eagle)
     family = _canonical_bullion_family(
         title=title_s,
@@ -736,7 +1019,10 @@ def canonicalize_identity_candidate(
         metal_type=metal_s,
         year=year_norm,
     )
-    if family and _is_standard_1oz_weight(cand.get("weight_value"), str(cand.get("weight_unit") or "OZ_T")):
+    if family and (
+        _is_standard_1oz_weight(cand.get("weight_value"), str(cand.get("weight_unit") or "OZ_T"))
+        or _is_corrupted_1oz_bullion_weight(cand.get("weight_value"), str(cand.get("weight_unit") or "OZ_T"))
+    ):
         cand["country"] = family["country"]
         cand["mint_or_refiner"] = family["mint_or_refiner"]
         if family["denomination"]:

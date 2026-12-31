@@ -1,4 +1,5 @@
 /** Best-of-both merge for Front + Back identify candidates (mirrors backend identify_merge). */
+import { canonicalizeClientCandidate } from "./canonicalIdentity";
 
 export type FieldConflict = {
   field: string;
@@ -168,5 +169,9 @@ export function mergeIdentifyFaces(
 
   merged.ai_confidence = Math.max(Number(f.ai_confidence || 0), Number(b.ai_confidence || 0));
   merged.field_confidences = confidences;
-  return { merged, conflicts, field_confidences: confidences };
+  return {
+    merged: canonicalizeClientCandidate(merged),
+    conflicts,
+    field_confidences: confidences,
+  };
 }

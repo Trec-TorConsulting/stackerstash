@@ -37,13 +37,18 @@ def normalize_item_metadata(item: CollectionItem, spot_map: dict[str, Decimal]) 
     yr = _parse_year_int(item.year)
     old_melt = item.melt_value_unit
 
-    # 1. Strip .grade suffix from PCGS cert numbers (e.g. 855030.69 -> 855030)
+    # 1. Recover real post-slash PCGS cert from serial_number/notes if cert_number holds the spec prefix
     if item.grading_service == "PCGS" and item.cert_number:
         m = PCGS_DOT_CERT_RE.match(item.cert_number.strip())
         if m:
             clean_cert, suffix_grade = m.group(1), m.group(2)
-            item.cert_number = clean_cert
-            changes.append(f"cert:{m.group(0)}->{clean_cert}")
+            serial = str(getattr(item, "serial_number", "") or "").strip()
+            if re.fullmatch(r"\d{7,9}", serial):
+                item.cert_number = serial
+                changes.append(f"cert:{m.group(0)}->{serial}")
+            else:
+                item.cert_number = clean_cert
+                changes.append(f"cert:{m.group(0)}->{clean_cert}")
             if not (item.grade or "").strip():
                 item.grade = f"MS{suffix_grade}"
                 changes.append(f"grade:->MS{suffix_grade}")
