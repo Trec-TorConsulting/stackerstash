@@ -12,6 +12,11 @@ from apps.catalog.image_processing import (
     process_item_image,
     rotate_item_image,
 )
+from apps.catalog.image_variants import (
+    apply_variants,
+    delete_variant_files,
+    variant_storage_names,
+)
 from apps.catalog.models import CollectionItem, ItemPhoto
 from apps.valuation.services import get_latest_spot_map
 
@@ -198,6 +203,7 @@ class Command(BaseCommand):
                     )
                     if apply_changes:
                         with transaction.atomic():
+                            old_variants = variant_storage_names(photo)
                             if not photo.original_image:
                                 photo.original_image.save(
                                     f"orig-{photo.label.lower()}.png",
@@ -220,7 +226,10 @@ class Command(BaseCommand):
                                 )
                             except Exception:
                                 pass
+                            apply_variants(photo, proc_bytes)
                             photo.save()
+                            if old_variants:
+                                delete_variant_files(photo.image.storage, old_variants)
                 except Exception as exc:
                     self.stderr.write(f"PHOTO ERR [{item.id}] {photo.label}: {exc}")
 
