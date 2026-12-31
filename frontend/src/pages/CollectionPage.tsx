@@ -502,7 +502,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const rowVirtualizer = useVirtualizer({
     count: viewMode === "grid" ? gridRows.length : items.length,
     getScrollElement: () => scrollContainerRef.current,
-    estimateSize: () => (viewMode === "grid" ? 440 : 52),
+    estimateSize: () => (viewMode === "grid" ? 440 : 60),
     overscan: 5,
     enabled: shouldVirtualize,
   });
@@ -1221,7 +1221,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
           }`}
         >
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-800 text-xs uppercase text-slate-400">
+            <thead className="sticky top-0 z-10 bg-slate-900 border-b border-slate-800 text-xs uppercase text-slate-400">
               <tr>
                 {canEdit && (
                   <th className="py-3 px-4 w-10">
@@ -1244,54 +1244,84 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/70">
-              {(shouldVirtualize
-                ? rowVirtualizer.getVirtualItems().map((vr) => items[vr.index]).filter(Boolean)
-                : items
-              ).map((item) => {
-                const isSelected = selectedIds.has(item.id);
+              {(() => {
+                const virtualRows = shouldVirtualize ? rowVirtualizer.getVirtualItems() : [];
+                const paddingTop = virtualRows.length > 0 ? virtualRows[0].start : 0;
+                const lastVr = virtualRows[virtualRows.length - 1];
+                const lastEnd = lastVr ? (lastVr.end ?? lastVr.start + lastVr.size) : 0;
+                const paddingBottom =
+                  virtualRows.length > 0
+                    ? Math.max(0, rowVirtualizer.getTotalSize() - lastEnd)
+                    : 0;
+                const visibleEntries = shouldVirtualize
+                  ? virtualRows
+                      .map((vr) => ({ item: items[vr.index], index: vr.index }))
+                      .filter((entry): entry is { item: CollectionItem; index: number } => Boolean(entry.item))
+                  : items.map((item, index) => ({ item, index }));
+                const colCount = canEdit ? 8 : 7;
+
                 return (
-                  <tr
-                    key={item.id}
-                    className={`hover:bg-slate-800/40 ${isSelected ? "bg-amber-500/5" : ""}`}
-                  >
-                    {canEdit && (
-                      <td className="py-3 px-4">
-                        <input
-                          type="checkbox"
-                          aria-label={`Select ${item.title}`}
-                          checked={isSelected}
-                          onChange={() => toggleSelect(item.id)}
-                          className="rounded border-slate-700 bg-slate-950 text-amber-500"
-                        />
-                      </td>
+                  <>
+                    {paddingTop > 0 && (
+                      <tr aria-hidden="true">
+                        <td colSpan={colCount} style={{ height: `${paddingTop}px`, padding: 0, border: 0 }} />
+                      </tr>
                     )}
-                    <td className="py-3 px-4 font-medium">
-                      <Link to={`/items/${item.id}`} className="hover:text-amber-300">
-                        {item.title}
-                      </Link>
-                      {formatEnteredWeight(item) && (
-                        <div className="text-[11px] text-slate-400" data-testid="item-weight">
-                          {formatEnteredWeight(item)}
-                        </div>
-                      )}
-                    </td>
-                    <td className="py-3 px-4 text-slate-400">{CATEGORY_LABELS[item.category]}</td>
-                    <td className="py-3 px-4 text-slate-400 font-mono text-xs">
-                      {item.grading_service !== "NONE"
-                        ? `${item.grading_service} ${item.grade} ${item.cert_number ? `#${item.cert_number}` : ""}`.trim()
-                        : "Raw"}
-                    </td>
-                    <td className="py-3 px-4 text-slate-400">{item.container_name ? maskLocation(item.container_name) : "—"}</td>
-                    <td className="py-3 px-4 text-right font-mono">{item.quantity}</td>
-                    <td className="py-3 px-4 text-right font-mono text-slate-300">
-                      {item.melt_incomplete ? "Melt incomplete" : maskMoney(formatUsd(item.total_melt_value))}
-                    </td>
-                    <td className="py-3 px-4 text-right font-mono font-semibold text-amber-300">
-                      {maskMoney(formatUsd(item.total_market_value))}
-                    </td>
-                  </tr>
+                    {visibleEntries.map(({ item, index }) => {
+                      const isSelected = selectedIds.has(item.id);
+                      return (
+                        <tr
+                          key={item.id}
+                          data-index={index}
+                          ref={shouldVirtualize ? rowVirtualizer.measureElement : undefined}
+                          className={`hover:bg-slate-800/40 ${isSelected ? "bg-amber-500/5" : ""}`}
+                        >
+                          {canEdit && (
+                            <td className="py-3 px-4">
+                              <input
+                                type="checkbox"
+                                aria-label={`Select ${item.title}`}
+                                checked={isSelected}
+                                onChange={() => toggleSelect(item.id)}
+                                className="rounded border-slate-700 bg-slate-950 text-amber-500"
+                              />
+                            </td>
+                          )}
+                          <td className="py-3 px-4 font-medium">
+                            <Link to={`/items/${item.id}`} className="hover:text-amber-300">
+                              {item.title}
+                            </Link>
+                            {formatEnteredWeight(item) && (
+                              <div className="text-[11px] text-slate-400" data-testid="item-weight">
+                                {formatEnteredWeight(item)}
+                              </div>
+                            )}
+                          </td>
+                          <td className="py-3 px-4 text-slate-400">{CATEGORY_LABELS[item.category]}</td>
+                          <td className="py-3 px-4 text-slate-400 font-mono text-xs">
+                            {item.grading_service !== "NONE"
+                              ? `${item.grading_service} ${item.grade} ${item.cert_number ? `#${item.cert_number}` : ""}`.trim()
+                              : "Raw"}
+                          </td>
+                          <td className="py-3 px-4 text-slate-400">{item.container_name ? maskLocation(item.container_name) : "—"}</td>
+                          <td className="py-3 px-4 text-right font-mono">{item.quantity}</td>
+                          <td className="py-3 px-4 text-right font-mono text-slate-300">
+                            {item.melt_incomplete ? "Melt incomplete" : maskMoney(formatUsd(item.total_melt_value))}
+                          </td>
+                          <td className="py-3 px-4 text-right font-mono font-semibold text-amber-300">
+                            {maskMoney(formatUsd(item.total_market_value))}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    {paddingBottom > 0 && (
+                      <tr aria-hidden="true">
+                        <td colSpan={colCount} style={{ height: `${paddingBottom}px`, padding: 0, border: 0 }} />
+                      </tr>
+                    )}
+                  </>
                 );
-              })}
+              })()}
             </tbody>
           </table>
         </div>
