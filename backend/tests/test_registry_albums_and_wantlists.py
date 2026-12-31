@@ -316,6 +316,8 @@ def test_templates_endpoint_lists_and_details(api_client, user_a):
     resp = api_client.get("/api/v1/registry/templates", **_h(token))
     assert resp.status_code == 200
     data = resp.json()
+    names = [t["name"] for t in data]
+    assert names == sorted(names, key=str.lower)
     assert {t["slug"] for t in data} >= {"morgan-dollars", "lincoln-cents"}
     morgan = next(t for t in data if t["slug"] == "morgan-dollars")
     assert morgan["slot_count"] == 96
