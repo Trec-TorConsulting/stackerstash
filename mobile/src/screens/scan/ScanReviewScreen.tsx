@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api, ApiError, SpotCheckItem, VisionIdentifyCandidate } from '../../services/api';
+import { canonicalizeClientCandidate } from '../../lib/canonicalIdentity';
 import { DieMarkerOverlay } from '../../components/DieMarkerOverlay';
 import { PmdTriageWizard } from '../../components/PmdTriageWizard';
 import { GradingModifiersSection, type GradingModifiersValue } from '../../components/GradingModifiersSection';
@@ -715,9 +716,12 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
 
   // Apply candidate metadata to form (never auto-creates vault items)
   const applyCandidate = (
-    candidate: VisionIdentifyCandidate,
+    rawCandidate: VisionIdentifyCandidate,
     opts?: { preserveCert?: boolean },
   ) => {
+    const candidate = canonicalizeClientCandidate(
+      rawCandidate as unknown as Record<string, unknown>,
+    ) as unknown as VisionIdentifyCandidate;
     if (candidate.title || candidate.name) {
       setName((candidate.title || candidate.name || '').trim());
     }
@@ -781,7 +785,10 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
         setGradingService(rawService);
       }
       if (candidate.grade) setGrade(candidate.grade);
-      if (candidate.cert_number) setCertNumber(candidate.cert_number);
+      if (candidate.cert_number) {
+        const pcgsComp = String(candidate.cert_number).trim().match(/^\d{3,8}\.\d{1,2}\/(\d{7,9})$/);
+        setCertNumber(pcgsComp ? pcgsComp[1] : candidate.cert_number);
+      }
     } else if (!prefilledCert && !opts?.preserveCert) {
       // Clear stale slab mode when AI identifies an ungraded raw coin/item.
       setIsGraded(false);
@@ -850,7 +857,9 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       candidate.grade ? `Grade: ${candidate.grade}` : '',
       candidate.mint_or_refiner ? `Mint: ${candidate.mint_or_refiner}` : '',
       candidate.country ? `Country: ${candidate.country}` : '',
-      candidate.cert_number ? `Cert: ${candidate.cert_number}` : '',
+      candidate.cert_number
+        ? `Cert: ${String(candidate.cert_number).trim().replace(/^\d{3,8}\.\d{1,2}\/(\d{7,9})$/, '$1')}`
+        : '',
       candidate.notes || '',
     ].filter(Boolean);
 

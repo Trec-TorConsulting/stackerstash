@@ -585,6 +585,32 @@ export function runLocalReferenceCascade(
     ...(bundle.chunks.pmd_rules ?? []),
     ...(bundle.chunks.pmd_and_slab_rules ?? []),
   ];
+  // Stage 1a: PCGS composite spec.grade/cert — always extract post-slash cert digits only.
+  const pcgsComposite = upper.match(/\b(\d{3,8})\.(\d{1,2})\/(\d{7,9})\b/);
+  if (pcgsComposite && upper.includes("PCGS")) {
+    return {
+      matched: true,
+      confidence: 0.94,
+      stage: "SLAB_CERT",
+      candidate: {
+        category: "SLAB",
+        grading_service: "PCGS",
+        cert_number: pcgsComposite[3],
+      },
+      spotChecks: [
+        {
+          kind: "AUTHENTICITY",
+          title: "PCGS Slab Cert Format",
+          how_to_check: [`Matched PCGS cert ${pcgsComposite[3]}`],
+          priority: 2,
+        },
+      ],
+      pmdAlerts,
+      setMatches,
+      fallbackToVisionAi: false,
+    };
+  }
+
   for (const row of pmdAndSlab) {
     if (normLower(row.table_type) !== "slab_rule") continue;
     const issuer = normStr(row.series_or_issuer).toUpperCase();
@@ -803,7 +829,33 @@ export function runLocalReferenceCascade(
         });
       }
     }
-    for (const row of pmdAndSlab) {
+    // Stage 1a: PCGS composite spec.grade/cert — always extract post-slash cert digits only.
+  const pcgsComposite = upper.match(/\b(\d{3,8})\.(\d{1,2})\/(\d{7,9})\b/);
+  if (pcgsComposite && upper.includes("PCGS")) {
+    return {
+      matched: true,
+      confidence: 0.94,
+      stage: "SLAB_CERT",
+      candidate: {
+        category: "SLAB",
+        grading_service: "PCGS",
+        cert_number: pcgsComposite[3],
+      },
+      spotChecks: [
+        {
+          kind: "AUTHENTICITY",
+          title: "PCGS Slab Cert Format",
+          how_to_check: [`Matched PCGS cert ${pcgsComposite[3]}`],
+          priority: 2,
+        },
+      ],
+      pmdAlerts,
+      setMatches,
+      fallbackToVisionAi: false,
+    };
+  }
+
+  for (const row of pmdAndSlab) {
       if (normLower(row.table_type) === "pmd_filter") {
         const rule = normStr(row.diagnostic_prompt_or_rule);
         if (rule) pmdAlerts.push(`${normStr(row.variety_or_rule_title)}: ${rule}`);

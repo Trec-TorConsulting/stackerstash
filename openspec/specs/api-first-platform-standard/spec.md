@@ -58,3 +58,15 @@ Web PWA, iOS Native, Android Native, and future API clients SHALL share identica
 #### Scenario: Retrying interrupted upload uses identical idempotency contract
 - **WHEN** any client retries a timed-out `POST /api/v1/catalog/items/{item_id}/photos` request with the same `Idempotency-Key`
 - **THEN** the backend returns the already-stored photo without creating a duplicate record
+
+### Requirement: Uniform cross-platform item identity, weight, and cert standard
+Backend (`POST /api/v1/vision/identify`, `POST /api/v1/catalog/items`, and valuation/repair), Web PWA, and iOS Native SHALL enforce a single uniform canonical standard for item identity, weight units, metal purity, slab category, and PCGS composite cert extraction:
+1. Sovereign bullion series (`American Silver Eagle`, `American Gold Eagle`, `American Gold Buffalo`) SHALL be rejected whenever fractional U.S. coin cues (`25C`, `10C`, `50C`, `5C`, `1C`, `Quarter`, `Dime`, `Half Dollar`, `Nickel`, `Cent`) appear in denomination, notes, or OCR; `25C` mislabels SHALL re-route to `50 State Quarters` (1999–2008 with state name) or `Washington Quarter` with accurate silver/clad specs.
+2. Corrupted 1 oz sovereign bullion weights (`0.01 ozt`, `1 oz AVDP`, `36 g`) SHALL normalize to `1.0 OZ_T` (`0.999` silver for ASE).
+3. U.S. circulating and silver proof coins SHALL use gram (`G`) weights and era-accurate purities (pre-1965 90% silver; 1965–1970 40% halves `11.5 g`; 1992–2018 silver proof quarters `6.25 g` `0.900`; 2019+ `6.343 g` `0.999`; clad quarters `5.67 g`; non-war nickels `5.0 g`; clad halves `11.34 g`; Eisenhower dollars `22.68 g` clad or `24.59 g` `0.400` S-mint silver, never `0.999` silver; pre-1982 copper cents `3.11 g` when mis-entered in `oz`).
+4. PCGS composite strings `<spec>.<grade>/<cert>` SHALL extract only the post-slash `<cert>` digits across all platforms.
+5. Items with a valid `grading_service` other than `NONE` SHALL default to `category: "SLAB"` unless explicitly `PAPER` or `CARD`.
+
+#### Scenario: Identical canonicalization across Backend, Web, and iOS
+- **WHEN** a `1999-S` PCGS `25C` Pennsylvania Silver Proof slab candidate is processed by backend canonicalization, Web offline/identify merge, or iOS scan review
+- **THEN** all three platforms produce `1999-S Pennsylvania State Quarter`, `series: "50 State Quarters"`, `denomination: "25 Cents"`, `weight_value: 6.25`, `weight_unit: "G"`, `purity: 0.9`, `metal_type: "SILVER"`, and `category: "SLAB"`

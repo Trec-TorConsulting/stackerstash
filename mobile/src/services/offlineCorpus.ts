@@ -200,6 +200,23 @@ export async function runMobileOfflinePrecheck(params: {
   // 1. Slab cert regex check from cached compiled slab_and_barcode_rules (+ pmd_rules)
   const slabPrimary = await getOfflineChunk('slab_and_barcode_rules');
   const slabRows = slabPrimary.length > 0 ? slabPrimary : await getOfflineChunk('pmd_rules');
+  // 1a. PCGS composite spec.grade/cert — extract post-slash cert digits only.
+  const pcgsComposite = upper.match(/\b(\d{3,8})\.(\d{1,2})\/(\d{7,9})\b/);
+  if (pcgsComposite && upper.includes('PCGS')) {
+    return {
+      matched: true,
+      confidence: 0.94,
+      stage: 'SLAB_CERT',
+      candidate: { category: 'SLAB', grading_service: 'PCGS', cert_number: pcgsComposite[3] },
+      spotChecks: [
+        {
+          title: 'PCGS Cert Format',
+          detail: `Matched PCGS cert ${pcgsComposite[3]}`,
+        },
+      ],
+    };
+  }
+
   for (const row of slabRows) {
     if (String(row.table_type ?? '').toLowerCase() !== 'slab_rule') continue;
     const issuer = String(row.series_or_issuer ?? '').toUpperCase();

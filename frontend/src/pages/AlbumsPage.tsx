@@ -223,51 +223,6 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
         </p>
       </div>
 
-      {canEdit && suggestions.length > 0 && (
-        <section
-          aria-label="Suggested for your vault"
-          className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 space-y-2.5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-              Suggested for Your Vault
-            </h2>
-            <span className="text-[11px] text-slate-400">
-              Auto-matches your existing items into slots
-            </span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            {suggestions.map((s) => (
-              <div
-                key={s.template_id}
-                className="flex items-center justify-between gap-3 rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2.5"
-              >
-                <div className="min-w-0">
-                  <div className="text-sm font-medium text-slate-100 truncate">{s.name}</div>
-                  <div className="text-xs text-slate-400">
-                    {s.matched_count} of {s.slot_count} in vault ({s.completion_pct}%)
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  disabled={createAlbum.isPending}
-                  onClick={() =>
-                    createAlbum.mutate({
-                      name: s.name,
-                      template_id: s.template_id,
-                      auto_match: true,
-                    })
-                  }
-                  className="shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold disabled:opacity-50"
-                >
-                  Start Album
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
       {canEdit && (
         <form
           onSubmit={handleCreate}
@@ -467,6 +422,51 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
         </form>
       )}
 
+      {canEdit && suggestions.length > 0 && (
+        <section
+          aria-label="Suggested for your vault"
+          className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 space-y-2.5"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+              Suggested for Your Vault
+            </h2>
+            <span className="text-[11px] text-slate-400">
+              Auto-matches your existing items into slots
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {suggestions.map((s) => (
+              <div
+                key={s.template_id}
+                className="flex items-center justify-between gap-3 rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2.5"
+              >
+                <div className="min-w-0">
+                  <div className="text-sm font-medium text-slate-100 truncate">{s.name}</div>
+                  <div className="text-xs text-slate-400">
+                    {s.matched_count} of {s.slot_count} in vault ({s.completion_pct}%)
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  disabled={createAlbum.isPending}
+                  onClick={() =>
+                    createAlbum.mutate({
+                      name: s.name,
+                      template_id: s.template_id,
+                      auto_match: true,
+                    })
+                  }
+                  className="shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold disabled:opacity-50"
+                >
+                  Start Album
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {albumsQuery.isLoading ? (
         <p className="text-sm text-slate-500">Loading albums…</p>
       ) : albumsQuery.isError ? (
@@ -522,52 +522,7 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {canEdit && suggestions.length > 0 && (
-        <section
-          aria-label="Suggested for your vault"
-          className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 space-y-2.5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-              Suggested for Your Vault
-            </h2>
-            <span className="text-[11px] text-slate-400">
-              Auto-matches your existing items into slots
-            </span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            {suggestions.map((s) => (
-              <div
-                key={s.template_id}
-                className="flex items-center justify-between gap-3 rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2.5"
-              >
-                <div className="min-w-0">
-                  <div className="text-sm font-medium text-slate-100 truncate">{s.name}</div>
-                  <div className="text-xs text-slate-400">
-                    {s.matched_count} of {s.slot_count} in vault ({s.completion_pct}%)
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  disabled={createAlbum.isPending}
-                  onClick={() =>
-                    createAlbum.mutate({
-                      name: s.name,
-                      template_id: s.template_id,
-                      auto_match: true,
-                    })
-                  }
-                  className="shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold disabled:opacity-50"
-                >
-                  Start Album
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {canEdit && (
+                {canEdit && (
                   <button
                     type="button"
                     onClick={() => autoMatch.mutate(album.id)}
@@ -584,52 +539,7 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
                 >
                   <FlaskConical className="h-4 w-4 text-amber-400" /> What If?
                 </button>
-                {canEdit && suggestions.length > 0 && (
-        <section
-          aria-label="Suggested for your vault"
-          className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 space-y-2.5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-              Suggested for Your Vault
-            </h2>
-            <span className="text-[11px] text-slate-400">
-              Auto-matches your existing items into slots
-            </span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            {suggestions.map((s) => (
-              <div
-                key={s.template_id}
-                className="flex items-center justify-between gap-3 rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2.5"
-              >
-                <div className="min-w-0">
-                  <div className="text-sm font-medium text-slate-100 truncate">{s.name}</div>
-                  <div className="text-xs text-slate-400">
-                    {s.matched_count} of {s.slot_count} in vault ({s.completion_pct}%)
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  disabled={createAlbum.isPending}
-                  onClick={() =>
-                    createAlbum.mutate({
-                      name: s.name,
-                      template_id: s.template_id,
-                      auto_match: true,
-                    })
-                  }
-                  className="shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold disabled:opacity-50"
-                >
-                  Start Album
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {canEdit && (
+                {canEdit && (
                   <button
                     type="button"
                     onClick={() => addMissing.mutate(album.id)}
@@ -639,52 +549,7 @@ export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspac
                     <ListPlus className="h-4 w-4 text-amber-400" /> Add Missing Slots to Want-List
                   </button>
                 )}
-                {canEdit && suggestions.length > 0 && (
-        <section
-          aria-label="Suggested for your vault"
-          className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 space-y-2.5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-              Suggested for Your Vault
-            </h2>
-            <span className="text-[11px] text-slate-400">
-              Auto-matches your existing items into slots
-            </span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            {suggestions.map((s) => (
-              <div
-                key={s.template_id}
-                className="flex items-center justify-between gap-3 rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2.5"
-              >
-                <div className="min-w-0">
-                  <div className="text-sm font-medium text-slate-100 truncate">{s.name}</div>
-                  <div className="text-xs text-slate-400">
-                    {s.matched_count} of {s.slot_count} in vault ({s.completion_pct}%)
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  disabled={createAlbum.isPending}
-                  onClick={() =>
-                    createAlbum.mutate({
-                      name: s.name,
-                      template_id: s.template_id,
-                      auto_match: true,
-                    })
-                  }
-                  className="shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold disabled:opacity-50"
-                >
-                  Start Album
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {canEdit && (
+                {canEdit && (
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(true)}
