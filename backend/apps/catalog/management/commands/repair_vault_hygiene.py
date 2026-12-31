@@ -38,6 +38,20 @@ def normalize_item_metadata(item: CollectionItem, spot_map: dict[str, Decimal]) 
     old_melt = item.melt_value_unit
 
     # 1. Recover real post-slash PCGS cert from serial_number/notes if cert_number holds the spec prefix
+    from apps.catalog.canonical_identity import strip_redundant_structured_notes
+
+    if not (getattr(item, "slab_designation", "") or "").strip() and isinstance(item.attributes, dict):
+        attr_desig = str(item.attributes.get("slab_designation") or "").strip()[:120]
+        if attr_desig:
+            item.slab_designation = attr_desig
+            changes.append(f"slab_designation:->{attr_desig}")
+
+    if item.notes:
+        cleaned_notes = strip_redundant_structured_notes(item.notes)
+        if cleaned_notes != item.notes:
+            item.notes = cleaned_notes
+            changes.append("notes:stripped_redundant_structured_lines")
+
     if item.grading_service == "PCGS" and item.cert_number:
         m = PCGS_DOT_CERT_RE.match(item.cert_number.strip())
         if m:

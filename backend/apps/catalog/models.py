@@ -459,6 +459,7 @@ class CollectionItem(models.Model):
         default=EyeAppealTier.UNRATED,
     )
     slab_generation = models.CharField(max_length=32, blank=True, default="")
+    slab_designation = models.CharField(max_length=120, blank=True, default="")
     estimated_grade = models.CharField(max_length=32, blank=True, default="")
     estimated_grade_range = models.CharField(max_length=32, blank=True, default="")
     estimated_grade_rationale = models.TextField(blank=True, default="")

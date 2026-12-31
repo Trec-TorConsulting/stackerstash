@@ -98,6 +98,21 @@ _KRUGERRAND_RE = re.compile(
 )
 
 
+_REDUNDANT_NOTE_LINE_RE = re.compile(
+    r"^\s*(?:Series|Grade|Mint|Country|Cert)\s*:\s*.*$",
+    re.I,
+)
+
+
+def strip_redundant_structured_notes(notes: str | None) -> str:
+    """Remove redundant Series/Grade/Mint/Country/Cert dump lines from freeform notes."""
+    raw = str(notes or "").strip()
+    if not raw:
+        return ""
+    kept = [line for line in raw.splitlines() if not _REDUNDANT_NOTE_LINE_RE.match(line)]
+    return "\n".join(line for line in kept if line.strip()).strip()
+
+
 def normalize_grade_code(grade: str | None) -> str:
     """
     Canonicalize Sheldon/PMG grade formatting:
@@ -1237,6 +1252,11 @@ def canonicalize_collection_item(item: Any) -> bool:
 
     if changed:
         from apps.catalog.models import compute_fine_troy_oz
+
+        if prov.get("notes") != "USER" and getattr(item, "notes", ""):
+            cleaned_notes = strip_redundant_structured_notes(item.notes)
+            if cleaned_notes != item.notes:
+                item.notes = cleaned_notes
 
         item.fine_troy_oz = compute_fine_troy_oz(
             item.weight_value,

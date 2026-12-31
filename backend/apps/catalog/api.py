@@ -162,6 +162,7 @@ class ItemIn(Schema):
     slab_stickers: list[dict[str, Any]] = []
     eye_appeal_tier: str = CollectionItem.EyeAppealTier.UNRATED
     slab_generation: str = ""
+    slab_designation: str = ""
     estimated_grade: str = ""
     ai_confidence: float | None = None
     ai_enrichment_pending: bool = False
@@ -273,6 +274,7 @@ class ItemPatch(Schema):
     slab_stickers: list[dict[str, Any]] | None = None
     eye_appeal_tier: str | None = None
     slab_generation: str | None = None
+    slab_designation: str | None = None
     estimated_grade: str | None = None
     estimated_grade_range: str | None = None
     estimated_grade_rationale: str | None = None
@@ -395,6 +397,7 @@ class ItemOut(Schema):
     slab_stickers: list[dict[str, Any]] = []
     eye_appeal_tier: str = CollectionItem.EyeAppealTier.UNRATED
     slab_generation: str = ""
+    slab_designation: str = ""
     estimated_grade: str
     estimated_grade_range: str
     estimated_grade_rationale: str
@@ -762,6 +765,10 @@ def _item_to_out(
         slab_stickers=list(getattr(item, "slab_stickers", None) or []),
         eye_appeal_tier=item.eye_appeal_tier,
         slab_generation=item.slab_generation,
+        slab_designation=(
+            getattr(item, "slab_designation", "")
+            or str((item.attributes or {}).get("slab_designation") or "")
+        ),
         estimated_grade=item.estimated_grade,
         estimated_grade_range=item.estimated_grade_range,
         estimated_grade_rationale=item.estimated_grade_rationale,
@@ -1583,6 +1590,7 @@ _EDITABLE_ITEM_FIELDS = {
     "slab_stickers",
     "eye_appeal_tier",
     "slab_generation",
+    "slab_designation",
     "estimated_grade",
     "estimated_grade_range",
     "estimated_grade_rationale",
@@ -1879,6 +1887,10 @@ def create_item(request, payload: ItemIn):
         slab_stickers=list(data.get("slab_stickers") or []),
         eye_appeal_tier=data.get("eye_appeal_tier") or CollectionItem.EyeAppealTier.UNRATED,
         slab_generation=(payload.slab_generation or "").strip().upper(),
+        slab_designation=(
+            (payload.slab_designation or "").strip()
+            or str((payload.attributes or {}).get("slab_designation") or "").strip()
+        )[:120],
         estimated_grade=payload.estimated_grade.strip(),
         ai_confidence=None,
         ai_enrichment_pending=False,
@@ -2217,6 +2229,7 @@ def bulk_update_items(request, payload: BulkUpdateIn):
                     item.category = CollectionItem.Category.CARD
                 else:
                     item.category = CollectionItem.Category.COIN
+            item.slab_designation = ""
             if isinstance(item.attributes, dict) and "slab_designation" in item.attributes:
                 attrs = dict(item.attributes)
                 attrs.pop("slab_designation", None)

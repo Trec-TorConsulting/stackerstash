@@ -852,19 +852,9 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       setCategory(nextCategory);
     }
 
-    const noteParts = [
-      candidate.series ? `Series: ${candidate.series}` : '',
-      candidate.grade ? `Grade: ${candidate.grade}` : '',
-      candidate.mint_or_refiner ? `Mint: ${candidate.mint_or_refiner}` : '',
-      candidate.country ? `Country: ${candidate.country}` : '',
-      candidate.cert_number
-        ? `Cert: ${String(candidate.cert_number).trim().replace(/^\d{3,8}\.\d{1,2}\/(\d{7,9})$/, '$1')}`
-        : '',
-      candidate.notes || '',
-    ].filter(Boolean);
-
-    if (noteParts.length > 0) {
-      setNotes(noteParts.join('\n'));
+    // Keep `notes` strictly for freeform collector notes; structured fields live in DB columns.
+    if (candidate.notes && candidate.notes.trim()) {
+      setNotes(candidate.notes.trim());
     }
   };
 

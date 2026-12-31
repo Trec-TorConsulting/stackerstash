@@ -80,3 +80,36 @@ def test_normalize_item_metadata_fixes_cert_metal_and_denom():
     normalize_item_metadata(ike, spot)
     assert ike.denomination == "$1"
     assert ike.market_value_unit == Decimal("1.00")
+
+
+@pytest.mark.django_db
+def test_repair_vault_hygiene_strips_redundant_notes_and_backfills_slab_designation(user_a):
+    _, ws, _ = user_a
+    item = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.SLAB,
+        title="2021 American Silver Eagle",
+        series="American Silver Eagle",
+        grading_service=CollectionItem.GradingService.PCGS,
+        grade="MS69",
+        cert_number="47336502",
+        metal_type=CollectionItem.MetalType.SILVER,
+        weight_value=Decimal("1.0"),
+        weight_unit=CollectionItem.WeightUnit.OZ_T,
+        purity=Decimal("0.999000"),
+        attributes={"slab_designation": "First Strike"},
+        notes=(
+            "Series: American Silver Eagle\n"
+            "Grade: MS69\n"
+            "Mint: U.S. Mint\n"
+            "Country: United States\n"
+            "Cert: 47336502\n"
+            "Bought at local coin show"
+        ),
+    )
+
+    changes = normalize_item_metadata(item, {"SILVER": Decimal("43.00")})
+    assert "slab_designation:->First Strike" in changes
+    assert "notes:stripped_redundant_structured_lines" in changes
+    assert item.slab_designation == "First Strike"
+    assert item.notes == "Bought at local coin show"
