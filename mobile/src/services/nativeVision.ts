@@ -108,23 +108,21 @@ export async function extractOnDeviceScanInfo(
     };
   }
 
-  const results = await Promise.all(
-    cleanUris.map(async (u) => {
-      const [ocr, barcodes] = await Promise.all([
-        recognizeImageText(u).catch(
-          (): OnDeviceOcrResult => ({
-            available: false,
-            blocks: [],
-            fullText: '',
-            serialCandidates: [],
-            certCandidates: [],
-          }),
-        ),
-        detectImageBarcodes(u).catch((): ParsedImageBarcode[] => []),
-      ]);
-      return { ocr, barcodes };
-    }),
-  );
+  // Process photos sequentially to avoid 4 concurrent CGImage/Vision allocations (Jetsam risk).
+  const results: Array<{ ocr: OnDeviceOcrResult; barcodes: ParsedImageBarcode[] }> = [];
+  for (const u of cleanUris) {
+    const ocr = await recognizeImageText(u).catch(
+      (): OnDeviceOcrResult => ({
+        available: false,
+        blocks: [],
+        fullText: '',
+        serialCandidates: [],
+        certCandidates: [],
+      }),
+    );
+    const barcodes = await detectImageBarcodes(u).catch((): ParsedImageBarcode[] => []);
+    results.push({ ocr, barcodes });
+  }
 
   const lines: string[] = [];
   const seenLines = new Set<string>();
