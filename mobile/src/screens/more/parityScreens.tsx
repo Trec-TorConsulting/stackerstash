@@ -30,6 +30,7 @@ function AlbumCreateForm({
   const [busy, setBusy] = useState(false);
 
   const [templates, setTemplates] = useState<any[]>([]);
+  const [suggestions, setSuggestions] = useState<any[]>([]);
   const [templateId, setTemplateId] = useState<string>('');
 
   React.useEffect(() => {
@@ -47,10 +48,32 @@ function AlbumCreateForm({
         }
       })
       .catch(() => {});
+    parityApi.listRegistryTemplateSuggestions?.()
+      .then((rows) => {
+        if (active && Array.isArray(rows)) setSuggestions(rows);
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
   }, []);
+
+  const quickStartSuggestion = async (s: any) => {
+    setBusy(true);
+    try {
+      const created = await parityApi.createAlbum({
+        name: String(s.name || 'Album'),
+        template_id: String(s.template_id),
+        auto_match: true,
+      });
+      setSuggestions((prev) => prev.filter((x) => x.template_id !== s.template_id));
+      await onCreated(created);
+    } catch (err: any) {
+      Alert.alert('Create Failed', err?.message || 'Unable to create album.');
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const submit = async () => {
     const trimmed = name.trim();
@@ -76,6 +99,33 @@ function AlbumCreateForm({
 
   return (
     <View style={formStyles.card}>
+      {suggestions.length > 0 ? (
+        <>
+          <Text style={[formStyles.label, { color: '#FCD34D' }]}>Suggested for Your Vault</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+            {suggestions.slice(0, 4).map((s) => (
+              <TouchableOpacity
+                key={String(s.template_id)}
+                disabled={busy}
+                onPress={() => void quickStartSuggestion(s)}
+                style={{
+                  paddingHorizontal: 10,
+                  paddingVertical: 6,
+                  borderRadius: 8,
+                  borderWidth: 1,
+                  borderColor: '#F59E0B',
+                  backgroundColor: 'rgba(245,158,11,0.14)',
+                }}
+                testID={`suggest-album-${s.slug}`}
+              >
+                <Text style={{ color: '#FDE68A', fontSize: 11, fontWeight: '700' }}>
+                  {`+ ${s.name} (${s.matched_count}/${s.slot_count})`}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </>
+      ) : null}
       {templates.length > 0 ? (
         <>
           <Text style={formStyles.label}>Official Template (optional)</Text>

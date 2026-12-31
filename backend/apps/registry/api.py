@@ -70,6 +70,19 @@ class TemplateDetailOut(TemplateOut):
     slots: list[SlotDefOut]
 
 
+class TemplateSuggestionOut(Schema):
+    template_id: UUID
+    slug: str
+    name: str
+    category: str
+    subcategory: str
+    description: str
+    matched_count: int
+    slot_count: int
+    completion_pct: float
+    sample_titles: list[str]
+
+
 class CustomSlotIn(Schema):
     label: str
     match_criteria: dict[str, Any] = {}
@@ -385,6 +398,13 @@ def list_templates(request):
     )
     ordered = sorted(qs, key=lambda t: (t.name or "").strip().lower())
     return [_template_out(t, t.slot_count, t.key_date_count) for t in ordered]
+
+
+@registry_router.get("/templates/suggestions", response=list[TemplateSuggestionOut])
+def list_template_suggestions(request, limit: int = 6):
+    _ensure_templates()
+    capped = max(1, min(int(limit), 12))
+    return engine.suggest_templates_for_workspace(request.workspace, limit=capped)
 
 
 @registry_router.get("/templates/{template_id}", response=TemplateDetailOut)

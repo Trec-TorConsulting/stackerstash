@@ -2008,6 +2008,21 @@ export const api = {
     return apiFetchBlob(`/tax/form-8949/export?${qs.toString()}`);
   },
   listRegistryTemplates: () => apiFetch<RegistryTemplate[]>("/registry/templates"),
+  listRegistryTemplateSuggestions: () =>
+    apiFetch<
+      Array<{
+        template_id: string;
+        slug: string;
+        name: string;
+        category: string;
+        subcategory: string;
+        description: string;
+        matched_count: number;
+        slot_count: number;
+        completion_pct: number;
+        sample_titles: string[];
+      }>
+    >("/registry/templates/suggestions"),
   listAlbums: () => apiFetch<RegistryAlbum[]>("/registry/sets/"),
   getAlbum: (id: string) => apiFetch<RegistryAlbumDetail>(`/registry/sets/${encodePathSegment(id)}`),
   createAlbum: (payload: CreateAlbumInput) =>

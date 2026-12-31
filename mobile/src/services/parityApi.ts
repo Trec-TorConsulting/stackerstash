@@ -11,6 +11,7 @@ function enc(seg: string): string {
 export const parityApi = {
   // Registry / albums
   listRegistryTemplates: () => apiFetch<any[]>('/registry/templates'),
+  listRegistryTemplateSuggestions: () => apiFetch<any[]>('/registry/templates/suggestions'),
   listAlbums: () => apiFetch<any[]>('/registry/sets/'),
   getAlbum: (id: string) => apiFetch<any>(`/registry/sets/${enc(id)}`),
   createAlbum: (payload: Record<string, unknown>) =>
