@@ -603,7 +603,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       const effectiveQueryText = [name?.trim() || '', onDeviceText].filter(Boolean).join('\n').trim();
 
       const askBeforeByok = override?.forceVisionAi ? false : await getAskBeforeByokEscalation();
-      if (!override?.forceVisionAi && (effectiveQueryText || effectiveBarcodeHint)) {
+      if (!override?.forceVisionAi && !effectiveBarcodeHint && effectiveQueryText) {
         const pre = await runMobileOfflinePrecheck({
           queryText: effectiveQueryText,
           barcodeHint: effectiveBarcodeHint,

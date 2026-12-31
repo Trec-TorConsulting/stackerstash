@@ -948,6 +948,61 @@ describe('Scan Section Tests', () => {
       );
       expect(screen.getByTestId('view-only-notice')).toBeTruthy();
     });
+
+    it('runs zero-token CERT_LOOKUP via identifyImages even when Ask before BYOK is enabled', async () => {
+      const corpusMod = require('../services/offlineCorpus');
+      const askSpy = jest.spyOn(corpusMod, 'getAskBeforeByokEscalation').mockResolvedValueOnce(true);
+      const precheckSpy = jest.spyOn(corpusMod, 'runMobileOfflinePrecheck').mockResolvedValueOnce({
+        matched: true,
+        candidate: { name: 'Local Corpus Match', category: 'SLAB', confidence: 0.7 },
+      });
+      (api.identifyImages as jest.Mock).mockResolvedValueOnce({
+        confidence: 0.99,
+        provider_used: 'CERT_LOOKUP',
+        candidates: [
+          {
+            name: '2009-S Guam 25C',
+            category: 'SLAB',
+            grading_service: 'PCGS',
+            cert_number: '55995912',
+            grade: 'PR69 DCAM',
+            confidence: 0.99,
+          },
+        ],
+      });
+
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <ScanReviewScreen
+            navigation={mockNavigation}
+            route={{
+              params: {
+                captures: { obverseUri: 'file:///tmp/front.jpg', reverseUri: 'file:///tmp/back.jpg' },
+                shapeMode: 'slab',
+                prefilledCert: {
+                  grading_service: 'PCGS',
+                  cert_number: '55995912',
+                  grade: 'PR69 DCAM',
+                },
+              },
+            }}
+          />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(api.identifyImages).toHaveBeenCalledWith(
+          ['file:///tmp/front.jpg', 'file:///tmp/back.jpg'],
+          'camera',
+          expect.objectContaining({
+            allowAiEscalation: false,
+            barcodeHint: '55995912',
+          }),
+        );
+      });
+      askSpy.mockRestore();
+      precheckSpy.mockRestore();
+    });
   });
 
   describe('CaptureScreen', () => {

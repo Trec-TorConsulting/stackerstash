@@ -3775,7 +3775,7 @@ def _detect_textured_dark_mat_holder_bounds(img: Image.Image) -> tuple[int, int,
     return best
 
 
-def _detect_slab_rails_bounds(img: Image.Image) -> tuple[int, int, int, int] | None:
+def _detect_slab_rails_bounds_single(img: Image.Image) -> tuple[int, int, int, int] | None:
     """
     Detect a portrait graded slab by its straight vertical and horizontal plastic rails.
 
@@ -3869,6 +3869,33 @@ def _detect_slab_rails_bounds(img: Image.Image) -> tuple[int, int, int, int] | N
         min(orig_w, int(round(x1 / scale))),
         min(orig_h, int(round(y1 / scale))),
     )
+
+
+def _detect_slab_rails_bounds(img: Image.Image) -> tuple[int, int, int, int] | None:
+    """Detect slab rails on full frame, falling back to centered ROIs to ignore desk/keyboard clutter."""
+    direct = _detect_slab_rails_bounds_single(img)
+    if direct is not None:
+        return direct
+    orig_w, orig_h = img.size
+    if orig_w < 120 or orig_h < 160:
+        return None
+    for mx, my_top, my_bot in ((0.12, 0.12, 0.18), (0.22, 0.25, 0.20)):
+        x_off = int(orig_w * mx)
+        y_off = int(orig_h * my_top)
+        x_end = int(orig_w * (1.0 - mx))
+        y_end = int(orig_h * (1.0 - my_bot))
+        if x_end - x_off < 72 or y_end - y_off < 96:
+            continue
+        roi_hit = _detect_slab_rails_bounds_single(img.crop((x_off, y_off, x_end, y_end)))
+        if roi_hit is not None:
+            rx0, ry0, rx1, ry1 = roi_hit
+            return (
+                max(0, x_off + rx0),
+                max(0, y_off + ry0),
+                min(orig_w, x_off + rx1),
+                min(orig_h, y_off + ry1),
+            )
+    return None
 
 
 def _is_tight_slab_cutout(rgba: Image.Image) -> bool:
