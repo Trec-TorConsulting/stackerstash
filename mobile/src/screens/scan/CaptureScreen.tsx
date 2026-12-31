@@ -856,10 +856,8 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
             top: overlayAnimY,
             width: overlayAnimW,
             height: overlayAnimH,
-            borderWidth: 1.5,
-            borderColor: guideColor,
             borderRadius: detectedShape === 'coin' ? 999 : 10,
-            opacity: 0.55,
+            opacity: 0,
           }}
         />
       ) : null}
