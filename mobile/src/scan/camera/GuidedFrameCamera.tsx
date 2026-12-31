@@ -6,11 +6,8 @@ import {
   CommonResolutions,
   useCameraDevice,
   useFrameOutput,
-  useObjectOutput,
   usePhotoOutput,
   type CameraRef,
-  type ScannedCode,
-  type ScannedObjectType,
 } from 'react-native-vision-camera';
 import { analyzeDownsampledLuma, yuvToRgba } from '../assist/liveFrameAnalysis';
 import type { SubjectBox as MetricsSubjectBox } from '../assist/cameraMetrics';
@@ -34,16 +31,6 @@ type GuidedFrameCameraProps = {
   flashMode?: StillFlashMode;
   onCodeScanned?: (value: string) => void;
 };
-
-const SLAB_BARCODE_TYPES: ScannedObjectType[] = [
-  'qr',
-  'code-128',
-  'code-39',
-  'data-matrix',
-  'pdf-417',
-  'ean-13',
-  'upc-e',
-];
 
 function downsampleLumaPlane(
   bytes: Uint8Array,
@@ -106,32 +93,10 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
     const prevLuma = useRef<Float32Array | null>(null);
     const prevSubjectBox = useRef<MetricsSubjectBox | null>(null);
     const lastDeliver = useRef(0);
-    const lastBarcodeRef = useRef<{ value: string; at: number }>({ value: '', at: 0 });
-    const onCodeScannedRef = useRef(onCodeScanned);
-    onCodeScannedRef.current = onCodeScanned;
-    const objectOutput =
-      typeof useObjectOutput === 'function'
-        ? // eslint-disable-next-line react-hooks/rules-of-hooks
-          useObjectOutput({
-            types: SLAB_BARCODE_TYPES,
-            onObjectsScanned(objects) {
-              const handler = onCodeScannedRef.current;
-              if (!handler || !Array.isArray(objects)) return;
-              const now = Date.now();
-              for (const obj of objects) {
-                const val = (obj as ScannedCode)?.value;
-                if (typeof val === 'string' && val.trim()) {
-                  if (val === lastBarcodeRef.current.value && now - lastBarcodeRef.current.at < 2500) {
-                    return;
-                  }
-                  lastBarcodeRef.current = { value: val, at: now };
-                  handler(val.trim());
-                  return;
-                }
-              }
-            },
-          })
-        : null;
+    // NOTE: useObjectOutput (com.margelo.camera.object-scanner) is intentionally omitted
+    // because Nitro's HybridCameraObjectOutputSpec_cxx callback can SIGSEGV on teardown.
+    // Slab barcodes are decoded via VisionProcessor.detectBarcodes on ScanReview.
+    void onCodeScanned;
     const photoOutput = usePhotoOutput({
       targetResolution: CommonResolutions.UHD_4_3,
       quality: 0.95,
@@ -304,7 +269,7 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
         isActive={active}
         device={device}
         orientationSource="interface"
-        outputs={objectOutput ? [frameOutput, photoOutput, objectOutput] : [frameOutput, photoOutput]}
+        outputs={[frameOutput, photoOutput]}
         zoom={zoom}
         torchMode={torch ? 'on' : 'off'}
         enableNativeTapToFocusGesture
