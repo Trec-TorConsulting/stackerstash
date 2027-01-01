@@ -52,7 +52,6 @@ const CATEGORIES = [
   { label: 'Rounds', value: 'ROUND' },
   { label: 'Cards', value: 'CARD' },
   { label: 'Slabs', value: 'SLAB' },
-  { label: 'Flippers', value: 'FLIPPER' },
   { label: 'Other', value: 'OTHER' },
 ];
 

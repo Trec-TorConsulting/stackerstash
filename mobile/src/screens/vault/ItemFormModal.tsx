@@ -17,7 +17,7 @@ import { X, Check } from 'lucide-react-native';
 import type { CollectionItem, ContainerNode } from '../../services/api';
 import { GradingModifiersSection } from '../../components/GradingModifiersSection';
 
-export const ITEM_CATEGORIES = ['COIN', 'PAPER', 'BAR', 'ROUND', 'CARD', 'SLAB', 'FLIPPER', 'OTHER'] as const;
+export const ITEM_CATEGORIES = ['COIN', 'PAPER', 'BAR', 'ROUND', 'CARD', 'SLAB', 'OTHER'] as const;
 export const ITEM_STATUSES = ['IN_COLLECTION', 'FOR_SALE', 'SOLD', 'WISHLIST'] as const;
 export const METAL_TYPES = ['NONE', 'GOLD', 'SILVER', 'PLATINUM', 'PALLADIUM', 'COPPER'] as const;
 export const WEIGHT_UNITS = ['OZ_T', 'G', 'KG', 'OZ_AVDP'] as const;

@@ -83,7 +83,11 @@ def item_family(item: CollectionItem) -> str:
         return "CARD"
     if item.category == CollectionItem.Category.PAPER or item.sort_category == CollectionItem.SortCategory.PAPER:
         return "PAPER"
-    if item.category in (CollectionItem.Category.COIN, CollectionItem.Category.SLAB):
+    if item.category in (
+        CollectionItem.Category.COIN,
+        CollectionItem.Category.SLAB,
+        CollectionItem.Category.FLIPPER,
+    ):
         return "COIN"
     return "OTHER"
 

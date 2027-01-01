@@ -336,7 +336,7 @@ def normalize_category(raw: str | None) -> str:
     if "slab" in low:
         return CollectionItem.Category.SLAB
     if "flip" in low:
-        return CollectionItem.Category.FLIPPER
+        return CollectionItem.Category.COIN
     if "coin" in low:
         return CollectionItem.Category.COIN
     return CollectionItem.Category.OTHER

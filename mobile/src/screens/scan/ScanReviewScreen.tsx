@@ -90,7 +90,7 @@ const GRADING_SERVICES = [
 ];
 const CARD_GRADING_SERVICES = new Set(['PSA', 'BGS', 'CGC', 'SGC', 'TAG']);
 const PAPER_GRADING_SERVICES = new Set(['PMG', 'PCGS_BANKNOTE']);
-const INTAKE_CATEGORIES = ['COIN', 'PAPER', 'BAR', 'ROUND', 'CARD', 'SLAB', 'FLIPPER', 'OTHER'] as const;
+const INTAKE_CATEGORIES = ['COIN', 'PAPER', 'BAR', 'ROUND', 'CARD', 'SLAB', 'OTHER'] as const;
 const METAL_TYPES = ['NONE', 'GOLD', 'SILVER', 'PLATINUM', 'PALLADIUM', 'COPPER'] as const;
 
 function normalizeIntakeCategory(raw: string | undefined | null, fallback = 'COIN'): string {
@@ -99,6 +99,7 @@ function normalizeIntakeCategory(raw: string | undefined | null, fallback = 'COI
     return 'PAPER';
   }
   if (cat === 'BULLION' || cat === 'INGOT') return 'BAR';
+  if (cat === 'FLIPPER') return 'COIN';
   if ((INTAKE_CATEGORIES as readonly string[]).includes(cat)) return cat;
   return fallback;
 }

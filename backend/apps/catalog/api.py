@@ -1828,7 +1828,11 @@ def create_item(request, payload: ItemIn):
             mint_or_refiner=payload.mint_or_refiner,
             series=payload.series,
             metal_type=payload.metal_type,
-            category=payload.category,
+            category=(
+            CollectionItem.Category.COIN
+            if payload.category == CollectionItem.Category.FLIPPER
+            else payload.category
+        ),
         )
         and not effective_serial
     ):
@@ -1837,13 +1841,21 @@ def create_item(request, payload: ItemIn):
     _check_duplicate_serial_number(
         request.workspace,
         effective_serial,
-        category=payload.category,
+        category=(
+            CollectionItem.Category.COIN
+            if payload.category == CollectionItem.Category.FLIPPER
+            else payload.category
+        ),
         title=payload.title,
     )
     item = CollectionItem(
         workspace=request.workspace,
         container=container,
-        category=payload.category,
+        category=(
+            CollectionItem.Category.COIN
+            if payload.category == CollectionItem.Category.FLIPPER
+            else payload.category
+        ),
         status=payload.status,
         title=payload.title.strip(),
         country=payload.country,
@@ -2205,7 +2217,11 @@ def bulk_update_items(request, payload: BulkUpdateIn):
 
     for item in items:
         if payload.category is not None:
-            item.category = payload.category
+            item.category = (
+                CollectionItem.Category.COIN
+                if payload.category == CollectionItem.Category.FLIPPER
+                else payload.category
+            )
         if payload.status is not None:
             item.status = payload.status
         if update_container:
@@ -2286,7 +2302,11 @@ def check_duplicate_item(request, payload: CheckDuplicateIn):
         cert_number=payload.cert_number,
         serial_number=payload.serial_number,
         assay_serial=payload.assay_serial,
-        category=payload.category,
+        category=(
+            CollectionItem.Category.COIN
+            if payload.category == CollectionItem.Category.FLIPPER
+            else payload.category
+        ),
         title=payload.title,
         exclude_item_id=payload.exclude_item_id,
     )
@@ -2794,7 +2814,7 @@ def attach_staged_item_photos(
             entry.label,
             entry.is_primary,
             entry.auto_crop,
-            False,
+            entry.clean_cutout,
             entry.clean_cutout,
             entry.shape_hint,
             None,

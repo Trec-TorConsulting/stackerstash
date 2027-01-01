@@ -842,7 +842,7 @@ describe('Scan Section Tests', () => {
       });
     });
 
-    it('allows metal type for FLIPPER category and submits silver', async () => {
+    it('removes FLIPPER category pill and keeps coins in flips as top-level COIN', async () => {
       (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_flip_1', name: 'Flip Silver' });
       (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
       (api.appraiseItem as jest.Mock).mockResolvedValue({ id: 'job_1', status: 'PENDING' });
@@ -854,11 +854,12 @@ describe('Scan Section Tests', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByLabelText('Category FLIPPER')).toBeTruthy();
+        expect(screen.getByLabelText('Category COIN')).toBeTruthy();
       });
+      expect(screen.queryByLabelText('Category FLIPPER')).toBeNull();
 
       await act(async () => {
-        fireEvent.press(screen.getByLabelText('Category FLIPPER'));
+        fireEvent.press(screen.getByLabelText('Category COIN'));
       });
 
       await waitFor(() => {
@@ -878,7 +879,7 @@ describe('Scan Section Tests', () => {
         expect(api.createItem).toHaveBeenCalledWith(
           expect.objectContaining({
             title: 'DBD 1.6g Silver In Flip',
-            category: 'FLIPPER',
+            category: 'COIN',
             metal_type: 'SILVER',
           })
         );

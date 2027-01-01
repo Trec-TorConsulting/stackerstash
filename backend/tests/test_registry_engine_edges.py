@@ -317,6 +317,33 @@ def test_album_patch_and_slot_errors(api_client, user_a):
 
 
 @pytest.mark.django_db
+def test_flipper_coin_matches_coin_album_slots(user_a):
+    from apps.registry.engine import item_family, slot_matches
+
+    _, ws, _ = user_a
+    ohio = _item(
+        ws,
+        title="2002-S Ohio State Quarter Proof",
+        category=CollectionItem.Category.FLIPPER,
+        year="2002",
+        denomination="QUARTER DOLLAR",
+    )
+    assert item_family(ohio) == "COIN"
+    assert (
+        slot_matches(
+            {
+                "year": 2002,
+                "denomination": "quarter",
+                "keywords_any": ["ohio"],
+                "category": "COIN",
+            },
+            ohio,
+        )
+        is not None
+    )
+
+
+@pytest.mark.django_db
 def test_create_album_without_auto_match(api_client, user_a):
     user, ws, token = user_a
     _item(ws, title="1881-S Morgan Dollar", year="1881", mint_mark="S", denomination="Dollar")
