@@ -306,3 +306,27 @@ def test_emerging_liberty_strips_designer_initials_from_mint():
     assert cand["weight_unit"] == "G"
     assert cand["mint_or_refiner"] == "United States Mint"
     assert cand["mint_mark"] == ""
+
+
+def test_emerging_liberty_catches_american_women_quarter_misread():
+    from apps.catalog.us_circulating import normalize_us_circulating_candidate
+
+    cand = normalize_us_circulating_candidate(
+        {
+            "category": "COIN",
+            "title": "American Women Quarters Program",
+            "country": "United States",
+            "year": "2025",
+            "mint_or_refiner": "P",
+            "denomination": "ONE DIME",
+            "series": "American Women Quarters Program",
+            "metal_type": "CLAD",
+        }
+    )
+    assert cand["title"] == "2026 Emerging Liberty Dime"
+    assert cand["year"] == "2026"
+    assert cand["denomination"] == "10 Cents"
+    assert cand["series"] == "Emerging Liberty"
+    assert cand["metal_type"] == "NONE"
+    assert cand["weight_value"] == 2.268
+    assert cand["weight_unit"] == "G"

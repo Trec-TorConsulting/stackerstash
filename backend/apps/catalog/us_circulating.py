@@ -125,6 +125,10 @@ def is_emerging_liberty_dime(*parts: str | None) -> bool:
     if _ONE_DIME_RE.search(text) and _CIRCULATING_US_LEGEND_RE.search(text):
         if re.search(r"\b2026\b", text) or re.search(r"\b1776\b", text):
             return True
+    # Vision models sometimes misread 2026 as 2024/2025 and guess American Women Quarters / Eagle / Liberty
+    if _ONE_DIME_RE.search(text) and re.search(r"\b202[4-6]\b", text):
+        if re.search(r"\b(?:AMERICAN\s+WOMEN|SEMIQUINCENTENNIAL|EAGLE|LIBERTY)\b", text, re.I):
+            return True
     # AI sometimes invents "micro gold" titles while notes still say ONE DIME / 1776-2026
     if _ONE_DIME_RE.search(text) and re.search(r"\b1776\b.*\b202[4-6]\b|\b202[4-6]\b.*\b1776\b", text, re.I):
         return True
@@ -168,6 +172,7 @@ def normalize_us_circulating_candidate(candidate: dict[str, Any]) -> dict[str, A
     denomination = str(candidate.get("denomination") or "")
     mint = str(candidate.get("mint_or_refiner") or "")
     grade = str(candidate.get("grade") or "")
+    year = str(candidate.get("year") or "")
     if is_precious_collector_issue(title, notes, series, denomination, mint, grade):
         return candidate
 
@@ -216,7 +221,7 @@ def normalize_us_circulating_candidate(candidate: dict[str, Any]) -> dict[str, A
         candidate.pop("fractional_metal_key", None)
         return candidate
 
-    if not is_emerging_liberty_dime(title, notes, series, denomination, mint):
+    if not is_emerging_liberty_dime(title, notes, series, denomination, mint, year):
         return candidate
 
     spec = EMERGING_LIBERTY_DIME
