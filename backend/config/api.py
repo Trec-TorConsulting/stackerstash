@@ -23,6 +23,7 @@ from apps.group_grading.api import group_grading_router
 from apps.liquidity.api import liquidity_router
 from apps.pos.api import pos_router
 from apps.registry.api import registry_router, wantlist_router
+from apps.releases.api import releases_router
 from apps.reports.api import reports_router
 from apps.syndication.api import syndication_router
 from apps.tax.api import tax_router
@@ -187,4 +188,5 @@ api.add_router("/group-grading", group_grading_router)
 api.add_router("/reports", reports_router)
 api.add_router("/emergency", emergency_router)
 api.add_router("/public/emergency", emergency_public_router)
+api.add_router("/releases", releases_router)
 

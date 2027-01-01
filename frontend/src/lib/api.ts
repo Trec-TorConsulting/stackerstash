@@ -2494,5 +2494,100 @@ export const api = {
       workspace: false,
       body: JSON.stringify(payload),
     }),
+  fetchReleases: (params?: ReleaseQueryParams) => fetchReleases(params),
+  fetchReleaseProducers: () => fetchReleaseProducers(),
+  fetchReleaseHighlights: () => fetchReleaseHighlights(),
+  triggerReleaseSync: (sourceSlug?: string) => triggerReleaseSync(sourceSlug),
 };
+
+export interface UpcomingReleaseItem {
+  id: string;
+  source_slug: string;
+  source_name: string;
+  producer_slug: string;
+  producer_name: string;
+  title: string;
+  summary: string;
+  category: string;
+  metal: string;
+  tags: string[];
+  release_date: string | null;
+  release_date_label: string;
+  status: "upcoming" | "released" | "announced" | string;
+  mintage_limit: string;
+  issue_price: string;
+  source_url: string;
+  image_url: string;
+  published_at: string | null;
+  discovered_at: string;
+}
+
+export interface ReleaseListResponse {
+  items: UpcomingReleaseItem[];
+  total: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+}
+
+export interface ReleaseProducerSummary {
+  producer_slug: string;
+  producer_name: string;
+  total_count: number;
+  upcoming_count: number;
+  released_count: number;
+  announced_count: number;
+}
+
+export interface ReleaseHighlightsResponse {
+  upcoming: UpcomingReleaseItem[];
+  announced: UpcomingReleaseItem[];
+  last_synced_at: string | null;
+}
+
+export interface ReleaseSyncRunResponse {
+  id: string;
+  triggered_by: string;
+  sources_total: number;
+  sources_succeeded: number;
+  sources_failed: number;
+  items_created: number;
+  items_updated: number;
+  started_at: string;
+  finished_at: string | null;
+}
+
+export interface ReleaseQueryParams {
+  producer?: string;
+  status?: string;
+  category?: string;
+  search?: string;
+  page?: number;
+  page_size?: number;
+}
+
+export function fetchReleases(params?: ReleaseQueryParams): Promise<ReleaseListResponse> {
+  const sp = new URLSearchParams();
+  if (params?.producer) sp.set("producer", params.producer);
+  if (params?.status) sp.set("status", params.status);
+  if (params?.category) sp.set("category", params.category);
+  if (params?.search) sp.set("search", params.search);
+  if (params?.page) sp.set("page", String(params.page));
+  if (params?.page_size) sp.set("page_size", String(params.page_size));
+  const qs = sp.toString();
+  return apiFetch<ReleaseListResponse>(`/releases${qs ? `?${qs}` : ""}`);
+}
+
+export function fetchReleaseProducers(): Promise<ReleaseProducerSummary[]> {
+  return apiFetch<ReleaseProducerSummary[]>("/releases/producers");
+}
+
+export function fetchReleaseHighlights(): Promise<ReleaseHighlightsResponse> {
+  return apiFetch<ReleaseHighlightsResponse>("/releases/highlights");
+}
+
+export function triggerReleaseSync(sourceSlug?: string): Promise<ReleaseSyncRunResponse> {
+  const qs = sourceSlug ? `?source_slug=${encodeURIComponent(sourceSlug)}` : "";
+  return apiFetch<ReleaseSyncRunResponse>(`/releases/sync${qs}`, { method: "POST" });
+}
 
