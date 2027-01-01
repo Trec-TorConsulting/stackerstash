@@ -99,6 +99,9 @@ const TaxCenterPage = lazy(() =>
 const DealFinderPage = lazy(() =>
   import("./pages/DealFinderPage").then((m) => ({ default: m.DealFinderPage }))
 );
+const ReleasesPage = lazy(() =>
+  import("./pages/ReleasesPage").then((m) => ({ default: m.ReleasesPage }))
+);
 const SubmissionsPage = lazy(() =>
   import("./pages/SubmissionsPage").then((m) => ({ default: m.SubmissionsPage }))
 );
@@ -432,6 +435,7 @@ export function AppRoutes() {
         <Route path="/container/:tagId" element={<ContainerTagRedirectPage />} />
         <Route path="/albums" element={<AlbumsPage />} />
         <Route path="/wantlist" element={<WantListPage />} />
+        <Route path="/releases" element={<ReleasesPage />} />
         <Route path="/alerts" element={<AlertsPage />} />
         <Route path="/deals" element={<DealFinderPage />} />
         <Route path="/submissions" element={<SubmissionsPage />} />
