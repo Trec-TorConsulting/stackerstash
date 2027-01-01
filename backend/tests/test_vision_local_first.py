@@ -870,6 +870,70 @@ def test_crop_2x2_flip_coin_window_for_vision():
     assert untouched.size == (400, 400)
 
 
+def test_gemini_cascade_on_400_and_thinking_config_only_on_25(monkeypatch):
+    calls: list[tuple[str, dict]] = []
+
+    class FakeResp:
+        def __init__(self, status_code: int, body: dict):
+            self.status_code = status_code
+            self._body = body
+            self.text = str(body)
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                import httpx
+
+                req = httpx.Request("POST", "https://generativelanguage.googleapis.com")
+                resp = httpx.Response(self.status_code, request=req, text=self.text)
+                raise httpx.HTTPStatusError("err", request=req, response=resp)
+
+        def json(self):
+            return self._body
+
+    class FakeClient:
+        def __init__(self, *a, **kw):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def post(self, url, json=None, headers=None):
+            calls.append((url, json))
+            if "gemini-3.5-flash-lite" in url:
+                return FakeResp(400, {"error": {"code": 400, "status": "INVALID_ARGUMENT"}})
+            return FakeResp(
+                200,
+                {
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [
+                                    {
+                                        "text": '{"category":"COIN","title":"1954 Washington Quarter","year":"1954","denomination":"25 Cents","ai_confidence":0.95}'
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+            )
+
+    monkeypatch.setattr(services.httpx, "Client", FakeClient)
+    out = services._call_gemini_vision(
+        [(b"img", "image/jpeg")],
+        "fake-key",
+        services.IDENTIFICATION_PROMPT,
+        models=("gemini-3.5-flash-lite", "gemini-2.5-flash"),
+    )
+    assert out["parsed"]["title"] == "1954 Washington Quarter"
+    assert len(calls) == 2
+    assert "thinkingConfig" not in calls[0][1]["generationConfig"]
+    assert calls[1][1]["generationConfig"]["thinkingConfig"] == {"thinkingBudget": 0}
+
+
 
 
 
