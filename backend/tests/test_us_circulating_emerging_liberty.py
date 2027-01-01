@@ -281,3 +281,28 @@ def test_cached_emerging_liberty_poison_rejection():
     assert _cached_ocr_text_hit_is_safe("GEMINI", valid_raw_with_notes) is True
     assert _cached_ocr_text_hit_is_safe("GEMINI", valid_raw_empty_notes) is True
     assert _cached_ocr_text_hit_is_safe("GEMINI", valid_slab) is True
+
+
+def test_emerging_liberty_strips_designer_initials_from_mint():
+    from apps.catalog.us_circulating import normalize_us_circulating_candidate
+
+    cand = normalize_us_circulating_candidate(
+        {
+            "category": "COIN",
+            "title": "2026 US Semiquincentennial Dime",
+            "country": "United States",
+            "year": "2026",
+            "mint_or_refiner": "CAC",
+            "mint_mark": "CAC",
+            "denomination": "ONE DIME",
+            "series": "Emerging Liberty Dime",
+            "metal_type": "CLAD",
+        }
+    )
+    assert cand["title"] == "2026 Emerging Liberty Dime"
+    assert cand["denomination"] == "10 Cents"
+    assert cand["metal_type"] == "NONE"
+    assert cand["weight_value"] == 2.268
+    assert cand["weight_unit"] == "G"
+    assert cand["mint_or_refiner"] == "United States Mint"
+    assert cand["mint_mark"] == ""
