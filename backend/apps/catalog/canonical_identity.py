@@ -1065,7 +1065,129 @@ def canonicalize_identity_candidate(
             )
 
     cand = enforce_stamped_weight_and_metal_candidate(cand, ocr_text=ocr_text)
+    cand["title"] = standardize_title_for_category(cand)
     return cand
+
+
+_BASE_METALS_AVDP = {"COPPER", "TITANIUM", "BRASS", "BRONZE", "STEEL", "ZINC", "ALUMINUM", "NICKEL"}
+_FRACTIONAL_OZ = (
+    (0.5, "1/2"),
+    (0.25, "1/4"),
+    (0.1, "1/10"),
+    (0.05, "1/20"),
+    (0.02, "1/50"),
+)
+_SLAB_GRADE_NOISE_RE = re.compile(
+    r"\s*\((?:PCGS|NGC|CACG|ANACS|ICG|SEGS|PMG|PSA|BGS|CGC|SGC|TAG|INB|NNC|SGS)\b[^)]*\)\s*$"
+    r"|\s+\b(?:PCGS|NGC|CACG|ANACS|ICG|SEGS|PMG|PSA|BGS|CGC|SGC|TAG)\s+"
+    r"(?:MS|PR|PF|AU|XF|EF|VF|F|VG|G|AG|GEM|BRILLIANT|CHOICE|UNC|GENUINE)[A-Z0-9\s\-\*]*$"
+    r"|\s+\bInb\s+Graded\b",
+    re.I,
+)
+_PACKAGING_NOISE_RE = re.compile(
+    r"\s*\(?\b(?:in\s+)?(?:2\s*x\s*2\s*(?:flip|flap|holder)?|cardboard\s+flip|acrylic\s+capsule)\b\)?",
+    re.I,
+)
+
+
+def format_bullion_weight(weight_value: Any, weight_unit: str, metal_type: str) -> str:
+    """Format bullion weight using APMEX/U.S. Mint conventions (oz for troy, oz AVDP for base AVDP, g, kg)."""
+    try:
+        wt = float(weight_value or 0)
+    except (TypeError, ValueError):
+        return ""
+    if wt <= 0:
+        return ""
+    unit = str(weight_unit or "OZ_T").strip().upper()
+    metal = str(metal_type or "NONE").strip().upper()
+    if unit in {"OZ_T", "OZT", "OZ"}:
+        for frac_val, frac_str in _FRACTIONAL_OZ:
+            if abs(wt - frac_val) < 1e-4:
+                return f"{frac_str} oz"
+        val_str = str(int(wt)) if abs(wt - round(wt)) < 1e-4 else f"{wt:g}"
+        return f"{val_str} oz"
+    if unit == "OZ_AVDP":
+        val_str = str(int(wt)) if abs(wt - round(wt)) < 1e-4 else f"{wt:g}"
+        return f"{val_str} oz AVDP" if metal in _BASE_METALS_AVDP else f"{val_str} oz"
+    if unit == "G":
+        val_str = str(int(wt)) if abs(wt - round(wt)) < 1e-4 else f"{wt:g}"
+        return f"{val_str} g"
+    if unit == "KG":
+        val_str = str(int(wt)) if abs(wt - round(wt)) < 1e-4 else f"{wt:g}"
+        return f"{val_str} kg"
+    return ""
+
+
+def standardize_title_for_category(cand: dict[str, Any]) -> str:
+    """
+    Apply per-category naming standards (U.S. Mint / PCGS / PMG / PSA / APMEX) to `cand['title']`.
+    Preserves existing rich titles when already compliant; strips redundant slab/packaging noise.
+    """
+    cat = str(cand.get("category") or "COIN").strip().upper()
+    title = str(cand.get("title") or "").strip()
+    year = str(cand.get("year") or "").strip()
+    mint = str(cand.get("mint_mark") or "").strip().upper()
+    series = str(cand.get("series") or "").strip()
+    denom = str(cand.get("denomination") or "").strip()
+    metal = str(cand.get("metal_type") or "NONE").strip().upper()
+    refiner = str(cand.get("mint_or_refiner") or "").strip()
+    country = str(cand.get("country") or "").strip()
+    variety = str(cand.get("variety") or "").strip()
+
+    # 1. Strip packaging / redundant grader noise across all categories
+    title = _PACKAGING_NOISE_RE.sub("", title).strip()
+    title = _SLAB_GRADE_NOISE_RE.sub("", title).strip()
+    title = re.sub(r"\s{2,}", " ", title).strip(" -–—,.")
+
+    # 2. BAR / ROUND (APMEX standard: "{Weight} {Metal} {Bar|Round}[ - {Mint/Brand}][ ({Series})]")
+    if cat in {"BAR", "ROUND"}:
+        noun = "Bar" if cat == "BAR" else "Round"
+        wt_str = format_bullion_weight(cand.get("weight_value"), str(cand.get("weight_unit") or "OZ_T"), metal)
+        metal_title = metal.title() if metal not in {"", "NONE"} else ""
+        prefix = " ".join(p for p in (wt_str, metal_title, noun) if p)
+        if wt_str and metal_title:
+            if not title or not re.match(rf"^{re.escape(wt_str)}\s+{re.escape(metal_title)}\s+{noun}\b", title, re.I):
+                brand = refiner or series
+                if brand and brand.lower() not in prefix.lower():
+                    # Avoid duplicating metal/weight/noun already in brand
+                    clean_brand = re.sub(rf"\b{re.escape(metal_title)}\b|\b{noun}\b", "", brand, flags=re.I).strip(" -–—,.")
+                    return f"{prefix} - {clean_brand}"[:200] if clean_brand else prefix[:200]
+                return prefix[:200]
+            return title[:200]
+
+    # 3. COIN / SLAB (U.S. Mint & PCGS standard: "{Year}[-{Mint}] {Series/Program}[ {Denom}][ ({Variety})]")
+    if cat in {"COIN", "SLAB"}:
+        ym = _format_year_mint(year, mint)
+        if year and mint and re.match(rf"^{re.escape(year)}\s+{re.escape(mint)}\b", title):
+            title = re.sub(rf"^{re.escape(year)}\s+{re.escape(mint)}\b", ym, title, count=1)
+        elif year and mint and re.match(rf"^{re.escape(year)}\s+", title):
+            title = re.sub(rf"^{re.escape(year)}\s+", f"{ym} ", title, count=1)
+        if not title:
+            label = series or denom
+            base = " ".join(p for p in (ym, label) if p)
+            if variety and variety.lower() not in base.lower():
+                base = f"{base} ({variety})"
+            return base[:200]
+        return title[:200]
+
+    # 4. PAPER (PMG standard: "[{Country} ]{Year|ND} {Denomination} {Series/Type}")
+    if cat == "PAPER":
+        if not title:
+            yr_part = year or "ND"
+            parts = [p for p in (country if country and country.lower() != "united states" else "", yr_part, denom, series) if p]
+            return " ".join(parts)[:200]
+        return title[:200]
+
+    # 5. CARD (PSA standard: "{Year} {Set} #{CardNumber} {Player/Subject}")
+    if cat == "CARD":
+        if not title:
+            set_name = str(cand.get("set_name") or series or "").strip()
+            card_num = str(cand.get("card_number") or "").strip().lstrip("#")
+            num_part = f"#{card_num}" if card_num else ""
+            return " ".join(p for p in (year, set_name, num_part) if p)[:200]
+        return title[:200]
+
+    return title[:200]
 
 
 def is_canonical_family_title(title: str, series: str = "") -> bool:

@@ -215,3 +215,58 @@ def test_only_slabs_are_graded_and_2x2_flips_never_graded(api_client, user_a):
     assert norm["grading_service"] == "NONE"
     assert norm["cert_number"] == ""
     assert norm["grade"] == ""
+
+
+def test_per_category_canonical_naming_standards():
+    from apps.catalog.canonical_identity import canonicalize_identity_candidate, format_bullion_weight
+
+    assert format_bullion_weight(1, "OZ_T", "SILVER") == "1 oz"
+    assert format_bullion_weight(0.1, "OZ_T", "GOLD") == "1/10 oz"
+    assert format_bullion_weight(1, "OZ_AVDP", "COPPER") == "1 oz AVDP"
+    assert format_bullion_weight(1000, "G", "TITANIUM") == "1000 g"
+
+    bar = canonicalize_identity_candidate(
+        {
+            "category": "BAR",
+            "title": "Geiger 1 Oz Silver Bar",
+            "metal_type": "SILVER",
+            "weight_value": 1,
+            "weight_unit": "OZ_T",
+            "mint_or_refiner": "Geiger Edelmetalle",
+        }
+    )
+    assert bar["title"] == "1 oz Silver Bar - Geiger Edelmetalle"
+
+    copper_bar = canonicalize_identity_candidate(
+        {
+            "category": "BAR",
+            "title": "1 Oz Wild West Bullion Copper Bar",
+            "metal_type": "COPPER",
+            "weight_value": 1,
+            "weight_unit": "OZ_AVDP",
+            "mint_or_refiner": "Wild West Bullion",
+        }
+    )
+    assert copper_bar["title"] == "1 oz AVDP Copper Bar - Wild West Bullion"
+
+    slab = canonicalize_identity_candidate(
+        {
+            "category": "SLAB",
+            "title": "1989 50 Cents (NGC Pf 69 Ultra Cameo)",
+            "year": "1989",
+            "mint_mark": "S",
+            "grading_service": "NGC",
+            "grade": "PF69 ULTRA CAMEO",
+        }
+    )
+    assert slab["title"] == "1989-S 50 Cents"
+
+    coin = canonicalize_identity_candidate(
+        {
+            "category": "COIN",
+            "title": "2026 D Semiquincentennial Half Dollar in 2x2 flip",
+            "year": "2026",
+            "mint_mark": "D",
+        }
+    )
+    assert coin["title"] == "2026-D Semiquincentennial Half Dollar"

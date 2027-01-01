@@ -151,6 +151,11 @@ Strict rules:
 - If the item is packaged in an Assay Card, Certificate of Authenticity (CoA) card, or Proof Set, treat the printed specifications on the card/CoA (Issuing Country, Year, Face Value, Metal, Fineness/Purity, Weight, Mintage, Serial Number) as authoritative over any design-name guess, and set "category" to "COIN" (or "BAR" if a bar) rather than "ROUND".
 - Put certified slab grades in "grade" ONLY if it is a third-party slab; put raw/unverified condition estimates in "estimated_grade".
 - Distinguish US coins by portrait and reverse: Washington Quarter has George Washington + spread-wing eagle + QUARTER DOLLAR; Roosevelt Dime has FDR + torch + ONE DIME. Pre-1965 US dimes, quarters, and half dollars (1964 and earlier) are 90% SILVER, never CLAD.
+- CANONICAL NAMING CONVENTION (REQUIRED FOR `title`):
+  * `COIN` & `SLAB`: `{Year}[-{Mint}] {Series/Program} [{Denomination}][ ({Finish/Variety})]` (e.g. `2026-D Semiquincentennial Half Dollar`, `2002-S Ohio State Quarter (Proof)`, `1881-S Morgan Silver Dollar`). Never put holder packaging (`2x2`, `flip`) or grader codes (`PCGS MS65`) in `title`.
+  * `BAR` & `ROUND`: `{Weight} {Metal} {Bar|Round} - {Mint/Brand}[ ({Series})]` using `oz` for troy, `oz AVDP` for avoirdupois base metals, `g` / `kg` for metric (e.g. `1 oz Silver Bar - Geiger Edelmetalle`, `1 oz AVDP Copper Round - Wild West Bullion`).
+  * `PAPER`: `[{Country} ]{Year|ND} {Denomination} {Series/Type}[ ({Fr#/Pick#})]` (e.g. `1935-A $1 Silver Certificate (Fr. 1608)`).
+  * `CARD`: `{Year} {Brand/Set} #{CardNumber} {Player/Subject}[ ({Parallel/RC})]` (e.g. `2019 Panini Prizm #153 Shohei Ohtani (Orange Diamond RC)`).
 - Set "ai_confidence" between 0.0 and 1.0.
 """
 
