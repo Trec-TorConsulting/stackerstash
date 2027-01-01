@@ -1217,14 +1217,9 @@ def list_items(
         prefix = taxonomy_path.strip().rstrip("/")
         qs = qs.filter(Q(taxonomy_path=prefix) | Q(taxonomy_path__startswith=prefix + "/"))
     if graded is True:
-        qs = qs.filter(
-            Q(category=CollectionItem.Category.SLAB)
-            | ~Q(grading_service__in=["", CollectionItem.GradingService.NONE])
-        )
+        qs = qs.filter(category=CollectionItem.Category.SLAB)
     elif graded is False:
-        qs = qs.exclude(category=CollectionItem.Category.SLAB).filter(
-            grading_service__in=["", CollectionItem.GradingService.NONE]
-        )
+        qs = qs.exclude(category=CollectionItem.Category.SLAB)
     if metal_type:
         qs = qs.filter(metal_type=metal_type)
     if container_id:
@@ -1837,25 +1832,29 @@ def create_item(request, payload: ItemIn):
         and not effective_serial
     ):
         raise HttpError(400, GEIGER_SERIAL_REQUIRED_ERROR)
-    _check_duplicate_cert_number(request.workspace, payload.cert_number)
+    resolved_category = (
+        CollectionItem.Category.COIN
+        if payload.category == CollectionItem.Category.FLIPPER
+        else payload.category
+    )
+    is_slab_category = resolved_category == CollectionItem.Category.SLAB
+    effective_grading_service = (
+        payload.grading_service if is_slab_category else CollectionItem.GradingService.NONE
+    )
+    effective_cert_number = payload.cert_number.strip() if is_slab_category else ""
+    effective_grade = payload.grade.strip() if is_slab_category else ""
+    if is_slab_category:
+        _check_duplicate_cert_number(request.workspace, effective_cert_number)
     _check_duplicate_serial_number(
         request.workspace,
         effective_serial,
-        category=(
-            CollectionItem.Category.COIN
-            if payload.category == CollectionItem.Category.FLIPPER
-            else payload.category
-        ),
+        category=resolved_category,
         title=payload.title,
     )
     item = CollectionItem(
         workspace=request.workspace,
         container=container,
-        category=(
-            CollectionItem.Category.COIN
-            if payload.category == CollectionItem.Category.FLIPPER
-            else payload.category
-        ),
+        category=resolved_category,
         status=payload.status,
         title=payload.title.strip(),
         country=payload.country,
@@ -1868,26 +1867,31 @@ def create_item(request, payload: ItemIn):
         weight_value=payload.weight_value,
         weight_unit=data["weight_unit"],
         purity=payload.purity,
-        grading_service=payload.grading_service,
-        cert_number=payload.cert_number.strip(),
+        grading_service=effective_grading_service,
+        cert_number=effective_cert_number,
         cert_verification_status=(
             payload.cert_verification_status.strip().upper()
-            if payload.cert_verification_status.strip().upper()
+            if is_slab_category
+            and payload.cert_verification_status.strip().upper()
             in dict(CollectionItem.CertVerificationStatus.choices)
             else ""
         ),
         cert_verified_at=(
-            payload.cert_verified_at
-            or (
-                timezone.now()
-                if payload.cert_verification_status.strip().upper()
-                in {"VERIFIED", "MISMATCH", "NOT_FOUND"}
-                else None
+            (
+                payload.cert_verified_at
+                or (
+                    timezone.now()
+                    if payload.cert_verification_status.strip().upper()
+                    in {"VERIFIED", "MISMATCH", "NOT_FOUND"}
+                    else None
+                )
             )
+            if is_slab_category
+            else None
         ),
-        cert_verification_source=payload.cert_verification_source.strip()[:64],
-        cert_verification_url=payload.cert_verification_url.strip()[:512],
-        grade=payload.grade.strip(),
+        cert_verification_source=payload.cert_verification_source.strip()[:64] if is_slab_category else "",
+        cert_verification_url=payload.cert_verification_url.strip()[:512] if is_slab_category else "",
+        grade=effective_grade,
         numeric_grade=data.get("numeric_grade"),
         photograde_user_grade=(payload.photograde_user_grade or "").strip(),
         strike_designation=data.get("strike_designation") or CollectionItem.StrikeDesignation.NONE,
@@ -2111,6 +2115,15 @@ def create_item(request, payload: ItemIn):
         else:
             item.taxonomy_path = "/".join(segments)[:240]
 
+    if item.category != CollectionItem.Category.SLAB:
+        item.grading_service = CollectionItem.GradingService.NONE
+        item.grade = ""
+        item.cert_number = ""
+        item.slab_designation = ""
+        item.cert_verification_status = ""
+        item.cert_verification_source = ""
+        item.cert_verification_url = ""
+        item.cert_verified_at = None
     _apply_grading_modifier_rules(
         item,
         explicit_numeric_grade=data.get("numeric_grade"),
@@ -2478,6 +2491,15 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
         item.sort_updated_at = timezone.now()
     if "market_value_unit" in data and item.market_value_unit != prev_market_value_unit:
         item.valued_at = timezone.now()
+    if item.category != CollectionItem.Category.SLAB:
+        item.grading_service = CollectionItem.GradingService.NONE
+        item.grade = ""
+        item.cert_number = ""
+        item.slab_designation = ""
+        item.cert_verification_status = ""
+        item.cert_verification_source = ""
+        item.cert_verification_url = ""
+        item.cert_verified_at = None
     _apply_grading_modifier_rules(
         item,
         explicit_numeric_grade=data.get("numeric_grade"),

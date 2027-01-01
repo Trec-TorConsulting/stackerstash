@@ -15,6 +15,8 @@ describe("mobile certPatterns (13-grader disambiguation)", () => {
     expect(parseSlabBarcode("7226.64/12345678")?.grading_service).toBe("PCGS");
     expect(parseSlabBarcode("https://www.ngccoin.com/certlookup/1234567-001/")?.grading_service).toBe("NGC");
     expect(parseSlabBarcode("N1234567")?.grading_service).toBe("TAG");
+    expect(parseSlabBarcode("POURIBUS")).toBeNull();
+    expect(parseSlabBarcode("TITANIUM")).toBeNull();
 
     const hyp = parseSlabBarcode("1234567-001");
     expect(hyp?.grading_service).toBeNull();

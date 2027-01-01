@@ -449,18 +449,26 @@ def _normalize_candidate(
     )
 
     raw_category = str(raw.get("category") or "").upper()
-    is_slab_or_graded = raw_category == "SLAB" or grading_service not in {"NONE", "", "UNKNOWN"}
-    raw_cert = str(raw.get("cert_number") or (barcode_hint or "")).strip() if is_slab_or_graded else ""
-    safe_cert = _coerce_cert_number(raw_cert, grading_service=grading_service) if is_slab_or_graded else ""
-    if is_slab_or_graded and not safe_cert and barcode_hint:
-        safe_cert = _coerce_cert_number(str(barcode_hint), grading_service=grading_service)
     year_norm, notes_norm = _normalize_year_value(str(raw.get("year") or ""), str(raw.get("notes") or ""))
     saw_flip = raw_category == "FLIPPER" or bool(
         re.search(r"\b2\s*x\s*2\b", f"{raw.get('notes') or ''} {raw.get('title') or ''}", re.I)
     )
-    # 2x2 flips are packaging — intake category is the coin inside.
+    # 2x2 flips are packaging — intake category is the coin inside, never graded.
     if raw_category == "FLIPPER":
         raw_category = "COIN"
+
+    if saw_flip or (raw_category and raw_category != "SLAB"):
+        grading_service = "NONE"
+        is_slab_or_graded = False
+        safe_cert = ""
+        safe_grade = ""
+    else:
+        is_slab_or_graded = raw_category == "SLAB" or grading_service not in {"NONE", "", "UNKNOWN"}
+        raw_cert = str(raw.get("cert_number") or (barcode_hint or "")).strip() if is_slab_or_graded else ""
+        safe_cert = _coerce_cert_number(raw_cert, grading_service=grading_service) if is_slab_or_graded else ""
+        if is_slab_or_graded and not safe_cert and barcode_hint:
+            safe_cert = _coerce_cert_number(str(barcode_hint), grading_service=grading_service)
+        safe_grade = (raw.get("grade") or "") if is_slab_or_graded else ""
 
     purity_raw = raw.get("purity")
     try:
@@ -482,7 +490,7 @@ def _normalize_candidate(
         "purity": purity_val,
         "grading_service": grading_service,
         "cert_number": safe_cert,
-        "grade": raw.get("grade") or "",
+        "grade": safe_grade,
         "slab_designation": (raw.get("slab_designation") or "") if is_slab_or_graded else "",
         "strike_designation": raw.get("strike_designation") or "NONE",
         "color_designation": raw.get("color_designation") or "NONE",

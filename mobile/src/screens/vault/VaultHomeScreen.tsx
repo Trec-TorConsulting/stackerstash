@@ -240,12 +240,7 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
       list = list.filter((i) => (i.metal_type || '').toUpperCase() === filters.metalType!.toUpperCase());
     }
     const isItemGraded = (i: CollectionItem) =>
-      Boolean(
-        i.is_graded ||
-          (i.grading_service && i.grading_service !== 'NONE') ||
-          i.cert_number ||
-          (i.grade && !i.estimated_grade)
-      );
+      typeof i.is_graded === 'boolean' ? i.is_graded : (i.category || '').toUpperCase() === 'SLAB';
     if (filters.gradedStatus === 'graded') {
       list = list.filter(isItemGraded);
     } else if (filters.gradedStatus === 'raw') {

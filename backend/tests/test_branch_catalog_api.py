@@ -170,3 +170,48 @@ def test_csv_import_sold_rows_with_quota_branches(api_client, user_a):
         assert upload().json()["created_count"] == 2
     with patch.object(cat_api, "get_remaining_active_item_slots", return_value=5):
         assert upload().json()["created_count"] == 2
+
+
+@pytest.mark.django_db
+def test_only_slabs_are_graded_and_2x2_flips_never_graded(api_client, user_a):
+    from apps.vision import services as vision_services
+
+    _, ws, token = user_a
+    hdr = _h(token, ws.id)
+
+    # API create_item strips grading fields on non-SLAB categories (e.g., COIN in a 2x2 flip)
+    resp = _j(
+        api_client,
+        "post",
+        "/api/v1/catalog/items",
+        {
+            "title": "2019 Lincoln Shield Cent",
+            "category": "COIN",
+            "grading_service": "TAG",
+            "cert_number": "POURIBUS",
+            "grade": "MS65",
+            "notes": "Housed in a 2x2.",
+        },
+        **hdr,
+    )
+    assert resp.status_code == 201, resp.content
+    body = resp.json()
+    assert body["is_graded"] is False
+    assert body["grading_service"] == "NONE"
+    assert body["cert_number"] == ""
+    assert body["grade"] == ""
+
+    # Vision _normalize_candidate strips hallucinated grading on 2x2 flips
+    norm = vision_services._normalize_candidate(
+        {
+            "category": "COIN",
+            "title": "2019 Lincoln Shield Cent",
+            "grading_service": "TAG",
+            "cert_number": "POURIBUS",
+            "grade": "MS65",
+            "notes": "Housed in a 2x2.",
+        }
+    )
+    assert norm["grading_service"] == "NONE"
+    assert norm["cert_number"] == ""
+    assert norm["grade"] == ""

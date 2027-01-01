@@ -252,6 +252,11 @@ export function buildItemPayload(
     payload.intake_source = 'MANUAL';
     payload.auto_appraise = false;
   }
+  if (form.category !== 'SLAB') {
+    if (payload.grading_service !== undefined) payload.grading_service = 'NONE';
+    if (payload.grade !== undefined) payload.grade = '';
+    if (payload.cert_number !== undefined) payload.cert_number = '';
+  }
   if (payload.title !== undefined) payload.title = String(payload.title).trim();
   return payload as Partial<CollectionItem>;
 }
@@ -428,12 +433,16 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             <View style={styles.half}>{field('Error Type', 'error_type', { placeholder: 'doubled_die_obverse' })}</View>
           </View>
 
-          {pills('Grading service', 'grading_service', GRADING_SERVICE_OPTIONS)}
-          {form.grading_service !== 'NONE' ? (
-            <View style={styles.row}>
-              <View style={styles.half}>{field('Grade', 'grade', { placeholder: 'MS 65' })}</View>
-              <View style={styles.half}>{field('Cert number', 'cert_number')}</View>
-            </View>
+          {form.category === 'SLAB' ? (
+            <>
+              {pills('Grading service', 'grading_service', GRADING_SERVICE_OPTIONS)}
+              {form.grading_service !== 'NONE' ? (
+                <View style={styles.row}>
+                  <View style={styles.half}>{field('Grade', 'grade', { placeholder: 'MS 65' })}</View>
+                  <View style={styles.half}>{field('Cert number', 'cert_number')}</View>
+                </View>
+              ) : null}
+            </>
           ) : null}
 
           {form.category !== 'CARD' && form.category !== 'PAPER' ? (

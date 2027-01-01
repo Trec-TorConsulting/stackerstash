@@ -159,7 +159,7 @@ export function parseSlabBarcode(
     };
   }
 
-  if (/^(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{7,10}$/.test(clean)) {
+  if (/^(?=[A-Za-z0-9]*[A-Za-z])(?=[A-Za-z0-9]*\d)[A-Za-z0-9]{7,10}$/.test(clean)) {
     const cert = clean.toUpperCase();
     return {
       grading_service: "TAG",

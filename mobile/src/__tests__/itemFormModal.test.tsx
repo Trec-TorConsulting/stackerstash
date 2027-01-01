@@ -83,15 +83,22 @@ describe('ItemFormModal', () => {
     await fireEvent.changeText(screen.getByTestId('item-form-title'), 'Peace Dollar');
     await fireEvent.press(screen.getByTestId('item-form-category-BAR'));
     expect(screen.getByTestId('item-form-weight_value')).toBeTruthy(); // bullion section appears
+    expect(screen.queryByTestId('item-form-grading_service-PCGS')).toBeNull(); // non-SLAB cannot be graded
     await fireEvent.changeText(screen.getByTestId('item-form-weight_value'), '1');
-    await fireEvent.press(screen.getByTestId('item-form-grading_service-PCGS'));
-    await fireEvent.changeText(screen.getByTestId('item-form-cert_number'), '999');
     await fireEvent.press(screen.getByTestId('item-form-container-c2'));
     await fireEvent.press(screen.getByTestId('item-form-weight_unit-G'));
     await fireEvent.press(screen.getByTestId('item-form-submit'));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(onSubmit.mock.calls[0][0]).toMatchObject({
-      title: 'Peace Dollar', category: 'BAR', weight_value: '1', grading_service: 'PCGS', cert_number: '999', container_id: 'c2', weight_unit: 'G',
+      title: 'Peace Dollar', category: 'BAR', weight_value: '1', grading_service: 'NONE', container_id: 'c2', weight_unit: 'G',
+    });
+    await fireEvent.press(screen.getByTestId('item-form-category-SLAB'));
+    await fireEvent.press(screen.getByTestId('item-form-grading_service-PCGS'));
+    await fireEvent.changeText(screen.getByTestId('item-form-cert_number'), '999');
+    await fireEvent.press(screen.getByTestId('item-form-submit'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2));
+    expect(onSubmit.mock.calls[1][0]).toMatchObject({
+      title: 'Peace Dollar', category: 'SLAB', grading_service: 'PCGS', cert_number: '999',
     });
     await fireEvent.press(screen.getByTestId('item-form-container-none'));
   });
