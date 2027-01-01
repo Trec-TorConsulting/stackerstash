@@ -142,7 +142,7 @@ describe('Geiger Silver Bar serial number capture & duplicate tracking (mobile)'
     ]);
 
     const alertSpy = jest.spyOn(Alert, 'alert');
-    const { getByTestId, findByTestId } = await render(
+    const { getByTestId, findByTestId, queryByTestId } = await render(
       wrap(
         <ScanReviewScreen
           route={{
@@ -172,8 +172,12 @@ describe('Geiger Silver Bar serial number capture & duplicate tracking (mobile)'
     expect(alertSpy).toHaveBeenCalledWith('Serial Number Required', GEIGER_SERIAL_REQUIRED_MESSAGE);
     expect(api.createItem).not.toHaveBeenCalled();
 
-    // Reverse-first manual Vision OCR re-scan repopulates serial_number directly
-    await fireEvent.press(getByTestId('vision-ocr-btn'));
+    // Manual On-Device OCR / Remove Background buttons are removed (both run automatically)
+    expect(queryByTestId('vision-ocr-btn')).toBeNull();
+    expect(queryByTestId('vision-cutout-btn')).toBeNull();
+
+    // Re-running AI Identify runs automatic On-Device OCR and repopulates serial_number
+    await fireEvent.press(getByTestId('ai-identify-btn'));
     await waitFor(() =>
       expect(getByTestId('serial-number-input').props.value).toBe('A1234567'),
     );
@@ -220,7 +224,7 @@ describe('Geiger Silver Bar serial number capture & duplicate tracking (mobile)'
     });
     (api.createItem as jest.Mock).mockResolvedValue({ id: 'bar-api-ok' });
 
-    const { getByTestId, findByTestId } = await render(
+    const { getByTestId, findByTestId, queryByTestId } = await render(
       wrap(
         <ScanReviewScreen
           route={{
