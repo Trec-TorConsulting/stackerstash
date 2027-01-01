@@ -1148,15 +1148,21 @@ def standardize_title_for_category(cand: dict[str, Any]) -> str:
         if wt_str and metal_title:
             if not title or not re.match(rf"^{re.escape(wt_str)}\s+{re.escape(metal_title)}\s+{noun}\b", title, re.I):
                 brand = refiner or series
-                if brand and brand.lower() not in prefix.lower():
+                if brand and not re.match(r"^Standard\s+\d", brand, re.I) and brand.lower() not in prefix.lower():
                     # Avoid duplicating metal/weight/noun already in brand
-                    clean_brand = re.sub(rf"\b{re.escape(metal_title)}\b|\b{noun}\b", "", brand, flags=re.I).strip(" -–—,.")
+                    clean_brand = re.sub(rf"\b{re.escape(metal_title)}\b|\b{noun}\b", "", brand, flags=re.I)
+                    clean_brand = re.sub(r"\(\s*\)", "", clean_brand)
+                    clean_brand = re.sub(r"\s{2,}", " ", clean_brand).strip(" -–—,.")
                     return f"{prefix} - {clean_brand}"[:200] if clean_brand else prefix[:200]
                 return prefix[:200]
             return title[:200]
 
     # 3. COIN / SLAB (U.S. Mint & PCGS standard: "{Year}[-{Mint}] {Series/Program}[ {Denom}][ ({Variety})]")
     if cat in {"COIN", "SLAB"}:
+        if "NO MINT MARK" in mint:
+            mint = "P" if mint.startswith("P") else ""
+        elif not re.fullmatch(r"[A-Z]{1,3}", mint):
+            mint = ""
         ym = _format_year_mint(year, mint)
         if year and mint and re.match(rf"^{re.escape(year)}\s+{re.escape(mint)}\b", title):
             title = re.sub(rf"^{re.escape(year)}\s+{re.escape(mint)}\b", ym, title, count=1)
