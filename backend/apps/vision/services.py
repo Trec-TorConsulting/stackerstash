@@ -1880,20 +1880,6 @@ def _crop_2x2_flip_coin_window_for_vision(im: Image.Image) -> Image.Image:
         else:
             rgb = im.convert("RGB")
         arr = np.asarray(rgb)
-        # Sample the flip-cardboard band (10%-22% inset from edges) so transparent/dark
-        # outer corners don't hide a light 2x2 cardboard flip.
-        y1, y2 = int(h * 0.10), int(h * 0.22)
-        x1, x2 = int(w * 0.10), int(w * 0.22)
-        band = np.concatenate(
-            [
-                arr[y1:y2, x1 : w - x1].reshape(-1, 3),
-                arr[h - y2 : h - y1, x1 : w - x1].reshape(-1, 3),
-                arr[y1 : h - y1, x1:x2].reshape(-1, 3),
-                arr[y1 : h - y1, w - x2 : w - x1].reshape(-1, 3),
-            ]
-        )
-        if float(np.median(band)) < 130.0:
-            return im
         scale = 320.0 / float(max(w, h))
         sw, sh = max(32, int(round(w * scale))), max(32, int(round(h * scale)))
         small = cv2.resize(arr, (sw, sh), interpolation=cv2.INTER_AREA)
@@ -1906,8 +1892,8 @@ def _crop_2x2_flip_coin_window_for_vision(im: Image.Image) -> Image.Image:
             dp=1.2,
             minDist=min_dim * 0.15,
             param1=85,
-            param2=26,
-            minRadius=max(8, int(min_dim * 0.08)),
+            param2=24,
+            minRadius=max(8, int(min_dim * 0.06)),
             maxRadius=max(16, int(min_dim * 0.275)),
         )
         if circles is None:
@@ -1916,8 +1902,16 @@ def _crop_2x2_flip_coin_window_for_vision(im: Image.Image) -> Image.Image:
             circles[0],
             key=lambda c: (float(c[0]) - sw / 2.0) ** 2 + (float(c[1]) - sh / 2.0) ** 2,
         )
-        cx, cy, r = float(best[0]) / scale, float(best[1]) / scale, float(best[2]) / scale
-        if abs(cx - w / 2.0) > w * 0.18 or abs(cy - h / 2.0) > h * 0.18:
+        cx_s, cy_s, r_s = float(best[0]), float(best[1]), float(best[2])
+        cx, cy, r = cx_s / scale, cy_s / scale, r_s / scale
+        if abs(cx - w / 2.0) > w * 0.22 or abs(cy - h / 2.0) > h * 0.22:
+            return im
+        # Confirm the ring immediately surrounding the coin (1.15r..1.65r) is light 2x2
+        # cardboard, even when the flip itself sits on a dark mat.
+        yy, xx = np.ogrid[:sh, :sw]
+        dist_sq = (xx - cx_s) ** 2 + (yy - cy_s) ** 2
+        ring_mask = (dist_sq >= (r_s * 1.15) ** 2) & (dist_sq <= (r_s * 1.65) ** 2)
+        if not np.any(ring_mask) or float(np.median(gray[ring_mask])) < 130.0:
             return im
         pad = r * 1.18
         cx1, cy1 = max(0, int(round(cx - pad))), max(0, int(round(cy - pad)))

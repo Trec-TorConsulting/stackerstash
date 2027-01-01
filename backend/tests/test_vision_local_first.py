@@ -854,7 +854,15 @@ def test_crop_2x2_flip_coin_window_for_vision():
     cropped = services._crop_2x2_flip_coin_window_for_vision(flip_im)
     assert cropped.size[0] < 240 and cropped.size[1] < 240
 
-    # 2) Full-frame coin filling >80% width -> left uncropped
+    # 2) Wide shot: 2x2 white flip sitting on a black mat, coin ~22% width -> cropped tightly
+    mat_im = Image.new("RGB", (500, 500), (22, 24, 26))
+    draw_mat = ImageDraw.Draw(mat_im)
+    draw_mat.rectangle((120, 120, 380, 380), fill=(242, 240, 236))
+    draw_mat.ellipse((195, 195, 305, 305), fill=(115, 110, 105), outline=(45, 45, 45), width=3)
+    cropped_mat = services._crop_2x2_flip_coin_window_for_vision(mat_im)
+    assert cropped_mat.size[0] < 180 and cropped_mat.size[1] < 180
+
+    # 3) Full-frame coin filling >80% width -> left uncropped
     full_im = Image.new("RGB", (400, 400), (30, 30, 30))
     draw2 = ImageDraw.Draw(full_im)
     draw2.ellipse((20, 20, 380, 380), fill=(160, 155, 150))

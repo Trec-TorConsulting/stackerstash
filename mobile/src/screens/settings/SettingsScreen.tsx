@@ -447,6 +447,18 @@ export const SettingsScreen: React.FC = () => {
                 {billingStatus.active_item_count ?? billingStatus.active_items_used ?? 0}/
                 {billingStatus.max_items ?? billingStatus.active_items_limit ?? 'Unlimited'}
               </Text>
+              {billingStatus.platform_vision_configured &&
+                billingStatus.platform_vision_enforced &&
+                typeof billingStatus.platform_vision_limit === 'number' && (
+                  <Text style={styles.wsSub} testID="settings-platform-vision-usage">
+                    Platform AI Scans: {billingStatus.platform_vision_used ?? 0}/
+                    {billingStatus.platform_vision_limit} used •{' '}
+                    {billingStatus.platform_vision_remaining ?? 0} left this month
+                    {billingStatus.platform_vision_reset_at
+                      ? ` (resets ${new Date(billingStatus.platform_vision_reset_at).toLocaleDateString()})`
+                      : ''}
+                  </Text>
+                )}
               {!canStartNativeIap && !!manageBillingHint && (
                 <Text style={styles.wsSub} testID="billing-rail-lock">
                   {manageBillingHint}

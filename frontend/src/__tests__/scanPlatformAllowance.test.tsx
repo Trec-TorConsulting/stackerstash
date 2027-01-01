@@ -60,8 +60,8 @@ describe("ScanAddPage platform vision allowance", () => {
       platform_vision_configured: true,
       platform_vision_enforced: true,
       platform_vision_limit: 10,
-      platform_vision_used: 3,
-      platform_vision_remaining: 7,
+      platform_vision_used: 8,
+      platform_vision_remaining: 2,
       platform_vision_reset_at: "2026-04-01T00:00:00+00:00",
     });
     vi.spyOn(apiModule.api, "identifyImages").mockRejectedValue(
@@ -77,7 +77,7 @@ describe("ScanAddPage platform vision allowance", () => {
 
     renderScan();
     expect(await screen.findByTestId("platform-scans-remaining")).toHaveTextContent(
-      /7 platform scans left this month/i,
+      /2 platform scans left this month/i,
     );
 
     const file = new File([new Uint8Array([1, 2, 3])], "coin.jpg", { type: "image/jpeg" });
