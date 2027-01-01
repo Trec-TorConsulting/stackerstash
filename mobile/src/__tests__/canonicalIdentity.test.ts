@@ -58,4 +58,21 @@ describe('canonicalizeClientCandidate (iOS platform standard)', () => {
     expect(nickel.weight_unit).toBe('G');
     expect(nickel.metal_type).toBe('NONE');
   });
+
+  it('strips 2x2/slab noise and normalizes Year-Mint in titles', () => {
+    const cleaned = canonicalizeClientCandidate({
+      title: '2026 D Semiquincentennial Half Dollar in 2x2 flip',
+      year: '2026',
+      mint_mark: 'D',
+    });
+    expect(cleaned.title).toBe('2026-D Semiquincentennial Half Dollar');
+
+    const slabCleaned = canonicalizeClientCandidate({
+      title: '1989-S Kennedy Half Dollar (NGC PF69 ULTRA CAMEO)',
+      year: '1989',
+      mint_mark: 'S',
+      grading_service: 'NGC',
+    });
+    expect(slabCleaned.title).toBe('1989-S Kennedy Half Dollar');
+  });
 });

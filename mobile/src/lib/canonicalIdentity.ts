@@ -209,5 +209,21 @@ export function canonicalizeClientCandidate<T extends Record<string, unknown>>(
     }
   }
 
+  // 6. Title hygiene across categories (strip packaging/slab grade noise, normalize Year-Mint)
+  if (cand.title) {
+    let cleanTitle = String(cand.title)
+      .replace(/\s*\(?\b(?:in\s+)?(?:2\s*x\s*2\s*(?:flip|flap|holder)?|cardboard\s+flip|acrylic\s+capsule)\b\)?/gi, '')
+      .replace(/\s*\((?:PCGS|NGC|CACG|ANACS|ICG|SEGS|PMG|PSA|BGS|CGC|SGC|TAG|INB|NNC|SGS)\b[^)]*\)\s*$/i, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim()
+      .replace(/[\s\-–—,.]+$/, '');
+    if (yearNorm && mintMark) {
+      cleanTitle = cleanTitle
+        .replace(new RegExp(`^${yearNorm}\\s+${mintMark}\\b`), `${yearNorm}-${mintMark}`)
+        .replace(new RegExp(`^${yearNorm}\\s+(?!-)`), `${yearNorm}-${mintMark} `);
+    }
+    cand.title = cleanTitle;
+  }
+
   return cand as T;
 }
