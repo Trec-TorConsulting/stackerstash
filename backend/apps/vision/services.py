@@ -2420,7 +2420,7 @@ def _identify_with_platform_ollama(
         provider_errors.append("Platform Ollama: Skipped (request time budget exhausted)")
         return None
 
-    max_timeout = _get_platform_float("PLATFORM_OLLAMA_TIMEOUT_SECONDS", 18.0)
+    max_timeout = _get_platform_float("PLATFORM_OLLAMA_TIMEOUT_SECONDS", 28.0)
     timeout = (
         min(max_timeout, remaining - 8.0)
         if has_cloud_fallback
@@ -2435,9 +2435,9 @@ def _identify_with_platform_ollama(
         source_images = (
             vision_images
             if vision_images is not None
-            else _prepare_images_for_vision(images, max_dimension=1024)
+            else _prepare_images_for_vision(images, max_dimension=1280)
         )
-        ollama_images = _build_vision_composite(source_images, max_side=1024)
+        ollama_images = _build_vision_composite(source_images, max_side=1280)
         res = _call_ollama_vision(
             ollama_images,
             platform_url,
@@ -3656,7 +3656,7 @@ def identify_images(
             provider_errors.append("Ollama: Skipped (request time budget exhausted)")
         else:
             try:
-                ollama_images = _build_vision_composite(vision_images, max_side=1024)
+                ollama_images = _build_vision_composite(vision_images, max_side=1280)
                 res = _call_ollama_vision(
                     ollama_images,
                     ollama_url,
