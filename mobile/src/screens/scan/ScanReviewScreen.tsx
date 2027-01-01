@@ -1352,54 +1352,6 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           </>
         )}
       </TouchableOpacity>
-      {isNativeVisionAvailable() && (obverseUri || reverseUri) ? (
-        <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
-          <TouchableOpacity
-            testID="vision-ocr-btn"
-            style={[
-              styles.rotateBtn,
-              {
-                flex: 1,
-                backgroundColor: '#1E293B',
-                borderRadius: 10,
-                paddingVertical: 10,
-                alignItems: 'center',
-              },
-            ]}
-            disabled={visionBusy}
-            onPress={() => void handleOnDeviceOcr()}
-            accessibilityRole="button"
-            accessibilityLabel="Run on-device Vision OCR and barcode scan"
-          >
-            <Text style={{ color: '#FDE68A', fontSize: 12, fontWeight: '700' }}>
-              {visionBusy ? 'Analyzing…' : 'On-Device OCR'}
-            </Text>
-          </TouchableOpacity>
-          {obverseUri ? (
-            <TouchableOpacity
-              testID="vision-cutout-btn"
-              style={[
-                styles.rotateBtn,
-                {
-                  flex: 1,
-                  backgroundColor: '#1E293B',
-                  borderRadius: 10,
-                  paddingVertical: 10,
-                  alignItems: 'center',
-                },
-              ]}
-              disabled={visionBusy}
-              onPress={() => void handleLiftSubject('obverse')}
-              accessibilityRole="button"
-              accessibilityLabel="Remove background with Apple Vision"
-            >
-              <Text style={{ color: '#CBD5E1', fontSize: 12, fontWeight: '700' }}>
-                Remove Background
-              </Text>
-            </TouchableOpacity>
-          ) : null}
-        </View>
-      ) : null}
       {showLowPlatformScansWarning ? (
         <Text style={{ color: '#F59E0B', fontSize: 12, marginTop: 8 }} testID="platform-scans-remaining">
           {platformScansRemaining} platform scans left this month
