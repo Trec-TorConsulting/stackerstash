@@ -462,7 +462,8 @@ def test_estimate_item_value_with_ai_uses_platform_ollama_when_no_byok_or_gemini
 
     settings.PLATFORM_GEMINI_API_KEY = ""
     settings.PLATFORM_OLLAMA_URL = "http://ollama.local:11434"
-    settings.PLATFORM_OLLAMA_VISION_MODEL = "qwen3-vl:4b"
+    settings.PLATFORM_OLLAMA_VISION_MODEL = "qwen3-vl:8b"
+    settings.PLATFORM_OLLAMA_TEXT_MODEL = "qwen3:8b"
     _, ws, _ = user_a
 
     item = CollectionItem.objects.create(
@@ -475,10 +476,11 @@ def test_estimate_item_value_with_ai_uses_platform_ollama_when_no_byok_or_gemini
         grade="MS65",
     )
 
-    monkeypatch.setattr(
-        services,
-        "_post_ollama_chat",
-        lambda *_a, **_kw: (
+    called_models = []
+
+    def _fake_ollama(_url, model_name, *_a, **_kw):
+        called_models.append(model_name)
+        return (
             {
                 "low_usd": 18.0,
                 "mid_usd": 24.0,
@@ -489,12 +491,14 @@ def test_estimate_item_value_with_ai_uses_platform_ollama_when_no_byok_or_gemini
                 "hold_outlook": "Hold",
             },
             {},
-        ),
-    )
+        )
+
+    monkeypatch.setattr(services, "_post_ollama_chat", _fake_ollama)
 
     val, payload = services.estimate_item_value_with_ai(item, ws, include_photos=False)
     assert val == Decimal("24.00")
     assert payload["ai_provider"] == "PLATFORM_OLLAMA"
+    assert called_models == ["qwen3:8b"]
 
     # Failure marks Platform Ollama cooldown and returns (None, {}) cleanly
     monkeypatch.setattr(
