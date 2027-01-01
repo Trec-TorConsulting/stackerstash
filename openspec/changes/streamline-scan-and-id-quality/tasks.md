@@ -20,4 +20,4 @@
 ## 5. Verification, Release & Device Install
 
 - [x] 5.1 Run backend pytest/ruff and mobile Jest/TypeScript checks for all modified files.
-- [ ] 5.2 Commit, PR, merge to `main`, build/push backend image, Helm deploy to `stackerstash`, seed `VisualReferenceEmbedding` in cluster, and install updated iOS app on connected iPhone (`make ios-install`).
+- [x] 5.2 Commit, PR, merge to `main`, build/push backend image, Helm deploy to `stackerstash`, seed `VisualReferenceEmbedding` in cluster, and install updated iOS app on connected iPhone (`make ios-install`).

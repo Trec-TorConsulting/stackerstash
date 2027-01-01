@@ -150,6 +150,7 @@ Strict rules:
 - Never invent catalog specifications (mintage, diameter, thickness, edge type, designer, or composition) that are not visibly printed on the item, its holder, or its Assay/CoA card. If candidates are supplied below, choose one `selected_issue_id`, a `shortlist_issue_ids` list, or leave empty when none fits.
 - If the item is packaged in an Assay Card, Certificate of Authenticity (CoA) card, or Proof Set, treat the printed specifications on the card/CoA (Issuing Country, Year, Face Value, Metal, Fineness/Purity, Weight, Mintage, Serial Number) as authoritative over any design-name guess, and set "category" to "COIN" (or "BAR" if a bar) rather than "ROUND".
 - Put certified slab grades in "grade" ONLY if it is a third-party slab; put raw/unverified condition estimates in "estimated_grade".
+- Distinguish US coins by portrait and reverse: Washington Quarter has George Washington + spread-wing eagle + QUARTER DOLLAR; Roosevelt Dime has FDR + torch + ONE DIME. Pre-1965 US dimes, quarters, and half dollars (1964 and earlier) are 90% SILVER, never CLAD.
 - Set "ai_confidence" between 0.0 and 1.0.
 """
 
@@ -160,6 +161,7 @@ Optional keys (ONLY include when visibly present): slab_designation, variety, er
 Rules:
 - Read visible inscriptions carefully (denomination like ONE DIME, FIVE CENTS, QUARTER DOLLAR, HALF DOLLAR, ONE DOLLAR; dual dates like 1776~2026; mint marks P/D/S/W; and mottos like LIBERTY OVER TYRANNY). Never put designer initials (CAC, FA, FG, JS, JF, VDB) in mint_or_refiner; never invent years, mints, cert_numbers, or serial_numbers.
 - Do NOT default a US coin with Liberty + an eagle to American Silver Eagle ($1) unless ONE DOLLAR and 1 OZ FINE SILVER are inscribed; 2026 US Semiquincentennial (1776~2026) circulating coins include the "2026 Emerging Liberty Dime" (ONE DIME / LIBERTY OVER TYRANNY, CLAD — never American Women Quarters).
+- Distinguish US coins by portrait and reverse: Washington Quarter has George Washington + spread-wing eagle + QUARTER DOLLAR; Roosevelt Dime has FDR + torch + ONE DIME. Pre-1965 US dimes, quarters, and half dollars (1964 and earlier) are SILVER, never CLAD.
 - Only set grading_service to a major grader if that name/logo is visibly legible; for PCGS spec/cert labels put only digits after the slash in cert_number; for NGC/PMG slabs use ONLY the hyphenated front-label cert (e.g. 8166626-027), never the 8-digit back-hologram number under the QR code; preserve Details/Genuine grades.
 - Transcribe visible serial numbers (banknotes, Geiger/bullion bars, COAs, numbered cards) into serial_number.
 - Keep stamped fractional/metric/AVDP weights accurate; Goldbacks are PAPER GOLD 0.9999 OZ_T.
@@ -2459,6 +2461,65 @@ def _mark_platform_ollama_cooldown() -> None:
         logger.debug("Could not persist platform Ollama cooldown: %s", exc)
 
 
+def _ollama_result_needs_cloud_verification(
+    parsed: dict[str, Any],
+    ocr_text: str = "",
+) -> str | None:
+    """Return an escalation reason when local Ollama output has a physical or OCR contradiction."""
+    cat = str(parsed.get("category") or "").upper()
+    country = str(parsed.get("country") or "").upper()
+    title = str(parsed.get("title") or "")
+    series = str(parsed.get("series") or "")
+    denom = str(parsed.get("denomination") or "")
+    metal = str(parsed.get("metal_type") or "").upper()
+    blob = f"{title} {series} {denom}".upper()
+    is_us = any(tok in country for tok in ("UNITED STATES", "USA", "U.S.")) or country == "US"
+
+    # 1) Pre-1965 US 90% silver coinage mislabeled as CLAD / NONE (e.g. 1954 Roosevelt Dime CLAD)
+    year_m = re.search(r"\b(1[7-9]\d{2}|20\d{2})\b", str(parsed.get("year") or ""))
+    year_int = int(year_m.group(1)) if year_m else None
+    is_us_silver_denom = bool(
+        re.search(
+            r"\b(?:DIME|10\s*CENTS?|ROOSEVELT|MERCURY|QUARTER|25\s*CENTS?|WASHINGTON|STANDING\s+LIBERTY|HALF\s+DOLLAR|50\s*CENTS?|KENNEDY|FRANKLIN|WALKING\s+LIBERTY)\b",
+            blob,
+        )
+    )
+    if (
+        cat in {"COIN", "SLAB", ""}
+        and (is_us or not country)
+        and year_int is not None
+        and year_int <= 1964
+        and is_us_silver_denom
+        and metal in {"CLAD", "NONE", ""}
+    ):
+        return f"Pre-1965 US coin ({year_int}) labeled metal_type={metal or 'NONE'}"
+
+    # 2) Purity leaked into weight_value (e.g. 0.999 OZ_AVDP)
+    try:
+        wv = float(parsed.get("weight_value") or 0)
+    except (TypeError, ValueError):
+        wv = 0.0
+    if abs(wv - 0.999) < 1e-6 or abs(wv - 0.9999) < 1e-6:
+        return "Suspicious weight_value matching purity (0.999)"
+
+    # 3) Explicit OCR denomination contradicts VLM denomination/title
+    ocr_u = (ocr_text or "").upper()
+    if ocr_u:
+        if re.search(r"\bQUARTER\s+DOLLAR\b|\b25\s*CENTS?\b", ocr_u) and re.search(
+            r"\bDIME\b|\b10\s*CENTS?\b", blob
+        ):
+            return "OCR says QUARTER DOLLAR while Ollama says Dime"
+        if re.search(r"\bONE\s+DIME\b|\b10\s*CENTS?\b", ocr_u) and re.search(
+            r"\bQUARTER\b|\bDOLLAR\b|\b25\s*CENTS?\b", blob
+        ):
+            return "OCR says ONE DIME while Ollama says Quarter/Dollar"
+        if re.search(r"\bHALF\s+DOLLAR\b|\b50\s*CENTS?\b", ocr_u) and re.search(
+            r"\bDIME\b|\bQUARTER\b", blob
+        ):
+            return "OCR says HALF DOLLAR while Ollama says Dime/Quarter"
+    return None
+
+
 def _identify_with_platform_ollama(
     *,
     workspace: Workspace,
@@ -2534,6 +2595,13 @@ def _identify_with_platform_ollama(
                 "Platform Ollama: low confidence or empty title; escalating to Platform Gemini"
             )
             return None
+        if has_cloud_fallback:
+            contradiction = _ollama_result_needs_cloud_verification(parsed, ocr_text)
+            if contradiction:
+                provider_errors.append(
+                    f"Platform Ollama: {contradiction}; escalating to Platform Gemini"
+                )
+                return None
         if not title:
             provider_errors.append("Platform Ollama: returned empty title")
             return None

@@ -89,6 +89,7 @@ INSTALLED_APPS = [
     "apps.reports",
     "apps.emergency",
     "apps.verification",
+    "apps.releases",
 ]
 
 MIDDLEWARE = [
@@ -341,6 +342,9 @@ BILLING_ENFORCE_TIERS = os.getenv("BILLING_ENFORCE_TIERS", "true").lower() in {
 # Server-only platform Gemini for vaults with no vision BYOK. Never return or log this key.
 PLATFORM_GEMINI_API_KEY = os.getenv("PLATFORM_GEMINI_API_KEY", "").strip()
 PLATFORM_GEMINI_MODEL = os.getenv("PLATFORM_GEMINI_MODEL", "").strip()
+CORPUS_GROUNDED_IDENTIFY_ENABLED = os.getenv(
+    "CORPUS_GROUNDED_IDENTIFY_ENABLED", "true"
+).lower() in {"1", "true", "yes"}
 
 # Stage 2B: optional CPU ONNX visual embedding narrowing (disabled when path is empty)
 VISUAL_EMBEDDING_MODEL_PATH = os.getenv("VISUAL_EMBEDDING_MODEL_PATH", "").strip()
@@ -516,6 +520,10 @@ CELERY_BEAT_SCHEDULE = {
     "emergency-dead-mans-switch-hourly": {
         "task": "apps.emergency.tasks.process_emergency_access_requests_task",
         "schedule": crontab(minute=10),
+    },
+    "sync-upcoming-releases-daily": {
+        "task": "apps.releases.tasks.sync_upcoming_releases_task",
+        "schedule": crontab(minute=0, hour=5),
     },
 }
 
