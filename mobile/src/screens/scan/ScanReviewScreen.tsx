@@ -460,7 +460,8 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     try {
       const info = await extractOnDeviceScanInfo(orderedUris);
       const { cert, serialCandidates: allSerials, available: anyAvailable } = info;
-      if (cert) {
+      if (cert && !/\b2\s*x\s*2\b|\bflip\b/i.test(info.fullText || '')) {
+        setCategory('SLAB');
         setIsGraded(true);
         if (cert.grading_service) setGradingService(cert.grading_service);
         if (cert.grade) setGrade(cert.grade);
@@ -604,7 +605,8 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           const onDevice = await extractOnDeviceScanInfo(ocrOrderedUris);
           onDeviceText = onDevice.fullText;
           onDeviceCert = onDevice.cert;
-          if (onDevice.cert && !certNumber.trim()) {
+          if (onDevice.cert && !certNumber.trim() && !/\b2\s*x\s*2\b|\bflip\b/i.test(onDeviceText || '')) {
+            setCategory('SLAB');
             setIsGraded(true);
             if (onDevice.cert.grading_service) setGradingService(onDevice.cert.grading_service);
             if (onDevice.cert.grade) setGrade(onDevice.cert.grade);
@@ -814,7 +816,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       ? normalizeIntakeCategory(candidate.category)
       : '';
 
-    if (hasValidService || normalizedCandCategory === 'SLAB') {
+    if (normalizedCandCategory === 'SLAB' || (!normalizedCandCategory && hasValidService)) {
       setIsGraded(true);
       if (hasValidService) {
         setGradingService(rawService);
@@ -825,7 +827,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
         setCertNumber(pcgsComp ? pcgsComp[1] : candidate.cert_number);
       }
     } else if (!prefilledCert && !opts?.preserveCert) {
-      // Clear stale slab mode when AI identifies an ungraded raw coin/item.
+      // Only SLAB items are graded; 2x2 flaps and raw items must never be marked graded.
       setIsGraded(false);
       setCertNumber('');
       setGrade('');
@@ -926,6 +928,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     const rawUnit = (weightUnit || '').trim().toUpperCase();
     // Vision returns "none" for paper/novelty; API WeightUnit has no NONE choice.
     const safeWeightUnit = allowedWeightUnits.has(rawUnit) ? rawUnit : 'OZ_T';
+    const allowGraded = resolvedCategory === 'SLAB' && isGraded;
     return {
       title: name.trim(),
       name: name.trim(),
@@ -940,11 +943,11 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       weight_value: weightValue,
       weight_unit: safeWeightUnit,
       purity,
-      grading_service: isGraded ? gradingService : 'NONE',
-      grade: isGraded ? grade.trim() || undefined : undefined,
+      grading_service: allowGraded ? gradingService : 'NONE',
+      grade: allowGraded ? grade.trim() || undefined : undefined,
       estimated_grade: estimatedGrade.trim() || undefined,
       ai_confidence: aiConfidence,
-      cert_number: isGraded ? certNumber.trim() || undefined : undefined,
+      cert_number: allowGraded ? certNumber.trim() || undefined : undefined,
       serial_number: serialNumber.trim() || undefined,
       purchase_price: purchasePrice.trim() || undefined,
       market_value_unit: valuation.trim() || undefined,
@@ -1556,7 +1559,13 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
               style={[styles.categoryPill, category === cat && styles.categoryPillActive]}
               onPress={() => {
                 setCategory(cat);
-                if (cat === 'SLAB') setIsGraded(true);
+                if (cat === 'SLAB') {
+                  setIsGraded(true);
+                } else {
+                  setIsGraded(false);
+                  setCertNumber('');
+                  setGrade('');
+                }
               }}
               accessibilityRole="button"
               accessibilityLabel={`Category ${cat}`}
@@ -1577,7 +1586,17 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
         {/* Clean Contextual Graded Slab Section */}
         <TouchableOpacity
           style={styles.slabToggleHeader}
-          onPress={() => setIsGraded(!isGraded)}
+          onPress={() => {
+            const next = !isGraded;
+            setIsGraded(next);
+            if (next) {
+              setCategory('SLAB');
+            } else {
+              if (category === 'SLAB') setCategory('COIN');
+              setCertNumber('');
+              setGrade('');
+            }
+          }}
           accessibilityRole="button"
           accessibilityLabel="Toggle graded slab attributes"
           accessibilityState={{ expanded: isGraded }}

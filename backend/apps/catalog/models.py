@@ -784,10 +784,7 @@ class CollectionItem(models.Model):
 
     @property
     def is_graded(self) -> bool:
-        return (
-            self.category == self.Category.SLAB
-            or self.grading_service not in ("", self.GradingService.NONE)
-        )
+        return self.category == self.Category.SLAB
 
     @property
     def is_card_item(self) -> bool:

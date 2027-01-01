@@ -48,7 +48,7 @@ const applyFilters = async (f: any) => {
 const visibleOrder = () => screen.getAllByRole('button').map((b) => b.props.accessibilityLabel as string).filter((l) => l?.includes(', value') || /^item_/.test(l || ''));
 
 const items = [
-  mk({ id: 'a_gold', title: 'Gold Eagle', metal_type: 'GOLD', year: '1999', grading_service: 'PCGS', cert_number: '1', market_value: '2000', primary_thumbnail_url: 'https://x.test/t.jpg', estimated_grade: 'MS-69' }),
+  mk({ id: 'a_gold', title: 'Gold Eagle', category: 'SLAB', metal_type: 'GOLD', year: '1999', is_graded: true, grading_service: 'PCGS', cert_number: '1', market_value: '2000', primary_thumbnail_url: 'https://x.test/t.jpg', estimated_grade: 'MS-69' }),
   mk({ id: 'b_silver', title: 'Silver Round', metal_type: 'SILVER', year: 2010, market_value: '30', category: 'ROUND', grade: 'F12' }),
   mk({ id: 'c_paper', name: 'Note', category: 'PAPER', year: null, total_market_value: 5, photos: [{ thumbnail_url: 'https://x.test/p.jpg' }], metal_type: '' }),
   mk({ id: 'd_old', title: 'Old Coin', year: '1850s', metal_type: 'SILVER', is_graded: true, grading_service: 'NGC', market_value: '$1' }),
@@ -125,11 +125,13 @@ describe('VaultHomeScreen', () => {
     expect(screen.getByLabelText('Filters, 1 active')).toBeTruthy();
 
     await applyFilters({ gradedStatus: 'graded' });
-    expect(screen.getAllByText(/Gold Eagle|Old Coin|Silver Round/).length).toBe(3); // Silver has a grade without an estimate
+    expect(screen.getAllByText(/Gold Eagle|Old Coin/).length).toBe(2); // only SLAB items are graded
+    expect(screen.queryByText('Silver Round')).toBeNull();
     expect(screen.queryByText('Note')).toBeNull();
 
     await applyFilters({ gradedStatus: 'raw' });
     expect(screen.getByText('Note')).toBeTruthy();
+    expect(screen.getByText('Silver Round')).toBeTruthy();
     expect(screen.queryByText('Old Coin')).toBeNull();
 
     await applyFilters({ gradingService: 'ngc' });
