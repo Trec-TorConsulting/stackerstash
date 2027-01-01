@@ -2517,6 +2517,33 @@ def _ollama_result_needs_cloud_verification(
             r"\bDIME\b|\bQUARTER\b", blob
         ):
             return "OCR says HALF DOLLAR while Ollama says Dime/Quarter"
+
+    # 4) Pre-1965 US Dime/Quarter guesses without explicit OCR denomination confirmation
+    if (
+        cat in {"COIN", "SLAB", ""}
+        and (is_us or not country)
+        and year_int is not None
+        and year_int <= 1964
+    ):
+        if re.search(r"\b(?:DIME|10\s*CENTS?|ROOSEVELT|MERCURY)\b", blob) and not re.search(
+            r"\b(?:ONE\s+DIME|10\s*CENTS?)\b", ocr_u
+        ):
+            return f"Pre-1965 US Dime ({year_int}) unconfirmed by OCR"
+        if re.search(r"\b(?:QUARTER|25\s*CENTS?|WASHINGTON|STANDING\s+LIBERTY)\b", blob) and not re.search(
+            r"\b(?:QUARTER\s+DOLLAR|25\s*CENTS?)\b", ocr_u
+        ):
+            return f"Pre-1965 US Quarter ({year_int}) unconfirmed by OCR"
+
+    # 5) High-confusion modern US designs (Silver Eagle / Innovation Dollar / Women Quarters)
+    # without matching OCR denomination confirmation
+    if re.search(r"\b(?:AMERICAN\s+SILVER\s+EAGLE|AMERICAN\s+INNOVATION\s+DOLLAR)\b", blob) and not re.search(
+        r"\b(?:ONE\s+DOLLAR|SILVER\s+EAGLE|1\s*OZ)\b", ocr_u
+    ):
+        return "Dollar/Eagle guess unconfirmed by OCR"
+    if re.search(r"\bAMERICAN\s+WOMEN\s+QUARTERS?\b", blob) and not re.search(
+        r"\b(?:QUARTER\s+DOLLAR|25\s*CENTS?)\b", ocr_u
+    ):
+        return "American Women Quarter guess unconfirmed by OCR"
     return None
 
 

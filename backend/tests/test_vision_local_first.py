@@ -964,6 +964,21 @@ def test_ollama_contradiction_triggers_cloud_verification():
     )
     assert ocr_reason is not None and "QUARTER DOLLAR" in ocr_reason
 
+    # Pre-1965 US Dime unconfirmed by OCR -> escalate even if marked SILVER
+    unconfirmed_1954 = services._ollama_result_needs_cloud_verification(
+        {
+            "category": "COIN",
+            "title": "1954 Roosevelt Dime",
+            "country": "USA",
+            "year": "1954",
+            "denomination": "ONE DIME",
+            "series": "Roosevelt Dime",
+            "metal_type": "SILVER",
+        },
+        ocr_text="1954",
+    )
+    assert unconfirmed_1954 is not None and "unconfirmed" in unconfirmed_1954
+
     # Clean 2026 Emerging Liberty Dime -> no contradiction
     clean = services._ollama_result_needs_cloud_verification(
         {
