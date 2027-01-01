@@ -183,6 +183,10 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
         'OLLAMA_URL',
       ].includes(c.provider) && Boolean(c.is_configured)
   );
+  const platformScansLimit =
+    typeof billingStatus?.platform_vision_limit === 'number'
+      ? billingStatus.platform_vision_limit
+      : null;
   const platformScansRemaining =
     !hasVisionByok &&
     billingStatus?.platform_vision_configured &&
@@ -190,6 +194,12 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     typeof billingStatus.platform_vision_remaining === 'number'
       ? billingStatus.platform_vision_remaining
       : null;
+  const platformScansLowThreshold =
+    platformScansLimit != null
+      ? Math.max(2, Math.min(10, Math.floor(platformScansLimit * 0.1)))
+      : 2;
+  const showLowPlatformScansWarning =
+    platformScansRemaining != null && platformScansRemaining <= platformScansLowThreshold;
   const [cropTarget, setCropTarget] = useState<'obverse' | 'reverse' | null>(null);
 
   const [obverseUri, setObverseUri] = useState<string | null>(captures?.obverseUri || null);
@@ -1390,10 +1400,12 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           ) : null}
         </View>
       ) : null}
-      {platformScansRemaining != null ? (
-        <Text style={{ color: '#94A3B8', fontSize: 12, marginTop: 8 }} testID="platform-scans-remaining">
+      {showLowPlatformScansWarning ? (
+        <Text style={{ color: '#F59E0B', fontSize: 12, marginTop: 8 }} testID="platform-scans-remaining">
           {platformScansRemaining} platform scans left this month
-          {platformScansRemaining === 0 ? ' — upgrade or add a BYOK vision key' : ''}
+          {platformScansRemaining === 0
+            ? ' — upgrade or add a BYOK vision key'
+            : ' (running low — view usage in Settings)'}
         </Text>
       ) : null}
 

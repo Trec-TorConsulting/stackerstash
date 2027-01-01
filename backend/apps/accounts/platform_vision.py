@@ -8,6 +8,7 @@ refund can leak at most one unit for that owner/month.
 
 from __future__ import annotations
 
+import logging
 from datetime import UTC, datetime
 from typing import Any
 
@@ -16,6 +17,8 @@ from django.utils import timezone
 
 from apps.accounts.models import PlanTier, User, Workspace, get_user_entitlement_status
 from apps.accounts.platform_settings import get_platform_bool, get_platform_setting
+
+logger = logging.getLogger(__name__)
 
 # Launch contract: Free, Plus, Unlimited, Dealer Pro.
 PLATFORM_VISION_LIMITS: dict[str, int] = {
@@ -176,7 +179,54 @@ def reserve_platform_vision_unit(owner: User) -> bool:
             )
         row.used += 1
         row.save(update_fields=["used", "updated_at"])
+        new_used = row.used
+    _maybe_send_low_allowance_email(owner, used=new_used, limit=limit, period=period, reset_at=reset_at)
     return True
+
+
+def _maybe_send_low_allowance_email(
+    owner: User,
+    *,
+    used: int,
+    limit: int,
+    period: str,
+    reset_at: datetime,
+) -> None:
+    """Send at most one low-allowance warning email per user per UTC month."""
+    if limit <= 0 or not getattr(owner, "email", ""):
+        return
+    remaining = max(0, limit - used)
+    low_threshold = max(2, min(10, limit // 10))
+    if remaining > low_threshold:
+        return
+    from django.conf import settings
+    from django.core.cache import cache
+    from django.core.mail import send_mail
+
+    cache_key = f"platform_vision_low_warn:{owner.id}:{period}"
+    try:
+        if not cache.add(cache_key, 1, timeout=35 * 86400):
+            return
+    except Exception:
+        return
+    reset_str = reset_at.strftime("%Y-%m-%d")
+    subject = "Stacker Stash: Platform AI scan allowance running low"
+    body = (
+        f"You have {remaining} of {limit} platform AI scans remaining for {period} "
+        f"(resets {reset_str} UTC).\n\n"
+        "You can view your current usage in Settings -> Plan & Billing, "
+        "add a BYOK vision key, or upgrade your plan."
+    )
+    try:
+        send_mail(
+            subject,
+            body,
+            getattr(settings, "DEFAULT_FROM_EMAIL", "noreply@stackerstash.com"),
+            [owner.email],
+            fail_silently=True,
+        )
+    except Exception as exc:
+        logger.debug("Skipped low-allowance warning email: %s", exc)
 
 
 def refund_platform_vision_unit(owner: User) -> None:

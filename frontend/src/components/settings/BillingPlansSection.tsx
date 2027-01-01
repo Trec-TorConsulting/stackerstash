@@ -225,6 +225,20 @@ export function BillingPlansSection({
             <p className="text-xs text-slate-400 mt-0.5">
               Account tier limits apply to vaults you own and active non-sold items inside them.
             </p>
+            {billingStatus.platform_vision_configured &&
+              billingStatus.platform_vision_enforced &&
+              typeof billingStatus.platform_vision_limit === "number" && (
+                <p className="text-xs text-slate-300 mt-1" data-testid="settings-platform-vision-usage">
+                  Platform AI Scans:{" "}
+                  <span className="font-semibold text-slate-100">
+                    {billingStatus.platform_vision_used ?? 0} / {billingStatus.platform_vision_limit}
+                  </span>{" "}
+                  used • {billingStatus.platform_vision_remaining ?? 0} left this month
+                  {billingStatus.platform_vision_reset_at
+                    ? ` (resets ${formatPeriodDate(billingStatus.platform_vision_reset_at)})`
+                    : ""}
+                </p>
+              )}
           </div>
         </div>
         {billingStatus.has_stripe_customer && (

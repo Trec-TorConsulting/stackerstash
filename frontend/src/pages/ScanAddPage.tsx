@@ -304,6 +304,10 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   const hasVisionByok = credentials.some(
     (c) => VISION_BYOK_PROVIDERS.has(c.provider) && c.is_configured,
   );
+  const platformScansLimit =
+    typeof billingStatus?.platform_vision_limit === "number"
+      ? billingStatus.platform_vision_limit
+      : null;
   const platformScansRemaining =
     !hasVisionByok &&
     billingStatus?.platform_vision_configured &&
@@ -311,6 +315,12 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     typeof billingStatus.platform_vision_remaining === "number"
       ? billingStatus.platform_vision_remaining
       : null;
+  const platformScansLowThreshold =
+    platformScansLimit != null
+      ? Math.max(2, Math.min(10, Math.floor(platformScansLimit * 0.1)))
+      : 2;
+  const showLowPlatformScansWarning =
+    platformScansRemaining != null && platformScansRemaining <= platformScansLowThreshold;
 
   const savingRef = useRef(false);
   const createdItemIdRef = useRef<string | null>(null);
@@ -1480,18 +1490,20 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
             Capture or upload Front &amp; Back photos — AI fills in the details.
           </p>
         </div>
-        {platformScansRemaining != null && (
+        {showLowPlatformScansWarning && (
           <span
             data-testid="platform-scans-remaining"
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
               platformScansRemaining === 0
                 ? "border-rose-500/40 bg-rose-500/10 text-rose-300"
-                : "border-slate-700 bg-slate-900 text-slate-300"
+                : "border-amber-500/40 bg-amber-500/10 text-amber-200"
             }`}
           >
             <Sparkles className="h-3.5 w-3.5 text-amber-400" />
             {platformScansRemaining} platform scans left this month
-            {platformScansRemaining === 0 ? " — upgrade or add a BYOK vision key" : ""}
+            {platformScansRemaining === 0
+              ? " — upgrade or add a BYOK vision key"
+              : " (running low — view usage in Settings)"}
           </span>
         )}
       </div>
