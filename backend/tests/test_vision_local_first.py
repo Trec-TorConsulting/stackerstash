@@ -934,6 +934,53 @@ def test_gemini_cascade_on_400_and_thinking_config_only_on_25(monkeypatch):
     assert calls[1][1]["generationConfig"]["thinkingConfig"] == {"thinkingBudget": 0}
 
 
+def test_ollama_contradiction_triggers_cloud_verification():
+    # Pre-1965 US coin marked CLAD -> escalate
+    reason = services._ollama_result_needs_cloud_verification(
+        {
+            "category": "COIN",
+            "title": "1954 Roosevelt Dime",
+            "country": "USA",
+            "year": "1954",
+            "denomination": "ONE DIME",
+            "series": "Roosevelt Dime",
+            "metal_type": "CLAD",
+        },
+        ocr_text="",
+    )
+    assert reason is not None and "1954" in reason
+
+    # OCR QUARTER DOLLAR vs Ollama Dime -> escalate
+    ocr_reason = services._ollama_result_needs_cloud_verification(
+        {
+            "category": "COIN",
+            "title": "1954 Roosevelt Dime",
+            "country": "USA",
+            "year": "1954",
+            "denomination": "ONE DIME",
+            "metal_type": "SILVER",
+        },
+        ocr_text="UNITED STATES OF AMERICA QUARTER DOLLAR",
+    )
+    assert ocr_reason is not None and "QUARTER DOLLAR" in ocr_reason
+
+    # Clean 2026 Emerging Liberty Dime -> no contradiction
+    clean = services._ollama_result_needs_cloud_verification(
+        {
+            "category": "COIN",
+            "title": "2026 Emerging Liberty Dime",
+            "country": "United States",
+            "year": "2026",
+            "denomination": "ONE DIME",
+            "series": "Emerging Liberty",
+            "metal_type": "CLAD",
+            "weight_value": 2.268,
+        },
+        ocr_text="ONE DIME",
+    )
+    assert clean is None
+
+
 
 
 
