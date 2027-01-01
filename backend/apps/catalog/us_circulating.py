@@ -240,8 +240,10 @@ def normalize_us_circulating_candidate(candidate: dict[str, Any]) -> dict[str, A
     candidate["edge_type"] = spec["edge_type"]
     if not str(candidate.get("mint_or_refiner") or "").strip() or _MICRO_ROUND_RE.search(
         str(candidate.get("mint_or_refiner") or "")
-    ):
+    ) or str(candidate.get("mint_or_refiner") or "").strip().upper() in {"CAC", "FA", "FG", "JS", "JF", "VDB"}:
         candidate["mint_or_refiner"] = "United States Mint"
+    if str(candidate.get("mint_mark") or "").strip().upper() in {"CAC", "FA", "FG", "JS", "JF", "VDB"}:
+        candidate["mint_mark"] = ""
     # Clear invented fractional / micro labels
     candidate.pop("fractional_metal_key", None)
     notes_clean = notes

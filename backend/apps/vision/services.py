@@ -135,6 +135,7 @@ Strict rules:
 - STRICT ANTI-HALLUCINATION SLAB RULE: ONLY set "grading_service" to "PCGS", "NGC", "CACG", "ANACS", "ICG", "SEGS", "PMG", "PSA", "BGS", "CGC", "SGC", or "TAG" if that EXACT company name or logo is visibly legible on the slab label! Third-tier or unbranded holders (such as SGS / Star Grading Service with eagle/flag labels and 15-20 digit barcodes, NNC, INB, PCI) MUST use "grading_service": "OTHER". NEVER insert hyphens into barcodes that do not visibly have hyphens. Coins in round acrylic capsules or 2x2 flips are raw coins ("category": "COIN", "grading_service": "NONE", "cert_number": ""), NOT graded slabs.
 - CANONICAL SOVEREIGN BULLION RULE: For 1 oz sovereign bullion coins (American Silver Eagle, American Gold Eagle, American Gold Buffalo, Canadian Maple Leaf, British Britannia, Austrian Philharmonic, South African Krugerrand), ALWAYS set weight_value=1.0 and weight_unit="OZ_T" (NEVER "31.1 G"), use the official year printed on the coin/holder, and use canonical series/titles like "2026 American Silver Eagle" (without trailing "$1" or "1 oz").
 - FRACTIONAL US COIN vs. SILVER EAGLE RULE: NEVER classify a US Quarter (25C / Washington / 50 State / ATB Quarter), Half Dollar (50C), Dime (10C), Nickel (5C), or Cent (1C) — including Silver Proof quarters in PCGS/NGC slabs labeled "25C" and "Silver" — as an "American Silver Eagle". An American Silver Eagle is strictly a $1 (One Dollar) 1 oz .999 silver bullion coin; a 25C Silver Proof slab is a 90% silver (1992-2018, 6.25g) or 99.9% silver (2019+, 6.343g) Quarter.
+- 2026 US SEMIQUINCENTENNIAL (1776~2026) COINS & DESIGNER INITIALS: Read visible denomination and motto inscriptions carefully (e.g., ONE DIME, HALF DOLLAR, LIBERTY OVER TYRANNY, 1776~2026). Do NOT default a US coin with Liberty and an eagle to an American Silver Eagle ($1) unless ONE DOLLAR and 1 OZ FINE SILVER are inscribed; a 2026 circulating coin with Liberty + 1776~2026 obverse and an eagle + ONE DIME / LIBERTY OVER TYRANNY reverse is the 2026 Emerging Liberty Dime (10 Cents). Never put designer/engraver initials (CAC, FA, FG, JS, JF, VDB) into mint_or_refiner or mint_mark; US mint marks are P, D, S, or W.
 - PRIVY MARKS, MINT ERRORS & DIE VARIETIES: Carefully inspect obverse and reverse fields for any visible privy marks, mint errors, or die varieties (e.g., DDO/DDR Doubled Die, RPM/OMM, Off-Center, Broadstrike, Wrong Planchet, Cud, Clipped Planchet, Missing Edge Lettering). Record any visibly observed privy/variety in "variety" (and include it in "title"), and any mint error in "error_type".
 - For trading cards, Pokémon cards, Magic: The Gathering, Yu-Gi-Oh!, Lorcana, One Piece, or sports cards (Topps, Panini, Upper Deck, Bowman, etc.): set "category" to "CARD" (or "SLAB" if inside a PSA/BGS/CGC/SGC/TAG slab), default "metal_type" to "NONE" and "weight_value" to 0 for paper/cardstock, BUT if the card is an actual precious-metal card (solid gold/silver/copper metal card, minted metal collectible, stated troy weight or .999 fineness on the card/COA), set metal_type/weight/purity accordingly and keep category="CARD". Do not confuse finish names like "Gold Parallel" or "Gold Holofoil" with actual metal content. Populate "card_game" (e.g. "Pokémon", "Magic: The Gathering", "Basketball", "Baseball", "Football"), "set_name" (including insert/subset name like "Quest for the Crown"), "set_code", "card_number" (e.g. "4/102", "256", "QC-7"), "serial_number" (for numbered parallels like "0644/2026" or "15/99" on front or back), "rarity", "card_finish" (Holo, Reverse Holo, Full Art, Alt Art, Foil, Refractor, Gold Parallel, Rookie Card / RC, etc.), "card_edition" (1st Edition, Shadowless, Unlimited, etc.), "language", and "raw_condition" (NM, LP, MP, HP, DMG) if ungraded.
 - SERIAL NUMBERS (ALL CATEGORIES): Whenever ANY scanned item—paper currency/banknotes (including US dollar bills, star notes, Goldbacks, Silverbacks, and slabbed banknotes), bullion bars, coins, rounds, medals, CoA/assay cards, trading cards, or slabs—displays a visible serial number, control number, or numbered edition (e.g. "0142/1000"), ALWAYS transcribe it into "serial_number" (separate from any grading-slab "cert_number").
@@ -157,7 +158,8 @@ Return ONLY a compact JSON object with applicable keys (omit empty, null, or zer
 {"category":"COIN|PAPER|BAR|ROUND|CARD|SLAB|OTHER","title":"","country":"","year":"","mint_or_refiner":"","denomination":"","series":"","metal_type":"NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER|CLAD|NICKEL|BRONZE|BRASS|TITANIUM|STEEL|ZINC|ALUMINUM","weight_value":0,"weight_unit":"OZ_T|G|KG|OZ_AVDP","purity":0.999,"grading_service":"NONE|PCGS|NGC|PMG|PCGS_BANKNOTE|CACG|ANACS|ICG|SEGS|PSA|BGS|CGC|SGC|TAG|OTHER","cert_number":"","grade":"","serial_number":"","ai_confidence":0.0}
 Optional keys (ONLY include when visibly present): slab_designation, variety, error_type, estimated_grade, card_game, set_name, set_code, card_number, rarity, card_finish, card_edition, language, raw_condition, estimated_value_usd, notes.
 Rules:
-- Read visible inscriptions carefully; never invent years, mints, cert_numbers, or serial_numbers.
+- Read visible inscriptions carefully (denomination like ONE DIME, FIVE CENTS, QUARTER DOLLAR, HALF DOLLAR, ONE DOLLAR; dual dates like 1776~2026; mint marks P/D/S/W; and mottos like LIBERTY OVER TYRANNY). Never put designer initials (CAC, FA, FG, JS, JF, VDB) in mint_or_refiner; never invent years, mints, cert_numbers, or serial_numbers.
+- Do NOT default a US coin with Liberty + an eagle to American Silver Eagle ($1) unless ONE DOLLAR and 1 OZ FINE SILVER are inscribed; 2026 US Semiquincentennial (1776~2026) circulating coins include the Emerging Liberty Dime (ONE DIME / LIBERTY OVER TYRANNY, CLAD).
 - Only set grading_service to a major grader if that name/logo is visibly legible; for PCGS spec/cert labels put only digits after the slash in cert_number; for NGC/PMG slabs use ONLY the hyphenated front-label cert (e.g. 8166626-027), never the 8-digit back-hologram number under the QR code; preserve Details/Genuine grades.
 - Transcribe visible serial numbers (banknotes, Geiger/bullion bars, COAs, numbered cards) into serial_number.
 - Keep stamped fractional/metric/AVDP weights accurate; Goldbacks are PAPER GOLD 0.9999 OZ_T.
@@ -1177,7 +1179,7 @@ def _post_ollama_chat(
         "stream": False,
         "think": False,
         "format": "json",
-        "options": {"temperature": 0.1, "num_predict": 320},
+        "options": {"temperature": 0.1, "num_predict": 450},
         "messages": messages,
     }
     allowed_hosts = {
@@ -2433,9 +2435,9 @@ def _identify_with_platform_ollama(
         source_images = (
             vision_images
             if vision_images is not None
-            else _prepare_images_for_vision(images, max_dimension=768)
+            else _prepare_images_for_vision(images, max_dimension=1024)
         )
-        ollama_images = _build_vision_composite(source_images, max_side=768)
+        ollama_images = _build_vision_composite(source_images, max_side=1024)
         res = _call_ollama_vision(
             ollama_images,
             platform_url,
@@ -3654,7 +3656,7 @@ def identify_images(
             provider_errors.append("Ollama: Skipped (request time budget exhausted)")
         else:
             try:
-                ollama_images = _build_vision_composite(vision_images, max_side=768)
+                ollama_images = _build_vision_composite(vision_images, max_side=1024)
                 res = _call_ollama_vision(
                     ollama_images,
                     ollama_url,
