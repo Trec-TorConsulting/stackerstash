@@ -86,7 +86,7 @@ Analyze the provided image(s) of a collectible or bullion item (which may be a c
 
 Return ONLY valid JSON with these exact keys:
 {
-  "category": "COIN|PAPER|BAR|ROUND|CARD|SLAB|FLIPPER|OTHER",
+  "category": "COIN|PAPER|BAR|ROUND|CARD|SLAB|OTHER",
   "title": "concise descriptive title",
   "country": "",
   "year": "",
@@ -4895,7 +4895,7 @@ def inspect_item_weight_and_specs_from_photos(
         "Inspect the provided image(s) of this collectible/bullion item and return ONLY valid JSON with these exact keys:\n"
         "{\n"
         '  "corrected_title": "",\n'
-        '  "category": "COIN|PAPER|BAR|ROUND|CARD|SLAB|FLIPPER|OTHER",\n'
+        '  "category": "COIN|PAPER|BAR|ROUND|CARD|SLAB|OTHER",\n'
         '  "metal_type": "NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER|CLAD|NICKEL|BRONZE|BRASS|TITANIUM|STEEL|ZINC|ALUMINUM",\n'
         '  "weight_value": 0.0,\n'
         '  "weight_unit": "OZ_T|OZ_AVDP|G|KG",\n'
