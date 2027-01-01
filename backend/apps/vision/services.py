@@ -2425,8 +2425,8 @@ def _identify_with_platform_ollama(
         else min(max_timeout, max(5.0, remaining - 2.0))
     )
     model_name = (
-        get_platform_setting("PLATFORM_OLLAMA_VISION_MODEL", "qwen2.5vl:7b").strip()
-        or "qwen2.5vl:7b"
+        get_platform_setting("PLATFORM_OLLAMA_VISION_MODEL", "qwen3-vl:8b").strip()
+        or "qwen3-vl:8b"
     )
     min_conf = _get_platform_float("PLATFORM_OLLAMA_MIN_CONFIDENCE", 0.70)
     try:
@@ -3235,7 +3235,7 @@ def identify_images(
     openrouter_key = _get_secret(workspace, ProviderCredential.Provider.OPENROUTER_API_KEY)
     ollama_url = _get_secret(workspace, ProviderCredential.Provider.OLLAMA_URL)
     ollama_model = (
-        _get_secret(workspace, ProviderCredential.Provider.OLLAMA_MODEL) or "llama3.2-vision"
+        _get_secret(workspace, ProviderCredential.Provider.OLLAMA_MODEL) or "qwen3-vl:8b"
     )
 
     provider_errors: list[str] = []
@@ -4137,7 +4137,7 @@ def estimate_item_value_with_ai(
     groq_key = _get_secret(workspace, ProviderCredential.Provider.GROQ_API_KEY)
     openrouter_key = _get_secret(workspace, ProviderCredential.Provider.OPENROUTER_API_KEY)
     ollama_url = _get_secret(workspace, ProviderCredential.Provider.OLLAMA_URL)
-    ollama_model = _get_secret(workspace, ProviderCredential.Provider.OLLAMA_MODEL) or "qwen2.5vl:7b"
+    ollama_model = _get_secret(workspace, ProviderCredential.Provider.OLLAMA_MODEL) or "qwen3-vl:8b"
     has_byok = bool(
         gemini_key or openai_key or anthropic_key or groq_key or openrouter_key or ollama_url
     )
@@ -4146,8 +4146,12 @@ def estimate_item_value_with_ai(
         get_platform_setting("PLATFORM_OLLAMA_URL", "").strip() if not has_byok else ""
     )
     platform_ollama_model = (
-        get_platform_setting("PLATFORM_OLLAMA_VISION_MODEL", "qwen3-vl:4b").strip()
-        or "qwen3-vl:4b"
+        get_platform_setting("PLATFORM_OLLAMA_VISION_MODEL", "qwen3-vl:8b").strip()
+        or "qwen3-vl:8b"
+    )
+    platform_ollama_text_model = (
+        get_platform_setting("PLATFORM_OLLAMA_TEXT_MODEL", "qwen3:8b").strip()
+        or "qwen3:8b"
     )
     if not has_byok and not platform_key and not platform_ollama_url:
         return None, {}
@@ -4364,9 +4368,12 @@ def estimate_item_value_with_ai(
             if encoded_photos:
                 msg["images"] = [b64 for _, b64 in encoded_photos]
             max_ollama_timeout = _get_platform_float("PLATFORM_OLLAMA_TIMEOUT_SECONDS", 25.0)
+            selected_ollama_model = (
+                platform_ollama_model if encoded_photos else platform_ollama_text_model
+            )
             parsed, _ = _post_ollama_chat(
                 platform_ollama_url,
-                platform_ollama_model,
+                selected_ollama_model,
                 [msg],
                 timeout=min(max_ollama_timeout, deadline - time.monotonic()),
             )
