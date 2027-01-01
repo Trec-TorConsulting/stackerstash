@@ -706,7 +706,12 @@ def _is_retryable_gemini_fallback_error(exc: Exception) -> bool:
     if isinstance(cause, httpx.TimeoutException):
         return True
     msg = str(exc)
-    return "HTTP 502:" in msg or "HTTP 504:" in msg
+    return (
+        "HTTP 400:" in msg
+        or "HTTP 404:" in msg
+        or "HTTP 502:" in msg
+        or "HTTP 504:" in msg
+    )
 
 
 def _get_platform_float(key: str, default: float) -> float:
@@ -834,14 +839,16 @@ def _call_gemini_vision_model(
         "https://generativelanguage.googleapis.com/v1beta/models/"
         f"{model_name}:generateContent"
     )
+    gen_cfg: dict[str, Any] = {
+        "responseMimeType": "application/json",
+        "temperature": 0.1,
+        "maxOutputTokens": 768,
+    }
+    if "gemini-2.5" in (model_name or "").lower():
+        gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
     payload = {
         "contents": [{"parts": parts}],
-        "generationConfig": {
-            "responseMimeType": "application/json",
-            "temperature": 0.1,
-            "maxOutputTokens": 768,
-            "thinkingConfig": {"thinkingBudget": 0},
-        },
+        "generationConfig": gen_cfg,
     }
     if system_text:
         payload["systemInstruction"] = {"parts": [{"text": system_text}]}
