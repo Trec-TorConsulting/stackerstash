@@ -462,6 +462,7 @@ def test_estimate_item_value_with_ai_uses_platform_ollama_when_no_byok_or_gemini
 
     settings.PLATFORM_GEMINI_API_KEY = ""
     settings.PLATFORM_OLLAMA_URL = "http://ollama.local:11434"
+    settings.PLATFORM_OLLAMA_TEXT_URL = "http://ollama-cpu.local:11434"
     settings.PLATFORM_OLLAMA_VISION_MODEL = "qwen3-vl:8b"
     settings.PLATFORM_OLLAMA_TEXT_MODEL = "qwen3:8b"
     _, ws, _ = user_a
@@ -476,10 +477,10 @@ def test_estimate_item_value_with_ai_uses_platform_ollama_when_no_byok_or_gemini
         grade="MS65",
     )
 
-    called_models = []
+    called_targets = []
 
-    def _fake_ollama(_url, model_name, *_a, **_kw):
-        called_models.append(model_name)
+    def _fake_ollama(url, model_name, *_a, **_kw):
+        called_targets.append((url, model_name))
         return (
             {
                 "low_usd": 18.0,
@@ -498,7 +499,7 @@ def test_estimate_item_value_with_ai_uses_platform_ollama_when_no_byok_or_gemini
     val, payload = services.estimate_item_value_with_ai(item, ws, include_photos=False)
     assert val == Decimal("24.00")
     assert payload["ai_provider"] == "PLATFORM_OLLAMA"
-    assert called_models == ["qwen3:8b"]
+    assert called_targets == [("http://ollama-cpu.local:11434", "qwen3:8b")]
 
     # Failure marks Platform Ollama cooldown and returns (None, {}) cleanly
     monkeypatch.setattr(
