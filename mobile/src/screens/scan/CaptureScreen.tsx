@@ -625,7 +625,11 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
           await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
           return;
         }
-        const finalCaptures = { obverseUri, reverseUri };
+        const finalCaptures = {
+          obverseUri,
+          reverseUri,
+          obversePreNormalized: Boolean(normalizedObverseRef.current),
+        };
         const capturedShape = shapeRef.current;
 
         setStep('obverse');

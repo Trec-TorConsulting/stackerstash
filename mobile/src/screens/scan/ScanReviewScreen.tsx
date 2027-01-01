@@ -54,6 +54,10 @@ import {
   ChevronUp,
 } from 'lucide-react-native';
 import { mergeIdentifyFaces, type FieldConflict } from '../../scan/identifyMerge';
+import {
+  detectTitleDenominationMismatch,
+  syncFieldsFromTitle,
+} from '../../scan/identityMismatch';
 import { normalizeImage } from '../../scan/normalizeImage';
 import { evaluateImageUriGlare } from '../../scan/assist/reviewGlare';
 import {
@@ -207,9 +211,14 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     let cancelled = false;
     const startObverse = initialObverseRef.current;
     const startReverse = initialReverseRef.current;
+    const obverseAlreadyNormalized = Boolean((captures as any)?.obversePreNormalized);
     normalizePromiseRef.current = (async () => {
       const [nextObverse, nextReverse] = await Promise.all([
-        startObverse ? normalizeImage(startObverse) : Promise.resolve(null),
+        startObverse
+          ? obverseAlreadyNormalized
+            ? Promise.resolve(startObverse)
+            : normalizeImage(startObverse)
+          : Promise.resolve(null),
         startReverse ? normalizeImage(startReverse) : Promise.resolve(null),
       ]);
       return { obverseUri: nextObverse, reverseUri: nextReverse };
@@ -316,6 +325,8 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const [spotChecks, setSpotChecks] = useState<SpotCheckItem[]>([]);
   const [triageOpen, setTriageOpen] = useState(false);
   const [identifyConflicts, setIdentifyConflicts] = useState<FieldConflict[]>([]);
+  const [staticRefKey, setStaticRefKey] = useState<string>('');
+  const [stagedMediaIds, setStagedMediaIds] = useState<{ obverse?: string; reverse?: string }>({});
 
   // Contextual Slab / Graded state
   const [isGraded, setIsGraded] = useState<boolean>(shapeMode === 'slab' || Boolean(prefilledCert));
@@ -629,6 +640,18 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       setLastProviderUsed(response.provider_used ?? null);
       setApiRecommendedShapeHint(response.recommended_shape_hint ?? null);
       setApiRequiredFields(Array.isArray(response.required_fields) ? response.required_fields : []);
+      if (Array.isArray(response.staged_media_ids) && response.staged_media_ids.length > 0 && !userTouchedPhotosRef.current) {
+        const nextStaged: { obverse?: string; reverse?: string } = {};
+        if (obverseUri && response.staged_media_ids[0]) {
+          nextStaged.obverse = response.staged_media_ids[0];
+          if (reverseUri && response.staged_media_ids[1]) {
+            nextStaged.reverse = response.staged_media_ids[1];
+          }
+        } else if (reverseUri && response.staged_media_ids[0]) {
+          nextStaged.reverse = response.staged_media_ids[0];
+        }
+        setStagedMediaIds(nextStaged);
+      }
       if (response.duplicate_match) {
         setDuplicateSerialMatch({
           id: response.duplicate_match.id,
@@ -755,6 +778,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     }
     if (candidate.fs_number) setFsNumber(String(candidate.fs_number));
     if (candidate.vam_number) setVamNumber(String(candidate.vam_number));
+    if (candidate.static_ref_key) setStaticRefKey(String(candidate.static_ref_key));
     if (candidate.overton_number) setOvertonNumber(String(candidate.overton_number));
     if (candidate.sheldon_number) setSheldonNumber(String(candidate.sheldon_number));
     if (candidate.coneca_number) setConecaNumber(String(candidate.coneca_number));
@@ -900,6 +924,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       mint_or_refiner: mintOrRefiner.trim() || undefined,
       series: series.trim() || undefined,
       denomination: denomination.trim() || undefined,
+      static_ref_key: staticRefKey.trim() || undefined,
       metal_type: metalType || 'NONE',
       weight_value: weightValue,
       weight_unit: safeWeightUnit,
@@ -1037,20 +1062,78 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       const dualSlab =
         shapeHint === 'slab' && (isGraded || resolvedCategory === 'SLAB');
 
-      // 2. Upload Obverse photo (graded slabs also derive full-holder SLAB_FRONT server-side)
-      if (uploadObverseUri && !obverseUploaded) {
-        setUploadStatus('uploading_obverse');
-        await api.uploadPhoto(itemId, uploadObverseUri, 'OBVERSE', true, shapeHint, true);
-        setObverseUploaded(true);
-        void cleanupTempFile(uploadObverseUri);
+      const needObverse = Boolean(uploadObverseUri && !obverseUploaded);
+      const needReverse = Boolean(uploadReverseUri && !reverseUploaded);
+      let attachedViaStaged = false;
+      if (
+        !userTouchedPhotosRef.current &&
+        typeof api.attachStagedPhotos === 'function' &&
+        (needObverse || needReverse) &&
+        (!needObverse || Boolean(stagedMediaIds.obverse)) &&
+        (!needReverse || Boolean(stagedMediaIds.reverse))
+      ) {
+        try {
+          setUploadStatus(needObverse ? 'uploading_obverse' : 'uploading_reverse');
+          const stagedPayload: Array<{
+            staged_id: string;
+            label: 'OBVERSE' | 'REVERSE';
+            is_primary: boolean;
+            auto_crop: boolean;
+            clean_cutout: boolean;
+            shape_hint?: string;
+          }> = [];
+          if (needObverse && stagedMediaIds.obverse) {
+            stagedPayload.push({
+              staged_id: stagedMediaIds.obverse,
+              label: 'OBVERSE',
+              is_primary: true,
+              auto_crop: true,
+              clean_cutout: true,
+              ...(shapeHint ? { shape_hint: shapeHint } : {}),
+            });
+          }
+          if (needReverse && stagedMediaIds.reverse) {
+            stagedPayload.push({
+              staged_id: stagedMediaIds.reverse,
+              label: 'REVERSE',
+              is_primary: false,
+              auto_crop: true,
+              clean_cutout: true,
+              ...(shapeHint ? { shape_hint: shapeHint } : {}),
+            });
+          }
+          await api.attachStagedPhotos(itemId, stagedPayload);
+          if (needObverse && uploadObverseUri) {
+            setObverseUploaded(true);
+            void cleanupTempFile(uploadObverseUri);
+          }
+          if (needReverse && uploadReverseUri) {
+            setReverseUploaded(true);
+            void cleanupTempFile(uploadReverseUri);
+          }
+          attachedViaStaged = true;
+        } catch {
+          // Staged media expired or unavailable — fall back seamlessly to standard uploadPhoto.
+          attachedViaStaged = false;
+        }
       }
 
-      // 3. Upload Reverse photo (graded slabs also derive full-holder SLAB_BACK server-side)
-      if (uploadReverseUri && !reverseUploaded) {
-        setUploadStatus('uploading_reverse');
-        await api.uploadPhoto(itemId, uploadReverseUri, 'REVERSE', false, shapeHint, true);
-        setReverseUploaded(true);
-        void cleanupTempFile(uploadReverseUri);
+      if (!attachedViaStaged) {
+        // 2. Upload Obverse photo (graded slabs also derive full-holder SLAB_FRONT server-side)
+        if (uploadObverseUri && !obverseUploaded) {
+          setUploadStatus('uploading_obverse');
+          await api.uploadPhoto(itemId, uploadObverseUri, 'OBVERSE', true, shapeHint, true);
+          setObverseUploaded(true);
+          void cleanupTempFile(uploadObverseUri);
+        }
+
+        // 3. Upload Reverse photo (graded slabs also derive full-holder SLAB_BACK server-side)
+        if (uploadReverseUri && !reverseUploaded) {
+          setUploadStatus('uploading_reverse');
+          await api.uploadPhoto(itemId, uploadReverseUri, 'REVERSE', false, shapeHint, true);
+          setReverseUploaded(true);
+          void cleanupTempFile(uploadReverseUri);
+        }
       }
 
       if (dualSlab) {
@@ -1772,6 +1855,51 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           ) : null}
 
           {(() => {
+          const mismatch = detectTitleDenominationMismatch(name, denomination, series);
+          if (!mismatch) return null;
+          return (
+            <View
+              testID="title-denom-mismatch-banner"
+              style={[
+                styles.noticeBox,
+                { borderColor: '#F59E0B', backgroundColor: 'rgba(245,158,11,0.12)', marginTop: 10 },
+              ]}
+              accessibilityRole="alert"
+              accessibilityLiveRegion="polite"
+            >
+              <AlertCircle color="#F59E0B" size={16} />
+              <View style={{ flex: 1, gap: 6 }}>
+                <Text style={[styles.noticeText, { color: '#FDE68A' }]}>{mismatch.message}</Text>
+                <TouchableOpacity
+                  testID="sync-title-denom-btn"
+                  onPress={() => {
+                    const synced = syncFieldsFromTitle(name, {
+                      denomination,
+                      series,
+                      staticRefKey,
+                    });
+                    setDenomination(synced.denomination);
+                    setSeries(synced.series);
+                    setStaticRefKey(synced.staticRefKey);
+                  }}
+                  style={{
+                    alignSelf: 'flex-start',
+                    paddingHorizontal: 10,
+                    paddingVertical: 6,
+                    borderRadius: 8,
+                    backgroundColor: '#F59E0B',
+                  }}
+                  accessibilityRole="button"
+                >
+                  <Text style={{ color: '#0B0F19', fontSize: 12, fontWeight: '700' }}>
+                    Sync to {mismatch.label} ({mismatch.expectedDenomination})
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          );
+        })()}
+        {(() => {
             const scanCatalogCode =
               spotChecks.find((c) => c.kind === 'VARIETY' && c.catalog_code)?.catalog_code ||
               fsNumber ||
@@ -1836,6 +1964,51 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           {spotChecks.length > 0 ? (
             <View style={{ gap: 8 }}>
               {(() => {
+          const mismatch = detectTitleDenominationMismatch(name, denomination, series);
+          if (!mismatch) return null;
+          return (
+            <View
+              testID="title-denom-mismatch-banner"
+              style={[
+                styles.noticeBox,
+                { borderColor: '#F59E0B', backgroundColor: 'rgba(245,158,11,0.12)', marginTop: 10 },
+              ]}
+              accessibilityRole="alert"
+              accessibilityLiveRegion="polite"
+            >
+              <AlertCircle color="#F59E0B" size={16} />
+              <View style={{ flex: 1, gap: 6 }}>
+                <Text style={[styles.noticeText, { color: '#FDE68A' }]}>{mismatch.message}</Text>
+                <TouchableOpacity
+                  testID="sync-title-denom-btn"
+                  onPress={() => {
+                    const synced = syncFieldsFromTitle(name, {
+                      denomination,
+                      series,
+                      staticRefKey,
+                    });
+                    setDenomination(synced.denomination);
+                    setSeries(synced.series);
+                    setStaticRefKey(synced.staticRefKey);
+                  }}
+                  style={{
+                    alignSelf: 'flex-start',
+                    paddingHorizontal: 10,
+                    paddingVertical: 6,
+                    borderRadius: 8,
+                    backgroundColor: '#F59E0B',
+                  }}
+                  accessibilityRole="button"
+                >
+                  <Text style={{ color: '#0B0F19', fontSize: 12, fontWeight: '700' }}>
+                    Sync to {mismatch.label} ({mismatch.expectedDenomination})
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          );
+        })()}
+        {(() => {
                 if (!spotChecks.some((c) => c.kind === 'VARIETY')) return null;
                 const overlayDef = findSpecificDieMarkerOverlay({
                   series,

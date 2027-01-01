@@ -2747,6 +2747,63 @@ def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
     return None
 
 
+class StagedPhotoAttachItem(Schema):
+    staged_id: str
+    label: str = ItemPhoto.Label.OBVERSE
+    is_primary: bool = False
+    auto_crop: bool = True
+    clean_cutout: bool = False
+    shape_hint: str | None = None
+
+
+class AttachStagedPhotosIn(Schema):
+    photos: list[StagedPhotoAttachItem]
+
+
+@catalog_router.post("/items/{item_id}/attach-staged-photos", response={201: list[PhotoOut]})
+@transaction.atomic
+def attach_staged_item_photos(
+    request,
+    item_id: UUID,
+    payload: AttachStagedPhotosIn,
+):
+    """Attach staged images from a prior /vision/identify call without re-uploading."""
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from apps.vision.staged_media import get_staged_image
+
+    require_editor(request)
+    if not payload.photos or len(payload.photos) > 4:
+        raise HttpError(400, "Between 1 and 4 staged photos are required.")
+    attached: list[PhotoOut] = []
+    for idx, entry in enumerate(payload.photos):
+        staged = get_staged_image(str(request.workspace.id), entry.staged_id)
+        if staged is None:
+            raise HttpError(404, "Staged photo expired or not found.")
+        raw_bytes, content_type = staged
+        ext = "png" if "png" in content_type.lower() else "jpg"
+        upload = SimpleUploadedFile(
+            f"staged_{idx}.{ext}",
+            raw_bytes,
+            content_type=content_type,
+        )
+        res = _upload_item_photo_core(
+            request,
+            item_id,
+            upload,
+            entry.label,
+            entry.is_primary,
+            entry.auto_crop,
+            False,
+            entry.clean_cutout,
+            entry.shape_hint,
+            None,
+        )
+        photo_out = res.value if hasattr(res, "value") else res
+        attached.append(photo_out)
+    return Status(201, attached)
+
+
 @catalog_router.post("/items/{item_id}/photos", response={201: PhotoOut})
 @transaction.atomic
 def upload_item_photo(

@@ -1856,6 +1856,79 @@ def _merge_ocr_hints_into_parsed(
     return merged
 
 
+def _crop_2x2_flip_coin_window_for_vision(im: Image.Image) -> Image.Image:
+    """
+    When a roughly-square 2x2 flip image has a centered circular coin occupying <55%
+    of the frame width, crop tightly to the coin window for Vision AI legibility.
+    Full-frame OCR still runs separately on the uncropped image to preserve flip notes.
+    """
+    try:
+        import cv2
+        import numpy as np
+
+        w, h = im.size
+        if w < 120 or h < 120:
+            return im
+        aspect = w / float(h)
+        if not (0.78 <= aspect <= 1.28):
+            return im
+        if im.mode in {"RGBA", "LA", "P"}:
+            rgba = im.convert("RGBA")
+            bg = Image.new("RGB", rgba.size, (255, 255, 255))
+            bg.paste(rgba, mask=rgba.split()[-1])
+            rgb = bg
+        else:
+            rgb = im.convert("RGB")
+        arr = np.asarray(rgb)
+        # Sample the flip-cardboard band (10%-22% inset from edges) so transparent/dark
+        # outer corners don't hide a light 2x2 cardboard flip.
+        y1, y2 = int(h * 0.10), int(h * 0.22)
+        x1, x2 = int(w * 0.10), int(w * 0.22)
+        band = np.concatenate(
+            [
+                arr[y1:y2, x1 : w - x1].reshape(-1, 3),
+                arr[h - y2 : h - y1, x1 : w - x1].reshape(-1, 3),
+                arr[y1 : h - y1, x1:x2].reshape(-1, 3),
+                arr[y1 : h - y1, w - x2 : w - x1].reshape(-1, 3),
+            ]
+        )
+        if float(np.median(band)) < 130.0:
+            return im
+        scale = 320.0 / float(max(w, h))
+        sw, sh = max(32, int(round(w * scale))), max(32, int(round(h * scale)))
+        small = cv2.resize(arr, (sw, sh), interpolation=cv2.INTER_AREA)
+        gray = cv2.cvtColor(small, cv2.COLOR_RGB2GRAY)
+        blurred = cv2.GaussianBlur(gray, (5, 5), 1.2)
+        min_dim = min(sw, sh)
+        circles = cv2.HoughCircles(
+            blurred,
+            cv2.HOUGH_GRADIENT,
+            dp=1.2,
+            minDist=min_dim * 0.15,
+            param1=85,
+            param2=26,
+            minRadius=max(8, int(min_dim * 0.08)),
+            maxRadius=max(16, int(min_dim * 0.275)),
+        )
+        if circles is None:
+            return im
+        best = min(
+            circles[0],
+            key=lambda c: (float(c[0]) - sw / 2.0) ** 2 + (float(c[1]) - sh / 2.0) ** 2,
+        )
+        cx, cy, r = float(best[0]) / scale, float(best[1]) / scale, float(best[2]) / scale
+        if abs(cx - w / 2.0) > w * 0.18 or abs(cy - h / 2.0) > h * 0.18:
+            return im
+        pad = r * 1.18
+        cx1, cy1 = max(0, int(round(cx - pad))), max(0, int(round(cy - pad)))
+        cx2, cy2 = min(w, int(round(cx + pad))), min(h, int(round(cy + pad)))
+        if (cx2 - cx1) < 64 or (cy2 - cy1) < 64 or (cx2 - cx1) >= int(w * 0.85):
+            return im
+        return rgb.crop((cx1, cy1, cx2, cy2))
+    except Exception:
+        return im
+
+
 def _build_vision_composite(
     images: list[tuple[bytes, str]], max_side: int = 768
 ) -> list[tuple[bytes, str]]:
@@ -1870,9 +1943,10 @@ def _build_vision_composite(
             from apps.catalog.image_io import safe_open_image, strip_image_metadata
 
             im, _ = safe_open_image(images[0][0], draft_max_dimension=max_side)
-            if max(im.size) <= max_side:
+            cropped = _crop_2x2_flip_coin_window_for_vision(im)
+            if cropped is im and max(im.size) <= max_side:
                 return images
-            im = im.convert("RGB")
+            im = cropped.convert("RGB")
             im.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
             clean = strip_image_metadata(im)
             out = io.BytesIO()
@@ -1886,7 +1960,7 @@ def _build_vision_composite(
         decoded: list[Image.Image] = []
         for raw, _ in images[:4]:
             im, _ = safe_open_image(raw, draft_max_dimension=max_side)
-            decoded.append(im.convert("RGB"))
+            decoded.append(_crop_2x2_flip_coin_window_for_vision(im).convert("RGB"))
         cols = 2
         rows = 1 if len(decoded) <= 2 else 2
         cell_max = max(128, (max_side - 8) // 2)

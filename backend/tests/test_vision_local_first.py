@@ -844,6 +844,24 @@ def test_build_ollama_prompt_and_single_composite_for_platform_ollama(
     assert "1921 MORGAN" in captured["prompt"]
 
 
+def test_crop_2x2_flip_coin_window_for_vision():
+    from PIL import Image, ImageDraw
+
+    # 1) 2x2 white flip with a centered dark coin occupying ~38% width -> cropped tightly
+    flip_im = Image.new("RGB", (400, 400), (242, 240, 236))
+    draw = ImageDraw.Draw(flip_im)
+    draw.ellipse((125, 125, 275, 275), fill=(115, 110, 105), outline=(45, 45, 45), width=3)
+    cropped = services._crop_2x2_flip_coin_window_for_vision(flip_im)
+    assert cropped.size[0] < 240 and cropped.size[1] < 240
+
+    # 2) Full-frame coin filling >80% width -> left uncropped
+    full_im = Image.new("RGB", (400, 400), (30, 30, 30))
+    draw2 = ImageDraw.Draw(full_im)
+    draw2.ellipse((20, 20, 380, 380), fill=(160, 155, 150))
+    untouched = services._crop_2x2_flip_coin_window_for_vision(full_im)
+    assert untouched.size == (400, 400)
+
+
 
 
 

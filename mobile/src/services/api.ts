@@ -479,6 +479,7 @@ export interface VisionIdentifyCandidate {
   breen_number?: string;
   snow_number?: string;
   error_type?: string;
+  static_ref_key?: string;
   variety_candidates?: Array<Record<string, unknown>>;
   spot_checks?: SpotCheckItem[];
 }
@@ -513,6 +514,7 @@ export interface VisionIdentifyResponse {
   local_confidence?: number;
   escalation_reasons?: string[];
   quota_deferred?: boolean;
+  staged_media_ids?: string[];
   recommended_shape_hint?: 'coin' | 'slab' | 'bar' | 'note' | 'rect' | string;
   required_fields?: string[];
   validation_warnings?: string[];
@@ -856,6 +858,22 @@ export const api = {
 
   deleteItem: (id: string) =>
     apiFetch<void>(`/catalog/items/${id}`, { method: 'DELETE' }),
+
+  attachStagedPhotos: (
+    itemId: string,
+    photos: Array<{
+      staged_id: string;
+      label: 'OBVERSE' | 'REVERSE' | 'SLAB_FRONT' | 'SLAB_BACK' | 'SLAB_LABEL' | 'SLAB' | 'OTHER';
+      is_primary: boolean;
+      auto_crop?: boolean;
+      clean_cutout?: boolean;
+      shape_hint?: string;
+    }>
+  ) =>
+    apiFetch<ItemPhoto[]>(`/catalog/items/${itemId}/attach-staged-photos`, {
+      method: 'POST',
+      body: JSON.stringify({ photos }),
+    }),
 
   uploadPhoto: async (
     itemId: string,
