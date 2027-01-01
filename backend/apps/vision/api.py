@@ -217,6 +217,9 @@ def identify_item_from_photos(
         record_vision_outcome("error")
         raise
     result = attach_api_first_identify_metadata(result, request.workspace)
+    from .staged_media import stage_identify_images
+
+    result["staged_media_ids"] = stage_identify_images(str(request.workspace.id), image_tuples)
     provider_used = str(result.get("provider_used") or "").upper()
     outcome = "identified" if provider_used and provider_used != "MANUAL" else "fallback"
     record_vision_outcome(outcome)
