@@ -231,6 +231,15 @@ SETTING_SPECS: tuple[SettingSpec, ...] = (
         placeholder="https://ollama.example.com",
     ),
     SettingSpec(
+        key="PLATFORM_OLLAMA_TEXT_URL",
+        label="Platform Ollama Text / CPU URL",
+        group="ai_vision",
+        input_type="url",
+        is_secret=False,
+        description="Optional separate Ollama endpoint for text normalization and text-only appraisal (falls back to Platform Ollama VLM URL when blank).",
+        placeholder="http://ollama-cpu.ollama.svc.cluster.local:11434",
+    ),
+    SettingSpec(
         key="PLATFORM_OLLAMA_VISION_MODEL",
         label="Platform Ollama Vision Model",
         group="ai_vision",
@@ -747,7 +756,7 @@ def validate_platform_setting_value(key: str, raw_value: str) -> str:
             raise ValueError(f"{key} must be greater than 0.")
         return str(num_val)
 
-    if key == "PLATFORM_OLLAMA_URL":
+    if key in {"PLATFORM_OLLAMA_URL", "PLATFORM_OLLAMA_TEXT_URL"}:
         parsed = urlparse(value)
         if parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.query or parsed.fragment:
             raise ValueError("PLATFORM_OLLAMA_URL must be a clean http:// or https:// origin URL.")

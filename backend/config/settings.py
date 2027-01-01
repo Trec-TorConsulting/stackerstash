@@ -355,6 +355,7 @@ VISUAL_EMBEDDING_USE_PGVECTOR = os.getenv("VISUAL_EMBEDDING_USE_PGVECTOR", "fals
 
 # Stage 2C: optional server-side self-hosted Ollama VLM before metered Platform Gemini
 PLATFORM_OLLAMA_URL = os.getenv("PLATFORM_OLLAMA_URL", "").strip()
+PLATFORM_OLLAMA_TEXT_URL = os.getenv("PLATFORM_OLLAMA_TEXT_URL", "").strip()
 PLATFORM_OLLAMA_VISION_MODEL = (
     os.getenv("PLATFORM_OLLAMA_VISION_MODEL", "qwen3-vl:8b").strip() or "qwen3-vl:8b"
 )

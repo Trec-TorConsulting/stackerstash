@@ -4145,6 +4145,11 @@ def estimate_item_value_with_ai(
     platform_ollama_url = (
         get_platform_setting("PLATFORM_OLLAMA_URL", "").strip() if not has_byok else ""
     )
+    platform_ollama_text_url = (
+        (get_platform_setting("PLATFORM_OLLAMA_TEXT_URL", "").strip() or platform_ollama_url)
+        if not has_byok
+        else ""
+    )
     platform_ollama_model = (
         get_platform_setting("PLATFORM_OLLAMA_VISION_MODEL", "qwen3-vl:8b").strip()
         or "qwen3-vl:8b"
@@ -4153,7 +4158,7 @@ def estimate_item_value_with_ai(
         get_platform_setting("PLATFORM_OLLAMA_TEXT_MODEL", "qwen3:8b").strip()
         or "qwen3:8b"
     )
-    if not has_byok and not platform_key and not platform_ollama_url:
+    if not has_byok and not platform_key and not platform_ollama_url and not platform_ollama_text_url:
         return None, {}
 
     encoded_photos = (
@@ -4362,7 +4367,8 @@ def estimate_item_value_with_ai(
             if not platform_ollama_url:
                 return None, {}
 
-    if platform_ollama_url and not _is_platform_ollama_in_cooldown() and deadline - time.monotonic() >= 5.0:
+    selected_ollama_url = platform_ollama_url if encoded_photos else platform_ollama_text_url
+    if selected_ollama_url and not _is_platform_ollama_in_cooldown() and deadline - time.monotonic() >= 5.0:
         try:
             msg: dict[str, Any] = {"role": "user", "content": prompt}
             if encoded_photos:
@@ -4372,7 +4378,7 @@ def estimate_item_value_with_ai(
                 platform_ollama_model if encoded_photos else platform_ollama_text_model
             )
             parsed, _ = _post_ollama_chat(
-                platform_ollama_url,
+                selected_ollama_url,
                 selected_ollama_model,
                 [msg],
                 timeout=min(max_ollama_timeout, deadline - time.monotonic()),
