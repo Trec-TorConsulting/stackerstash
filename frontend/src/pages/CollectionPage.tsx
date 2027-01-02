@@ -18,6 +18,7 @@ import {
   List,
   MoreHorizontal,
   Printer,
+  RefreshCw,
   Search,
   Share2,
   SlidersHorizontal,
@@ -169,6 +170,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     refetch,
     fetchNextPage,
     hasNextPage,
+    isFetching,
     isFetchingNextPage,
   } = useInfiniteQuery({
     queryKey: [
@@ -614,6 +616,21 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         </div>
 
         <div className="flex items-center gap-2 no-print">
+          <button
+            type="button"
+            aria-label="Refresh vault"
+            title="Refresh vault"
+            disabled={isFetching && !isFetchingNextPage}
+            onClick={() => {
+              void refetch();
+              void qc.invalidateQueries({ queryKey: ["containers"] });
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-200 text-xs font-medium transition min-h-[38px] disabled:opacity-60"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${isFetching && !isFetchingNextPage ? "animate-spin" : ""}`} />
+            <span className="hidden sm:inline">Refresh</span>
+          </button>
+
           {canEdit && (
             <Link
               to="/scan"
