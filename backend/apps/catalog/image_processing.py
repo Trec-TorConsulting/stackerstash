@@ -3261,7 +3261,7 @@ def process_item_image(
     and optionally enhance coin/slab/bar/note detail.
     Returns (processed_bytes, width, height, extension).
     """
-    del remove_background
+    clean_cutout = bool(clean_cutout or remove_background)
     with Image.open(io.BytesIO(raw_bytes)) as opened:
         img = ImageOps.exif_transpose(opened)
         orig_format = (opened.format or "PNG").upper()
