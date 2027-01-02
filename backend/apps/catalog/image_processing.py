@@ -3371,7 +3371,7 @@ def process_item_image(
                     img = extract_deskewed_note_cutout(
                         img.convert("RGBA"), _corners_from_card_rect(card_rect)
                     )
-                elif card_rect is not None:
+                elif card_rect is not None and _rect_aspect(card_rect) >= 1.35:
                     img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.03)
                 else:
                     rgba, used_gc = _remove_background_grabcut_guarded(img)
