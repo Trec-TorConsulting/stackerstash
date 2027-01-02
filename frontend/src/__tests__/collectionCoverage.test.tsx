@@ -316,5 +316,13 @@ describe("CollectionPage full coverage", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: /Export \/ List/i }));
     fireEvent.click(await screen.findByRole("button", { name: "Close" }));
+
+    const callsBeforeRefresh = (apiModule.api.getItems as unknown as { mock: { calls: unknown[] } }).mock.calls.length;
+    fireEvent.click(screen.getByRole("button", { name: "Refresh vault" }));
+    await waitFor(() =>
+      expect(
+        (apiModule.api.getItems as unknown as { mock: { calls: unknown[] } }).mock.calls.length
+      ).toBeGreaterThan(callsBeforeRefresh)
+    );
   });
 });
